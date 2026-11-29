@@ -25,13 +25,6 @@
       "original": "assets/promo/lcband/9125c393aaf2e5e2c3a5bb4c.jpeg"
     },
     {
-      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
-      "title": "Чёрный · пайетки",
-      "titleEn": "Black Glitter",
-      "priority": false,
-      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png"
-    },
-    {
       "slug": "gold",
       "title": "Золото",
       "titleEn": "Gold",
@@ -135,6 +128,13 @@
       "titleEn": "Flowers",
       "priority": false,
       "original": "assets/promo/lcband/7b1a03b5e6f51f1770ba9f34.jpg"
+    },
+    {
+      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
+      "title": "Чёрный · пайетки",
+      "titleEn": "Black Glitter",
+      "priority": false,
+      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png"
     }
   ],
   "vocalists": {
