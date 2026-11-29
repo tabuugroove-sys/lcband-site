@@ -31,12 +31,12 @@ eleventyComputed:
 	<div class="container pk-stats" data-pk-stats aria-labelledby="pk-stats-title">
 		<h2 class="sr-only" id="pk-stats-title">{{ t('RAIM на YouTube','RAIM on YouTube') }}</h2>
 		<div class="pk-ig">
-			<a class="pk-ig__ring" href="https://www.youtube.com/@raimtriger" aria-label="{{ t('Канал RAIM Triger на YouTube','RAIM Triger on YouTube') }}">
+			<div class="pk-ig__ring" aria-hidden="true">
 				<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pk-igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="50" cy="50" r="47" pathLength="100"/></svg>
 				<img src="{{ '/assets/piano/raim-avatar-320.webp' | url }}" width="320" height="320" alt="">
-			</a>
+			</div>
 			<div class="pk-ig__body">
-				<p class="pk-ig__handle">raimtriger <a class="pk-ig__btn" href="https://www.youtube.com/@raimtriger">{{ t('Смотреть канал','Watch channel') }}</a></p>
+				<p class="pk-ig__handle">raimtriger <a class="pk-ig__btn" href="#pk-format">{{ t('О программе','About the show') }}</a></p>
 				<div class="pk-ig__row">
 					<p><strong><span data-pk-count="480" data-pk-dec="0">480</span>{{ t(' тыс.','K') }}</strong> <span>{{ t('подписчиков','subscribers') }}</span></p>
 					<p><strong><span data-pk-count="159.6" data-pk-dec="1">{{ t('159,6','159.6') }}</span>{{ t(' млн','M') }}</strong> <span>{{ t('просмотров','views') }}</span></p>
@@ -44,7 +44,6 @@ eleventyComputed:
 				<p class="pk-ig__bio">RAIM Triger · {{ t('пианист','pianist') }}<br><span>{{ t('Караоке под рояль с Luxury Band','Piano karaoke with Luxury Band') }}</span></p>
 			</div>
 			<ul class="pk-ig__hl">
-				<li><a href="https://www.youtube.com/@raimtriger"><i>YouTube</i>{{ t('канал','channel') }}</a></li>
 				<li>{% if not en %}<a data-player-src data-title="Караоке под живое пианино · RAIM" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}"><i>Piano</i>караоке</a>{% else %}<a href="#pk-format"><i>Piano</i>karaoke</a>{% endif %}</li>
 				<li><a href="#pk-book"><i>Live</i>{{ t('вживую','live') }}</a></li>
 			</ul>
