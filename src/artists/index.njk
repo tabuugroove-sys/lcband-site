@@ -41,6 +41,7 @@ eleventyComputed:
 		tracks: [
 			{
 				title: "Bloquia",
+				full: "/assets/artist-audio/bumbata-bloquia.mp3",
 				year: "2026",
 				cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/ea/89/e2ea8914-a50b-7c60-ea13-21ba55eb438f/0.jpg/300x300bb.jpg",
 				preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/b4/c0/eab4c0f9-bf8f-9eb2-2e3b-bfa24f28309f/mzaf_2773561060976650793.plus.aac.p.m4a"
@@ -59,6 +60,7 @@ eleventyComputed:
 			},
 			{
 				title: "Cha Cha Bum",
+				full: "/assets/artist-audio/bumbata-cha-cha-bum.mp3",
 				year: "2023",
 				cover: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5b/f6/4c/5bf64c5f-59bf-2633-733d-07456f0a5ec3/0.jpg/300x300bb.jpg",
 				preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/55/c2/8d/55c28dd7-484f-5f44-47d8-1ab32f77f889/mzaf_15591086717164706066.plus.aac.p.m4a"
@@ -71,6 +73,7 @@ eleventyComputed:
 			},
 			{
 				title: "С тобой",
+				russian: true,
 				year: "2023",
 				cover: "https://cdn-images.dzcdn.net/images/cover/ed091cc0097cef07dce9e85dccb6abc3/250x250-000000-80-0-0.jpg",
 				preview: ""
@@ -143,6 +146,7 @@ eleventyComputed:
 			},
 			{
 				title: "Ухожу В Закат",
+				russian: true,
 				year: "2021",
 				cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f0/35/95/f035952d-1793-92ea-a6b1-dfe2b8b2aede/cover.jpg/300x300bb.jpg",
 				preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0d/82/80/0d828032-549a-3ec3-c32b-0972e6b0e6b7/mzaf_15376184852501050578.plus.aac.p.m4a"
@@ -164,6 +168,7 @@ eleventyComputed:
 			},
 			{
 				title: "Донбасс",
+				full: "/assets/artist-audio/zace-donbass.mp3",
 				year: "2026",
 				cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/0f/ab/620fab45-4d80-2858-5fe6-868b57e41a7b/cover.jpg/300x300bb.jpg",
 				preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/01/78/6b0178f8-8096-733e-0fa7-f7114c5d7771/mzaf_3748896112372679565.plus.aac.p.m4a"
@@ -212,6 +217,7 @@ eleventyComputed:
 			},
 			{
 				title: "Всё пройдёт",
+				full: "/assets/artist-audio/zace-vse-proydet.mp3",
 				year: "2025",
 				cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/be/bf/acbebf2e-875d-56b4-8fbc-93e9743c20b9/cover.jpg/300x300bb.jpg",
 				preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/b7/97/2bb7976e-ce80-bb46-1379-fd5f1cc10087/mzaf_4636743642622304213.plus.aac.p.m4a"
@@ -257,14 +263,16 @@ eleventyComputed:
 
 			<ol class="artist-column__tracks">
 				{% for track in artist.tracks %}
+				{% if not isEn or (artist.streamName != "Zace" and not track.russian) %}
+				{% set audioSrc = (track.full | url) if track.full else track.preview %}
 				{% set trackTitle = (enContent.originalTrackTitles[track.title] or track.title) if isEn else track.title %}
-				<li class="track-row{% if not track.preview %} track-row--disabled{% endif %}">
+				<li class="track-row{% if not audioSrc %} track-row--disabled{% endif %}">
 					<img class="track-row__cover" src="{{ track.cover }}" alt="{{ trackTitle }} — {% if isEn %}Luxury Cover Band track artwork{% else %}обложка трека Luxury Cover Band{% endif %}" loading="lazy">
 					<button
 						class="track-row__play"
 						type="button"
-						{% if track.preview %}
-						data-preview="{{ track.preview }}"
+						{% if audioSrc %}
+						data-preview="{{ audioSrc }}"
 						aria-label="{% if isEn %}Play{% else %}Воспроизвести{% endif %} {{ trackTitle }}"
 						{% else %}
 						disabled
@@ -277,7 +285,7 @@ eleventyComputed:
 					<div class="track-row__body">
 						<div class="track-row__meta">
 							<span class="track-row__title">{{ trackTitle }}</span>
-							<span class="track-row__year">{{ track.year }}</span>
+							<span class="track-row__year">{{ track.year }} · {% if track.full %}{{ 'Full track' if isEn else 'Полный трек' }}{% else %}{{ 'Preview' if isEn else 'Фрагмент' }}{% endif %}</span>
 						</div>
 						<div class="track-wave" aria-hidden="true">
 							{% for bar in waveBars %}
@@ -286,6 +294,7 @@ eleventyComputed:
 						</div>
 					</div>
 				</li>
+				{% endif %}
 				{% endfor %}
 			</ol>
 
