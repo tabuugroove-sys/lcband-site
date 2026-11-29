@@ -75,8 +75,8 @@
      "title": "Берёзы"
     },
     {
-     "src": "assets/video/posters/interact-laz-coco-jambo-720.webp",
-     "r": 1.778,
+     "src": "assets/video/posters/river-interact-laz-coco-jambo-720.webp",
+     "r": 0.75,
      "video": "interact-laz-coco-jambo",
      "title": "LAZ · Coco Jambo"
     },
@@ -87,8 +87,8 @@
      "title": "Латинская программа современная"
     },
     {
-     "src": "assets/video/posters/laz-live-06.jpg",
-     "r": 1.779,
+     "src": "assets/video/posters/river-laz-live-06-720.webp",
+     "r": 0.75,
      "video": "laz-live-06",
      "title": "LAZ · Фрагмент выступления · 0:23"
     },
@@ -105,8 +105,8 @@
      "title": "Old Money Band"
     },
     {
-     "src": "assets/video/posters/teddy-egor-kreed.jpg",
-     "r": 1.779,
+     "src": "assets/video/posters/river-teddy-egor-kreed-720.webp",
+     "r": 0.75,
      "video": "teddy-egor-kreed",
      "title": "Тедди ft. Егор Крид"
     },
@@ -159,7 +159,7 @@
     },
     {
      "src": "assets/video/posters/river-live-jazz-vintage-720.webp",
-     "r": 0.75,
+     "r": 1.778,
      "video": "live-jazz-vintage",
      "title": "Джазовая · Винтажная"
     },
@@ -212,8 +212,8 @@
      "title": "Welcome и лаунж"
     },
     {
-     "src": "assets/video/posters/teddy-jzhet.jpg",
-     "r": 1.779,
+     "src": "assets/video/posters/river-teddy-jzhet-720.webp",
+     "r": 0.75,
      "video": "teddy-jzhet",
      "title": "Тедди жжет"
     },
@@ -289,8 +289,8 @@
      "title": "Simply the Best · Jazz"
     },
     {
-     "src": "assets/video/posters/live-perfect-wedding-20261029-720.webp",
-     "r": 1.778,
+     "src": "assets/video/posters/river-live-perfect-720.webp",
+     "r": 0.75,
      "video": "live-perfect",
      "title": "Первый танец молодых"
     },
@@ -307,14 +307,8 @@
      "title": "LAZ · Фрагмент выступления · 0:53"
     },
     {
-     "src": "assets/video/posters/river-live-sax-wedding-welcome-720.webp",
-     "r": 1.644,
-     "video": "live-sax-wedding-welcome",
-     "title": "Церемония"
-    },
-    {
      "src": "assets/video/posters/river-stereo-sax-promo-720.webp",
-     "r": 1.503,
+     "r": 1.78,
      "video": "stereo-sax-promo",
      "title": "Welcome-сет"
     },
@@ -325,7 +319,7 @@
      "title": "Tедди Лайв с LCBAND"
     },
     {
-     "src": "assets/video/posters/thematic-pop-dance-monkey-720.webp",
+     "src": "assets/video/posters/river-thematic-pop-dance-monkey-720.webp",
      "r": 1.778,
      "video": "thematic-pop-dance-monkey",
      "title": "thematic-pop-dance-monkey"
