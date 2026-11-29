@@ -1,0 +1,97 @@
+{
+	"_about": "Вопросы и ответы на главной (partials/home-faq.njk). Русский текст согласован с Михаилом 29.11. Английский — перевод русского: вопросы идут в том же порядке и меняются вместе.",
+	"ru": {
+		"eyebrow": "Вопросы",
+		"title": "О чём нас спрашивают",
+		"titleMuted": "чаще всего.",
+		"items": [
+			{
+				"q": "Какова продолжительность программы?",
+				"a": "Стандартная программа длится около 90 минут. По сценарию вечера её делят на отделения — например, два сета по 45 минут или три по 30."
+			},
+			{
+				"q": "Можно ли добавить выступление на welcome?",
+				"a": "Да. На welcome могут сыграть саксофонист, пианист или ансамбль с джазовой или лаунж-программой. Такой сет длится от 30 минут до часа. При заказе группы вместе со звуковым оборудованием или в рамках акции welcome-сет может быть бесплатным."
+			},
+			{
+				"q": "Можно ли повлиять на репертуар?",
+				"a": "Разумеется. Сет-лист составляем индивидуально, ориентируясь на гостей, формат вечера и ваш музыкальный вкус. Песни, которые непременно должны прозвучать, и те, которых быть не должно, согласуем до мероприятия."
+			},
+			{
+				"q": "Предоставляете ли вы звук, свет и LED-экраны?",
+				"a": "Да, аренда звукового и светового оборудования и LED-экранов — одно из профессиональных направлений Luxury Cover Band. Наш технический специалист выезжает на площадку и составляет техническое задание. Смета рассчитывается на его основе и с учётом пожеланий заказчика."
+			},
+			{
+				"q": "Как закрепить за собой дату?",
+				"a": "Получив заявку, мы можем на несколько дней бесплатно придержать дату — это предварительная бронь. Окончательно дата закрепляется за вами после подписания договора и предоплаты в размере 30–50%."
+			},
+			{
+				"q": "Сотрудничаете ли вы с event-агентствами?",
+				"a": "Да. Event-агентства — наши основные партнёры: большая часть концертов приходит к нам именно через них. Мы также часто работаем с продюсерами проектов: следуем их сценарию и помогаем воплотить творческие задумки. Для агентств предусмотрены особые условия."
+			},
+			{
+				"q": "Могут ли гости или виновник торжества выступить сами?",
+				"a": "Да. Мы часто делаем проекты, в которых гости готовят полноценные шоу-номера. Иногда мы репетируем с ними заранее, бывает, и не один раз — и получается действительно первоклассное шоу. Возможен и более простой вариант: именинник или любой из гостей может выйти на сцену и спеть вместе с нами."
+			},
+			{
+				"q": "Проводите ли вы интерактивы?",
+				"a": "Да, интерактивы — одна из главных особенностей нашего коллектива. Наше выступление больше похоже на музыкальный мини-спектакль, чем на обычный концерт кавер-группы: мы используем все сценические приёмы и выстраиваем развитие программы так, чтобы все гости были вовлечены в происходящее. Для этого в нашем арсенале порядка 20 интерактивов. Мы 15 лет изучаем интерактивы других групп, и, пожалуй, не осталось ни одного — придуманного нами или подсмотренного у коллег, — который мы не проводили бы на своих выступлениях."
+			},
+			{
+				"q": "Сколько раз вы можете сменить костюмы?",
+				"a": "При необходимости мы можем менять костюмы на каждый выход — благо запас у нас большой."
+			},
+			{
+				"q": "Приезжаете ли вы на саундчек?",
+				"a": "Да. Мы приезжаем заранее и проводим саундчек. За час до сбора гостей сцена уже полностью готова к выступлению, а мы ждём своего выхода в гримёрке."
+			}
+		]
+	},
+	"en": {
+		"eyebrow": "Questions",
+		"title": "What clients ask us",
+		"titleMuted": "most often.",
+		"items": [
+			{
+				"q": "How long is the program?",
+				"a": "A standard program runs for about 90 minutes. We split it into sets to fit the schedule of the evening — for example, two 45-minute sets or three 30-minute sets."
+			},
+			{
+				"q": "Can we add a performance for the welcome reception?",
+				"a": "Yes. A saxophonist, a pianist or an ensemble can play a jazz or lounge program while guests arrive. A welcome set lasts from 30 minutes to an hour. When you book the band together with sound equipment, or as part of a special offer, the welcome set may be free of charge."
+			},
+			{
+				"q": "Can we influence the repertoire?",
+				"a": "Of course. We build the set list individually around your guests, the format of the evening and your musical taste. The songs you definitely want to hear, and the ones to leave out, are agreed before the event."
+			},
+			{
+				"q": "Do you provide sound, lighting and LED screens?",
+				"a": "Yes. Sound, lighting and LED screen rental is one of Luxury Cover Band's professional services. Our technical specialist visits the venue and prepares a technical brief. The quote is based on that brief and on the client's requests."
+			},
+			{
+				"q": "How do we secure our date?",
+				"a": "Once we receive your request, we can hold the date for a few days free of charge — this is a provisional booking. The date is confirmed after the contract is signed and a 30–50% deposit is paid."
+			},
+			{
+				"q": "Do you work with event agencies?",
+				"a": "Yes. Event agencies are our main partners: most of our shows come through them. We also often work with show producers, following their script and helping bring their creative ideas to life. Special terms are available for agencies."
+			},
+			{
+				"q": "Can guests or the guest of honor perform?",
+				"a": "Yes. We often produce events where guests prepare full show numbers. Sometimes we rehearse with them in advance, occasionally more than once — and the result is a truly first-class show. A simpler option is also possible: the guest of honor or any guest can come on stage and sing with us."
+			},
+			{
+				"q": "Do you run interactive segments?",
+				"a": "Yes — audience interaction is one of the band's signature features. Our performance is closer to a musical mini-play than to a regular cover band set: we use every stage technique and build the show so that all guests are involved. We have around 20 interactive segments in our arsenal. For 15 years we have studied how other bands engage their audiences, and there is hardly a single idea — invented by us or picked up from colleagues — that we have not performed in our own shows."
+			},
+			{
+				"q": "How many costume changes can you do?",
+				"a": "If needed, we can change costumes for every set — we have a large wardrobe."
+			},
+			{
+				"q": "Do you come for a soundcheck?",
+				"a": "Yes. We arrive early and run a soundcheck. An hour before guests arrive, the stage is fully ready and we are waiting in the dressing room for our entrance."
+			}
+		]
+	}
+}

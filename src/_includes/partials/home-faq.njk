@@ -1,0 +1,69 @@
+{#- Вопросы и ответы на главной (Михаил 29.11): клик по вопросу плавно раскрывает
+    ответ, несколько ответов могут быть открыты одновременно. Тексты лежат в
+    _data/homeFaq.json; язык берётся из htmlLang страницы (ru по умолчанию).
+    Без скрипта и при «уменьшении движения» блок работает как обычный <details>. -#}
+{%- set homeFaqCopy = homeFaq[htmlLang or 'ru'] %}
+<section class="section section--light" id="faq">
+	<div class="container container--narrow reveal">
+		<p class="section__eyebrow">{{ homeFaqCopy.eyebrow }}</p>
+		<h2 class="section__title">{{ homeFaqCopy.title }}<br><span class="muted">{{ homeFaqCopy.titleMuted }}</span></h2>
+		<div class="faq faq--smooth" data-faq-smooth>
+			{%- for item in homeFaqCopy.items %}
+			<details class="faq__item">
+				{#- Ряд «вопрос + стрелка» — отдельный span: в старых Safari сам <summary> не становится flex-контейнером. -#}
+				<summary class="faq__q">
+					<span class="faq__q-row">
+						<span class="faq__q-text">{{ item.q }}</span>
+						<svg class="faq__chevron" viewBox="0 0 20 11" width="20" height="11" aria-hidden="true" focusable="false"><path d="M1.5 1.5 10 9.5l8.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</span>
+				</summary>
+				<div class="faq__a"><p>{{ item.a }}</p></div>
+			</details>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	"@id": "{{ site.url }}{{ page.url }}#faq",
+	"inLanguage": "{{ htmlLang or 'ru' }}",
+	"mainEntity": [
+		{%- for item in homeFaqCopy.items %}
+		{ "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+		{%- endfor %}
+	]
+}
+</script>
+<script>
+(function () {
+	// Плавное раскрытие: высота ответа едет от нуля до своей и обратно. Атрибут open
+	// снимаем только в конце закрытия, поэтому стрелку на время закрытия разворачивает
+	// класс is-closing. Повторный клик посреди движения разворачивает его с текущей высоты.
+	if (!('animate' in Element.prototype)) return;
+	var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+	Array.prototype.forEach.call(document.querySelectorAll('[data-faq-smooth] details'), function (item) {
+		var summary = item.querySelector('summary'), panel = item.querySelector('.faq__a'), run = null;
+		if (!summary || !panel || item.hasAttribute('data-faq-wired')) return;
+		item.setAttribute('data-faq-wired', '');
+		summary.addEventListener('click', function (event) {
+			if (still.matches) return;
+			event.preventDefault();
+			var opening = !item.open || item.classList.contains('is-closing');
+			var from = item.open ? panel.getBoundingClientRect().height : 0;
+			if (run) run.cancel();
+			item.open = true;
+			item.classList.toggle('is-closing', !opening);
+			var to = opening ? panel.getBoundingClientRect().height : 0;
+			run = panel.animate({ height: [from + 'px', to + 'px'] }, { duration: 400, easing: 'ease-in-out' });
+			run.onfinish = function () {
+				run = null;
+				if (opening) return;
+				item.open = false;
+				item.classList.remove('is-closing');
+			};
+		});
+	});
+})();
+</script>

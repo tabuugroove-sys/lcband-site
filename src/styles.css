@@ -4512,6 +4512,31 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 .faq__a { padding: 0 0 1.3rem; max-width: 62ch; }
 .faq__a p { margin: 0; opacity: .8; line-height: 1.65; }
 
+/* FAQ на главной (Михаил 29.11): вопрос плавно раскрывает ответ, справа стрелка
+   вместо «+». Высоту ведёт скрипт в partials/home-faq.njk; без него это обычный
+   <details>. Остальные страницы остаются на базовом .faq выше. */
+.faq--smooth { margin-top: clamp(28px, 4vw, 44px); }
+.faq--smooth .faq__q {
+	padding: 22px 0;
+	font-family: var(--ff-display);
+	font-size: clamp(19px, 2.1vw, 24px); line-height: 1.25; letter-spacing: .009em;
+	-webkit-tap-highlight-color: transparent;
+}
+.faq__q-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.faq--smooth .faq__item .faq__q::after,
+.faq--smooth .faq__item[open] .faq__q::after { content: none; }
+.faq__chevron {
+	flex: none; width: 20px; height: 11px; margin-top: calc(.625em - 5.5px);
+	color: #6E6E73; transition: transform .4s ease-in-out, color .15s linear;
+}
+.faq--smooth .faq__q:hover .faq__chevron { color: #1D1D1F; }
+.faq--smooth .faq__item[open]:not(.is-closing) .faq__chevron { transform: scaleY(-1); }
+.faq--smooth .faq__a { padding: 0; max-width: none; overflow: hidden; }
+.faq--smooth .faq__a p { max-width: 68ch; padding-bottom: 26px; }
+@media (prefers-reduced-motion: reduce) {
+	.faq__chevron { transition: none; }
+}
+
 /* About credentials paragraphs (homepage) */
 .about-split__text { margin: 1rem 0 0; opacity: .82; line-height: 1.7; max-width: 56ch; }
 
