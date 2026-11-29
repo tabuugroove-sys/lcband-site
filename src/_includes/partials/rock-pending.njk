@@ -1,0 +1,10 @@
+{% set rockEn = htmlLang == 'en' %}
+<section class="page-hero">
+	<div class="container container--narrow">
+		<p class="page-hero__breadcrumb">
+			<a href="{{ ('/en/programs/' if rockEn else '/programs/') | url }}">{{ 'Themed programs' if rockEn else 'Тематические программы' }}</a>
+		</p>
+		<h1 class="page-hero__title">{{ 'Rock Program' if rockEn else 'Рок-программа' }}</h1>
+		<p class="tag">{{ 'In development' if rockEn else 'В разработке' }}</p>
+	</div>
+</section>

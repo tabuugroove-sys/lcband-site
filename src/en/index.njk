@@ -198,8 +198,7 @@ permalink: /en/
 					</div>
 				</div>
 			</li>
-			<li class="tile tile--has-photo tile--smoky tile--copy-stack tile--copy-dark tile--themes tile--themes-split">
-				<a class="tile__tap-target" href="{{ '/en/programs/' | url }}" aria-label="Open: Themed Programs"></a>
+			<li class="tile tile--has-photo tile--smoky tile--copy-stack tile--copy-dark tile--themes tile--themes-split tile--themes-list">
 				<picture class="tile__pic">
 					<source media="(max-width: 734px)" type="image/webp" sizes="100vw"
 						srcset="{{ '/assets/photos/themes-768.webp' | url }} 768w, {{ '/assets/photos/themes-1152.webp' | url }} 1152w">
@@ -212,11 +211,7 @@ permalink: /en/
 				</div>
 				<div class="tile__content">
 					<h3 class="tile__title">Themed<span class="tile__line"> Programs</span></h3>
-					<p class="tile__sub">6 themed programs — matched to your audience and format.</p>
-					<div class="cta-row">
-						<a class="btn btn--blue" href="{{ '/en/programs/' | url }}">Learn more</a>
-						<a class="btn btn--blue-ghost" href="{{ site.whatsapp }}">Message on WhatsApp</a>
-					</div>
+					{% include "partials/home-theme-list.njk" %}
 				</div>
 			</li>
 			<li class="tile tile--has-photo tile--copy-stack tile--copy-dark tile--author-music">

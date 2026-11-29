@@ -4,16 +4,15 @@
 html,body{margin:0;background:#090909;color:#fff;height:100%;font:14px system-ui}
 body{display:flex;flex-direction:column}
 [hidden]{display:none!important}
-.stage{position:relative;flex:1;min-height:0;display:flex;background:#000}
+.stage{position:relative;flex:1;min-height:0;display:flex;margin-right:calc(clamp(64px,6vw,88px) + env(safe-area-inset-right));background:#000}
 .stage>video{width:100%;height:100%;min-width:0;min-height:0;flex:1;object-fit:contain}
 body{height:100dvh}
 .player-bar,footer{display:flex;align-items:center;gap:8px;padding:4px 12px;flex:none}
-.player-bar{border-bottom:1px solid #292929}
+.player-bar{direction:ltr;border-bottom:1px solid #292929;padding-top:max(4px,env(safe-area-inset-top));padding-right:max(12px,env(safe-area-inset-right))}
 .player-bar a,footer .action{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;color:#fff;text-decoration:none}
 .player-bar a:focus-visible,footer .action:focus-visible{outline:2px solid #d7b77d;outline-offset:-2px}
-#exit{width:44px;flex:none;font-size:28px;line-height:1}
-#title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#home{margin-inline-start:auto;flex:none;font-weight:650;gap:4px}
+#exit{margin-left:auto;width:44px;flex:none;border-radius:50%;font-size:28px;line-height:1}
+#home{flex:none;font-weight:650;gap:4px}
 footer{flex-wrap:wrap;border-top:1px solid #292929;padding-bottom:max(4px,env(safe-area-inset-bottom))}
 footer .action{border:0;border-radius:8px;background:none;font:inherit;padding:0 10px;cursor:pointer}
 .player-bar a:hover,footer .action:hover{background:#282828}
@@ -58,7 +57,7 @@ p{padding:16px}
 @media (max-height:430px){.end{padding:8px 12px 10px}.end__top{margin-bottom:6px}.end h2{font-size:15px}.end__close{width:40px;height:40px}.end__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tile__cap{font-size:11px;padding:14px 6px 5px}.tile__play{display:none}.end__again{margin-top:10px}}
 @media (max-height:430px) and (max-width:559px){.end__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
-<body><header class="player-bar"><a id="exit" href="https://luxuryband.ru/" target="_top" aria-label="Закрыть видео и перейти на главную">×</a><span id="title">Luxury Cover Band</span><a id="home" href="https://luxuryband.ru/" target="_top"><svg class="site-orb" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<body><header class="player-bar"><a id="home" href="https://luxuryband.ru/" target="_top"><svg class="site-orb" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
 <defs>
   <radialGradient id="orbSea" cx=".32" cy=".23" r=".88"><stop stop-color="#f5f9ff"/><stop offset=".26" stop-color="#acbfd7"/><stop offset=".52" stop-color="#708dad"/><stop offset=".8" stop-color="#3c485d"/><stop offset="1" stop-color="#c8d2e1"/></radialGradient>
   <linearGradient id="orbSilver" x2=".86" y2="1"><stop stop-color="#8b91a0"/><stop offset=".22" stop-color="#fff8e6"/><stop offset=".45" stop-color="#b2aa9c"/><stop offset=".7" stop-color="#ece2cc"/><stop offset=".86" stop-color="#928c84"/><stop offset="1" stop-color="#faf6ef"/></linearGradient>
@@ -75,7 +74,7 @@ p{padding:16px}
   <rect x="4" y="4" width="32" height="32" fill="url(#orbSilver)" mask="url(#orbContinents)"/>
 </g><g class="site-orb__light"><ellipse cx="14" cy="12" rx="9" ry="4.8" fill="url(#orbShine)" transform="rotate(-28 14 12)"/></g>
   <path d="M6 16Q9 6 17 5.5M22 34.6Q30 33 33.5 26" fill="none" stroke="#f4f7ff" opacity=".84" stroke-linecap="round" stroke-width=".8"/>
-</g></svg><bdi>LuxuryBand.ru</bdi><span aria-hidden="true">↗</span></a></header><div class="stage" id="stage"><video controls playsinline preload="metadata"></video>
+</g></svg><bdi>LuxuryBand.ru</bdi><span aria-hidden="true">↗</span></a><a id="exit" href="https://luxuryband.ru/" target="_top" aria-label="Закрыть видео">×</a></header><div class="stage" id="stage"><video controls playsinline preload="metadata"></video>
 <button type="button" class="nav nav--prev" id="prev" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8"/></svg></button>
 <button type="button" class="nav nav--next" id="next" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 8 8-8 8"/></svg></button>
 <div class="end" id="end" role="region" aria-labelledby="endTitle" hidden><div class="end__box"><div class="end__top"><h2 id="endTitle"></h2><button type="button" class="end__close" id="endClose">×</button></div><ul class="end__grid" id="endGrid"></ul><button type="button" class="end__again" id="again"></button></div></div></div>
@@ -94,6 +93,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('home').href = exit.href = home;
   exit.setAttribute('aria-label', ({ ru: 'Закрыть видео и перейти на главную', en: 'Close video and go to homepage', ar: 'إغلاق الفيديو والانتقال إلى الصفحة الرئيسية', 'pt-BR': 'Fechar vídeo e ir para a página inicial' })[lang] || copy.close);
   const params = new URLSearchParams(location.search);
+  const fromRetro = params.get('from') === 'retro';
+  if (fromRetro) {
+    const retroPage = new URL(lang === 'en' ? '../en/programs/retro/#retro-title' : '../programs/retro/#retro-title', location.href);
+    exit.href = retroPage.href;
+    exit.setAttribute('aria-label', copy.close);
+    if (window.top === window && document.referrer && new URL(document.referrer).href.split('#')[0] === retroPage.href.split('#')[0] && history.length > 1) {
+      exit.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.back();
+      });
+    }
+  }
   const source = params.get('src');
   if (!source) { document.getElementById('error').hidden = false; return; }
   const ORIGIN = 'https://luxuryband.ru';
@@ -120,8 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
   video.addEventListener('error', () => { document.getElementById('error').hidden = false; });
   const genericTitle = 'Luxury Band';
   const title = params.get('title') || genericTitle;
-  document.title = title + ' — Luxury Band';
-  document.getElementById('title').textContent = title;
+  function nameVideo(name) {
+    video.setAttribute('aria-label', name);
+    document.title = name + ' — Luxury Band';
+  }
+  nameVideo(title);
+  if (fromRetro) video.play().catch(() => {});
   const address = new URL('/download.php', 'https://luxuryband.ru');
   address.searchParams.set('file', url.pathname.split('/').pop());
   if (lang !== 'ru') address.searchParams.set('lang', lang);
@@ -132,10 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
   share.textContent = copy.share;
   share.hidden = false;
   share.addEventListener('click', async () => {
-    const link = new URL('/embed/' + location.search, ORIGIN).href;
+    const shareUrl = new URL('/embed/' + location.search, ORIGIN);
+    shareUrl.searchParams.delete('from');
+    const link = shareUrl.href;
     status.textContent = '';
     if (navigator.share) {
-      try { await navigator.share({ title: document.getElementById('title').textContent, url: link }); return; }
+      try { await navigator.share({ title: video.getAttribute('aria-label'), url: link }); return; }
       catch (err) { if (err.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(link); status.textContent = copy.copied; }
@@ -177,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function pageQuery(srcValue, titleValue) {
     const query = new URLSearchParams({ src: srcValue, title: titleValue });
     if (lang !== 'ru') query.set('lang', lang);
+    if (fromRetro) query.set('from', 'retro');
     return '?' + query.toString().replace(/%2F/gi, '/');
   }
   function setPoster(item) {
@@ -198,8 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('error').hidden = true;
     setPoster(item);
     video.src = resolved.href;
-    document.getElementById('title').textContent = titleOf(item);
-    document.title = titleOf(item) + ' — Luxury Band';
+    nameVideo(titleOf(item));
     try { history.replaceState(null, '', location.pathname + pageQuery(resolved.pathname + resolved.search, titleOf(item))); } catch {}
     describeArrows();
     // Reuse the same player for manual navigation and continuous playback.
@@ -292,7 +310,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ←/→ switch videos (Shift+←/→ seeks 10 s instead); Esc closes the end screen.
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
-    if (event.key === 'Escape') { if (hideEnd()) { event.preventDefault(); video.focus({ preventScroll: true }); } return; }
+    if (event.key === 'Escape') {
+      if (hideEnd()) { event.preventDefault(); video.focus({ preventScroll: true }); }
+      else if (fromRetro && !document.fullscreenElement && !video.webkitDisplayingFullscreen) exit.click();
+      return;
+    }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (!items.length) return;
     const forward = (event.key === 'ArrowRight') !== rtl;
@@ -327,8 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (current >= 0) {
       setPoster(items[current]);
       if (!params.get('title') || title === genericTitle) {
-        document.getElementById('title').textContent = titleOf(items[current]);
-        document.title = titleOf(items[current]) + ' — Luxury Band';
+        nameVideo(titleOf(items[current]));
       }
     }
     describeArrows();

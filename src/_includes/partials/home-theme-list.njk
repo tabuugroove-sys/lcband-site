@@ -1,0 +1,35 @@
+{% set themesEn = htmlLang == 'en' %}
+{% set themesPath = '/en/programs/' if themesEn else '/programs/' %}
+{% set themes = [
+	{ slug: 'italian', ru: 'Итальянская', en: 'Italian' },
+	{ slug: 'french', ru: 'Французская', en: 'French' },
+	{ slug: 'latin', ru: 'Латина', en: 'Latin' },
+	{ slug: 'retro', ru: 'Ретро', en: 'Retro' },
+	{ slug: 'jazz', ru: 'Джаз', en: 'Jazz' },
+	{ ru: 'Рок', en: 'Rock' },
+	{ ru: 'Джеймс Бонд (агент 007)', en: 'James Bond (Agent 007)' },
+	{ ru: 'Гангстерская вечеринка', en: 'Gangster Party' },
+	{ ru: 'Великий Гэтсби', en: 'The Great Gatsby' },
+	{ ru: 'Диско 80‑х и 90‑х', en: '80s and 90s Disco' },
+	{ ru: 'Стиляги', en: 'Stilyagi' },
+	{ ru: 'Детская программа', en: 'Children’s Program' }
+] %}
+<style>
+	.tile--themes-list .tile__programs { pointer-events: auto; }
+	@media (max-width: 734px) {
+		.tile--themes-list .tile__programs a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 28px;
+			min-width: 64px;
+		}
+		.tile--themes-list .tile__programs li:has(a) + li:not(:has(a)) { margin-top: 20px; }
+	}
+</style>
+<ul class="tile__programs" role="list" aria-label="{{ 'Themed Programs' if themesEn else 'Тематические программы' }}">
+	{% for theme in themes %}
+	{% set name = theme.en if themesEn else theme.ru %}
+	<li>{% if theme.slug %}<a href="{{ (themesPath + theme.slug + '/') | url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</li>
+	{% endfor %}
+</ul>
