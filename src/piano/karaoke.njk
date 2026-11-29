@@ -24,14 +24,58 @@ eleventyComputed:
 			<a href="{{ ('/en/programs/' if en else '/programs/') | url }}">{{ t('Программы','Programs') }}</a> <span>·</span>
 			<span>{{ t('Караоке под рояль','Piano karaoke') }}</span>
 		</p>
-		<p class="page-hero__eyebrow">{{ t('Караоке под рояль','Live piano karaoke') }}</p>
-		<h1 class="page-hero__title">{% if raim %}RAIM Triger.<br><span class="muted">{{ t('За клавишами.','On keys.') }}</span>{% else %}{{ t('Сергей.','Sergey.') }}<br><span class="muted">{{ t('За роялем.','On piano.') }}</span>{% endif %}</h1>
-		<p class="page-hero__lead">{% if raim %}{{ t('RAIM за клавишами, вы у микрофона. Начните с одной знакомой строчки. Кто подхватит припев?', 'RAIM takes the keys. You take the mic. Start with a line you know and see who joins the chorus.') }}{% else %}{{ t('Какую песню вы бы посвятили человеку в зале? Вы выбираете и поёте, Сергей аккомпанирует.', 'What would you sing for someone in the room? You choose the song and sing; Sergey accompanies you.') }}{% endif %}</p>
-		<div class="pk-cta">
-			{% if raim and not en %}<a class="btn btn--primary" data-player-src data-title="Караоке под живое пианино · RAIM" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}">Смотреть выступление</a>{% endif %}
-			{% if not raim and not en %}<a class="btn btn--primary" href="#pk-films">Смотреть выступления</a>{% endif %}
-			<a class="btn {{ 'btn--primary' if en else 'btn--ghost-dark' }}" href="#pk-book">{{ t('Обсудить дату','Enquire about a date') }}</a>
+		{% if raim %}
+		<h1 class="section__title pk-title">{{ t('Караоке под рояль с RAIM Triger','Piano karaoke with RAIM Triger') }}</h1>
+		<p class="section__lead pk-lead">{{ t('Гости по очереди выходят к микрофону и поют, а RAIM аккомпанирует им на рояле. Можно начать дуэтом и позвать друзей на припев. Пришлите заранее несколько любимых песен, и мы вместе с пианистом соберём список на вечер.', 'Guests take turns at the microphone and sing while RAIM accompanies them on the piano. Start as a duet and bring your friends in on the chorus. Send us a few favourite songs in advance and we’ll put together the evening’s list with the pianist.') }}</p>
+	</div>
+	<div class="container pk-stats" data-pk-stats aria-labelledby="pk-stats-title">
+		<h2 class="sr-only" id="pk-stats-title">{{ t('RAIM на YouTube','RAIM on YouTube') }}</h2>
+		<div class="pk-stats__grid">
+			<figure class="pk-stat">
+				<p class="pk-stat__num"><span data-pk-count="480" data-pk-dec="0">480</span> {{ t('тыс.','K') }}</p>
+				<figcaption class="pk-stat__label">{{ t('подписчиков на YouTube','YouTube subscribers') }}</figcaption>
+				<div class="pk-dots pk-dots--subs" aria-hidden="true">{% for i in range(0,48) %}<i style="--i:{{ i }}"></i>{% endfor %}</div>
+				<p class="pk-stat__key">{{ t('1 точка = 10 тыс. подписчиков','1 dot = 10K subscribers') }}</p>
+			</figure>
+			<figure class="pk-stat">
+				<p class="pk-stat__num"><span data-pk-count="159.6" data-pk-dec="1">{{ t('159,6','159.6') }}</span> {{ t('млн','M') }}</p>
+				<figcaption class="pk-stat__label">{{ t('просмотров канала','channel views') }}</figcaption>
+				<div class="pk-dots pk-dots--views" aria-hidden="true">{% for i in range(0,160) %}<i style="--i:{{ i }}"{% if loop.last %} class="pk-dot--part"{% endif %}></i>{% endfor %}</div>
+				<p class="pk-stat__key">{{ t('1 точка = 1 млн просмотров','1 dot = 1M views') }}</p>
+			</figure>
 		</div>
+		<p class="pk-stats__note">{{ t('Данные YouTube на 28.11.2026','YouTube data as of 28.11.2026') }} · <a class="evidence-link" href="https://www.youtube.com/@raimtriger">{{ t('Канал артиста','Artist channel') }}</a></p>
+		<script>
+		(function () {
+			var box = document.querySelector('[data-pk-stats]');
+			if (!box) return;
+			var still = !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if (still) { box.classList.add('is-in'); return; }
+			var nums = box.querySelectorAll('[data-pk-count]');
+			var sep = document.documentElement.lang === 'en' ? '.' : ',';
+			function show(el, v) { var d = +el.dataset.pkDec; el.textContent = v.toFixed(d).replace('.', sep); }
+			nums.forEach(function (el) { show(el, 0); });
+			box.classList.add('is-armed');
+			var io = new IntersectionObserver(function (entries) {
+				if (!entries.some(function (e) { return e.isIntersecting; })) return;
+				io.disconnect();
+				box.classList.add('is-in');
+				var t0 = performance.now(), dur = 1600;
+				(function step(now) {
+					var p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+					nums.forEach(function (el) { show(el, +el.dataset.pkCount * k); });
+					if (p < 1) requestAnimationFrame(step);
+				})(t0);
+			}, { threshold: 0.35 });
+			io.observe(box);
+		})();
+		</script>
+	</div>
+	<div class="container container--narrow">
+		{% else %}
+		<h1 class="section__title pk-title">{{ t('Караоке под рояль с Сергеем','Piano karaoke with Sergey') }}</h1>
+		<p class="section__lead pk-lead">{{ t('Гости по очереди выходят к микрофону и поют, а Сергей аккомпанирует им на рояле. Пришлите заранее несколько любимых песен, и мы вместе с пианистом соберём список на вечер.', 'Guests take turns at the microphone and sing while Sergey accompanies them on the piano. Send us a few favourite songs in advance and we’ll put together the evening’s list with the pianist.') }}</p>
+		{% endif %}
 	</div>
 	{% if raim %}
 	<div class="page-hero__media">
@@ -43,10 +87,7 @@ eleventyComputed:
 
 {% if not raim %}
 <section class="section section--light pk-films" id="pk-films" aria-labelledby="pk-films-title">
-	<div class="container container--narrow">
-		<p class="section__eyebrow">{{ t('Видео','Video') }}</p>
-		<h2 class="section__title" id="pk-films-title">{{ t('Гости у микрофона.','Guests at the mic.') }}<br><span class="muted">{{ t('Под живой рояль.','With a live piano.') }}</span></h2>
-	</div>
+	<h2 class="sr-only" id="pk-films-title">{{ t('Видео с вечеров','Videos from the evenings') }}</h2>
 	<div class="container">
 		<ul class="pk-films__grid" data-player-list>{% for film in films %}
 			{% set stem = 'sergey-piano-karaoke-' + film.id %}
@@ -76,18 +117,6 @@ eleventyComputed:
 	</div>
 </section>
 
-{% if raim %}
-<section class="section section--light pk-stats" aria-labelledby="pk-stats-title">
-	<div class="container container--narrow">
-		<p class="section__eyebrow" id="pk-stats-title">{{ t('RAIM в цифрах','RAIM in numbers') }}</p>
-		<dl class="pk-stats__grid">
-			<div><dt>{{ t('подписчиков','subscribers') }}</dt><dd>480 {{ t('тыс.','K') }}</dd></div>
-			<div><dt>{{ t('просмотров канала','channel views') }}</dt><dd>159,6 {{ t('млн','M') }}</dd></div>
-		</dl>
-		<p class="pk-stats__note">YouTube · 28.11.2026 · <a class="evidence-link" href="https://www.youtube.com/@raimtriger">{{ t('Канал артиста','Artist channel') }}</a></p>
-	</div>
-</section>
-{% endif %}
 
 <section class="section section--light pk-next" aria-labelledby="pk-next-title">
 	<div class="container container--narrow">
