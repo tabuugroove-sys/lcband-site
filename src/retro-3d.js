@@ -270,14 +270,17 @@ function heroScene(el){
   const vinyl = vinylRing(); plane.add(vinyl);
   const halo = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.01, 8, 256), glow(0x7FF0FF, 0.75)); plane.add(halo);
   const halo2 = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.012, 8, 256), G.red); plane.add(halo2);
+  const carPlane = new THREE.Group(); carPlane.rotation.set(-0.98, 0.28, -0.22); sys.add(carPlane);
+  const rkPlane = new THREE.Group(); rkPlane.rotation.set(-0.5, 0.62, 0.55); sys.add(rkPlane);
   const sp = sputnik(); sp.scale.setScalar(0.15); plane.add(sp);
-  const rk = rocket(); rk.scale.setScalar(0.27); plane.add(rk);
-  const CAR = car(); CAR.scale.setScalar(0.42); plane.add(CAR);
+  const rk = rocket(); rk.scale.setScalar(0.27); rkPlane.add(rk);
+  const CAR = car(); CAR.scale.setScalar(0.42); carPlane.add(CAR);
   const sg = sparkle(), sparks = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(sg, G.white); sys.add(m); sparks.push({m, la: (rnd() - .3) * 1.2, lo: rnd() * 6.28, ph: rnd() * 6.28}); }
   const N = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), Q = new THREE.Quaternion();
-  const orbit = (obj, R, a, lift, ahead) => { P0.set(Math.cos(a) * R, Math.sin(a) * R, lift); obj.position.copy(P0);
-    P1.set(Math.cos(a + ahead) * R, Math.sin(a + ahead) * R, lift); plane.localToWorld(P1);
-    plane.getWorldQuaternion(Q); obj.up.set(0, 0, 1).applyQuaternion(Q); obj.lookAt(P1); };
+  /* полёт по эллипсу в своей плоскости, нос смотрит на точку впереди по ходу */
+  const orbit = (obj, frame, rx, ry, a, lift, wob) => { const at = u => P0.set(Math.cos(u) * rx, Math.sin(u) * ry, lift + Math.sin(u * 2) * wob);
+    obj.position.copy(at(a)); P1.copy(at(a + 0.04)); frame.localToWorld(P1);
+    frame.getWorldQuaternion(Q); obj.up.set(0, 0, 1).applyQuaternion(Q); obj.lookAt(P1); };
   S.update = (t, dt, r, speed) => {
     const visH = 2 * S.cam.position.z * TH, unit = visH / r.height, e = emblem.getBoundingClientRect();
     const cx = (e.left + e.width / 2 - (r.left + r.width / 2)) * unit, cy = ((r.top + r.height / 2) - (e.top + e.height / 2)) * unit;
@@ -288,10 +291,10 @@ function heroScene(el){
     ball.rotation.y = t * 0.3; vinyl.rotation.z = -t * 0.55; halo2.rotation.z = t * 0.2;
     sparks.forEach(q => { const lo = q.lo - t * 0.3, v = new THREE.Vector3(Math.cos(q.la) * Math.sin(lo), Math.sin(q.la), Math.cos(q.la) * Math.cos(lo));
       q.m.position.copy(v.multiplyScalar(1.03)); q.m.quaternion.copy(S.cam.quaternion); const k = Math.max(0, Math.sin(t * 2.2 + q.ph)); q.m.scale.setScalar(0.02 + 0.16 * k * k * (v.z > 0.2 ? 1 : 0)); });
-    orbit(sp, 3.55, t * 0.5, 0.18, -0.05); sp.rotateZ(t * 0.8);
-    orbit(rk, 4.35, t * 0.34 + 2.2, 0.32, -0.05); rk.rotateX(-Math.PI / 2);
+    orbit(sp, plane, 3.55, 3.55, t * 0.42, 0.18, 0.05); sp.rotateZ(t * 0.8);
+    orbit(rk, rkPlane, 4.7, 3.9, t * 0.27 + 2.2, 0.2, 0.25); rk.rotateX(Math.PI / 2);
     rk.userData.f1.scale.y = 1 + 0.2 * Math.sin(t * 19); rk.userData.f2.scale.y = 1 + 0.25 * Math.sin(t * 23);
-    orbit(CAR, 4.0, t * 0.26 + 4.2, 0.45, -0.05);
+    orbit(CAR, carPlane, 6.4, 3.4, t * 0.17 + 4.2, 0.5, 0.35);
     CAR.userData.flames.forEach((fl, i) => fl.scale.y = 1 + 0.3 * Math.sin(t * 25 + i));
   };
   return S;
@@ -332,24 +335,47 @@ const fx = (() => {
   const sc = new THREE.Scene(); { const pm = new THREE.PMREMGenerator(R2); sc.environment = pm.fromScene(studio(), 0.02).texture; }
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-300, 500, 600); sc.add(key);
   const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 6000);
-  const kinds = [[new THREE.SphereGeometry(1, 24, 16), M.chrome.clone(), 7], [STAR, M.enamel.clone(), 9.5], [new THREE.TorusGeometry(1, 0.18, 8, 40), glow(0x7FF0FF), 7.5], [STAR, M.gold.clone(), 8.5]];
-  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 36 : 70) : 16}));
+  /* конфетти, нотки и звёздочки (как в первой версии), материалы — лак, эмаль, золото */
+  const noteGeo = (() => { const h = new THREE.Shape(); h.absellipse(0, 0, 0.3, 0.22, 0, Math.PI * 2, false, 0.45);
+    const st = new THREE.Shape(); st.moveTo(0.22, 0.06); st.lineTo(0.31, 0.06); st.lineTo(0.31, 1.0); st.lineTo(0.22, 1.0);
+    const fl = new THREE.Shape(); fl.moveTo(0.31, 1.0); fl.quadraticCurveTo(0.66, 0.82, 0.55, 0.42); fl.quadraticCurveTo(0.52, 0.7, 0.31, 0.72);
+    const g = new THREE.ExtrudeGeometry([h, st, fl], {depth: 0.12, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2}); g.center(); return g; })();
+  const lacquer = P({color: 0xffffff, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide, envMapIntensity: 0.6});
+  const kinds = [[new THREE.PlaneGeometry(1, 0.32), lacquer, 13], [noteGeo, M.enamel.clone(), 19], [STAR, M.enamel.clone(), 11], [noteGeo, M.gold.clone(), 16], [STAR, M.gold.clone(), 9.5]];
+  const CONF = [0xD3202A, 0xDE7D8C, 0x8FC3CF, 0xD2CC5E, 0xE2AB74, 0xC4D67C, 0x1E5F55];
+  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 20 : 38) : (narrow() ? 6 : 9)}));
   const list = [], ims = kinds.map(([g, m]) => { const total = emit.reduce((a, e) => a + e.n, 0); const im = new THREE.InstancedMesh(g, m, total); im.count = 0; sc.add(im); return im; });
   const counts = kinds.map(() => 0);
-  emit.forEach((em, ei) => { for (let i = 0; i < em.n; i++) { const k = i % 7 < 3 ? 0 : i % 7 < 5 ? 1 : i % 7 < 6 ? 2 : 3;
+  emit.forEach((em, ei) => { for (let i = 0; i < em.n; i++) { const k = [0, 0, 0, 0, 0, 1, 1, 2, 3, 4][i % 10];
     list.push({em: ei, k, i: counts[k]++, alive: false, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rx: rnd() * 6, ry: rnd() * 6, wx: (rnd() - .5) * 2, wy: (rnd() - .5) * 2, sz: 0.7 + rnd() * 0.7}); } });
   ims.forEach((im, k) => im.count = counts[k]);
+  { const c = new THREE.Color(); for (let i = 0; i < counts[0]; i++) ims[0].setColorAt(i, c.setHex(CONF[i % CONF.length])); ims[0].instanceColor.needsUpdate = true; }
+  list.forEach(q => { if (q.k === 0) { q.wx *= 2.6; q.wy *= 2.6; } });
   const rectOf = em => em.hero ? emblem.getBoundingClientRect() : em.el.getBoundingClientRect();
   const onScreen = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   function spawn(q, r, first){ const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = rnd() * 6.283, d = Math.sqrt(rnd()) * 0.62;
     q.x = cx + Math.cos(a) * r.width * d; q.y = cy + Math.sin(a) * r.height * d; q.z = -240 + rnd() * 300;
-    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, v = 6 + rnd() * 16;
+    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, v = 3 + rnd() * 8;
     q.vx = dx / L * v; q.vy = dy / L * v; q.vz = 2 + rnd() * 6; q.alive = true; q.launched = false; q.fade = first ? 1 : 0; }
+  /* текст — стенка: частица отскакивает от него и улетает в другую сторону */
+  const TEXT = '.r3-xt, .r3-lead, .r3-chips, .r3-pill, .r3-sub, .r3-item, .r3-more .btn, main section:not(.r3) :is(h1, h2, h3, h4, p, li, .btn), .vtile__title, body > footer :is(h2, h3, p, li, a)';
+  let walls = [], wallsAt = 0;
+  const readWalls = () => { walls = [...document.querySelectorAll(TEXT)].map(el => { const r = el.getBoundingClientRect();
+    return r.width > 4 && r.height > 4 ? [r.left - 10, r.top + scrollY - 10, r.right + 10, r.bottom + scrollY + 10] : null; }).filter(Boolean); wallsAt = performance.now(); };
+  addEventListener('resize', readWalls); addEventListener('load', readWalls);
+  /* мышь шевелит частицы, как блёстки в воде */
+  let px = -1e4, py = -1e4, pvx = 0, pvy = 0, pt = 0;
+  addEventListener('pointermove', e => { const now = performance.now(), d = Math.max(8, now - pt) / 1000; if (pt) { pvx = (e.clientX - px) / d; pvy = (e.clientY - py) / d; }
+    px = e.clientX; py = e.clientY; pt = now; }, {passive: true});
   const o = new THREE.Object3D(); let w0 = 0, h0 = 0;
-  function step(dt, boost){
+  function step(dt, boost, mx, my){
     const W = innerWidth, Hh = innerHeight;
     if (W !== w0 || Hh !== h0) { w0 = W; h0 = Hh; const d = Math.min(window.devicePixelRatio || 1, 2); R2.setPixelRatio(d); R2.setSize(W, Hh, false);
-      cam.aspect = W / Hh; cam.position.set(0, 0, Hh / 2 / T); cam.updateProjectionMatrix(); }
+      cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
+    cam.position.set(mx * 70, -my * 45, Hh / 2 / T); cam.lookAt(0, 0, 0);
+    if (!walls.length || performance.now() - wallsAt > 2000) readWalls();
+    const vw = walls.filter(w => w[3] - scrollY > 0 && w[1] - scrollY < Hh);
+    const pFresh = performance.now() - pt < 120; pvx *= 0.9; pvy *= 0.9;
     const rects = emit.map(rectOf), vis = rects.map(onScreen);
     let alive = 0;
     for (const q of list) {
@@ -357,8 +383,19 @@ const fx = (() => {
       if (q.alive) {
         const r = rects[q.em], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         let dx = q.x - cx, dy = q.y - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
-        if (!q.launched && boost > 1.5) { const sp = 140 + Math.min(boost, 40) * 22; q.vx = dx * sp; q.vy = dy * sp; q.vz = 10 + Math.min(boost, 40) * 2; q.launched = true; }
-        q.x += q.vx * dt; q.y += q.vy * dt; q.z = Math.min(q.z + q.vz * dt, 260);
+        if (!q.launched && boost > 1.5) { const sp = 120 + Math.min(boost, 40) * 18; q.vx = dx * sp; q.vy = dy * sp; q.vz = 0; q.launched = true; }
+        if (pFresh) { const ddx = q.x - px, ddy = q.y - py, d = Math.hypot(ddx, ddy);
+          if (d < 160) { const f = 1 - d / 160; q.vx += (pvx * 0.35 + ddx / (d || 1) * 90) * f * dt * 8; q.vy += (pvy * 0.35 + ddy / (d || 1) * 90) * f * dt * 8; q.stir = 1; } }
+        if (!q.launched && q.stir) { const sp = Math.hypot(q.vx, q.vy); if (sp > 14) { const k = Math.max(14 / sp, 1 - 1.6 * dt); q.vx *= k; q.vy *= k; } else q.stir = 0; }
+        q.x += q.vx * dt; q.y += q.vy * dt;
+        for (const w of vw) { const t0 = w[1] - scrollY, b0 = w[3] - scrollY;
+          if (q.x > w[0] && q.x < w[2] && q.y > t0 && q.y < b0) {
+            const dl = q.x - w[0], dr = w[2] - q.x, dtp = q.y - t0, db = b0 - q.y, mn = Math.min(dl, dr, dtp, db), sp = Math.max(40, Math.hypot(q.vx, q.vy));
+            if (mn === dl) { q.x = w[0]; q.vx = -Math.abs(q.vx) || -sp; } else if (mn === dr) { q.x = w[2]; q.vx = Math.abs(q.vx) || sp; }
+            else if (mn === dtp) { q.y = t0; q.vy = -Math.abs(q.vy) || -sp; } else { q.y = b0; q.vy = Math.abs(q.vy) || sp; }
+            const s2 = Math.hypot(q.vx, q.vy); if (s2 < 40) { q.vx *= 40 / s2; q.vy *= 40 / s2; }
+            break; } }
+        q.z = Math.max(-700, Math.min(q.z + (q.vy * 0.45 + q.vz * 0.2) * dt, 300));
         q.rx += q.wx * dt; q.ry += q.wy * dt; q.fade = Math.max(0, Math.min(1, q.fade + dt * 1.5));
         const m = 60; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
       }
@@ -386,7 +423,7 @@ function frame(now){
   mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
   const vh = innerHeight, speed = reduce ? 0 : 1.2 + Math.min(14, Math.abs(vel) * 0.35);
-  fxAlive = fx && !reduce ? fx.step(dt, vel > 0 ? vel : -vel * 0.25) : 0;
+  fxAlive = fx && !reduce ? fx.step(dt, vel > 0 ? vel : -vel * 0.25, fine ? mx : 0, fine ? my : 0) : 0;
   for (const S of scenes) {
     const r = S.el.getBoundingClientRect();
     if (r.bottom <= -PAD || r.top >= vh + PAD || r.width < 2 || r.height < 2) continue;
