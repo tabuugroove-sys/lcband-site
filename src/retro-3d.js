@@ -351,47 +351,54 @@ const fx = (() => {
   ims.forEach((im, k) => im.count = counts[k]);
   { const c = new THREE.Color(); for (let i = 0; i < counts[0]; i++) ims[0].setColorAt(i, c.setHex(CONF[i % CONF.length])); ims[0].instanceColor.needsUpdate = true; }
   list.forEach(q => { if (q.k === 0) { q.wx *= 2.6; q.wy *= 2.6; } });
-  const rectOf = em => em.hero ? emblem.getBoundingClientRect() : em.el.getBoundingClientRect();
-  const onScreen = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-  function spawn(q, r, first){ const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = rnd() * 6.283, d = Math.sqrt(rnd()) * 0.62;
-    q.x = cx + Math.cos(a) * r.width * d * 0.8; q.y = cy + Math.sin(a) * r.height * d * 0.8; q.z = -420 + rnd() * 380;
-    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, el = -0.55 + rnd() * 1.45, v = 10 + rnd() * 16;
-    q.vx = dx / L * Math.cos(el) * v; q.vy = dy / L * Math.cos(el) * v; q.vz = Math.sin(el) * v * 6; q.alive = true; q.launched = false; q.fade = first ? 1 : 0; }
-  /* мышь шевелит частицы, как блёстки в воде */
+  /* частицы живут в координатах страницы вокруг шара: уезжают вместе с ним при прокрутке */
+  const home = () => { const e = emblem.getBoundingClientRect(); return {x: e.left + e.width / 2, y: e.top + scrollY + e.height / 2, w: e.width, h: e.height}; };
+  function spawn(q, hm, first){ const a = rnd() * 6.283, d = Math.sqrt(rnd());
+    q.x = hm.x + Math.cos(a) * hm.w * 0.42 * d; q.y = hm.y + Math.sin(a) * hm.h * 0.36 * d; q.z = -380 + rnd() * 360;
+    /* направление: вверх и в стороны, вниз почти никогда */
+    const dir = -Math.PI / 2 + (rnd() * 2 - 1) * 1.72, el = -0.5 + rnd() * 1.1, v = 7 + rnd() * 14;
+    q.bx = Math.cos(dir) * Math.cos(el) * v; q.by = Math.min(Math.sin(dir) * Math.cos(el) * v, 2); q.bz = Math.sin(el) * v * 5;
+    q.ix = 0; q.iy = 0; q.iz = 0; q.lag = 0; q.age = first ? 1 : 0; q.alive = true; }
+  /* мышь возмущает частицы, как рука воду */
   let px = -1e4, py = -1e4, pvx = 0, pvy = 0, pt = 0;
   addEventListener('pointermove', e => { const now = performance.now(), d = Math.max(8, now - pt) / 1000; if (pt) { pvx = (e.clientX - px) / d; pvy = (e.clientY - py) / d; }
     px = e.clientX; py = e.clientY; pt = now; }, {passive: true});
-  const o = new THREE.Object3D(); let w0 = 0, h0 = 0;
-  function step(dt, boost, mx, my){
-    const W = innerWidth, Hh = innerHeight;
+  const o = new THREE.Object3D(); let w0 = 0, h0 = 0, sy0 = scrollY;
+  function step(dt, sv, mx, my){
+    const W = innerWidth, Hh = innerHeight, camZ = Hh / 2 / T;
     if (W !== w0 || Hh !== h0) { w0 = W; h0 = Hh; const d = Math.min(window.devicePixelRatio || 1, 2); R2.setPixelRatio(d); R2.setSize(W, Hh, false);
       cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
-    cam.position.set(mx * 70, -my * 45, Hh / 2 / T); cam.lookAt(0, 0, 0);
+    cam.position.set(mx * 70, -my * 45, camZ); cam.lookAt(0, 0, 0);
+    const dScroll = scrollY - sy0; sy0 = scrollY;
     const pFresh = performance.now() - pt < 120; pvx *= 0.9; pvy *= 0.9;
-    const rects = emit.map(rectOf), vis = rects.map(onScreen);
-    let alive = 0;
+    const hm = home(), Rmax = Math.max(W * 0.62, 720), damp = Math.exp(-2.2 * dt), lagDamp = Math.exp(-2.8 * dt);
+    const kick = Math.min(Math.abs(sv), 40) * 0.9 * dt * 60;
+    let onScr = 0;
     for (const q of list) {
-      if (!q.alive) { if (vis[q.em] && (!q.born || rnd() < 0.04)) { spawn(q, rects[q.em], !q.born); q.born = true; } }
+      if (!q.alive) { if (!q.born || rnd() < 0.05) { spawn(q, hm, !q.born); q.born = true; } }
       if (q.alive) {
-        const r = rects[q.em], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        let dx = q.x - cx, dy = q.y - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
-        if (!q.launched && boost > 1.5) { const k = 1 + Math.min(boost, 40) * 0.6; q.vx *= k; q.vy *= k; q.vz *= k; q.launched = true; }
-        if (pFresh) { const ddx = q.x - px, ddy = q.y - py, d = Math.hypot(ddx, ddy);
-          if (d < 160) { const f = 1 - d / 160; q.vx += (pvx * 0.35 + ddx / (d || 1) * 90) * f * dt * 8; q.vy += (pvy * 0.35 + ddy / (d || 1) * 90) * f * dt * 8; q.stir = 1; } }
-        if (!q.launched && q.stir) { const sp = Math.hypot(q.vx, q.vy); if (sp > 14) { const k = Math.max(14 / sp, 1 - 1.6 * dt); q.vx *= k; q.vy *= k; } else q.stir = 0; }
-        q.x += q.vx * dt; q.y += q.vy * dt;
-        q.z += q.vz * dt;
-        q.rx += q.wx * dt; q.ry += q.wy * dt; q.fade = Math.max(0, Math.min(1, q.fade + dt * 1.5));
-        const m = 60, camZ = Hh / 2 / T; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m || q.z > camZ - 260 || q.z < -3200) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
+        /* прокрутка: небольшой разгон по своей траектории, потом затухает; дальние отстают от страницы сильнее */
+        if (kick > 0.05) { const L = Math.hypot(q.bx, q.by, q.bz) || 1; q.ix += q.bx / L * kick; q.iy += Math.min(q.by / L * kick, 0); q.iz += q.bz / L * kick * 2; }
+        const depth = Math.min(1, Math.max(0, (-q.z + 200) / 900));
+        q.lag = (q.lag - dScroll * (0.12 + depth * 0.22)) * lagDamp;
+        if (pFresh) { const sx = q.x, syy = q.y - scrollY + q.lag, ddx = sx - px, ddy = syy - py, d = Math.hypot(ddx, ddy);
+          if (d < 180) { const f = (1 - d / 180) ** 1.5; q.ix += (pvx * 0.45 + ddx / (d || 1) * 160) * f * dt * 5; q.iy += (pvy * 0.45 + ddy / (d || 1) * 160) * f * dt * 5; q.iz += (rnd() - .5) * 120 * f * dt; } }
+        q.ix *= damp; q.iy *= damp; q.iz *= damp;
+        q.x += (q.bx + q.ix) * dt; q.y += (q.by + q.iy) * dt; q.z += (q.bz + q.iz) * dt;
+        q.rx += q.wx * dt * (1 + Math.hypot(q.ix, q.iy) / 60); q.ry += q.wy * dt; q.age += dt;
+        const dist = Math.hypot(q.x - hm.x, (q.y - hm.y) * 1.25);
+        if (dist > Rmax || q.x < -80 || q.x > W + 80 || q.z > camZ - 260 || q.z < -2600) q.alive = false;
+        q.fade = q.alive ? Math.min(1, q.age * 1.2) * Math.min(1, (Rmax - dist) / 160) : 0;
       }
-      if (q.alive) alive++;
-      const sc0 = q.alive ? kinds[q.k][2] * q.sz * q.fade : 0;
-      o.position.set(q.x - W / 2, Hh / 2 - q.y, q.z); o.rotation.set(q.rx, q.ry, 0); o.scale.setScalar(sc0 * (q.k === 1 || q.k === 3 ? 1 : 1)); o.updateMatrix();
+      const sx = q.x, syy = q.y - scrollY + (q.lag || 0);
+      if (q.alive && syy > -80 && syy < Hh + 80) onScr++;
+      const sc0 = q.alive ? kinds[q.k][2] * q.sz * Math.max(0, q.fade) : 0;
+      o.position.set(sx - W / 2, Hh / 2 - syy, q.z); o.rotation.set(q.rx, q.ry, 0); o.scale.setScalar(sc0); o.updateMatrix();
       ims[q.k].setMatrixAt(q.i, o.matrix);
     }
     ims.forEach(im => im.instanceMatrix.needsUpdate = true);
     R2.render(sc, cam);
-    return alive;
+    return onScr;
   }
   return {step};
 })();
@@ -408,7 +415,7 @@ function frame(now){
   mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
   const vh = innerHeight, speed = reduce ? 0 : 1.2 + Math.min(14, Math.abs(vel) * 0.35);
-  fxAlive = fx && !reduce ? fx.step(dt, vel > 0 ? vel : -vel * 0.25, fine ? mx : 0, fine ? my : 0) : 0;
+  fxAlive = fx && !reduce ? fx.step(dt, vel, fine ? mx : 0, fine ? my : 0) : 0;
   for (const S of scenes) {
     const r = S.el.getBoundingClientRect();
     if (r.bottom <= -PAD || r.top >= vh + PAD || r.width < 2 || r.height < 2) continue;
@@ -424,7 +431,7 @@ function frame(now){
   if (!reduce && (visible || fxAlive)) request();
 }
 let visible = true;
-new IntersectionObserver(es => { visible = es[0].isIntersecting; canvas.style.visibility = visible ? 'visible' : 'hidden'; if (visible) request(); }).observe(root);
+new IntersectionObserver(es => { visible = es[0].isIntersecting; canvas.style.visibility = visible ? 'visible' : 'hidden'; if (visible) request(); }, {rootMargin: '900px 0px'}).observe(root);
 function request(){ if (!queued) { queued = true; requestAnimationFrame(frame); } }
 addEventListener('resize', () => { size(); request(); });
 if (reduce) addEventListener('scroll', request, {passive: true});
