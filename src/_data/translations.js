@@ -32,6 +32,8 @@ addGroup([
 
 // Explicit equivalents from the static templates and post front matter.
 const staticPairs = [
+	['/piano/karaoke/', '/en/piano/karaoke/'],
+	['/piano/karaoke-sergey/', '/en/piano/karaoke-sergey/'],
 	['/about/', '/en/about/'],
 	['/watch/laz-coco-jambo/', '/en/watch/laz-coco-jambo/'],
 	['/watch/volare-baskov/', '/en/watch/volare-baskov/'],

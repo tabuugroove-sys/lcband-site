@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: pianoKaraoke
+  size: 1
+  alias: show
+permalink: "{{ show.path }}"
+eleventyComputed:
+  title: "{{ show.title }}"
+  description: "{{ show.description }}"
+  htmlLang: "{{ show.lang }}"
+  ogLocale: "{{ 'en_US' if show.lang == 'en' else 'ru_RU' }}"
+  ogImage: "{{ 'assets/piano/karaoke-hero-1200.webp' if show.id == 'raim' else 'assets/favicon.svg' }}"
+pageStylesheet: /assets/piano/karaoke-series.css
+---
+{% set en = show.lang == 'en' %}
+{% set raim = show.id == 'raim' %}
+{% macro t(ru, eng) %}{{ eng if en else ru }}{% endmacro %}
+<div class="pk{% if not raim %} pk--paper{% endif %}">
+  <section class="pk-cover" aria-labelledby="pk-title">
+    <div class="pk-issue"><a href="{{ ('/en/programs/' if en else '/programs/') | url }}">{{ t('Программы','Programs') }}</a><span>Piano Sessions &nbsp; / &nbsp; {{ '01' if raim else '02' }}</span></div>
+    <div class="pk-hero">
+      <div class="pk-intro">
+        <p class="pk-kicker">{{ t('Караоке под рояль','Live piano karaoke') }}</p>
+        <h1 id="pk-title">{% if raim %}RAIM<br><i>Triger.</i>{% else %}{{ t('Сергей.','Sergey.') }}<br><i>{{ t('За роялем.','On piano.') }}</i>{% endif %}</h1>
+        <p class="pk-lede">{% if raim %}{{ t('RAIM за клавишами, вы у микрофона. Начните с одной знакомой строчки. Кто подхватит припев?', 'RAIM takes the keys. You take the mic. Start with a line you know and see who joins the chorus.') }}{% else %}{{ t('Какую песню вы бы посвятили человеку в зале? Вы выбираете и поёте, Сергей аккомпанирует.', 'What would you sing for someone in the room? You choose the song and sing; Sergey accompanies you.') }}{% endif %}</p>
+        <div class="pk-actions">
+          {% if raim and not en %}<a class="pk-primary" data-player-src data-title="Караоке под живое пианино · RAIM" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}"><span aria-hidden="true">▶</span> Смотреть выступление</a>{% endif %}
+          <a class="{{ 'pk-text' if raim and not en else 'pk-primary' }}" href="#pk-book">{{ t('Обсудить дату','Enquire about a date') }} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      {% if raim %}<figure class="pk-frame"><img src="{{ '/assets/piano/karaoke-hero-1200.webp' | url }}" srcset="{{ '/assets/piano/karaoke-hero-640.webp' | url }} 640w, {{ '/assets/piano/karaoke-hero-1200.webp' | url }} 1200w" sizes="(max-width:760px) 100vw, 54vw" fetchpriority="high" alt="{{ t('RAIM у рояля с микрофоном','RAIM at the piano with a microphone') }}"><figcaption><span>RAIM TRIGER</span><span>{{ t('Живой звук','Live on keys') }}</span></figcaption></figure>
+      {% else %}<div class="pk-score" aria-label="{{ t('Карточка заказа песни','Song request card') }}"><div class="pk-paper-head"><span>Luxury Band</span><span>№ 02</span></div><p>{{ t('Сегодня','Tonight,') }}<br><i>{{ t('я пою…','I’ll sing…') }}</i></p><div class="pk-rule"></div><small>{{ t('Название вашей песни','Your song title') }}</small><div class="pk-keys" aria-hidden="true">{% for n in range(0,14) %}<b{% if n % 7 != 2 and n % 7 != 6 %} class="black"{% endif %}></b>{% endfor %}</div></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="pk-body" aria-labelledby="pk-format"><div class="pk-section-title"><p class="pk-kicker">{{ t('Формат вечера','The evening') }}</p><h2 id="pk-format">{% if raim %}{{ t('От первого куплета до общего припева.', 'From the first verse to a roomful of voices.') }}{% else %}{{ t('Одна песня. Один адресат.', 'One song. One dedication.') }}{% endif %}</h2></div>
+    <ol class="pk-set">
+      <li><div><h3>{{ t('До встречи','Before the event') }}</h3><p>{{ t('Пришлите две-три любимые песни. Вместе с пианистом уточним репертуар и выберем, с чего начать.','Send two or three favourites. We’ll confirm the repertoire with the pianist and choose an opening song.') }}</p></div></li>
+      <li><div><h3>{{ t('У микрофона','At the mic') }}</h3><p>{% if raim %}{{ t('Можно начать дуэтом, а на припеве позвать друзей. Пианист слышит вас и ведёт песню в вашем темпе.','Start as a duet and invite your friends in on the chorus. The pianist listens and follows your tempo.') }}{% else %}{{ t('Спойте поздравление сами или разделите куплет с другом. Вместо минусовки у вас живой аккомпанемент.','Sing your dedication solo or share a verse with a friend. A live pianist accompanies you instead of a backing track.') }}{% endif %}</p></div></li>
+      <li><div><h3>{{ t('На площадке','At the venue') }}</h3><p>{{ t('Есть ли рояль, где поставить микрофоны и когда гости начнут петь? Эти детали согласуем до мероприятия.','Is there a piano on site? Where will the microphones go? We’ll agree the setup and timing before the event.') }}</p></div></li>
+    </ol>
+  </section>
+  {% if raim %}<aside class="pk-press"><div class="pk-press-head"><p class="pk-kicker">{{ t('RAIM в цифрах','RAIM in numbers') }}</p><small>YouTube · 28.11.2026</small></div><div><strong>480 {{ t('тыс.','K') }}</strong><span>{{ t('подписчиков','subscribers') }}</span></div><div><strong>159,6 {{ t('млн','M') }}</strong><span>{{ t('просмотров канала','channel views') }}</span></div><a class="pk-text" href="https://www.youtube.com/@raimtriger">{{ t('Канал артиста','Artist channel') }} ↗</a></aside>{% endif %}
+  <section class="pk-book" id="pk-book"><div><p class="pk-kicker">{{ show.name }} / Booking</p><h2>{{ t('С какой песни начнём?','What’s your first song?') }}</h2><p>{{ t('Напишите дату, город и песню, которую хочется спеть.','Send us your date, city and the song you’d love to sing.') }}</p></div><div class="pk-actions"><a class="pk-primary" href="{{ site.telegram }}">Telegram ↗</a><a class="pk-text" href="{{ site.whatsapp }}">WhatsApp ↗</a></div></section>
+  <div class="pk-next"><span>{{ t('Другой пианист серии','More piano sessions') }}</span><a href="{{ show.other | url }}">{{ ('Sergey' if en else 'Сергей') if raim else 'RAIM Triger' }} ↗</a>{% if raim and not en %}<a href="{{ '/piano/raim/' | url }}">RAIM · Сольное фортепиано ↗</a>{% endif %}</div>
+</div>
