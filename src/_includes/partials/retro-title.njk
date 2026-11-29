@@ -1,69 +1,45 @@
 <style>
 	.retro-heading {
-		background: #fff;
+		width: 100%;
+		background: #020201 url("{{ '/assets/hero/retro-radio-edges.webp' | url }}") center top / 100% auto repeat-y;
 	}
-	.retro-title {
-		margin: 0;
-		padding: clamp(24px, 4.5vw, 58px) 16px;
-		text-align: center;
-	}
-	.retro-title img {
-		display: block;
-		width: min(100%, 538px);
-		height: auto;
-		aspect-ratio: 538 / 49;
-		margin-inline: auto;
-		object-fit: cover;
-		object-position: 50% 46%;
-		/* Turn the radio's light lettering into dark ink on plain white. */
-		color: #fff;
-		filter: grayscale(1) invert(1) contrast(1.35);
-	}
+	.retro-title { margin: 0; padding: 0; line-height: 0; }
+	.retro-title img { display: block; width: 100%; height: auto; }
 	.retro-dial {
-		display: flex;
-		justify-content: flex-end;
-		max-width: 1680px;
-		margin-inline: auto;
-		overflow: hidden;
+		box-sizing: border-box;
+		padding: clamp(12px, 2vw, 38px) max(5%, env(safe-area-inset-right)) clamp(32px, 4vw, 76px) max(5%, env(safe-area-inset-left));
 	}
-	.retro-dial__panel {
-		position: relative;
-		flex: none;
-		width: max(100%, 1130px);
-		aspect-ratio: 1484 / 96;
-		/* Display the wooden strip inside the generated image's white canvas. */
-		background: #5b2316 url("{{ '/assets/hero/retro-style-strip.png' | url }}") center 50.73% / 100% auto no-repeat;
-	}
+	.retro-dial__panel { max-width: 46rem; margin-inline-start: auto; }
 	.retro-dial__keys {
-		position: absolute;
-		inset: 20% 3.05% 19% auto;
-		width: 24.15%;
 		display: grid;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 4px;
+		padding: 5px;
+		border: 1px solid #695439;
+		border-radius: 6px;
+		background: #18120d;
 	}
 	.retro-dial__key {
 		display: grid;
 		place-items: center;
-		border-radius: 4px;
+		min-height: 46px;
+		padding-inline: 3px;
+		border: 1px solid #907041;
+		border-radius: 3px 3px 5px 5px;
+		background: linear-gradient(#fff1cf 0%, #e7c690 15%, #d4ac73 77%, #b08a54 79%, #c09d68 100%);
+		box-shadow: inset 0 1px #fff6dc, 0 2px 2px #000;
+		color: #302013;
+		line-height: 1.2;
+		font-family: inherit;
+		font-size: clamp(.8125rem, 1vw, 1rem);
+		font-weight: 650;
+		text-decoration: none;
 	}
-	.retro-dial__key:hover {
-		background-color: rgba(255, 248, 226, .18);
-	}
-	.retro-dial__key:focus-visible {
-		outline: 2px solid #24100a;
-		outline-offset: -3px;
-	}
-	.retro-dial__keys--en .retro-dial__key {
-		margin: 0 1px;
-		background: linear-gradient(#f1d6a5, #dab17a);
-		box-shadow: inset 0 1px 2px #fff6e2, inset 0 -2px 3px #966630;
-		color: #25160e;
-		font-size: clamp(10px, 1vw, 12px);
-		font-weight: 700;
-		line-height: 1;
-	}
-	.retro-dial__keys--en .retro-dial__key:hover {
-		background: #f1d6a5;
+	@media (hover: hover) { .retro-dial__key:hover { filter: brightness(1.09); } }
+	.retro-dial__key:active { transform: translateY(1px); }
+	.retro-dial__key:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+	@media (max-width: 36rem) {
+		.retro-dial__keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	/* The gallery below the presets also has a video overlay. */
 	.lightbox.is-open { z-index: 10004; }
@@ -92,15 +68,16 @@
 ] %}
 <div class="retro-heading">
 	<h1 class="retro-title" id="retro-title">
-		<img src="{{ '/assets/hero/retro-wordmark.png' | url }}" width="538" height="49" alt="RETRO">
+		<img src="{{ '/assets/hero/retro-radio-dial.webp' | url }}"
+			srcset="{{ '/assets/hero/retro-radio-dial-1086.webp' | url }} 1086w, {{ '/assets/hero/retro-radio-dial.webp' | url }} 2172w"
+			sizes="100vw" width="2172" height="519" fetchpriority="high"
+			alt="{{ 'Retro' if retroEn else 'Ретро' }}">
 	</h1>
 	<nav class="retro-dial" aria-label="{{ 'Music styles' if retroEn else 'Музыкальные стили' }}">
 		<div class="retro-dial__panel">
-			<div class="retro-dial__keys{% if retroEn %} retro-dial__keys--en{% endif %}">
+			<div class="retro-dial__keys">
 				{% for styleKey in styleKeys %}
-				<a class="retro-dial__key" href="{{ '/embed/' | url }}?src=/assets/video/mp4/{{ styleKey.video }}-720.mp4&amp;title={{ styleKey.title | urlencode }}&amp;from=retro{% if retroEn %}&amp;lang=en{% endif %}">
-					{% if retroEn %}{{ styleKey.en }}{% else %}<span class="sr-only">{{ styleKey.label }}</span>{% endif %}
-				</a>
+				<a class="retro-dial__key" href="{{ '/embed/' | url }}?src=/assets/video/mp4/{{ styleKey.video }}-720.mp4&amp;title={{ styleKey.title | urlencode }}&amp;from=retro{% if retroEn %}&amp;lang=en{% endif %}">{{ styleKey.en if retroEn else styleKey.label }}</a>
 				{% endfor %}
 			</div>
 		</div>
