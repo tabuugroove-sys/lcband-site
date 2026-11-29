@@ -67,75 +67,11 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) sceneVideo.pause();
   });
-  const dialog = document.querySelector('.player');
-  const video = dialog.querySelector('video');
   const cards = [...document.querySelectorAll('.video-card')];
-  const items = cards.map(card => ({
-    title: card.querySelector('h3').textContent,
-    url: card.querySelector('.thumbnail').href,
-    poster: card.querySelector('img').src,
-    slug: card.querySelector('.thumbnail').dataset.slug,
-  }));
-  let current = 0;
-  let returnFocus;
   let toastTimer;
-  const error = dialog.querySelector('.playback-error');
-  const select = index => {
-    current = (index + items.length) % items.length;
-    const item = items[current];
-    video.pause();
-    video.src = item.url;
-    video.poster = item.poster;
-    dialog.querySelector('#player-title').textContent = item.title;
-    dialog.querySelector('.player-count').textContent = `${current + 1} / ${items.length}`;
-    const download = dialog.querySelector('.player-download');
-    download.href = item.url;
-    download.download = `${item.title.replaceAll('/', '—')}.mp4`;
-    error.hidden = true;
-    video.load();
-    video.play().catch(() => { /* Native controls remain usable when autoplay is blocked. */ });
-  };
   document.addEventListener('click', event => {
-    const link = event.target.closest('.play-item');
-    if (!link || event.defaultPrevented) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
-    sceneVideo.pause();
-    returnFocus = link;
-    dialog.showModal();
-    document.body.classList.add('modal-open');
-    select(items.findIndex(item => item.slug === link.dataset.slug));
-    dialog.querySelector('.close-player').focus();
+    if (event.target.closest('a[data-player-src]')) sceneVideo.pause();
   });
-  dialog.querySelector('.close-player').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    error.hidden = true;
-    document.body.classList.remove('modal-open');
-    returnFocus?.focus({preventScroll:true});
-  });
-  video.addEventListener('error', () => { if (video.getAttribute('src')) error.hidden = false; });
-  dialog.querySelector('.previous').addEventListener('click', () => select(current - 1));
-  dialog.querySelector('.next').addEventListener('click', () => select(current + 1));
-  const advanceBeforeEnd = () => {
-    if (!dialog.open || document.hidden || document.querySelector('.video-share-dialog[open]') || video.seeking) return;
-    if (video.paused && !video.ended) return;
-    const duration = video.duration;
-    if (!Number.isFinite(duration) || duration <= 0 || duration - video.currentTime > Math.min(3, duration / 2)) return;
-    const playlist = cards.map((card, index) => card.hidden ? -1 : index).filter(index => index >= 0);
-    if (playlist.length < 2) return;
-    select(playlist[(playlist.indexOf(current) + 1) % playlist.length]);
-  };
-  video.addEventListener('timeupdate', advanceBeforeEnd);
-  video.addEventListener('ended', advanceBeforeEnd);
   const track = document.querySelector('.video-grid');
   const carouselControls = document.querySelector('.carousel-controls');
   const carouselDots = document.querySelector('.carousel-dots');

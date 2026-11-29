@@ -64,12 +64,13 @@ eleventyComputed:
 {% endif %}
 {% endblock %}
 
+{% set compactProgram = program.slug == 'italian' or program.slug == 'french' %}
 {% if program.slug == 'rock' %}
 {% include "partials/rock-pending.njk" %}
 {% else %}
 {% if program.slug == 'retro' %}
 {% include "partials/retro-title.njk" %}
-{% else %}
+{% elif not compactProgram %}
 <section class="page-hero{% if program.slug == 'latin' %} page-hero--spanish-promo{% endif %}">
 	<div class="container container--narrow">
 		<p class="page-hero__breadcrumb">
@@ -112,21 +113,22 @@ eleventyComputed:
 {% endif %}
 
 {% if program.videos and not program.hideVideoCarousel %}
-<section class="section section--light program-video-carousel"{% if program.slug == 'retro' %} id="retro-videos"{% endif %}>
-	<div class="container container--narrow reveal">
+<section class="section section--light program-video-carousel{% if compactProgram %} program-pair{% endif %}"{% if program.slug == 'retro' %} id="retro-videos"{% endif %}>
+	{% if not compactProgram %}<div class="container container--narrow reveal">
 		<p class="section__eyebrow">Видео</p>
 		<h2 class="section__title">{{ program.title }}<br><span class="muted">в живом формате.</span></h2>
 		<p class="section__lead">{% if program.slug == 'rock' %}Ниже обычные записи наших концертов и клип Let's Get It Started, по ним видно состав и как мы держимся на сцене. Если вам нужна конкретная рок-песня, попросите, и мы пришлём, как она звучит у нас.{% else %}{{ program.videoLead or "Несколько фрагментов программы — live-выступления и клипы, чтобы быстро показать настроение этого блока." }}{% endif %}</p>
 	</div>
-	<div class="video-rail video-rail--big video-rail--program reveal" role="region" aria-label="Видео {{ program.title }}">
+	{% endif %}
+	<div class="video-rail video-rail--big video-rail--program{% if not compactProgram %} reveal{% endif %}" role="region" aria-label="Видео {{ program.title }}">
 		<ul class="video-rail__track">
 		{% for item in program.videos %}
 		<li class="vtile vtile--big">
 			<a class="vtile__link" href="#" data-video="{{ item.slug }}">
-				<img class="vtile__poster" src="{{ ('/' + item.poster) | url }}?v=20260623a" alt="{{ item.title }} — {{ program.title }}" loading="lazy">
+				<img class="vtile__poster" src="{{ ('/' + item.poster) | url }}?v=20260623a" alt="{{ item.title }} — {{ program.title }}" loading="{{ 'eager' if compactProgram and loop.first else 'lazy' }}">
 				<span class="vtile__play" aria-hidden="true"></span>
 				<div class="vtile__caption">
-					<span class="vtile__eyebrow">{{ item.label }}</span>
+					{% if not compactProgram %}<span class="vtile__eyebrow">{{ item.label }}</span>{% endif %}
 					<span class="vtile__title">{{ item.title }}</span>
 				</div>
 			</a>
@@ -134,6 +136,7 @@ eleventyComputed:
 		{% endfor %}
 		</ul>
 	</div>
+{% if compactProgram %}{% include "partials/program-pair-intro.njk" %}{% endif %}
 </section>
 {% endif %}
 
@@ -243,7 +246,7 @@ eleventyComputed:
 				{% if p.slug != program.slug %}
 				<li class="cap cap--cover">
 					<a class="cap__link" href="{{ ('/programs/' + p.slug + '/') | url }}">
-						<div class="cap__photo"><img src="{{ ('/' + p.poster) | url }}" alt="{{ p.title }} — LC Band" loading="lazy"></div>
+						<div class="cap__photo"><img src="{{ ('/' + (p.relatedPoster or p.poster)) | url }}" alt="{{ p.title }} — LC Band" loading="lazy"></div>
 						<div class="cap__overlay">
 							<h3 class="cap__title">{{ p.title }}</h3>
 						</div>

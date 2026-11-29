@@ -16,7 +16,7 @@ barePage: true
 showMainNav: true
 bodyClass: leo-sax-page
 pageStylesheet: /assets/stereo-sax/stereo-sax.css?v=6
-pageScript: /assets/stereo-sax/stereo-sax.js?v=20261028i18n
+pageScript: /assets/stereo-sax/stereo-sax.js?v=20261129shared
 ---
 {% set isEn = locale.lang == 'en' %}
 {% set gallery = [
@@ -144,6 +144,8 @@ pageScript: /assets/stereo-sax/stereo-sax.js?v=20261028i18n
 		</div>
 	</section>
 
+	{% include "partials/lightbox.njk" %}
+	<style>.leo-clip-link { position:relative; display:block; width:100%; height:100%; }</style>
 	<section class="leo-gallery leo-clips" aria-labelledby="stereo-clips-title">
 		<div class="leo-wrap">
 			<div class="leo-section-head">
@@ -151,13 +153,13 @@ pageScript: /assets/stereo-sax/stereo-sax.js?v=20261028i18n
 				<h2 id="stereo-clips-title">{% if isEn %}Moments<br><em>from real events.</em>{% else %}Моменты<br><em>с настоящих событий.</em>{% endif %}</h2>
 			</div>
 		</div>
-		<div class="leo-carousel" data-carousel="clips">
+		<div class="leo-carousel" data-carousel="clips" data-player-list>
 			<button class="leo-carousel__arrow leo-carousel__arrow--prev" type="button" data-carousel-prev aria-label="{% if isEn %}Previous video{% else %}Предыдущее видео{% endif %}"></button>
 			<div class="leo-carousel__viewport" data-carousel-viewport tabindex="0" aria-label="{% if isEn %}Stereo Sax live videos{% else %}Живые видео Stereo Sax{% endif %}">
 				<div class="leo-carousel__track" data-carousel-track>
 					{% for clip in clips %}
 					<figure class="leo-slide leo-slide--video" data-carousel-slide data-slide-index="{{ loop.index0 }}">
-						<video controls playsinline preload="none" poster="{{ ('/assets/stereo-sax/clips/' + clip.slug + '-poster.jpg') | url }}" src="{{ site.url }}/assets/video/mp4/stereo-sax-clip-{{ clip.slug }}-720.mp4" aria-label="{% if isEn %}{{ clip.altEn }}{% else %}{{ clip.alt }}{% endif %}"></video>
+						<a data-player-src class="leo-clip-link" href="{{ site.url }}/assets/video/mp4/stereo-sax-clip-{{ clip.slug }}-720.mp4" aria-label="{% if isEn %}{{ clip.altEn }}{% else %}{{ clip.alt }}{% endif %}"><img src="{{ ('/assets/stereo-sax/clips/' + clip.slug + '-poster.jpg') | url }}" alt="" loading="lazy"><span class="vtile__play" aria-hidden="true"></span></a>
 					</figure>
 					{% endfor %}
 				</div>

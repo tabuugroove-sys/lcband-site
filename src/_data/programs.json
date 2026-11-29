@@ -5,8 +5,7 @@
 		"label": "Italia",
 		"eyebrow": "Italia",
 		"headline": "Ретро и современная Италия.",
-		"lead": "Adriano Celentano, Pino Daniele, Eros Ramazzotti, Laura Pausini — и современные итальянские хиты. Русским составом, с правильной фонетикой.",
-		"videoLead": "Italian show и Amore No показывают, как звучит итальянская программа. А Let's Get Loud — латинский номер, его можно добавить в танцевальный блок.",
+		"lead": "Adriano Celentano, Pino Daniele, Eros Ramazzotti, Laura Pausini — и современные итальянские хиты.",
 		"bullets": [
 			"Классика 60–80-х (Celentano, Lucio Dalla, Mina)",
 			"Современная эстрада (Eros Ramazzotti, Tiziano Ferro)",
@@ -17,22 +16,16 @@
 		"video": "thematic-italian",
 		"videos": [
 			{
-				"slug": "thematic-italian",
-				"title": "Italian show",
-				"label": "Italia",
-				"poster": "assets/video/posters/thematic-italian.jpg"
-			},
-			{
 				"slug": "promo-amore-no",
 				"title": "Amore No",
 				"label": "Italian pop",
 				"poster": "assets/video/posters/promo-amore-no.jpg"
 			},
 			{
-				"slug": "live-lets-get-loud",
-				"title": "Let's Get Loud",
-				"label": "Дополнительный латинский номер",
-				"poster": "assets/video/posters/live-lets-get-loud.jpg"
+				"slug": "thematic-italian",
+				"title": "Cosa sei",
+				"label": "Italia",
+				"poster": "assets/video/posters/thematic-italian.jpg"
 			}
 		],
 		"keywords": "итальянская кавер группа, кавер группа на итальянскую свадьбу, итальянская программа москва"
@@ -43,7 +36,7 @@
 		"label": "France",
 		"eyebrow": "France",
 		"headline": "Chanson française. Je Veux.",
-		"lead": "Французская программа: Эдит Пиаф, Азнавур, ZAZ. Подходит для камерных вечеров, винных дегустаций и корпоративов французских компаний.",
+		"lead": "Французская программа: Эдит Пиаф, Азнавур, ZAZ.",
 		"bullets": [
 			"Классический шансон (Edith Piaf, Charles Aznavour, Dalida)",
 			"Современная Франция (ZAZ, Indila, Stromae)",
@@ -55,21 +48,14 @@
 		"videos": [
 			{
 				"slug": "thematic-french",
-				"title": "French chanson",
+				"title": "Je veux",
 				"label": "France",
 				"poster": "assets/video/posters/thematic-french.jpg"
 			},
 			{
-				"slug": "live-jazz-vintage",
-				"title": "Vintage live",
-				"label": "Jazz / chanson",
-				"poster": "assets/video/posters/live-jazz-vintage.jpg"
-			},
-			{
-				"slug": "live-soho",
-				"title": "SOHO Rooms",
-				"label": "Club live",
-				"poster": "assets/video/posters/live-soho.jpg"
+				"slug": "french-je-taime",
+				"title": "Je t’aime",
+				"poster": "assets/video/posters/french-je-taime-live.jpg"
 			}
 		],
 		"keywords": "французская кавер группа, chanson francaise кавер, группа на французский вечер"
@@ -142,7 +128,8 @@
 				"poster": "assets/video/posters/teddy-latina-promo-ru-4x3.jpg"
 			}
 		],
-		"keywords": "латинское шоу, шоу в стиле латина, латина кавер группа, латино кавер бенд москва, латиноамериканская программа, macarena группа на ивент, латина на корпоратив"
+		"keywords": "латинское шоу, шоу в стиле латина, латина кавер группа, латино кавер бенд москва, латиноамериканская программа, macarena группа на ивент, латина на корпоратив",
+		"relatedPoster": "assets/video/posters/latin-music-luxury-cover-band-ru-4x3-720.webp"
 	},
 	{
 		"slug": "retro",

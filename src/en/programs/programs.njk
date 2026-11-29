@@ -31,12 +31,13 @@ eleventyComputed:
 {% endif %}
 {% endblock %}
 
+{% set compactProgram = program.slug == 'italian' or program.slug == 'french' %}
 {% if program.slug == 'rock' %}
 {% include "partials/rock-pending.njk" %}
 {% else %}
 {% if program.slug == 'retro' %}
 {% include "partials/retro-title.njk" %}
-{% else %}
+{% elif not compactProgram %}
 <section class="page-hero{% if program.slug == 'latin' %} page-hero--spanish-promo{% endif %}">
 	<div class="container container--narrow">
 		<p class="page-hero__breadcrumb">
@@ -69,21 +70,22 @@ eleventyComputed:
 </section>
 {% endif %}
 
-{% if program.videos and not program.hideVideoCarousel %}<section class="section section--light program-video-carousel"{% if program.slug == 'retro' %} id="retro-videos"{% endif %}>
-	<div class="container container--narrow reveal">
+{% if program.videos and not program.hideVideoCarousel %}<section class="section section--light program-video-carousel{% if compactProgram %} program-pair{% endif %}"{% if program.slug == 'retro' %} id="retro-videos"{% endif %}>
+	{% if not compactProgram %}<div class="container container--narrow reveal">
 		<p class="section__eyebrow">Video</p>
 		<h2 class="section__title">{{ program.title }}<br><span class="muted">in live format.</span></h2>
 		<p class="section__lead">{% if program.slug == 'rock' %}These are general band performances and the Let's Get It Started promo, showing the lineup and stage presentation. For a specific rock song, request a performance example and confirm its inclusion in your programme.{% else %}{{ program.videoLead or "A few short videos to show the feel, repertoire and stage language of this program." }}{% endif %}</p>
 	</div>
-	<div class="video-rail video-rail--big video-rail--program reveal" role="region" aria-label="{{ program.title }} videos">
+	{% endif %}
+	<div class="video-rail video-rail--big video-rail--program{% if not compactProgram %} reveal{% endif %}" role="region" aria-label="{{ program.title }} videos">
 		<ul class="video-rail__track">
 		{% for item in program.videos | internationalVideos %}
 		<li class="vtile vtile--big">
 			<a class="vtile__link" href="#" data-video="{{ item.slug }}">
-				<img class="vtile__poster" src="{{ ('/' + (item.poster | internationalPoster(item.slug))) | url }}?v=20260817a" alt="{{ item.title }} — {{ program.title }}" loading="lazy">
+				<img class="vtile__poster" src="{{ ('/' + (item.poster | internationalPoster(item.slug))) | url }}?v=20260817a" alt="{{ item.title }} — {{ program.title }}" loading="{{ 'eager' if compactProgram and loop.first else 'lazy' }}">
 				<span class="vtile__play" aria-hidden="true"></span>
 				<div class="vtile__caption">
-					<span class="vtile__eyebrow">{{ item.label }}</span>
+					{% if not compactProgram %}<span class="vtile__eyebrow">{{ item.label }}</span>{% endif %}
 					<span class="vtile__title">{{ item.title }}</span>
 				</div>
 			</a>
@@ -91,6 +93,7 @@ eleventyComputed:
 		{% endfor %}
 		</ul>
 	</div>
+{% if compactProgram %}{% include "partials/program-pair-intro.njk" %}{% endif %}
 </section>
 {% endif %}
 
@@ -144,7 +147,7 @@ eleventyComputed:
 				{% if p.slug != program.slug %}
 				<li class="cap cap--cover">
 					<a class="cap__link" href="{{ ('/en/programs/' + p.slug + '/') | url }}">
-						<div class="cap__photo"><img src="{{ ('/' + p.poster) | url }}" alt="{{ p.title }} — LC Band" loading="lazy"></div>
+						<div class="cap__photo"><img src="{{ ('/' + (p.relatedPoster or p.poster)) | url }}" alt="{{ p.title }} — LC Band" loading="lazy"></div>
 						<div class="cap__overlay"><h3 class="cap__title">{{ p.title }}</h3></div>
 					</a>
 				</li>

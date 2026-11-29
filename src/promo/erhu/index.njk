@@ -19,7 +19,7 @@ eleventyExcludeFromCollections: true
   <link rel="canonical" href="https://luxuryband.ru/promo/erhu/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/erhu/gallery.css?v=32">
-  <script src="/assets/erhu/gallery.js?v=7" defer></script>
+  <script src="/assets/erhu/gallery.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip" href="#gallery">Перейти к видео</a>
@@ -50,7 +50,7 @@ eleventyExcludeFromCollections: true
             <input class="scene-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Позиция воспроизведения">
             <span class="scene-time">0:00</span>
             <button class="scene-mute" type="button" aria-label="Выключить звук" aria-pressed="false">♪</button>
-            <a class="scene-expand" href="/assets/video/mp4/erhu-01-rain.mp4" data-slug="01-rain" aria-label="Открыть полное видео">⤢</a>
+            <a class="scene-expand" data-player-src data-title="Дождь в Цзяннани / 江南雨" href="/assets/video/mp4/erhu-01-rain.mp4" data-slug="01-rain" aria-label="Открыть полное видео">⤢</a>
           </div>
           <p class="scene-error" role="status" hidden>Видео не загрузилось. <a href="/assets/video/mp4/erhu-01-rain.mp4">Открыть видео ↗</a></p>
         </div>
@@ -73,10 +73,10 @@ eleventyExcludeFromCollections: true
       <div class="wrap">
         <div class="section-heading"><div><h2 id="gallery-title">Звучащие свитки <span class="slash">/</span> <span lang="zh-Hans">弦音画卷</span></h2></div></div>
         <div class="gallery-tools"><div class="filters" aria-label="Формат видео"><button type="button" data-filter="all" aria-pressed="true">Все / <span lang="zh-Hans">全部</span> <span>{{ erhuVideos | length }}</span></button><button type="button" data-filter="solo" aria-pressed="false">Соло / <span lang="zh-Hans">独奏</span></button><button type="button" data-filter="stage" aria-pressed="false">На сцене / <span lang="zh-Hans">舞台</span></button></div><span class="result-count" aria-live="polite">{{ erhuVideos | length }} видео</span></div>
-        <div class="video-grid" id="video-carousel" role="region" aria-label="Карусель видео" aria-roledescription="карусель" tabindex="0">
+        <div class="video-grid" id="video-carousel" data-player-list role="region" aria-label="Карусель видео" aria-roledescription="карусель" tabindex="0">
         {% for video in erhuVideos %}
           <article class="video-card" data-category="{{ video.category }}" style="--video-ratio: {{ video.width }} / {{ video.height }}">
-            <a class="thumbnail play-item" href="{{ video.url }}" data-slug="{{ video.slug }}" aria-label="Смотреть видео: {{ video.title }} / {{ video.titleZh }}">
+            <a class="thumbnail play-item" data-player-src data-title="{{ video.title }} / {{ video.titleZh }}" href="{{ video.url }}" data-slug="{{ video.slug }}" aria-label="Смотреть видео: {{ video.title }} / {{ video.titleZh }}">
               <img src="{{ video.poster }}"{% if video.posterSmall %} srcset="{{ video.posterSmall }} 480w, {{ video.poster }} 900w" sizes="min(348.75px, 40.5svh, 83.8125vw)"{% endif %} alt="{% if video.posterAlt %}{{ video.posterAlt }}{% else %}{{ video.title }} / {{ video.titleZh }} — кадр выступления на эрху{% endif %}" loading="lazy" decoding="async" width="{{ video.width }}" height="{{ video.height }}">
               <span class="round-play" aria-hidden="true">▶</span><span class="duration">{{ video.time }}</span>
             </a>
@@ -125,12 +125,7 @@ eleventyExcludeFromCollections: true
     <img class="photo-full" alt="">
     <div class="photo-viewer-foot"><div><button class="photo-previous" type="button" aria-label="Предыдущее фото">←</button><span class="photo-count" aria-live="polite"></span><button class="photo-next" type="button" aria-label="Следующее фото">→</button></div><a class="photo-download" download>Скачать фото / <span lang="zh-Hans">下载照片</span> ↓</a></div>
   </dialog>
-  <dialog class="player" aria-labelledby="player-title">
-    <div class="player-head"><div><p class="eyebrow">Звучащие свитки / <span lang="zh-Hans">弦音画卷</span></p><h2 id="player-title">Видео / <span lang="zh-Hans">影像</span></h2></div><button class="close-player" aria-label="Закрыть видео" type="button">×</button></div>
-    <video controls playsinline preload="none" aria-label="Видео выступления на эрху"></video>
-    <p class="playback-error" hidden>Не удалось начать воспроизведение. Попробуйте открыть или скачать видео по ссылке ниже.</p>
-    <div class="player-foot"><div><button class="previous" type="button" aria-label="Предыдущее видео">←</button><span class="player-count"></span><button class="next" type="button" aria-label="Следующее видео">→</button></div><a class="player-download" download>Скачать видео ↓</a></div>
-  </dialog>
+{% include "partials/lightbox.njk" %}
   <p class="toast" role="status" hidden></p>
 </body>
 </html>

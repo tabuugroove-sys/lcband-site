@@ -145,7 +145,7 @@ permalink: /sax/
 			</div>
 			<div class="sx-gallery">
 				<figure class="sx-figure">
-					<img src="{{ '/assets/photos/sax-day.jpg' | url }}" alt="Саксофонист Luxury Cover Band на выездной регистрации у воды в Москве" width="954" height="1649" loading="lazy">
+					<a class="sx-day-play" data-player-list data-player-src data-video="sax-welcome" data-title="Саксофон на welcome" aria-label="День у воды: смотреть выступление саксофониста" href="{{ '/embed/' | url }}?src=/assets/video/mp4/sax-welcome-720.mp4"><img src="{{ '/assets/photos/sax-day.jpg' | url }}" alt="Саксофонист Luxury Cover Band на выездной регистрации у воды в Москве" width="954" height="1649" loading="lazy"><span class="vtile__play" aria-hidden="true"></span></a>
 					<figcaption>День · у воды</figcaption>
 				</figure>
 				<figure class="sx-figure">
@@ -283,6 +283,8 @@ permalink: /sax/
 .sx-format { background:#f5f5f7; padding:30px 28px 34px; min-height:190px; }
 .sx-format p { color:#5f6065; }
 .sx-gallery { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:52px; }
+.sx-day-play { display:block; position:relative; }
+.sx-day-play:focus-visible { outline:3px solid #2997ff; outline-offset:-3px; }
 .sx-figure { margin:0; position:relative; overflow:hidden; }
 .sx-figure::after { content:""; position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 100%); pointer-events:none; }
 .sx-figure img { display:block; width:100%; height:clamp(440px,62vh,780px); object-fit:cover; object-position:center 18%; }

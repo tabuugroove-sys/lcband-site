@@ -38,7 +38,7 @@ eleventyExcludeFromCollections: true
   </script>
   <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/piano/piano.css' | url }}">
-  <script src="{{ '/assets/piano/piano.js' | url }}" defer></script>
+  <script src="{{ '/assets/piano/piano.js?v=2' | url }}" defer></script>
 </head>
 <body class="theme-{{ artist.theme }}">
   <a class="skip" href="#films">Перейти к видео</a>
@@ -54,12 +54,12 @@ eleventyExcludeFromCollections: true
         <p class="eyebrow">{{ artist.eyebrow }}</p>
         <h1 id="hero-title"><span class="artist-name">{{ artist.name }}</span><span class="artist-subtitle">{{ artist.subtitle }}</span></h1>
         <p class="intro">{{ artist.intro }}</p>
-        <a class="button button-light" data-video data-title="{{ artist.heroVideoTitle }}" href="{{ site.url }}/assets/video/mp4/{{ artist.heroVideo }}.mp4"><span class="play-triangle" aria-hidden="true"></span>Смотреть и слушать<span class="button-arrow" aria-hidden="true">↗</span></a>
+        <a class="button button-light" data-player-src data-title="{{ artist.heroVideoTitle }}" href="{{ site.url }}/assets/video/mp4/{{ artist.heroVideo }}.mp4"><span class="play-triangle" aria-hidden="true"></span>Смотреть и слушать<span class="button-arrow" aria-hidden="true">↗</span></a>
         <div class="hero-caption"><span class="status-light" aria-hidden="true"></span>{{ artist.heroLabel }}</div>
       </div>
       <div class="hero-visual">
         <div class="orbit" aria-hidden="true"></div>
-        <a class="hero-photo" data-video data-title="{{ artist.heroVideoTitle }}" href="{{ site.url }}/assets/video/mp4/{{ artist.heroVideo }}.mp4" aria-label="Смотреть: {{ artist.heroVideoTitle }}">
+        <a class="hero-photo" data-player-src data-title="{{ artist.heroVideoTitle }}" href="{{ site.url }}/assets/video/mp4/{{ artist.heroVideo }}.mp4" aria-label="Смотреть: {{ artist.heroVideoTitle }}">
           <img src="{{ ('/assets/piano/' + artist.heroImage + '-1200.webp') | url }}" srcset="{{ ('/assets/piano/' + artist.heroImage + '-640.webp') | url }} 640w, {{ ('/assets/piano/' + artist.heroImage + '-1200.webp') | url }} 1200w" sizes="(max-width:760px) calc(100vw - 40px), 50vw" alt="{{ artist.heroAlt }}" fetchpriority="high">
           <span class="photo-play" aria-hidden="true">↗</span>
         </a>
@@ -76,10 +76,10 @@ eleventyExcludeFromCollections: true
 
     <section class="films wrap" id="films" aria-labelledby="films-title">
       <div class="section-heading"><div><p class="eyebrow">Нажмите play</p><h2 id="films-title">Лучше услышать.</h2></div><p class="section-aside">Живой звук.<br>Настоящее настроение.</p></div>
-      <div class="film-grid{% if artist.videos.length == 1 %} film-grid-single{% endif %}">
+      <div data-player-list class="film-grid{% if artist.videos.length == 1 %} film-grid-single{% endif %}">
         {% for video in artist.videos %}
         <article class="film">
-          <a class="film-image" data-video data-title="{{ video.title }}" href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" aria-label="Смотреть видео: {{ video.title }}"><img src="{{ ('/assets/piano/' + video.poster + '.webp') | url }}" alt="{{ video.title }} — кадр выступления" loading="lazy" decoding="async"><span class="film-play" aria-hidden="true">▶</span><span class="film-index" aria-hidden="true">0{{ loop.index }}</span></a>
+          <a class="film-image" data-player-src data-title="{{ video.title }}" href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" aria-label="Смотреть видео: {{ video.title }}"><img src="{{ ('/assets/piano/' + video.poster + '.webp') | url }}" alt="{{ video.title }} — кадр выступления" loading="lazy" decoding="async"><span class="film-play" aria-hidden="true">▶</span><span class="film-index" aria-hidden="true">0{{ loop.index }}</span></a>
           <div class="film-caption"><div><p class="eyebrow">{{ video.label }}</p><h3>{{ video.title }}</h3></div><a href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" target="_blank" rel="noopener" aria-label="Открыть отдельное видео: {{ video.title }}">↗</a></div>
         </article>
         {% endfor %}
@@ -105,7 +105,8 @@ eleventyExcludeFromCollections: true
     <section class="booking wrap" id="booking" aria-labelledby="booking-title"><p class="eyebrow">Начнём с вашего повода</p><h2 id="booking-title">{{ artist.bookingTitle }}</h2><p>Напишите дату, место и формат события.<br>Обсудим программу и подготовим предложение.</p><a class="button button-light" href="{{ site.telegram }}" target="_blank" rel="noopener">Обсудить с Luxury Band <span class="button-arrow" aria-hidden="true">↗</span></a></section>
   </main>
   <footer class="wrap footer"><a class="brand" href="{{ '/' | url }}">Luxury Band</a><span>RAIM · {% if artist.slug == 'karaoke' %}Piano karaoke{% else %}Piano sessions{% endif %}</span><button class="share" type="button" hidden>Поделиться ↗</button><a href="#top">Наверх ↑</a></footer>
-  <dialog class="media-dialog" aria-labelledby="media-title"><div class="dialog-heading"><h2 id="media-title">Видео</h2><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><video class="dialog-video" controls playsinline preload="none" hidden></video><img class="dialog-photo" alt="" hidden><p class="media-error" role="status" hidden>Не удалось загрузить видео. Откройте его по ссылке ниже.</p><a class="media-direct" target="_blank" rel="noopener">Открыть оригинал ↗</a></dialog>
+  {% include "partials/lightbox.njk" %}
+  <dialog class="media-dialog" aria-labelledby="media-title"><div class="dialog-heading"><h2 id="media-title">Видео</h2><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><img class="dialog-photo" alt="" hidden><a class="media-direct" target="_blank" rel="noopener">Открыть оригинал ↗</a></dialog>
   <p class="toast" role="status" hidden></p>
 </body>
 </html>

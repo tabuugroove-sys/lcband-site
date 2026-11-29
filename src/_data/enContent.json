@@ -68,14 +68,28 @@
 			"label": "Italia",
 			"eyebrow": "Italia",
 			"headline": "Classic and modern Italy.",
-			"lead": "Adriano Celentano, Pino Daniele, Eros Ramazzotti, Laura Pausini and modern Italian hits performed live with careful pronunciation and a warm Mediterranean sound.",
-			"bullets": ["Italian classics from the 60s-80s", "Modern Italian pop and ballads", "Film-inspired songs and wedding favourites", "A polished set for Italian weddings, dinners and themed events"],
+			"lead": "Adriano Celentano, Pino Daniele, Eros Ramazzotti, Laura Pausini and modern Italian hits.",
+			"bullets": [
+				"Italian classics from the 60s-80s",
+				"Modern Italian pop and ballads",
+				"Film-inspired songs and wedding favourites",
+				"A polished set for Italian weddings, dinners and themed events"
+			],
 			"poster": "assets/video/posters/thematic-italian.jpg",
 			"video": "thematic-italian",
 			"videos": [
-				{"slug": "thematic-italian", "title": "Italian Show", "label": "Italia", "poster": "assets/video/posters/thematic-italian.jpg"},
-				{"slug": "promo-amore-no", "title": "Amore No", "label": "Italian pop", "poster": "assets/video/posters/promo-amore-no.jpg"},
-				{"slug": "live-lets-get-loud", "title": "Let's Get Loud", "label": "Optional Latin number", "poster": "assets/video/posters/live-lets-get-loud.jpg"}
+				{
+					"slug": "promo-amore-no",
+					"title": "Amore No",
+					"label": "Italian pop",
+					"poster": "assets/video/posters/promo-amore-no.jpg"
+				},
+				{
+					"slug": "thematic-italian",
+					"title": "Cosa sei",
+					"label": "Italia",
+					"poster": "assets/video/posters/thematic-italian.jpg"
+				}
 			]
 		},
 		{
@@ -84,14 +98,27 @@
 			"label": "France",
 			"eyebrow": "France",
 			"headline": "Chanson francaise and elegant pop.",
-			"lead": "A French-inspired live set from Edith Piaf and Charles Aznavour to ZAZ, Indila and Stromae. Ideal for receptions, wine dinners and refined corporate events.",
-			"bullets": ["Classic chanson and romantic standards", "Modern French pop", "Jazz and lounge transitions", "Songs performed in French"],
+			"lead": "A French-inspired live set from Edith Piaf and Charles Aznavour to ZAZ, Indila and Stromae.",
+			"bullets": [
+				"Classic chanson and romantic standards",
+				"Modern French pop",
+				"Jazz and lounge transitions",
+				"Songs performed in French"
+			],
 			"poster": "assets/video/posters/thematic-french.jpg",
 			"video": "thematic-french",
 			"videos": [
-				{"slug": "thematic-french", "title": "French Chanson", "label": "France", "poster": "assets/video/posters/thematic-french.jpg"},
-				{"slug": "live-jazz-vintage", "title": "Vintage Live", "label": "Jazz / chanson", "poster": "assets/video/posters/live-jazz-vintage.jpg"},
-				{"slug": "live-soho", "title": "SOHO Rooms", "label": "Club live", "poster": "assets/video/posters/live-soho.jpg"}
+				{
+					"slug": "thematic-french",
+					"title": "Je veux",
+					"label": "France",
+					"poster": "assets/video/posters/thematic-french.jpg"
+				},
+				{
+					"slug": "french-je-taime",
+					"title": "Je t’aime",
+					"poster": "assets/video/posters/french-je-taime-live.jpg"
+				}
 			]
 		},
 		{
@@ -101,16 +128,47 @@
 			"eyebrow": "Latino · Salsa · Reggaeton",
 			"headline": "Latin Show",
 			"lead": "A Latin-style show with a live band: Teddy, from Guantánamo, calls guests on stage for the Macarena, and the band plays Ricky Martin, Shakira and Bad Bunny.",
-			"bullets": ["Classic Latin hits", "Modern reggaeton and pop-Latino energy", "Macarena, Bailando and Despacito moments", "Optional dance masterclass with Teddy"],
+			"bullets": [
+				"Classic Latin hits",
+				"Modern reggaeton and pop-Latino energy",
+				"Macarena, Bailando and Despacito moments",
+				"Optional dance masterclass with Teddy"
+			],
 			"poster": "assets/video/posters/teddy-macarena-en-4x3.jpg",
 			"video": "teddy-macarena",
 			"videos": [
-				{"slug": "latin-modern-program", "title": "Modern Latin Show", "label": "Latino", "poster": "assets/video/posters/latin-modern-program-en-show-4x3.jpg"},
-				{"slug": "live-baskov-revva", "title": "Baskov + Revva + Ukupnik", "label": "Live", "poster": "assets/video/posters/live-baskov-revva.jpg"},
-				{"slug": "latin-music-luxury-cover-band", "title": "Authentic Latin Show", "label": "Latino", "poster": "assets/video/posters/latin-music-luxury-cover-band-en-show-4x3.jpg"},
-				{"slug": "luxury-latin-dance-master-class", "title": "Dance Masterclass", "label": "Interactive", "poster": "assets/video/posters/luxury-latin-dance-master-class-en-4x3.jpg"},
-				{"slug": "teddy-latina-promo", "title": "Teddy · LATIN", "label": "Latino", "poster": "assets/video/posters/teddy-latina-promo-en-4x3.jpg"}
-			]
+				{
+					"slug": "latin-modern-program",
+					"title": "Modern Latin Show",
+					"label": "Latino",
+					"poster": "assets/video/posters/latin-modern-program-en-show-4x3.jpg"
+				},
+				{
+					"slug": "live-baskov-revva",
+					"title": "Baskov + Revva + Ukupnik",
+					"label": "Live",
+					"poster": "assets/video/posters/live-baskov-revva.jpg"
+				},
+				{
+					"slug": "latin-music-luxury-cover-band",
+					"title": "Authentic Latin Show",
+					"label": "Latino",
+					"poster": "assets/video/posters/latin-music-luxury-cover-band-en-show-4x3.jpg"
+				},
+				{
+					"slug": "luxury-latin-dance-master-class",
+					"title": "Dance Masterclass",
+					"label": "Interactive",
+					"poster": "assets/video/posters/luxury-latin-dance-master-class-en-4x3.jpg"
+				},
+				{
+					"slug": "teddy-latina-promo",
+					"title": "Teddy · LATIN",
+					"label": "Latino",
+					"poster": "assets/video/posters/teddy-latina-promo-en-4x3.jpg"
+				}
+			],
+			"relatedPoster": "assets/video/posters/latin-music-luxury-cover-band-en-show-4x3-720.webp"
 		},
 		{
 			"slug": "retro",

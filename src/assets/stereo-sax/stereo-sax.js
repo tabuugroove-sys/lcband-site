@@ -370,6 +370,7 @@
 				const clone = slide.cloneNode(true);
 				clone.dataset.clone = side;
 				clone.setAttribute('aria-hidden', 'true');
+				clone.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
 				clone.inert = true;
 				clone.querySelectorAll('img').forEach((image) => { image.loading = 'eager'; });
 				clone.querySelectorAll('video').forEach((cloneVideo) => {
@@ -460,7 +461,7 @@
 				carouselPaused = true;
 				clearAutoplay();
 				if (event.pointerType !== 'mouse') return;
-				if (event.target.closest('video')) return;
+				if (event.target.closest('video, [data-player-src]')) return;
 				dragging = true;
 				dragStartX = event.clientX;
 				dragStartScroll = viewport.scrollLeft;
@@ -514,13 +515,6 @@
 	initCarousel(document.querySelector('[data-carousel="photos"]'), { loop: true, autoplay: true });
 	initCarousel(document.querySelector('[data-carousel="clips"]'), { loop: true, autoplay: false, staticWhenFit: true });
 
-	// В видео-карусели одновременно играет только один ролик.
-	const clipVideos = [...document.querySelectorAll('[data-carousel="clips"] video')];
-	clipVideos.forEach((clip) => {
-		clip.addEventListener('play', () => {
-			clipVideos.forEach((other) => { if (other !== clip) other.pause(); });
-		});
-	});
 
 	document.querySelectorAll('.leo-repertoire__group').forEach((group) => {
 		group.addEventListener('toggle', () => {

@@ -1,5 +1,6 @@
 (() => {
   const tracks = [...document.querySelectorAll('.ji-track')];
+  const player = document.getElementById('lightbox');
   const viewer = document.querySelector('.ji-viewer');
   if (!tracks.length || !viewer) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,7 +77,7 @@
       position = navigation.from + (navigation.to - navigation.from) * (1 - (1 - progress) ** 3);
       if (progress === 1) { navigation = null; wrap(); }
       track.scrollLeft = position;
-    } else if (!paused && !hovered && !focused && !drag && !viewer.open && time > manualUntil) {
+    } else if (!paused && !hovered && !focused && !drag && !viewer.open && !player?.classList.contains('is-open') && time > manualUntil) {
       position += delta * .027;
       wrap();
       track.scrollLeft = position;
@@ -160,9 +161,10 @@
   track.addEventListener('click', event => {
     const link = event.target.closest('.ji-media');
     if (!link) return;
-    event.preventDefault();
-    if (suppressClick) return;
+    if (suppressClick) { event.preventDefault(); event.stopPropagation(); return; }
     navigation = null;
+    if (link.hasAttribute('data-player-src')) return;
+    event.preventDefault();
     links = rowLinks;
     opener = links[Number(link.dataset.index)];
     afterClose = () => { manualUntil = performance.now() + 1600; };
@@ -175,34 +177,24 @@
   });
 
   const holder = viewer.querySelector('.ji-viewer-media');
-  const stopVideo = () => {
-    const video = holder.querySelector('video');
-    if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
-    holder.replaceChildren();
-  };
   const show = index => {
-    stopVideo();
     current = (index + links.length) % links.length;
     const link = links[current];
-    const video = link.dataset.kind === 'video';
-    const media = document.createElement(video ? 'video' : 'img');
+    const media = document.createElement('img');
     media.src = link.href;
-    if (video) { media.controls = true; media.playsInline = true; media.poster = link.querySelector('img').src; media.setAttribute('aria-label', link.dataset.title); }
-    else media.alt = link.dataset.title;
-    holder.append(media);
+    media.alt = link.dataset.title;
+    holder.replaceChildren(media);
     viewer.querySelector('figcaption').textContent = `${current + 1} / ${links.length} · ${link.dataset.title}`;
-    if (video) media.play().catch(() => {});
   };
   viewer.querySelector('.ji-viewer-close').addEventListener('click', () => viewer.close());
   viewer.querySelector('.ji-viewer-prev').addEventListener('click', () => show(current - 1));
   viewer.querySelector('.ji-viewer-next').addEventListener('click', () => show(current + 1));
   viewer.addEventListener('keydown', event => {
-    if (event.target.tagName === 'VIDEO') return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); show(current + (event.key === 'ArrowRight' ? 1 : -1)); }
   });
   viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => {
-    stopVideo();
+    holder.replaceChildren();
     document.body.style.overflow = previousOverflow;
     opener?.focus({preventScroll:true});
     afterClose();

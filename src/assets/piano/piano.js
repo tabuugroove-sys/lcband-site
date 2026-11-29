@@ -1,33 +1,22 @@
 (() => {
   const dialog = document.querySelector('.media-dialog');
-  const video = dialog.querySelector('video');
   const photo = dialog.querySelector('.dialog-photo');
   const title = dialog.querySelector('#media-title');
   const direct = dialog.querySelector('.media-direct');
-  const error = dialog.querySelector('.media-error');
   let returnFocus;
 
-  document.querySelectorAll('[data-video], [data-photo]').forEach(link => {
+  document.querySelectorAll('[data-photo]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
       event.preventDefault();
       returnFocus = link;
-      const isVideo = link.hasAttribute('data-video');
       title.textContent = link.dataset.title;
       direct.href = link.href;
-      error.hidden = true;
-      video.hidden = !isVideo;
-      photo.hidden = isVideo;
-      if (isVideo) {
-        video.src = link.href;
-        video.setAttribute('aria-label', link.dataset.title);
-      } else {
-        photo.src = link.href;
-        photo.alt = link.querySelector('img')?.alt || link.dataset.title;
-      }
+      photo.hidden = false;
+      photo.src = link.href;
+      photo.alt = link.querySelector('img')?.alt || link.dataset.title;
       dialog.showModal();
       document.body.classList.add('modal-open');
-      if (isVideo) video.play().catch(() => { /* Native controls allow manual play. */ });
     });
   });
   dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
@@ -37,14 +26,10 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
     photo.removeAttribute('src');
     document.body.classList.remove('modal-open');
     returnFocus?.focus({ preventScroll: true });
   });
-  video.addEventListener('error', () => { if (dialog.open && !video.hidden) error.hidden = false; });
 
   const share = document.querySelector('.share');
   const toast = document.querySelector('.toast');

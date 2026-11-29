@@ -1,0 +1,281 @@
+/* ========================================================================
+   Lightbox
+   ======================================================================== */
+
+.lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 10004;
+	background: rgba(0,0,0,0.95);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 40px;
+}
+
+.lightbox.is-open { display: flex; }
+
+.lightbox__img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+	border-radius: 8px;
+}
+
+.lightbox__close {
+	position: absolute;
+	top: 72px;
+	right: 20px;
+	font-family: var(--ff-display, "SF Pro Display", -apple-system, sans-serif);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: -0.016em;
+	color: #fff;
+	height: 44px;
+	min-width: 98px;
+	padding: 0 18px 0 16px;
+	border-radius: 980px;
+	background: rgba(28, 28, 30, 0.82);
+	-webkit-backdrop-filter: blur(22px);
+	backdrop-filter: blur(22px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+	z-index: 10;
+}
+
+.lightbox__close::before {
+	content: "×";
+	font-size: 24px;
+	line-height: 1;
+	font-weight: 400;
+	margin-top: -2px;
+}
+
+.lightbox__close span {
+	display: inline-block;
+	line-height: 1;
+}
+
+.lightbox__close:hover {
+	background: rgba(50, 50, 52, 0.92);
+	transform: scale(1.02);
+}
+
+.lightbox__close:focus-visible {
+	outline: 2px solid #2997FF;
+	outline-offset: 3px;
+}
+
+.lightbox__video {
+	max-width: 100%;
+	max-height: calc(100vh - 120px);
+	border-radius: 12px;
+	background: #000;
+	outline: none;
+}
+
+.lightbox.is-video-loading::after {
+	content: "Загрузка видео...";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 8;
+	padding: 10px 16px;
+	border-radius: 980px;
+	background: rgba(28, 28, 30, 0.72);
+	color: #fff;
+	font-family: var(--ff-display, "SF Pro Display", -apple-system, sans-serif);
+	font-size: 14px;
+	font-weight: 500;
+	pointer-events: none;
+	-webkit-backdrop-filter: blur(18px);
+	backdrop-filter: blur(18px);
+}
+
+:lang(en) .hero.is-video-loading::after,
+:lang(en) .lightbox.is-video-loading::after { content: "Loading video…"; }
+:lang(ar) .hero.is-video-loading::after,
+:lang(ar) .lightbox.is-video-loading::after { content: "جارٍ تحميل الفيديو…"; }
+:lang(pt-BR) .hero.is-video-loading::after,
+:lang(pt-BR) .lightbox.is-video-loading::after { content: "Carregando vídeo…"; }
+
+.lightbox__nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 9;
+	width: clamp(46px, 5vw, 68px);
+	height: clamp(46px, 5vw, 68px);
+	border: 1px solid rgba(255,255,255,0.14);
+	border-radius: 50%;
+	background: rgba(28, 28, 30, 0.62);
+	-webkit-backdrop-filter: blur(22px);
+	backdrop-filter: blur(22px);
+	color: #fff;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.18s ease, opacity 0.2s ease;
+}
+
+.lightbox__nav--prev { left: clamp(14px, 3vw, 42px); }
+.lightbox__nav--next { right: clamp(14px, 3vw, 42px); }
+
+.lightbox__nav span {
+	display: block;
+	font-family: var(--ff-display, "SF Pro Display", -apple-system, sans-serif);
+	font-size: clamp(42px, 5vw, 62px);
+	font-weight: 300;
+	line-height: 0.72;
+	margin-top: -4px;
+}
+
+.lightbox__nav--prev span { margin-left: -4px; }
+.lightbox__nav--next span { margin-right: -4px; }
+
+.lightbox__nav:hover {
+	background: rgba(58, 58, 60, 0.78);
+	transform: translateY(-50%) scale(1.04);
+}
+
+.lightbox__nav:focus-visible {
+	outline: 2px solid #2997FF;
+	outline-offset: 4px;
+}
+
+.lightbox__picker {
+	position: absolute;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	background: rgba(30, 30, 32, 0.84);
+	-webkit-backdrop-filter: blur(22px);
+	backdrop-filter: blur(22px);
+	border-radius: 980px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightbox__picker button {
+	font-family: var(--ff-display, "SF Pro Display", -apple-system, sans-serif);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: rgba(255, 255, 255, 0.72);
+	padding: 8px 16px;
+	border-radius: 980px;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+	line-height: 1;
+}
+
+.lightbox__picker button:hover {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox__picker button.is-active {
+	color: #1D1D1F;
+	background: #F5F5F7;
+}
+
+.lightbox__picker button.hd::after {
+	content: "·";
+	margin-left: 6px;
+	color: #2997FF;
+}
+
+@media (max-width: 720px) {
+	.lightbox { padding: 18px; }
+	.lightbox__video { max-height: calc(100vh - 150px); }
+	.lightbox__nav {
+		top: auto;
+		bottom: 84px;
+		transform: none;
+		width: 46px;
+		height: 46px;
+	}
+	.lightbox__nav--prev { left: 18px; }
+	.lightbox__nav--next { right: 18px; }
+	.lightbox__nav:hover { transform: scale(1.03); }
+	.lightbox__nav span { font-size: 42px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+	.lightbox { padding: 0; }
+	.lightbox__video {
+		width: 100vw;
+		height: 100vh;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		border-radius: 0;
+		object-fit: contain;
+	}
+	.lightbox__close {
+		top: max(10px, env(safe-area-inset-top));
+		right: max(10px, env(safe-area-inset-right));
+		width: 44px;
+		min-width: 44px;
+		padding: 0;
+		font-size: 0;
+	}
+	.lightbox__close span { display: none; }
+	.lightbox__picker {
+		top: max(10px, env(safe-area-inset-top));
+		bottom: auto;
+	}
+	.lightbox__nav {
+		top: 50%;
+		bottom: auto;
+		transform: translateY(-50%);
+	}
+	.lightbox__nav:hover { transform: translateY(-50%) scale(1.03); }
+}
+
+/* ========================================================================
+   Toast
+   ======================================================================== */
+
+.lcb-player-toast {
+	position: fixed;
+	bottom: 32px;
+	left: 50%;
+	transform: translate(-50%, 20px);
+	padding: 14px 24px;
+	background: rgba(30,30,32,0.95);
+	color: #fff;
+	border-radius: 980px;
+	font-family: var(--ff-text);
+	font-size: 14px;
+	letter-spacing: -0.016em;
+	box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+	-webkit-backdrop-filter: blur(22px);
+	backdrop-filter: blur(22px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.4, 0, .2, 1);
+	z-index: 10005;
+	max-width: 90vw;
+	text-align: center;
+}
+
+.lcb-player-toast.is-visible {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+
+/* A visible site header must never cover a close control. Standalone pages do not reserve its space. */
+body:has(#nav) :is(#lightbox .lightbox__close, [data-leo-hero] .leo-player-ui__close) { top: calc(max(var(--nav-h, 44px), env(safe-area-inset-top)) + 12px); }
+.lightbox__picker [hidden] { display: none; }
