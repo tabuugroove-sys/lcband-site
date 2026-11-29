@@ -6649,7 +6649,7 @@ html[dir="rtl"] .hero__quality { direction: ltr; }
   --red:#D3202A; --red-d:#8E0F16; --red-l:#F0574B; --glow:#38D6F0;
   --f-display:"SF Pro Display","SF Pro Icons",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-  --maxw:1140px; --gap:52px;;position:relative;isolation:isolate;clip-path:inset(0);background:var(--bg);color:var(--ink);font:17px/1.47 var(--f-text);-webkit-font-smoothing:antialiased;padding-bottom:40px}
+  --maxw:1140px; --gap:52px;;position:relative;background:var(--bg);color:var(--ink);font:17px/1.47 var(--f-text);-webkit-font-smoothing:antialiased;padding-bottom:40px}
 .r3-more{text-align:center;margin-top:72px}
 .r3-chapter,.r3{scroll-margin-top:56px}
 .r3 h4{margin:0}

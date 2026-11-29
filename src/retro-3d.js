@@ -1,5 +1,5 @@
 /* Ретро-репертуар в 3D (luxuryband.ru/programs/retro/). Источник: прототип retro_site.py.
-   Один fixed-canvas внутри секции (секция обрезает его clip-path), в прямоугольник каждого [data-scene] рисуется своя сцена.
+   Один fixed-canvas внутри секции (не обрезается: объекты пролетают за соседними блоками), в прямоугольник каждого [data-scene] рисуется своя сцена.
    three.js r128 грузится с cdnjs, когда секция в 900 px от экрана. Без WebGL секция остаётся обычным списком. */
 (function () {
   var root = document.getElementById('retro-repertoire');
@@ -262,11 +262,12 @@ const emblem = document.getElementById('r3-emblem');
 function sparkle(){ const sh = new THREE.Shape(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 0.12 : 1;
   i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ShapeGeometry(sh); }
 function heroScene(el){
-  const S = mk(el), FOVH = 40, TH = Math.tan(FOVH / 2 * Math.PI / 180); S.T = TH; S.pad = 0; S.cam.position.z = 13;
+  const S = mk(el), FOVH = 40, TH = Math.tan(FOVH / 2 * Math.PI / 180); S.T = TH; S.pad = 320; S.straight = true; S.cam.position.z = 13;
   const sys = new THREE.Group(); S.s.add(sys);
   const ball = discoBall(); sys.add(ball);
+  const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 40, 8), M.chrome); cable.position.y = 21.1; sys.add(cable);
   /* плоскость пластинки: лицом вверх, ближний край к зрителю; всё летает в этой же плоскости */
-  const plane = new THREE.Group(); plane.rotation.set(-1.16, 0, -0.06); sys.add(plane);
+  const plane = new THREE.Group(); plane.rotation.set(-1.16, 0, 0); sys.add(plane);
   const vinyl = vinylRing(); plane.add(vinyl);
   const halo = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.01, 8, 256), glow(0x7FF0FF, 0.75)); plane.add(halo);
   const halo2 = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.012, 8, 256), G.red); plane.add(halo2);
@@ -329,7 +330,7 @@ const fx = (() => {
   /* фоны блоков остаются под частицами, содержимое (видео, тексты, кнопки, 3D) поднимается над ними */
   root.style.background = 'transparent'; root.style.zIndex = '1';
   document.querySelectorAll('main > section:not(.r3) > *, main > img, body > footer > *').forEach(el => {
-    const cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative'; if (cs.zIndex === 'auto') el.style.zIndex = '1'; });
+    const cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative'; if (cs.zIndex === 'auto' || cs.zIndex === '1') el.style.zIndex = '2'; });
   let R2; try { R2 = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { cv.remove(); return null; }
   R2.setClearColor(0xffffff, 0); R2.outputEncoding = THREE.sRGBEncoding; R2.toneMapping = THREE.ACESFilmicToneMapping; R2.toneMappingExposure = 0.95; R2.physicallyCorrectLights = true;
   const sc = new THREE.Scene(); { const pm = new THREE.PMREMGenerator(R2); sc.environment = pm.fromScene(studio(), 0.02).texture; }
@@ -356,8 +357,8 @@ const fx = (() => {
   function spawn(q, hm, first){ const a = rnd() * 6.283, d = Math.sqrt(rnd());
     q.x = hm.x + Math.cos(a) * hm.w * 0.42 * d; q.y = hm.y + Math.sin(a) * hm.h * 0.36 * d; q.z = -380 + rnd() * 360;
     /* направление: вверх и в стороны, вниз почти никогда */
-    const dir = -Math.PI / 2 + (rnd() * 2 - 1) * 1.72, el = -0.5 + rnd() * 1.1, v = 7 + rnd() * 14;
-    q.bx = Math.cos(dir) * Math.cos(el) * v; q.by = Math.min(Math.sin(dir) * Math.cos(el) * v, 2); q.bz = Math.sin(el) * v * 5;
+    const dir = -Math.PI / 2 + (rnd() * 2 - 1) * (rnd() < 0.72 ? 1.72 : Math.PI), el = -0.5 + rnd() * 1.1, v = 7 + rnd() * 14;
+    q.bx = Math.cos(dir) * Math.cos(el) * v; q.by = Math.sin(dir) * Math.cos(el) * v; q.bz = Math.sin(el) * v * 5;
     q.ix = 0; q.iy = 0; q.iz = 0; q.lag = 0; q.age = first ? 1 : 0; q.alive = true; }
   /* мышь возмущает частицы, как рука воду */
   let px = -1e4, py = -1e4, pvx = 0, pvy = 0, pt = 0;
@@ -418,9 +419,11 @@ function frame(now){
   fxAlive = fx && !reduce ? fx.step(dt, vel, fine ? mx : 0, fine ? my : 0) : 0;
   for (const S of scenes) {
     const r = S.el.getBoundingClientRect();
-    if (r.bottom <= -PAD || r.top >= vh + PAD || r.width < 2 || r.height < 2) continue;
+    const ep = S.pad === undefined ? PAD : S.pad;
+    if (r.bottom <= -ep || r.top >= vh + ep || r.width < 2 || r.height < 2) continue;
     S.update(t, reduce ? 0 : dt, r, speed);
-    S.cam.position.x = mx * 0.5; S.cam.position.y = -my * 0.35 + (S.lift || 0); S.cam.lookAt(0, 0, 0);
+    S.cam.position.x = mx * 0.5; S.cam.position.y = -my * 0.35 + (S.lift || 0);
+    if (S.straight) { S.cam.rotation.set(0, 0, 0); } else S.cam.lookAt(0, 0, 0);
     const e = S.pad === undefined ? PAD : S.pad, W2 = r.width + 2 * e, H2 = r.height + 2 * e, tb = (S.T || T) * H2 / r.height;
     S.cam.fov = 2 * Math.atan(tb) * 180 / Math.PI; S.cam.aspect = W2 / H2; S.cam.updateProjectionMatrix();
     const x = r.left - e, y = vh - r.bottom - e; renderer.setViewport(x, y, W2, H2); renderer.setScissor(x, y, W2, H2);
