@@ -321,15 +321,19 @@ function chapterScene(el, kind){
 /* ── частицы: отдельный прозрачный слой поверх сайта, источники — 3D-объекты ── */
 const fx = (() => {
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
   document.body.appendChild(cv);
+  /* фоны блоков остаются под частицами, содержимое (видео, тексты, кнопки, 3D) поднимается над ними */
+  root.style.background = 'transparent'; root.style.zIndex = '1';
+  document.querySelectorAll('main > section:not(.r3) > *, main > img, body > footer > *').forEach(el => {
+    const cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative'; if (cs.zIndex === 'auto') el.style.zIndex = '1'; });
   let R2; try { R2 = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { cv.remove(); return null; }
   R2.setClearColor(0xffffff, 0); R2.outputEncoding = THREE.sRGBEncoding; R2.toneMapping = THREE.ACESFilmicToneMapping; R2.toneMappingExposure = 0.95; R2.physicallyCorrectLights = true;
   const sc = new THREE.Scene(); { const pm = new THREE.PMREMGenerator(R2); sc.environment = pm.fromScene(studio(), 0.02).texture; }
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-300, 500, 600); sc.add(key);
   const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 6000);
   const kinds = [[new THREE.SphereGeometry(1, 24, 16), M.chrome.clone(), 7], [STAR, M.enamel.clone(), 9.5], [new THREE.TorusGeometry(1, 0.18, 8, 40), glow(0x7FF0FF), 7.5], [STAR, M.gold.clone(), 8.5]];
-  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 34 : 64) : (narrow() ? 8 : 14)}));
+  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 36 : 70) : 16}));
   const list = [], ims = kinds.map(([g, m]) => { const total = emit.reduce((a, e) => a + e.n, 0); const im = new THREE.InstancedMesh(g, m, total); im.count = 0; sc.add(im); return im; });
   const counts = kinds.map(() => 0);
   emit.forEach((em, ei) => { for (let i = 0; i < em.n; i++) { const k = i % 7 < 3 ? 0 : i % 7 < 5 ? 1 : i % 7 < 6 ? 2 : 3;
@@ -340,7 +344,7 @@ const fx = (() => {
   function spawn(q, r, first){ const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = rnd() * 6.283, d = Math.sqrt(rnd()) * 0.62;
     q.x = cx + Math.cos(a) * r.width * d; q.y = cy + Math.sin(a) * r.height * d; q.z = -240 + rnd() * 300;
     const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, v = 6 + rnd() * 16;
-    q.vx = dx / L * v; q.vy = dy / L * v; q.vz = 2 + rnd() * 6; q.alive = true; q.fade = first ? 1 : 0; }
+    q.vx = dx / L * v; q.vy = dy / L * v; q.vz = 2 + rnd() * 6; q.alive = true; q.launched = false; q.fade = first ? 1 : 0; }
   const o = new THREE.Object3D(); let w0 = 0, h0 = 0;
   function step(dt, boost){
     const W = innerWidth, Hh = innerHeight;
@@ -353,7 +357,7 @@ const fx = (() => {
       if (q.alive) {
         const r = rects[q.em], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         let dx = q.x - cx, dy = q.y - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
-        if (boost > 0.5) { q.vx += dx * boost * 9 * dt * 60; q.vy += dy * boost * 9 * dt * 60; q.vz += boost * 1.2 * dt * 60; }
+        if (!q.launched && boost > 1.5) { const sp = 140 + Math.min(boost, 40) * 22; q.vx = dx * sp; q.vy = dy * sp; q.vz = 10 + Math.min(boost, 40) * 2; q.launched = true; }
         q.x += q.vx * dt; q.y += q.vy * dt; q.z = Math.min(q.z + q.vz * dt, 260);
         q.rx += q.wx * dt; q.ry += q.wy * dt; q.fade = Math.max(0, Math.min(1, q.fade + dt * 1.5));
         const m = 60; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
@@ -382,7 +386,7 @@ function frame(now){
   mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
   const vh = innerHeight, speed = reduce ? 0 : 1.2 + Math.min(14, Math.abs(vel) * 0.35);
-  fxAlive = fx && !reduce ? fx.step(dt, Math.min(12, Math.abs(vel) * 0.5)) : 0;
+  fxAlive = fx && !reduce ? fx.step(dt, vel > 0 ? vel : -vel * 0.25) : 0;
   for (const S of scenes) {
     const r = S.el.getBoundingClientRect();
     if (r.bottom <= -PAD || r.top >= vh + PAD || r.width < 2 || r.height < 2) continue;
