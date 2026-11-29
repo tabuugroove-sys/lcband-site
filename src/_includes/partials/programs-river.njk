@@ -1,0 +1,34 @@
+{#- Лента «река» (как apple.com/apple-one): выбор программы сверху, под ним три ряда роликов и фото без подписей. Данные: _data/programsRiver.json, движение: /programs-river.js -#}
+{%- macro prTile(t, clone) -%}
+<div class="pr-t{% if not t.video %} pr-t--photo{% endif %}" style="--r:{{ t.r }}">
+	{%- if t.video %}
+	<a class="vtile__link pr-link" href="#" data-video="{{ t.video }}" aria-label="{{ t.title }}"{% if clone %} tabindex="-1"{% endif %}>
+		<img src="{{ ('/' + t.src) | url }}"{% if t.src2x %} srcset="{{ ('/' + t.src) | url }} 1x, {{ ('/' + t.src2x) | url }} 2x"{% endif %} alt="" loading="lazy" decoding="async">
+		<span class="pr-hover" aria-hidden="true"><span class="pr-cta">Смотреть</span></span>
+	</a>
+	{%- else %}
+	<img src="{{ ('/' + t.src) | url }}"{% if t.src2x %} srcset="{{ ('/' + t.src) | url }} 1x, {{ ('/' + t.src2x) | url }} 2x"{% endif %} alt="" loading="lazy" decoding="async">
+	{%- endif %}
+</div>
+{%- endmacro %}
+<section class="pr" aria-label="Тематические программы: видео и фото">
+	<nav class="pr-pick" aria-label="Выбор программы">
+		{%- for p in programsRiver.programs %}
+		<a class="pr-pill" href="{{ ('/programs/' + p.slug + '/') | url }}">{{ p.name }}</a>
+		{%- endfor %}
+	</nav>
+	<div class="pr-river" data-pr-river>
+		{%- for row in programsRiver.rows %}
+		<div class="pr-row" data-speed="{{ row.speed }}">
+			<div class="pr-track">
+				{%- for t in row.tiles %}{{ prTile(t, false) }}{% endfor %}
+				<div class="pr-clone" aria-hidden="true">{% for t in row.tiles %}{{ prTile(t, true) }}{% endfor %}</div>
+			</div>
+		</div>
+		{%- endfor %}
+		<button class="pr-pause" type="button" data-pr-pause aria-label="Остановить ленту" aria-pressed="false">
+			<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx=".8"/><rect x="7.5" y="1" width="3" height="10" rx=".8"/></svg>
+		</button>
+	</div>
+</section>
+<script src="{{ '/programs-river.js?v=20261129a' | url }}" defer></script>

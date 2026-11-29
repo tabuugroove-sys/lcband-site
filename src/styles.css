@@ -6743,3 +6743,37 @@ html[dir="rtl"] .hero__quality { direction: ltr; }
 }
 @media (prefers-reduced-motion:reduce){.r3-xt,.r3-ic{transform:none!important;transition:none}}
 /* r3:end */
+
+/* pr:begin — лента «река» первым блоком на /programs/ (как apple.com/apple-one) */
+.pr{--prH:195px;--prGap:14px;--prR:14px;background:#fff;padding:calc(var(--nav-h) + 36px) 0 64px;overflow:hidden}
+.pr + .page-hero{padding-top:72px}
+.pr-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 max(16px,env(safe-area-inset-left,0px)) 36px}
+.pr-pill{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:980px;border:1px solid #D2D2D7;color:#1D1D1F;font:500 17px/1 "SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.pr-pill:hover{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+.pr-pill:focus-visible{outline:2px solid #0071E3;outline-offset:3px}
+.pr-river{position:relative;display:grid;gap:var(--prGap);padding-bottom:56px}
+.pr-row{overflow:hidden;height:var(--prH)}
+.pr-track{position:relative;display:flex;gap:var(--prGap);width:max-content;will-change:transform}
+.pr-clone{display:flex;gap:var(--prGap)}
+.pr-t{position:relative;flex:none;height:var(--prH);width:calc(var(--prH) * var(--r));border-radius:var(--prR);overflow:hidden;background:#1D1D1F}
+.pr-t img{display:block;width:100%;height:100%;object-fit:cover}
+.pr .vtile__link.pr-link{display:block;width:100%;height:100%;position:relative;color:#fff;text-decoration:none}
+.pr-hover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+.pr-cta{display:inline-block;padding:9px 16px;border-radius:980px;background:#fff;color:#1D1D1F;font:600 14px/1 "SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;transform:translateY(10px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pr-link:hover .pr-hover,.pr-link:focus-visible .pr-hover{opacity:1}
+.pr-link:hover .pr-cta,.pr-link:focus-visible .pr-cta{transform:translateY(0)}
+.pr-link:focus-visible{outline:2px solid #0071E3;outline-offset:-2px;border-radius:var(--prR)}
+.pr-pause{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:6px;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid #1D1D1F;background:transparent;color:#1D1D1F;display:grid;place-items:center;cursor:pointer}
+.pr-pause svg{width:12px;height:12px;fill:currentColor}
+.pr-pause:focus-visible{outline:2px solid #0071E3;outline-offset:3px}
+.pr-river--static .pr-row{overflow-x:auto;scrollbar-width:none}
+.pr-river--static .pr-clone{display:none}
+@media (hover:none){.pr-hover{display:none}}
+@media (max-width:733px){
+  .pr{--prH:118px;--prGap:10px;--prR:11px;padding-top:calc(var(--nav-h) + 24px);padding-bottom:40px}
+  .pr-row:nth-child(3){display:none}
+  .pr-pick{gap:8px;padding-bottom:24px}
+  .pr-pill{min-height:36px;padding:0 15px;font-size:15px}
+  .pr + .page-hero{padding-top:56px}
+}
+/* pr:end */
