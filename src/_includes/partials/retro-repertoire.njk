@@ -1,3 +1,89 @@
+{% if htmlLang != 'en' %}
+{# r3:begin — русская версия: ретрофутуризм в 3D (retro-3d.js), без WebGL список читается целиком #}
+<section class="r3 r3--no-gl" id="retro-repertoire" aria-labelledby="retro-repertoire-title">
+	<canvas class="r3-gl" aria-hidden="true"></canvas>
+	<div class="r3-hero">
+		<div class="r3-stage r3-stage--hero" data-scene="hero" aria-hidden="true"></div>
+		<div class="r3-wrap">
+			<div class="r3-emblem" id="r3-emblem"></div>
+			<span class="r3-pill">Ретро</span><br>
+			<h2 class="r3-xt r3-xt--hero" id="retro-repertoire-title">Репертуар</h2>
+			<p class="r3-lead">Советское кино и эстрада, зарубежный рок-н-ролл и диско, Италия, Франция и латино, джаз и лаундж.</p>
+			<nav class="r3-chips" aria-label="Главы репертуара">{% for ch in retroRepertoire.chapters %}<a href="#{{ ch.id }}">{{ ch.title }} ›</a>{% endfor %}</nav>
+		</div>
+	</div>
+	{% for ch in retroRepertoire.chapters %}
+	{% set n = ch.sections | length %}
+	<div class="r3-chapter r3-n{{ n }}" id="{{ ch.id }}">
+		<div class="r3-wrap">
+			<header class="r3-head">
+				<div>
+					<h3 class="r3-xt r3-xt--ch">{{ ch.title }}</h3>
+					<p class="r3-sub">{{ ch.sub }}</p>
+				</div>
+				{% if n >= 3 %}<div class="r3-stage" data-scene="{{ ch.scene }}" aria-hidden="true"></div>{% endif %}
+			</header>
+			<div class="r3-grid">
+				{% for s in ch.sections %}
+				<article class="r3-item">
+					<span class="r3-ic r3-ic--{{ s.mat }}" aria-hidden="true"><svg viewBox="0 0 24 24">{{ s.icon | safe }}</svg></span>
+					<h4>{{ s.name }}</h4>
+					<ul class="r3-songs">{% for song in s.songs %}<li><span class="r3-s">{{ song.t }}{% if song.v %} <span class="r3-v">({{ song.v }})</span>{% endif %}</span><span class="r3-a">{{ song.a }}</span></li>{% endfor %}</ul>
+				</article>
+				{% endfor %}
+				{% if n < 3 %}<div class="r3-cell"><div class="r3-stage" data-scene="{{ ch.scene }}" aria-hidden="true"></div></div>{% endif %}
+			</div>
+		</div>
+	</div>
+	{% endfor %}
+	<div class="r3-wrap r3-more"><a class="btn btn--primary" href="{{ '/repertoire/' | url }}">Смотреть весь репертуар</a></div>
+</section>
+<script src="{{ '/retro-3d.js?v=20261129a' | url }}" defer></script>
+{# r3:end #}
+{% else %}
+{% if htmlLang != 'en' %}
+{# r3:begin — русская версия: ретрофутуризм в 3D (retro-3d.js), без WebGL список читается целиком #}
+<section class="r3 r3--no-gl" id="retro-repertoire" aria-labelledby="retro-repertoire-title">
+	<canvas class="r3-gl" aria-hidden="true"></canvas>
+	<div class="r3-hero">
+		<div class="r3-stage r3-stage--hero" data-scene="hero" aria-hidden="true"></div>
+		<div class="r3-wrap">
+			<div class="r3-emblem" id="r3-emblem"></div>
+			<span class="r3-pill">Ретро</span><br>
+			<h2 class="r3-xt r3-xt--hero" id="retro-repertoire-title">Репертуар</h2>
+			<p class="r3-lead">Советское кино и эстрада, зарубежный рок-н-ролл и диско, Италия, Франция и латино, джаз и лаундж.</p>
+			<nav class="r3-chips" aria-label="Главы репертуара">{% for ch in retroRepertoire.chapters %}<a href="#{{ ch.id }}">{{ ch.title }} ›</a>{% endfor %}</nav>
+		</div>
+	</div>
+	{% for ch in retroRepertoire.chapters %}
+	{% set n = ch.sections | length %}
+	<div class="r3-chapter r3-n{{ n }}" id="{{ ch.id }}">
+		<div class="r3-wrap">
+			<header class="r3-head">
+				<div>
+					<h3 class="r3-xt r3-xt--ch">{{ ch.title }}</h3>
+					<p class="r3-sub">{{ ch.sub }}</p>
+				</div>
+				{% if n >= 3 %}<div class="r3-stage" data-scene="{{ ch.scene }}" aria-hidden="true"></div>{% endif %}
+			</header>
+			<div class="r3-grid">
+				{% for s in ch.sections %}
+				<article class="r3-item">
+					<span class="r3-ic r3-ic--{{ s.mat }}" aria-hidden="true"><svg viewBox="0 0 24 24">{{ s.icon | safe }}</svg></span>
+					<h4>{{ s.name }}</h4>
+					<ul class="r3-songs">{% for song in s.songs %}<li><span class="r3-s">{{ song.t }}{% if song.v %} <span class="r3-v">({{ song.v }})</span>{% endif %}</span><span class="r3-a">{{ song.a }}</span></li>{% endfor %}</ul>
+				</article>
+				{% endfor %}
+				{% if n < 3 %}<div class="r3-cell"><div class="r3-stage" data-scene="{{ ch.scene }}" aria-hidden="true"></div></div>{% endif %}
+			</div>
+		</div>
+	</div>
+	{% endfor %}
+	<div class="r3-wrap r3-more"><a class="btn btn--primary" href="{{ '/repertoire/' | url }}">Смотреть весь репертуар</a></div>
+</section>
+<script src="{{ '/retro-3d.js?v=20261129a' | url }}" defer></script>
+{# r3:end #}
+{% else %}
 {% set retroEn = htmlLang == 'en' %}
 <section class="section section--light retro-repertoire" id="retro-repertoire" aria-labelledby="retro-repertoire-title">
 	<div class="container">
@@ -53,3 +139,5 @@
 		<a class="btn btn--primary" href="{{ ('/en/repertoire/' if retroEn else '/repertoire/') | url }}">{{ 'View the full repertoire' if retroEn else 'Смотреть весь репертуар' }}</a>
 	</div>
 </section>
+{% endif %}
+{% endif %}

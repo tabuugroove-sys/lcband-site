@@ -6643,3 +6643,103 @@ html[dir="rtl"] .hero__quality { direction: ltr; }
 @media (min-width: 735px) and (max-width: 1300px) {
 	.tile-grid--bleed .tile--corporate .tile__sub { display: none; }
 }
+
+/* r3:begin — ретро-репертуар в 3D, генерируется site_export.py */
+.r3{--bg:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --link:#0066CC;
+  --red:#D3202A; --red-d:#8E0F16; --red-l:#F0574B; --glow:#38D6F0;
+  --f-display:"SF Pro Display","SF Pro Icons",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --maxw:1140px; --gap:52px;;position:relative;isolation:isolate;clip-path:inset(0);background:var(--bg);color:var(--ink);font:17px/1.47 var(--f-text);-webkit-font-smoothing:antialiased;padding-bottom:40px}
+.r3-more{text-align:center;margin-top:72px}
+.r3-chapter,.r3{scroll-margin-top:56px}
+.r3 h4{margin:0}
+.r3-gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.r3 > :not(.r3-gl){position:relative;z-index:1}
+
+.r3-wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:734px){.r3-wrap{width:87.5%;padding-left:0;padding-right:0}}
+
+.r3-proto{font:600 11px/1.4 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-block:14px;text-align:center}
+.r3-proto a{color:var(--link);text-decoration:none}
+
+.r3-hero{position:relative;text-align:center;padding-block:8px 96px}
+.r3-hero .r3-stage{position:absolute;inset:0}
+.r3-emblem{height:clamp(320px,54vh,620px)}
+.r3-pill{display:inline-block;font:600 14px/1 var(--f-text);color:#fff;background:linear-gradient(180deg,#3A3A3C,#1D1D1F);
+  border-radius:8px;padding:8px 11px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}
+.r3-lead{max-width:640px;margin:18px auto 0;font-size:21px;line-height:1.38;color:var(--ink);text-wrap:balance}
+.r3-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:24px}
+.r3-chips a{font-size:17px;color:var(--link);text-decoration:none}
+.r3-chips a:hover{text-decoration:underline}
+.r3-chips a:focus-visible,.r3-proto a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+
+/* заголовки: советская гарнитура в красной эмали с бликом */
+.r3-xt{position:relative;display:inline-block;margin:0;font-family:var(--f-display);font-weight:700;line-height:1.07;letter-spacing:-.015em;
+  color:var(--red);text-wrap:balance;padding-bottom:.06em;
+  background:linear-gradient(180deg,var(--red-l) 0%,var(--red) 42%,#B5141D 58%,var(--red-d) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.6)) drop-shadow(0 14px 22px rgba(211,32,42,.22));
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.r3-xt--hero{margin-top:16px;font-size:clamp(40px,6.6vw,96px);font-weight:700;letter-spacing:-.02em}
+@media (min-width:734px){.r3-xt--hero{white-space:nowrap}}
+.r3-xt--ch{font-size:clamp(30px,4vw,54px)}
+
+.r3-chapter{padding-block:136px 0}
+.r3-chapter:last-of-type{padding-bottom:140px}
+.r3-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:center;gap:24px;margin-bottom:40px}
+.r3-n2 .r3-head{grid-template-columns:minmax(0,1fr)}
+.r3-head .r3-stage{height:320px}
+.r3-sub{margin:10px 0 0;font:500 clamp(19px,1.8vw,23px)/1.3 var(--f-text);color:var(--muted)}
+
+.r3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px var(--gap);align-items:start}
+.r3-item{min-width:0}
+.r3-item h4{margin:16px 0 14px;font:600 24px/1.17 var(--f-text);letter-spacing:.005em}
+.r3-songs{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.r3-songs li{display:flex;flex-direction:column}
+.r3-s{font-size:17px;line-height:1.35}
+.r3-v{color:var(--muted);font-style:italic}
+.r3-a{font-size:13px;line-height:1.35;color:var(--muted);letter-spacing:.01em;margin-top:1px}
+.r3-cell{position:sticky;top:90px;align-self:start}
+.r3-cell .r3-stage{height:460px}
+
+/* значки разделов: плитки из тех же материалов, что 3D */
+.r3-ic{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:13px;overflow:hidden;
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 20px -8px rgba(0,0,0,.35);transform:perspective(260px) rotateX(10deg) rotateY(-10deg);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.r3-ic::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+.r3-ic svg{position:relative;z-index:1;width:27px;height:27px;color:#fff;fill:currentColor;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+@media (hover:hover){.r3-item:hover .r3-ic{transform:perspective(260px) rotateX(0) rotateY(0) translateY(-3px)}}
+.r3-ic--enamel{background:radial-gradient(120% 90% at 30% 15%,#FF6A5C 0%,var(--red) 45%,var(--red-d) 100%)}
+.r3-ic--chrome{background:linear-gradient(180deg,#F7F7F8 0%,#B9BCC2 30%,#5D6168 52%,#D9DBDF 70%,#8B8F96 100%)}
+.r3-ic--chrome svg{color:#1D1D1F;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.r3-ic--glass{background:radial-gradient(110% 90% at 70% 110%,var(--glow) 0%,#167C86 38%,#0B2E33 100%)}
+
+.r3--no-gl .r3-stage{display:grid;place-items:center}
+.r3--no-gl .r3-stage::before{content:"";width:min(50%,200px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 6%,#d8dade 14%,#6f737a 46%,#2b2d31 64%,#9aa0a7 84%,#e9eaed 100%);
+  box-shadow:0 30px 40px -24px rgba(0,0,0,.45)}
+.r3--no-gl .r3-hero .r3-stage{position:static;height:clamp(300px,50vh,580px)}
+.r3--no-gl .r3-emblem{display:none}
+
+@media (max-width:1068px){
+  .r3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r3-n3 .r3-item:last-child{grid-column:1/-1}
+  .r3-n3 .r3-item:last-child .r3-songs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+  .r3-cell{position:static;grid-column:1/-1;order:-1}
+  .r3-cell .r3-stage{height:320px}
+  .r3-head{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+  .r3-head .r3-stage{height:280px}
+}
+@media (max-width:733px){
+  .r3-hero{padding-bottom:72px}
+  .r3-lead{font-size:19px}
+  .r3-chapter{padding-block:100px 0}
+  .r3-head{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:32px}
+  .r3-head .r3-stage{order:-1;height:250px}
+  .r3-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .r3-n3 .r3-item:last-child .r3-songs{grid-template-columns:minmax(0,1fr)}
+  .r3-cell .r3-stage{height:260px}
+}
+@media (prefers-reduced-motion:reduce){.r3-xt,.r3-ic{transform:none!important;transition:none}}
+/* r3:end */
