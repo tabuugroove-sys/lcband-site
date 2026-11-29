@@ -1845,8 +1845,7 @@ void main(){
 		[...originals].reverse().forEach(item => track.insertBefore(cloneItem(item), track.firstChild));
 		originals.forEach(item => track.appendChild(cloneItem(item)));
 
-		const copies = 3;
-		const setWidth = () => track.scrollWidth / copies;
+		const setWidth = () => track.children[n].offsetLeft - track.children[0].offsetLeft;
 
 		const alignOn = (idx) => {
 			const el = track.children[idx];

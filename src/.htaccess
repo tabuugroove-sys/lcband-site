@@ -33,6 +33,7 @@ RewriteRule ^faq/stoimost-kaver-gruppy/?$ https://luxuryband.ru/blog/skolko-stoi
 #     (RU и EN). Цель абсолютная https — см. предупреждение выше. Страница-заглушка со
 #     canonical и refresh лежит на старом адресе на случай, если сервер отдаст физический
 #     файл раньше rewrite (деплой распаковывает архив поверх и старые файлы не удаляет).
+RewriteRule ^(en/)?programs/rock(?:/index\.html|/?)$ /$1programs/ [L,R=301]
 RewriteRule ^programs/spanish/?$ https://luxuryband.ru/programs/latin/ [L,R=301]
 RewriteRule ^en/programs/spanish/?$ https://luxuryband.ru/en/programs/latin/ [L,R=301]
 

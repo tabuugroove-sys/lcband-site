@@ -18,8 +18,8 @@
    "name": "Ретро"
   },
   {
-   "slug": "jazz",
-   "name": "Джаз"
+   "slug": "jazz-irina",
+   "name": "Джаз с Ириной"
   }
  ],
  "rows": [
@@ -99,10 +99,10 @@
      "title": "LAZ · Фрагмент выступления · 0:31"
     },
     {
-     "src": "assets/video/posters/old-money-band.jpg",
-     "r": 1.779,
-     "video": "old-money-band",
-     "title": "Old Money Band"
+     "src": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp",
+     "r": 1.778,
+     "video": "irina-jazz-taking-a-chance",
+     "title": "Джаз с Ириной · Taking a Chance on Love"
     },
     {
      "src": "assets/video/posters/river-teddy-egor-kreed-720.webp",

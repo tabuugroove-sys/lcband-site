@@ -189,41 +189,44 @@
 		]
 		},
 		{
-			"slug": "jazz",
-			"title": "Old Money Band — Jazz Program",
-			"label": "Jazz Band",
-			"eyebrow": "Old Money Band · Jazz",
-			"headline": "Jazz. Swing. Lounge.",
-			"lead": "Old Money Band plays jazz for welcome receptions, dinners, galleries and yachts. Choose a lineup from a duo to a full band, with vocals or entirely instrumental. We agree the musicians and programme for your venue and date.",
-			"bullets": ["Jazz standards (Fly Me to the Moon, Autumn Leaves, Sinatra)", "Soft lounge background that lets guests talk", "Vocal and instrumental-only lineup options"],
-			"poster": "assets/video/posters/old-money-band.jpg",
-			"video": "old-money-band",
-			"hideVideoCarousel": true,
-			"videos": [
-				{"slug": "old-money-band", "title": "Old Money Band", "label": "Promo", "poster": "assets/video/posters/old-money-band.jpg"}
+			"slug": "jazz-irina",
+			"title": "Jazz with Irina",
+			"label": "Jazz with Irina",
+			"eyebrow": "Jazz · Live vocals",
+			"headline": "Jazz with Irina",
+			"lead": "Irina sings swing, soul and jazz standards with a live band, from Taking a Chance on Love to Sunny.",
+			"bullets": [
+				"Jazz standards, swing and soul",
+				"Live female vocals with a band",
+				"A set for guest arrivals or dinner"
 			],
-			"promoUrl": "https://drive.google.com/drive/folders/15A03eFnNoFVSqagmK4aO5Gct0Zxa2UqC",
-			"promoLabel": "Download promo (Google Drive)",
-			"photos": [
-				{"src": "assets/photos/old-money-band/portrait-cane.jpg", "alt": "Old Money Band — vocalist studio portrait in a tuxedo"},
-				{"src": "assets/photos/old-money-band/bass-stage.jpg", "alt": "Old Money Band — double bass in backlight"},
-				{"src": "assets/photos/old-money-band/portrait-lilac.jpg", "alt": "Old Money Band — vocalist fashion portrait"}
-			]
-		},
-		{
-			"slug": "rock",
-			"title": "Rock Program",
-			"label": "Rock",
-			"eyebrow": "Rock",
-			"headline": "Classic rock and stadium energy.",
-			"lead": "A powerful rock block from Queen and AC/DC to Muse and Foo Fighters, arranged for a live event with strong vocals and a big-band drive.",
-			"bullets": ["Classic rock anthems", "Hard-rock energy for the peak of the night", "Modern rock hits", "A bigger lineup for large stages"],
-			"poster": "assets/video/posters/promo-lets-get-it-started.jpg",
-			"video": "promo-lets-get-it-started",
+			"poster": "assets/jazz-irina/portrait-wide.webp",
+			"video": "irina-jazz-taking-a-chance",
 			"videos": [
-				{"slug": "live-icon", "title": "Epic Live", "label": "Band performance", "poster": "assets/video/posters/live-icon.jpg"},
-				{"slug": "live-big-lineup", "title": "Big Lineup", "label": "Live", "poster": "assets/video/posters/live-big-lineup.jpg"},
-				{"slug": "promo-lets-get-it-started", "title": "Let's Get It Started", "label": "Promo", "poster": "assets/video/posters/promo-lets-get-it-started.jpg"}
+				{
+					"slug": "irina-jazz-taking-a-chance",
+					"title": "Taking a Chance on Love",
+					"label": "Live jazz",
+					"poster": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp"
+				},
+				{
+					"slug": "irina-jazz-sunny",
+					"title": "Sunny",
+					"label": "Live jazz",
+					"poster": "assets/jazz-irina/irina-jazz-sunny-portrait-v4.webp"
+				},
+				{
+					"slug": "irina-jazz-the-best",
+					"title": "The Best",
+					"label": "Live jazz",
+					"poster": "assets/jazz-irina/irina-jazz-the-best-portrait-v4.webp"
+				},
+				{
+					"slug": "irina-jazz-hit-the-road-jack",
+					"title": "Hit the Road Jack",
+					"label": "Live jazz",
+					"poster": "assets/jazz-irina/irina-jazz-hit-the-road-jack-cover-20261129.webp"
+				}
 			]
 		}
 	],

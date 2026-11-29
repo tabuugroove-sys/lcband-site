@@ -1,0 +1,103 @@
+{
+	"ru": {
+		"slug": "jazz",
+		"title": "Old Money Band — джазовая программа",
+		"label": "Jazz Band",
+		"eyebrow": "Old Money Band · Jazz",
+		"headline": "Джаз, свинг и лаундж.",
+		"lead": "Old Money Band играет джаз на встрече гостей, за ужином, в галерее или на яхте. Можно позвать дуэт, можно весь бенд, с вокалом или без. Кто именно выйдет и что сыграет, решаем по площадке и дате.",
+		"bullets": [
+			"Jazz standards (Fly Me to the Moon, Autumn Leaves, Sinatra)",
+			"Тихий лаундж, под который удобно разговаривать",
+			"Варианты с вокалом или полностью инструментальный состав"
+		],
+		"poster": "assets/video/posters/old-money-band.jpg",
+		"video": "old-money-band",
+		"hideVideoCarousel": true,
+		"videos": [
+			{
+				"slug": "old-money-band",
+				"title": "Old Money Band",
+				"label": "Promo",
+				"poster": "assets/video/posters/old-money-band.jpg"
+			}
+		],
+		"promoUrl": "https://drive.google.com/drive/folders/15A03eFnNoFVSqagmK4aO5Gct0Zxa2UqC",
+		"promoLabel": "Скачать промо (Google Drive)",
+		"photos": [
+			{
+				"src": "assets/photos/old-money-band/portrait-cane.jpg",
+				"alt": "Old Money Band — вокалист, студийный портрет в смокинге"
+			},
+			{
+				"src": "assets/photos/old-money-band/bass-stage.jpg",
+				"alt": "Old Money Band — контрабас в контровом свете"
+			},
+			{
+				"src": "assets/photos/old-money-band/portrait-lilac.jpg",
+				"alt": "Old Money Band — вокалист, фэшн-портрет"
+			},
+			{
+				"src": "assets/photos/old-money-band/stage-hat-trio.jpg",
+				"alt": "Old Money Band — вокалист в шляпе у винтажного микрофона, саксофон и контрабас в сценическом дыме"
+			},
+			{
+				"src": "assets/photos/old-money-band/stage-full-band.jpg",
+				"alt": "Old Money Band — вокалист в шляпе на сцене, полный состав: саксофон, контрабас, барабаны, клавиши"
+			},
+			{
+				"src": "assets/photos/old-money-band/event-vocal.jpg",
+				"alt": "Old Money Band — вокалист поёт в микрофон на мероприятии, смокинг"
+			},
+			{
+				"src": "assets/photos/old-money-band/lobby-black-suit.jpg",
+				"alt": "Old Money Band — вокалист в чёрном костюме в интерьере лобби"
+			},
+			{
+				"src": "assets/photos/old-money-band/red-jacket.jpg",
+				"alt": "Old Money Band — вокалист в красном пиджаке, студийный портрет"
+			}
+		],
+		"keywords": "джаз кавер группа, old money band, jazz cover band moscow, джаз на велком, swing программа на корпоратив"
+	},
+	"en": {
+		"slug": "jazz",
+		"title": "Old Money Band — Jazz Program",
+		"label": "Jazz Band",
+		"eyebrow": "Old Money Band · Jazz",
+		"headline": "Jazz. Swing. Lounge.",
+		"lead": "Old Money Band plays jazz for welcome receptions, dinners, galleries and yachts. Choose a lineup from a duo to a full band, with vocals or entirely instrumental. We agree the musicians and programme for your venue and date.",
+		"bullets": [
+			"Jazz standards (Fly Me to the Moon, Autumn Leaves, Sinatra)",
+			"Soft lounge background that lets guests talk",
+			"Vocal and instrumental-only lineup options"
+		],
+		"poster": "assets/video/posters/old-money-band.jpg",
+		"video": "old-money-band",
+		"hideVideoCarousel": true,
+		"videos": [
+			{
+				"slug": "old-money-band",
+				"title": "Old Money Band",
+				"label": "Promo",
+				"poster": "assets/video/posters/old-money-band.jpg"
+			}
+		],
+		"promoUrl": "https://drive.google.com/drive/folders/15A03eFnNoFVSqagmK4aO5Gct0Zxa2UqC",
+		"promoLabel": "Download promo (Google Drive)",
+		"photos": [
+			{
+				"src": "assets/photos/old-money-band/portrait-cane.jpg",
+				"alt": "Old Money Band — vocalist studio portrait in a tuxedo"
+			},
+			{
+				"src": "assets/photos/old-money-band/bass-stage.jpg",
+				"alt": "Old Money Band — double bass in backlight"
+			},
+			{
+				"src": "assets/photos/old-money-band/portrait-lilac.jpg",
+				"alt": "Old Money Band — vocalist fashion portrait"
+			}
+		]
+	}
+}

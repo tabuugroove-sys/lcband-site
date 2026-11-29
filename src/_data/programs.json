@@ -194,77 +194,56 @@
 		"keywords": "ретро кавер группа, стиляги программа, 90-е кавер группа москва, боярский кавер"
 	},
 	{
-		"slug": "jazz",
-		"title": "Old Money Band — джазовая программа",
-		"label": "Jazz Band",
-		"eyebrow": "Old Money Band · Jazz",
-		"headline": "Джаз, свинг и лаундж.",
-		"lead": "Old Money Band играет джаз на встрече гостей, за ужином, в галерее или на яхте. Можно позвать дуэт, можно весь бенд, с вокалом или без. Кто именно выйдет и что сыграет, решаем по площадке и дате.",
+		"slug": "jazz-irina",
+		"title": "Джаз с Ириной",
+		"label": "Джаз с Ириной",
+		"eyebrow": "Джаз · Живой вокал",
+		"headline": "Джаз с Ириной",
+		"lead": "Свинг, соул и джазовые стандарты с Ириной и живым бендом: от Taking a Chance on Love до Sunny.",
 		"bullets": [
-			"Jazz standards (Fly Me to the Moon, Autumn Leaves, Sinatra)",
-			"Тихий лаундж, под который удобно разговаривать",
-			"Варианты с вокалом или полностью инструментальный состав"
+			"Джазовые стандарты, свинг и соул",
+			"Женский вокал и живой бенд",
+			"Сет для встречи гостей или ужина"
 		],
-		"poster": "assets/video/posters/old-money-band.jpg",
-		"video": "old-money-band",
-		"hideVideoCarousel": true,
+		"poster": "assets/jazz-irina/portrait-wide.webp",
+		"video": "irina-jazz-taking-a-chance",
 		"videos": [
 			{
-				"slug": "old-money-band",
-				"title": "Old Money Band",
-				"label": "Promo",
-				"poster": "assets/video/posters/old-money-band.jpg"
-			}
-		],
-		"promoUrl": "https://drive.google.com/drive/folders/15A03eFnNoFVSqagmK4aO5Gct0Zxa2UqC",
-		"promoLabel": "Скачать промо (Google Drive)",
-		"photos": [
-			{"src": "assets/photos/old-money-band/portrait-cane.jpg", "alt": "Old Money Band — вокалист, студийный портрет в смокинге"},
-			{"src": "assets/photos/old-money-band/bass-stage.jpg", "alt": "Old Money Band — контрабас в контровом свете"},
-			{"src": "assets/photos/old-money-band/portrait-lilac.jpg", "alt": "Old Money Band — вокалист, фэшн-портрет"},
-			{"src": "assets/photos/old-money-band/stage-hat-trio.jpg", "alt": "Old Money Band — вокалист в шляпе у винтажного микрофона, саксофон и контрабас в сценическом дыме"},
-			{"src": "assets/photos/old-money-band/stage-full-band.jpg", "alt": "Old Money Band — вокалист в шляпе на сцене, полный состав: саксофон, контрабас, барабаны, клавиши"},
-			{"src": "assets/photos/old-money-band/event-vocal.jpg", "alt": "Old Money Band — вокалист поёт в микрофон на мероприятии, смокинг"},
-			{"src": "assets/photos/old-money-band/lobby-black-suit.jpg", "alt": "Old Money Band — вокалист в чёрном костюме в интерьере лобби"},
-			{"src": "assets/photos/old-money-band/red-jacket.jpg", "alt": "Old Money Band — вокалист в красном пиджаке, студийный портрет"}
-		],
-		"keywords": "джаз кавер группа, old money band, jazz cover band moscow, джаз на велком, swing программа на корпоратив"
-	},
-	{
-		"slug": "rock",
-		"title": "Рок-программа — Luxury Cover Band",
-		"label": "Rock",
-		"eyebrow": "Rock",
-		"headline": "Queen, AC/DC и Цой в одном вечере.",
-		"lead": "В рок-блоке есть классика вроде Queen и Rolling Stones, есть потяжелее, AC/DC и Guns N' Roses, а из нового играем Muse и Foo Fighters. Можно добавить русский рок: Цой, «Наутилус», ДДТ. Какие песни войдут, решаем под зал и гостей.",
-		"bullets": [
-			"Classic Rock (Queen, Rolling Stones, Led Zeppelin)",
-			"Hard Rock (AC/DC, Guns N' Roses, Aerosmith)",
-			"Современный рок (Muse, Foo Fighters, Green Day)",
-			"Русский рок блок (Цой, Наутилус, ДДТ)"
-		],
-		"poster": "assets/video/posters/live-icon-ru-epic-wide-20261104.jpg",
-		"video": "live-icon",
-		"videos": [
-			{
-				"slug": "live-icon",
-				"title": "Icon",
-				"label": "Epic live",
-				"poster": "assets/video/posters/live-icon-ru-epic-wide-20261104.jpg"
+				"slug": "irina-jazz-taking-a-chance",
+				"title": "Taking a Chance on Love",
+				"label": "Джазовый стандарт",
+				"poster": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp"
 			},
 			{
-				"slug": "live-big-lineup",
-				"title": "Big Lineup",
-				"label": "Live band",
-				"poster": "assets/video/posters/live-big-lineup.jpg"
+				"slug": "irina-jazz-coco-live",
+				"title": "The Co-Co Jazz Band",
+				"label": "Живое звучание группы",
+				"poster": "assets/jazz-irina/irina-jazz-coco-live-cover-20261129.webp"
 			},
 			{
-				"slug": "promo-lets-get-it-started",
-				"title": "Let's Get It Started",
-				"label": "Rock dance",
-				"poster": "assets/video/posters/promo-lets-get-it-started.jpg"
+				"slug": "irina-jazz-sunny",
+				"title": "Sunny",
+				"label": "Солнечный грув",
+				"poster": "assets/jazz-irina/irina-jazz-sunny-portrait-v4.webp"
+			},
+			{
+				"slug": "irina-jazz-the-best",
+				"title": "The Best",
+				"label": "Знакомый хит · live",
+				"poster": "assets/jazz-irina/irina-jazz-the-best-portrait-v4.webp"
+			},
+			{
+				"slug": "irina-jazz-hit-the-road-jack",
+				"title": "Hit the Road Jack",
+				"label": "Ритм и характер",
+				"poster": "assets/jazz-irina/irina-jazz-hit-the-road-jack-cover-20261129.webp"
+			},
+			{
+				"slug": "irina-jazz-live-session",
+				"title": "Live session",
+				"label": "Фрагмент выступления",
+				"poster": "assets/jazz-irina/irina-jazz-live-session-cover-20261129.webp"
 			}
-		],
-		"keywords": "рок кавер группа, кавер бенд рок москва, queen кавер, русский рок группа"
+		]
 	}
 ]

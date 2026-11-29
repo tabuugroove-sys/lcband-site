@@ -73,5 +73,5 @@ for (const filename of ['artistLocales.json', 'leoSaxLocales.json', 'stereoSaxLo
 	if (russian && english) addPair(russian.permalink, english.permalink);
 }
 
-// Untranslated pages, including /programs/jazz-irina/, have no entry.
+// Untranslated and unlisted pages have no entry.
 export default translations;

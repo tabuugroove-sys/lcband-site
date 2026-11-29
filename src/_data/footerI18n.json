@@ -12,8 +12,7 @@
 			"french": "French Program",
 			"latin": "Latin Show",
 			"retro": "Retro Program",
-			"jazz": "Jazz Program",
-			"rock": "Rock Program"
+			"jazz-irina": "Jazz with Irina"
 		},
 		"formats": {
 			"choir-collab": "Choir Collaboration",
@@ -93,8 +92,7 @@
 			"french": "البرنامج الفرنسي",
 			"latin": "العرض اللاتيني",
 			"retro": "أغاني الريترو",
-			"jazz": "برنامج الجاز",
-			"rock": "برنامج الروك"
+			"jazz-irina": "الجاز مع إيرينا"
 		},
 		"vocalists": {
 			"irina": "إيرينا",
@@ -131,8 +129,7 @@
 				"french": "من Edith Piaf إلى ZAZ. برنامج فرنسي لحفلات الاستقبال والأمسيات الهادئة، مع اختيار الأغاني حسب الضيوف.",
 				"latin": "فرقة حية مع تيدي، وأغانٍ مثل Macarena وBailando، وفقرات رقص ومشاركة الجمهور.",
 				"retro": "أغانٍ من الستينيات حتى التسعينيات. نختار الحقبة والأغاني بما يناسب جمهور الحفل.",
-				"jazz": "جاز وسوينغ ولاونج لاستقبال الضيوف أو العشاء. نحدد حجم التشكيلة ومستوى الصوت حسب المكان.",
-				"rock": "روك كلاسيكي وأغانٍ بطابع الملاعب من Queen وAC/DC إلى Muse وFoo Fighters، مع غناء حي وصوت الفرقة."
+				"jazz-irina": "تؤدي إيرينا مع الفرقة أغاني الجاز والسوينغ خلال الاستقبال أو العشاء."
 			},
 			"formats": {
 				"choir-collab": "نؤدي مع كورالكم، وننسق التوزيع الموسيقي والبروفات ودعم قسم الإيقاع قبل المناسبة.",
@@ -230,8 +227,7 @@
 			"french": "Programa francês",
 			"latin": "Show latino",
 			"retro": "Programa retrô",
-			"jazz": "Programa de jazz",
-			"rock": "Programa de rock"
+			"jazz-irina": "Jazz com Irina"
 		},
 		"vocalists": {
 			"irina": "Irina",
@@ -268,8 +264,7 @@
 				"french": "De Edith Piaf a ZAZ. Um programa francês para recepções e noites intimistas, com a seleção ajustada ao público.",
 				"latin": "Banda ao vivo com Teddy, músicas como Macarena e Bailando, dança e participação dos convidados.",
 				"retro": "Músicas dos anos 60 aos 90. Escolhemos as décadas e os sucessos de acordo com o público da festa.",
-				"jazz": "Jazz, swing e lounge para a recepção ou o jantar. A formação e o volume acompanham as condições do local.",
-				"rock": "Rock clássico e hits de estádio, de Queen e AC/DC a Muse e Foo Fighters, com voz e banda ao vivo."
+				"jazz-irina": "Irina canta jazz, swing e soul com a banda ao vivo na recepção ou no jantar."
 			},
 			"formats": {
 				"choir-collab": "Tocamos com o seu coral e alinhamos os arranjos, os ensaios e o acompanhamento da banda antes do evento.",

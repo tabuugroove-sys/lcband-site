@@ -3,8 +3,8 @@ layout: layouts/base.njk
 htmlLang: en
 ogLocale: en_US
 title: Themed Programs — Luxury Cover Band
-description: "Themed live programs by Luxury Cover Band: Italian, French, Latin, Retro, Jazz and Rock."
-keywords: "themed cover band programs, Italian live band, French chanson, Latin cover band, jazz program, rock cover band"
+description: "Themed live programs by Luxury Cover Band: Italian, French, Latin, Retro and Jazz with Irina."
+keywords: "themed cover band programs, Italian live band, French chanson, Latin cover band, jazz program"
 permalink: /en/programs/
 ---
 
@@ -14,9 +14,9 @@ permalink: /en/programs/
 			<a href="{{ '/en/' | url }}">{{ site.shortName }}</a> <span>·</span>
 			<span>Themed Programs</span>
 		</p>
-		<p class="page-hero__eyebrow">6 themed programs</p>
+		<p class="page-hero__eyebrow">{{ enContent.programs | length }} themed programs</p>
 		<h1 class="page-hero__title">Themed programs<br><span class="muted">for every event format.</span></h1>
-		<p class="page-hero__lead">Italian, French, Latin, Retro, Jazz and Rock programs with dedicated repertoire, costumes and stage energy.</p>
+		<p class="page-hero__lead">Italian, French, Latin, Retro and Jazz with Irina programs with dedicated repertoire, costumes and stage energy.</p>
 	</div>
 </section>
 
@@ -39,24 +39,14 @@ permalink: /en/programs/
 		<div class="container container--narrow reveal">
 			<h3 class="section__title section__title--compact">{{ p.title }}</h3>
 			<p class="section__lead">{{ p.lead }}</p>
-			{% if p.slug == 'rock' %}<p class="section__lead">These are general examples of the band's performances. For a specific rock song, request a performance example and confirm its inclusion in your programme.</p>{% endif %}
-			<div class="program-video-carousel__controls" aria-label="Video navigation for {{ p.title }}">
+
+			{% set items = p.videos | internationalVideos %}
+				{% if items | length > 1 %}<div class="program-video-carousel__controls" aria-label="Video navigation for {{ p.title }}">
 				<button class="program-video-carousel__btn" type="button" data-video-carousel-prev aria-label="Previous video">‹</button>
 				<button class="program-video-carousel__btn" type="button" data-video-carousel-next aria-label="Next video">›</button>
-			</div>
+			</div>{% endif %}
 		</div>
-		<div class="video-shelf video-shelf--program reveal" data-video-carousel>
-			{% for item in p.videos | internationalVideos %}
-			<a class="video-card" href="#" data-video="{{ item.slug }}">
-				<img src="{{ ('/' + (item.poster | internationalPoster(item.slug))) | url }}" alt="{{ item.title }} — {{ p.title }}" loading="lazy">
-				<span class="video-card__play" aria-hidden="true"></span>
-				<span class="video-card__meta">
-					<span class="video-card__label">{{ item.label }}</span>
-					<span class="video-card__name">{{ item.title }}</span>
-				</span>
-			</a>
-			{% endfor %}
-		</div>
+		{% include "partials/program-index-rail.njk" %}
 	</div>
 	{% endfor %}
 </section>

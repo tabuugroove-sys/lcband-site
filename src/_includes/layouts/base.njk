@@ -30,7 +30,7 @@
 	<link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ site.url }}{{ alternate.url }}">
 	{% endfor %}
 	{# Черновики/превью дизайна: исключены из выдачи, но доступны по прямой ссылке #}
-	{% if noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+	{% if noindex or program.slug == "jazz" %}<meta name="robots" content="noindex,nofollow">{% endif %}
 	<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | url }}">
 	<link rel="mask-icon" href="{{ '/assets/favicon.svg' | url }}" color="#000000">
 	{# preloadImage может быть с ведущим слэшем и без — нормализуем к абсолютному,
@@ -169,13 +169,13 @@
 
 	{% if showMainNav %}
 	<script src="{{ '/promo-media.js?v=20261030heromasters' | url }}" defer></script>
-	<script src="{{ '/main.js?v=20261129shared' | url }}" defer></script>
+	<script src="{{ '/main.js?v=20261129rails' | url }}" defer></script>
 	{% endif %}
 	{% if pageScript %}
 	<script src="{{ pageScript | url }}" defer></script>
 	{% elif not barePage and not showMainNav %}
 	<script src="{{ '/promo-media.js?v=20261030heromasters' | url }}" defer></script>
-	<script src="{{ '/main.js?v=20261129shared' | url }}" defer></script>
+	<script src="{{ '/main.js?v=20261129rails' | url }}" defer></script>
 	{% endif %}
 </body>
 </html>

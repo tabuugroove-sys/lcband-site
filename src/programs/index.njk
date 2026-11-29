@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 title: Тематические программы — Luxury Cover Band
-description: "Тематические программы Luxury Cover Band: Italia, France, Latin, Ретро 60-х–90-х, Jazz Vocal/Инструментальный и Rock. 500+ песен на 12 языках."
-keywords: "тематические программы кавер группы, русская программа, итальянская кавер группа, французская программа, джаз вокал, инструментальная программа, ретро 60-х 70-х 80-х 90-х, рок кавер группа"
+description: "Тематические программы Luxury Cover Band: Italia, France, Latin, Ретро 60-х–90-х, джаз с Ириной. 500+ песен на 12 языках."
+keywords: "тематические программы кавер группы, русская программа, итальянская кавер группа, французская программа, джаз вокал, инструментальная программа, ретро 60-х 70-х 80-х 90-х"
 permalink: /programs/
 ---
 
@@ -14,9 +14,9 @@ permalink: /programs/
 			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
 			<span>Тематические программы</span>
 		</p>
-		<p class="page-hero__eyebrow">6 тематических программ</p>
+		<p class="page-hero__eyebrow">{{ programs | length }} тематических программ</p>
 		<h1 class="page-hero__title">Тематические программы.</h1>
-		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е, джаз и рок. У каждой программы свои песни, своя подача и свои образы.</p>
+		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е и джаз с Ириной. У каждой программы свои песни, своя подача и свои образы.</p>
 	</div>
 </section>
 
@@ -29,15 +29,6 @@ permalink: /programs/
 		{% endfor %}
 	</div>
 </nav>
-
-<section class="section section--light">
-	<div class="container container--narrow">
-		<p class="section__eyebrow">Джаз · Женский вокал</p>
-		<h2 class="section__title">Джаз с Ириной.</h2>
-		<p class="section__lead">Свинг, живой бенд и вечерние наряды. Внутри видео и фото с наших джазовых вечеров.</p>
-		<a class="btn btn--ghost-dark" href="{{ '/programs/jazz-irina/' | url }}">Смотреть джазовую программу с Ириной ↗</a>
-	</div>
-</section>
 
 <section class="section section--elev">
 	<div class="container container--narrow" style="padding-bottom:64px">
@@ -58,24 +49,14 @@ permalink: /programs/
 			<div class="container container--narrow reveal">
 				<h3 class="section__title section__title--compact">{{ p.title }}</h3>
 				<p class="section__lead">{{ p.lead }}</p>
-				{% if p.slug == 'italian' %}<p class="section__lead">К итальянскому блоку можно добавить латинский номер Let's Get Loud.</p>{% elif p.slug == 'rock' %}<p class="section__lead">Ниже обычные записи наших концертов. Если вам нужна конкретная рок-песня, попросите, и мы пришлём, как она звучит у нас.</p>{% endif %}
-				<div class="program-video-carousel__controls" aria-label="Навигация по видео {{ p.title }}">
+				{% if p.slug == 'italian' %}<p class="section__lead">К итальянскому блоку можно добавить латинский номер Let's Get Loud.</p>{% endif %}
+				{% set items = p.videos %}
+				{% if items | length > 1 %}<div class="program-video-carousel__controls" aria-label="Навигация по видео {{ p.title }}">
 					<button class="program-video-carousel__btn" type="button" data-video-carousel-prev aria-label="Предыдущее видео">‹</button>
 					<button class="program-video-carousel__btn" type="button" data-video-carousel-next aria-label="Следующее видео">›</button>
-				</div>
+				</div>{% endif %}
 			</div>
-			<div class="video-shelf video-shelf--program reveal" data-video-carousel>
-				{% for item in p.videos %}
-				<a class="video-card" href="#" data-video="{{ item.slug }}">
-					<img src="{{ ('/' + item.poster) | url }}" alt="{{ item.title }} — {{ p.title }}" loading="lazy">
-					<span class="video-card__play" aria-hidden="true"></span>
-					<span class="video-card__meta">
-						<span class="video-card__label">{{ item.label }}</span>
-						<span class="video-card__name">{{ item.title }}</span>
-					</span>
-				</a>
-				{% endfor %}
-			</div>
+			{% include "partials/program-index-rail.njk" %}
 		</div>
 		{% endif %}
 	{% endfor %}

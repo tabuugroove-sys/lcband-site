@@ -379,7 +379,7 @@
 		const prev = section.querySelector('[data-video-carousel-prev]');
 		const next = section.querySelector('[data-video-carousel-next]');
 		const scrollByCard = (dir) => {
-			const card = track.querySelector('.video-card');
+			const card = track.querySelector('.vtile, .video-card');
 			const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0') || 0;
 			const amount = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.82;
 			track.scrollBy({ left: amount * dir, behavior: 'smooth' });
