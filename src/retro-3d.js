@@ -343,7 +343,7 @@ const fx = (() => {
   const lacquer = P({color: 0xffffff, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide, envMapIntensity: 0.6});
   const kinds = [[new THREE.PlaneGeometry(1, 0.32), lacquer, 13], [noteGeo, M.enamel.clone(), 19], [STAR, M.enamel.clone(), 11], [noteGeo, M.gold.clone(), 16], [STAR, M.gold.clone(), 9.5]];
   const CONF = [0xD3202A, 0xDE7D8C, 0x8FC3CF, 0xD2CC5E, 0xE2AB74, 0xC4D67C, 0x1E5F55];
-  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 20 : 38) : (narrow() ? 6 : 9)}));
+  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 14 : 26) : 0}));
   const list = [], ims = kinds.map(([g, m]) => { const total = emit.reduce((a, e) => a + e.n, 0); const im = new THREE.InstancedMesh(g, m, total); im.count = 0; sc.add(im); return im; });
   const counts = kinds.map(() => 0);
   emit.forEach((em, ei) => { for (let i = 0; i < em.n; i++) { const k = [0, 0, 0, 0, 0, 1, 1, 2, 3, 4][i % 10];
@@ -354,15 +354,9 @@ const fx = (() => {
   const rectOf = em => em.hero ? emblem.getBoundingClientRect() : em.el.getBoundingClientRect();
   const onScreen = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   function spawn(q, r, first){ const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = rnd() * 6.283, d = Math.sqrt(rnd()) * 0.62;
-    q.x = cx + Math.cos(a) * r.width * d; q.y = cy + Math.sin(a) * r.height * d; q.z = -240 + rnd() * 300;
-    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, v = 3 + rnd() * 8;
-    q.vx = dx / L * v; q.vy = dy / L * v; q.vz = 2 + rnd() * 6; q.alive = true; q.launched = false; q.fade = first ? 1 : 0; }
-  /* текст — стенка: частица отскакивает от него и улетает в другую сторону */
-  const TEXT = '.r3-xt, .r3-lead, .r3-chips, .r3-pill, .r3-sub, .r3-item, .r3-more .btn, main section:not(.r3) :is(h1, h2, h3, h4, p, li, .btn), .vtile__title, body > footer :is(h2, h3, p, li, a)';
-  let walls = [], wallsAt = 0;
-  const readWalls = () => { walls = [...document.querySelectorAll(TEXT)].map(el => { const r = el.getBoundingClientRect();
-    return r.width > 4 && r.height > 4 ? [r.left - 10, r.top + scrollY - 10, r.right + 10, r.bottom + scrollY + 10] : null; }).filter(Boolean); wallsAt = performance.now(); };
-  addEventListener('resize', readWalls); addEventListener('load', readWalls);
+    q.x = cx + Math.cos(a) * r.width * d * 0.8; q.y = cy + Math.sin(a) * r.height * d * 0.8; q.z = -420 + rnd() * 380;
+    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, el = -0.55 + rnd() * 1.45, v = 10 + rnd() * 16;
+    q.vx = dx / L * Math.cos(el) * v; q.vy = dy / L * Math.cos(el) * v; q.vz = Math.sin(el) * v * 6; q.alive = true; q.launched = false; q.fade = first ? 1 : 0; }
   /* мышь шевелит частицы, как блёстки в воде */
   let px = -1e4, py = -1e4, pvx = 0, pvy = 0, pt = 0;
   addEventListener('pointermove', e => { const now = performance.now(), d = Math.max(8, now - pt) / 1000; if (pt) { pvx = (e.clientX - px) / d; pvy = (e.clientY - py) / d; }
@@ -373,8 +367,6 @@ const fx = (() => {
     if (W !== w0 || Hh !== h0) { w0 = W; h0 = Hh; const d = Math.min(window.devicePixelRatio || 1, 2); R2.setPixelRatio(d); R2.setSize(W, Hh, false);
       cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
     cam.position.set(mx * 70, -my * 45, Hh / 2 / T); cam.lookAt(0, 0, 0);
-    if (!walls.length || performance.now() - wallsAt > 2000) readWalls();
-    const vw = walls.filter(w => w[3] - scrollY > 0 && w[1] - scrollY < Hh);
     const pFresh = performance.now() - pt < 120; pvx *= 0.9; pvy *= 0.9;
     const rects = emit.map(rectOf), vis = rects.map(onScreen);
     let alive = 0;
@@ -383,21 +375,14 @@ const fx = (() => {
       if (q.alive) {
         const r = rects[q.em], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         let dx = q.x - cx, dy = q.y - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
-        if (!q.launched && boost > 1.5) { const sp = 120 + Math.min(boost, 40) * 18; q.vx = dx * sp; q.vy = dy * sp; q.vz = 0; q.launched = true; }
+        if (!q.launched && boost > 1.5) { const k = 1 + Math.min(boost, 40) * 0.6; q.vx *= k; q.vy *= k; q.vz *= k; q.launched = true; }
         if (pFresh) { const ddx = q.x - px, ddy = q.y - py, d = Math.hypot(ddx, ddy);
           if (d < 160) { const f = 1 - d / 160; q.vx += (pvx * 0.35 + ddx / (d || 1) * 90) * f * dt * 8; q.vy += (pvy * 0.35 + ddy / (d || 1) * 90) * f * dt * 8; q.stir = 1; } }
         if (!q.launched && q.stir) { const sp = Math.hypot(q.vx, q.vy); if (sp > 14) { const k = Math.max(14 / sp, 1 - 1.6 * dt); q.vx *= k; q.vy *= k; } else q.stir = 0; }
         q.x += q.vx * dt; q.y += q.vy * dt;
-        for (const w of vw) { const t0 = w[1] - scrollY, b0 = w[3] - scrollY;
-          if (q.x > w[0] && q.x < w[2] && q.y > t0 && q.y < b0) {
-            const dl = q.x - w[0], dr = w[2] - q.x, dtp = q.y - t0, db = b0 - q.y, mn = Math.min(dl, dr, dtp, db), sp = Math.max(40, Math.hypot(q.vx, q.vy));
-            if (mn === dl) { q.x = w[0]; q.vx = -Math.abs(q.vx) || -sp; } else if (mn === dr) { q.x = w[2]; q.vx = Math.abs(q.vx) || sp; }
-            else if (mn === dtp) { q.y = t0; q.vy = -Math.abs(q.vy) || -sp; } else { q.y = b0; q.vy = Math.abs(q.vy) || sp; }
-            const s2 = Math.hypot(q.vx, q.vy); if (s2 < 40) { q.vx *= 40 / s2; q.vy *= 40 / s2; }
-            break; } }
-        q.z = Math.max(-700, Math.min(q.z + (q.vy * 0.45 + q.vz * 0.2) * dt, 300));
+        q.z += q.vz * dt;
         q.rx += q.wx * dt; q.ry += q.wy * dt; q.fade = Math.max(0, Math.min(1, q.fade + dt * 1.5));
-        const m = 60; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
+        const m = 60, camZ = Hh / 2 / T; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m || q.z > camZ - 260 || q.z < -3200) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
       }
       if (q.alive) alive++;
       const sc0 = q.alive ? kinds[q.k][2] * q.sz * q.fade : 0;
