@@ -120,7 +120,7 @@ function vinylTex(){ const N = 2048, c = document.createElement('canvas'); c.wid
   const txt = 'LUXURY COVER BAND  ★  РЕТРО РЕПЕРТУАР  ★  ', rr = (rIn + rLab) / 2 - 14; g.fillStyle = '#F3D9A6'; g.font = '600 46px -apple-system, Helvetica, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const total = txt.length; for (let i = 0; i < total * 2; i++) { const a = i / (total * 2) * Math.PI * 2; g.save(); g.translate(m + Math.cos(a) * rr, m + Math.sin(a) * rr); g.rotate(a + Math.PI / 2); g.fillText(txt[i % total], 0, 0); g.restore(); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
-function vinylRing(){ const ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 2.9, 256, 1), P({map: vinylTex(), color: 0xffffff, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, side: THREE.DoubleSide}));
+function vinylRing(){ const ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 2.9, 256, 1), P({map: vinylTex(), color: 0xffffff, metalness: 0, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.35, side: THREE.DoubleSide}));
   return ring; }
 
 function sputnik(){ const g = new THREE.Group();
@@ -251,7 +251,7 @@ function flow(grp, dt, speed){ const {list, box} = grp.userData;
   grp.children.forEach(im => im.instanceMatrix.needsUpdate = true); }
 
 /* сцены */
-const FOV = 30, T = Math.tan(FOV / 2 * Math.PI / 180);
+const FOV = 30, T = Math.tan(FOV / 2 * Math.PI / 180), PAD = 140;
 function mk(el){ const s = new THREE.Scene(); s.environment = ENV;
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 5, 6); s.add(key);
   const rim = new THREE.DirectionalLight(0xbfefff, 1.4); rim.position.set(4, -1, -3); s.add(rim);
@@ -262,44 +262,43 @@ const emblem = document.getElementById('r3-emblem');
 function sparkle(){ const sh = new THREE.Shape(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 0.12 : 1;
   i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ShapeGeometry(sh); }
 function heroScene(el){
-  const S = mk(el); S.cam.position.z = 16;
+  const S = mk(el), FOVH = 40, TH = Math.tan(FOVH / 2 * Math.PI / 180); S.T = TH; S.pad = 0; S.cam.position.z = 13;
   const sys = new THREE.Group(); S.s.add(sys);
   const ball = discoBall(); sys.add(ball);
-  const tilt = new THREE.Group(); tilt.rotation.set(1.02, 0, -0.28); sys.add(tilt);
-  const vinyl = vinylRing(); tilt.add(vinyl);
-  const halo = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.01, 8, 256), glow(0x7FF0FF, 0.75)); tilt.add(halo);
-  const halo2 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.014, 8, 256), G.red); tilt.add(halo2);
-  const sp = sputnik(); sp.scale.setScalar(0.17); S.s.add(sp);
-  const rk = rocket(); rk.scale.setScalar(0.32); S.s.add(rk);
-  const CAR = car(); S.s.add(CAR);
+  /* плоскость пластинки: лицом вверх, ближний край к зрителю; всё летает в этой же плоскости */
+  const plane = new THREE.Group(); plane.rotation.set(-1.16, 0, -0.06); sys.add(plane);
+  const vinyl = vinylRing(); plane.add(vinyl);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.01, 8, 256), glow(0x7FF0FF, 0.75)); plane.add(halo);
+  const halo2 = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.012, 8, 256), G.red); plane.add(halo2);
+  const sp = sputnik(); sp.scale.setScalar(0.15); plane.add(sp);
+  const rk = rocket(); rk.scale.setScalar(0.27); plane.add(rk);
+  const CAR = car(); CAR.scale.setScalar(0.42); plane.add(CAR);
   const sg = sparkle(), sparks = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(sg, G.white); sys.add(m); sparks.push({m, la: (rnd() - .3) * 1.2, lo: rnd() * 6.28, ph: rnd() * 6.28}); }
-  const PT = particles(narrow() ? 36 : 70, {x: 11, y: 6.5, z0: -16, z1: 9}); S.s.add(PT);
-  const W = new THREE.Vector3();
+  const N = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), Q = new THREE.Quaternion();
+  const orbit = (obj, R, a, lift, ahead) => { P0.set(Math.cos(a) * R, Math.sin(a) * R, lift); obj.position.copy(P0);
+    P1.set(Math.cos(a + ahead) * R, Math.sin(a + ahead) * R, lift); plane.localToWorld(P1);
+    plane.getWorldQuaternion(Q); obj.up.set(0, 0, 1).applyQuaternion(Q); obj.lookAt(P1); };
   S.update = (t, dt, r, speed) => {
-    const visH = 2 * S.cam.position.z * T, unit = visH / r.height, e = emblem.getBoundingClientRect();
+    const visH = 2 * S.cam.position.z * TH, unit = visH / r.height, e = emblem.getBoundingClientRect();
     const cx = (e.left + e.width / 2 - (r.left + r.width / 2)) * unit, cy = ((r.top + r.height / 2) - (e.top + e.height / 2)) * unit;
-    const s = Math.min(e.height * unit / 7.6, e.width * unit / 7.8);
-    const away = Math.max(0, Math.min(1, -r.top / r.height)), dz = -away * 7;
-    sys.scale.setScalar(s); sys.position.set(cx, cy + away * visH * 0.12, dz);
+    const s = Math.min(e.height * unit / 6.0, e.width * unit / (narrow() ? 8.6 : 10.2));
+    const away = Math.max(0, Math.min(1, -r.top / r.height));
+    sys.scale.setScalar(s); sys.position.set(cx, cy + away * visH * 0.12, -away * 7);
+    sys.updateMatrixWorld(true);
     ball.rotation.y = t * 0.3; vinyl.rotation.z = -t * 0.55; halo2.rotation.z = t * 0.2;
     sparks.forEach(q => { const lo = q.lo - t * 0.3, v = new THREE.Vector3(Math.cos(q.la) * Math.sin(lo), Math.sin(q.la), Math.cos(q.la) * Math.cos(lo));
       q.m.position.copy(v.multiplyScalar(1.03)); q.m.quaternion.copy(S.cam.quaternion); const k = Math.max(0, Math.sin(t * 2.2 + q.ph)); q.m.scale.setScalar(0.02 + 0.16 * k * k * (v.z > 0.2 ? 1 : 0)); });
-    const a = t * 0.55; sp.position.set(cx + Math.cos(a) * 4.3 * s, cy + Math.sin(a) * 1.6 * s + 0.4 * s, Math.sin(a) * 2.2 * s + dz); sp.rotation.set(t * 0.4, t * 0.6, 0);
-    const c = t * 0.22 + 2.0; rk.position.set(cx + Math.cos(c) * 5.4 * s, cy - 1.2 * s + Math.sin(c * 2) * 0.9 * s, Math.sin(c) * 3 * s + dz);
-    W.set(cx + Math.cos(c + .02) * 5.4 * s, cy - 1.2 * s + Math.sin((c + .02) * 2) * 0.9 * s, Math.sin(c + .02) * 3 * s + dz);
-    rk.up.set(0, 0, 1); rk.lookAt(W); rk.rotateX(Math.PI / 2); rk.scale.setScalar(0.3 * s);
+    orbit(sp, 3.55, t * 0.5, 0.18, -0.05); sp.rotateZ(t * 0.8);
+    orbit(rk, 4.35, t * 0.34 + 2.2, 0.32, -0.05); rk.rotateX(-Math.PI / 2);
     rk.userData.f1.scale.y = 1 + 0.2 * Math.sin(t * 19); rk.userData.f2.scale.y = 1 + 0.25 * Math.sin(t * 23);
-    const b = t * 0.3, R = 3.9 * s, f = bb => new THREE.Vector3(Math.cos(bb) * R + cx, Math.sin(bb * 2) * 0.3 * s + cy + 1.1 * s, Math.sin(bb) * 2.4 * s + dz);
-    CAR.position.copy(f(b)); CAR.lookAt(f(b + 0.02)); CAR.rotateZ(Math.sin(b) * 0.25); CAR.scale.setScalar(0.48 * s);
+    orbit(CAR, 4.0, t * 0.26 + 4.2, 0.45, -0.05);
     CAR.userData.flames.forEach((fl, i) => fl.scale.y = 1 + 0.3 * Math.sin(t * 25 + i));
-    flow(PT, dt, speed);
   };
   return S;
 }
 function chapterScene(el, kind){
   const S = mk(el); const grp = new THREE.Group(); S.s.add(grp);
   const obj = {rocket, saucer, car, mic}[kind](); grp.add(obj);
-  const PT = particles(16, {x: 3.2, y: 2.3, z0: -2.5, z1: 2.2}); S.s.add(PT); flow(PT, 0, 0);
   const sh = contactShadow(kind === 'car' ? 2.3 : 1.7); sh.position.y = -2.2; S.s.add(sh);
   if (kind === 'rocket') obj.scale.setScalar(0.8), obj.rotation.z = -0.3;
   if (kind === 'saucer') obj.rotation.x = 0.36, obj.position.y = 0.3;
@@ -316,35 +315,87 @@ function chapterScene(el, kind){
     else grp.rotation.y = t * spin + p * 1.4;
     if (kind === 'rocket') { obj.userData.f1.scale.y = 1 + 0.22 * Math.sin(t * 19); obj.userData.f2.scale.y = 1 + 0.3 * Math.sin(t * 23 + 1); obj.userData.f3.scale.y = 1 + 0.2 * Math.sin(t * 29); }
     if (kind === 'saucer') obj.userData.lamps.forEach((l, i) => l.material.color.setHex(((i + Math.floor(t * 6)) % 4) ? 0xffffff : 0xFF4B3E));
-    PT.rotation.y = t * 0.15 + p * 0.5; flow(PT, dt, 0);
   };
   return S;
 }
+/* ── частицы: отдельный прозрачный слой поверх сайта, источники — 3D-объекты ── */
+const fx = (() => {
+  const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';
+  document.body.appendChild(cv);
+  let R2; try { R2 = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { cv.remove(); return null; }
+  R2.setClearColor(0xffffff, 0); R2.outputEncoding = THREE.sRGBEncoding; R2.toneMapping = THREE.ACESFilmicToneMapping; R2.toneMappingExposure = 0.95; R2.physicallyCorrectLights = true;
+  const sc = new THREE.Scene(); { const pm = new THREE.PMREMGenerator(R2); sc.environment = pm.fromScene(studio(), 0.02).texture; }
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-300, 500, 600); sc.add(key);
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 6000);
+  const kinds = [[new THREE.SphereGeometry(1, 24, 16), M.chrome.clone(), 7], [STAR, M.enamel.clone(), 9.5], [new THREE.TorusGeometry(1, 0.18, 8, 40), glow(0x7FF0FF), 7.5], [STAR, M.gold.clone(), 8.5]];
+  const emit = stages.map(el => ({el, hero: el.dataset.scene === 'hero', n: el.dataset.scene === 'hero' ? (narrow() ? 34 : 64) : (narrow() ? 8 : 14)}));
+  const list = [], ims = kinds.map(([g, m]) => { const total = emit.reduce((a, e) => a + e.n, 0); const im = new THREE.InstancedMesh(g, m, total); im.count = 0; sc.add(im); return im; });
+  const counts = kinds.map(() => 0);
+  emit.forEach((em, ei) => { for (let i = 0; i < em.n; i++) { const k = i % 7 < 3 ? 0 : i % 7 < 5 ? 1 : i % 7 < 6 ? 2 : 3;
+    list.push({em: ei, k, i: counts[k]++, alive: false, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rx: rnd() * 6, ry: rnd() * 6, wx: (rnd() - .5) * 2, wy: (rnd() - .5) * 2, sz: 0.7 + rnd() * 0.7}); } });
+  ims.forEach((im, k) => im.count = counts[k]);
+  const rectOf = em => em.hero ? emblem.getBoundingClientRect() : em.el.getBoundingClientRect();
+  const onScreen = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  function spawn(q, r, first){ const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = rnd() * 6.283, d = Math.sqrt(rnd()) * 0.62;
+    q.x = cx + Math.cos(a) * r.width * d; q.y = cy + Math.sin(a) * r.height * d; q.z = -240 + rnd() * 300;
+    const dx = q.x - cx, dy = q.y - cy, L = Math.hypot(dx, dy) || 1, v = 6 + rnd() * 16;
+    q.vx = dx / L * v; q.vy = dy / L * v; q.vz = 2 + rnd() * 6; q.alive = true; q.fade = first ? 1 : 0; }
+  const o = new THREE.Object3D(); let w0 = 0, h0 = 0;
+  function step(dt, boost){
+    const W = innerWidth, Hh = innerHeight;
+    if (W !== w0 || Hh !== h0) { w0 = W; h0 = Hh; const d = Math.min(window.devicePixelRatio || 1, 2); R2.setPixelRatio(d); R2.setSize(W, Hh, false);
+      cam.aspect = W / Hh; cam.position.set(0, 0, Hh / 2 / T); cam.updateProjectionMatrix(); }
+    const rects = emit.map(rectOf), vis = rects.map(onScreen);
+    let alive = 0;
+    for (const q of list) {
+      if (!q.alive) { if (vis[q.em] && (!q.born || rnd() < 0.04)) { spawn(q, rects[q.em], !q.born); q.born = true; } }
+      if (q.alive) {
+        const r = rects[q.em], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        let dx = q.x - cx, dy = q.y - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+        if (boost > 0.5) { q.vx += dx * boost * 9 * dt * 60; q.vy += dy * boost * 9 * dt * 60; q.vz += boost * 1.2 * dt * 60; }
+        q.x += q.vx * dt; q.y += q.vy * dt; q.z = Math.min(q.z + q.vz * dt, 260);
+        q.rx += q.wx * dt; q.ry += q.wy * dt; q.fade = Math.max(0, Math.min(1, q.fade + dt * 1.5));
+        const m = 60; if (q.x < -m || q.x > W + m || q.y < -m || q.y > Hh + m) { q.alive = false; if (vis[q.em]) spawn(q, rects[q.em], false); }
+      }
+      if (q.alive) alive++;
+      const sc0 = q.alive ? kinds[q.k][2] * q.sz * q.fade : 0;
+      o.position.set(q.x - W / 2, Hh / 2 - q.y, q.z); o.rotation.set(q.rx, q.ry, 0); o.scale.setScalar(sc0 * (q.k === 1 || q.k === 3 ? 1 : 1)); o.updateMatrix();
+      ims[q.k].setMatrixAt(q.i, o.matrix);
+    }
+    ims.forEach(im => im.instanceMatrix.needsUpdate = true);
+    R2.render(sc, cam);
+    return alive;
+  }
+  return {step};
+})();
 const scenes = stages.map(el => el.dataset.scene === 'hero' ? heroScene(el) : chapterScene(el, el.dataset.scene));
 
 /* один canvas: каждая сцена рисуется в прямоугольник своего .stage */
 const titles = [...root.querySelectorAll('.r3-xt')];
-let mx = 0, my = 0, tmx = 0, tmy = 0, t = reduce ? 2.4 : 0, last = performance.now(), lastY = scrollY, vel = 0, queued = false;
+let fxAlive = 0, mx = 0, my = 0, tmx = 0, tmy = 0, t = reduce ? 2.4 : 0, last = performance.now(), lastY = scrollY, vel = 0, queued = false;
 if (fine && !reduce) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; }, {passive: true});
 function frame(now){
   queued = false;
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!reduce) t += dt;
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; if (!reduce) t += dt;
   const dy = scrollY - lastY; lastY = scrollY; vel = vel * 0.88 + dy * 0.12;
   mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
   const vh = innerHeight, speed = reduce ? 0 : 1.2 + Math.min(14, Math.abs(vel) * 0.35);
+  fxAlive = fx && !reduce ? fx.step(dt, Math.min(12, Math.abs(vel) * 0.5)) : 0;
   for (const S of scenes) {
     const r = S.el.getBoundingClientRect();
-    if (r.bottom <= 0 || r.top >= vh || r.width < 2 || r.height < 2) continue;
+    if (r.bottom <= -PAD || r.top >= vh + PAD || r.width < 2 || r.height < 2) continue;
     S.update(t, reduce ? 0 : dt, r, speed);
     S.cam.position.x = mx * 0.5; S.cam.position.y = -my * 0.35 + (S.lift || 0); S.cam.lookAt(0, 0, 0);
-    S.cam.aspect = r.width / r.height; S.cam.updateProjectionMatrix();
-    const x = r.left, y = vh - r.bottom; renderer.setViewport(x, y, r.width, r.height); renderer.setScissor(x, y, r.width, r.height);
+    const e = S.pad === undefined ? PAD : S.pad, W2 = r.width + 2 * e, H2 = r.height + 2 * e, tb = (S.T || T) * H2 / r.height;
+    S.cam.fov = 2 * Math.atan(tb) * 180 / Math.PI; S.cam.aspect = W2 / H2; S.cam.updateProjectionMatrix();
+    const x = r.left - e, y = vh - r.bottom - e; renderer.setViewport(x, y, W2, H2); renderer.setScissor(x, y, W2, H2);
     renderer.render(S.s, S.cam);
   }
   if (fine && !reduce) for (const el of titles) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
     const cy = (r.top + r.height / 2) / vh * 2 - 1; el.style.setProperty('--rx', (-(my - cy) * 6).toFixed(2) + 'deg'); el.style.setProperty('--ry', (mx * 8).toFixed(2) + 'deg'); }
-  if (!reduce && visible) request();
+  if (!reduce && (visible || fxAlive)) request();
 }
 let visible = true;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; canvas.style.visibility = visible ? 'visible' : 'hidden'; if (visible) request(); }).observe(root);
