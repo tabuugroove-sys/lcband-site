@@ -1123,6 +1123,16 @@
       "sha256": "20b2f83cf0fd49fdcef9700eb921ee86a860f3c769f556f44415d8a1fdeee6e5"
     },
     {
+      "path": "assets/video/mp4/sergey-piano-karaoke-01.mp4",
+      "bytes": 42024367,
+      "sha256": "2fb59e5965af37e1fc532955ceaf79b816a732e4020535f0ea1cd4aa5386e017"
+    },
+    {
+      "path": "assets/video/mp4/sergey-piano-karaoke-02.mp4",
+      "bytes": 40585183,
+      "sha256": "57e054b3614aae2c3e2a8ac90bbf7583a993e54a433385051671b0daf147b8c5"
+    },
+    {
       "path": "assets/video/mp4/stereo-sax-clip-hotel-720.mp4",
       "bytes": 4968040,
       "sha256": "61eedad0aaeaec7de07b1e82a2ff3f0195a251d4c7c8e86cba2e5fd6d4f81779"

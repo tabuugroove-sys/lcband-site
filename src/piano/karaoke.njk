@@ -15,6 +15,7 @@ pageStylesheet: /assets/piano/karaoke-series.css
 ---
 {% set en = show.lang == 'en' %}
 {% set raim = show.id == 'raim' %}
+{% set films = [{id:'01',time:'2:32'},{id:'02',time:'1:51'}] %}
 {% macro t(ru, eng) %}{{ eng if en else ru }}{% endmacro %}
 <div class="pk{% if not raim %} pk--paper{% endif %}">
   <section class="pk-cover" aria-labelledby="pk-title">
@@ -26,7 +27,8 @@ pageStylesheet: /assets/piano/karaoke-series.css
         <p class="pk-lede">{% if raim %}{{ t('RAIM за клавишами, вы у микрофона. Начните с одной знакомой строчки. Кто подхватит припев?', 'RAIM takes the keys. You take the mic. Start with a line you know and see who joins the chorus.') }}{% else %}{{ t('Какую песню вы бы посвятили человеку в зале? Вы выбираете и поёте, Сергей аккомпанирует.', 'What would you sing for someone in the room? You choose the song and sing; Sergey accompanies you.') }}{% endif %}</p>
         <div class="pk-actions">
           {% if raim and not en %}<a class="pk-primary" data-player-src data-title="Караоке под живое пианино · RAIM" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}"><span aria-hidden="true">▶</span> Смотреть выступление</a>{% endif %}
-          <a class="{{ 'pk-text' if raim and not en else 'pk-primary' }}" href="#pk-book">{{ t('Обсудить дату','Enquire about a date') }} <span aria-hidden="true">↗</span></a>
+          {% if not raim and not en %}<a class="pk-primary" href="#pk-films">Смотреть выступления ↓</a>{% endif %}
+          <a class="{{ 'pk-text' if not en else 'pk-primary' }}" href="#pk-book">{{ t('Обсудить дату','Enquire about a date') }} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       {% if raim %}<figure class="pk-frame"><img src="{{ '/assets/piano/karaoke-hero-1200.webp' | url }}" srcset="{{ '/assets/piano/karaoke-hero-640.webp' | url }} 640w, {{ '/assets/piano/karaoke-hero-1200.webp' | url }} 1200w" sizes="(max-width:760px) 100vw, 54vw" fetchpriority="high" alt="{{ t('RAIM у рояля с микрофоном','RAIM at the piano with a microphone') }}"><figcaption><span>RAIM TRIGER</span><span>{{ t('Живой звук','Live on keys') }}</span></figcaption></figure>
@@ -34,6 +36,20 @@ pageStylesheet: /assets/piano/karaoke-series.css
     </div>
   </section>
 
+  {% if not raim %}
+  <section class="pk-films" id="pk-films" aria-labelledby="pk-films-title">
+    <header><p class="pk-kicker">Piano Sessions / 02</p><h2 id="pk-films-title">{{ t('Гости у микрофона','At the microphone') }}</h2></header>
+    <div class="pk-films-grid">{% for film in films %}
+      {% set stem = 'sergey-piano-karaoke-' + film.id %}
+      <figure class="pk-film">
+        {% if not en %}<a href="{{ ('/assets/video/mp4/' + stem + '.mp4') | url }}" data-player-src data-title="Караоке под пианино · Сергей · {{ film.id }}" aria-label="Смотреть выступление {{ film.id }}, {{ film.time }}">{% endif %}
+        <img width="560" height="996" loading="lazy" src="{{ ('/assets/piano/' + stem + '.webp') | url }}" alt="{{ t('Кадр с вечера караоке под пианино','Still from the live piano karaoke evening') }}, {{ film.id }}">
+        {% if not en %}<span class="pk-film-play" aria-hidden="true">▶</span></a>{% endif %}
+        <figcaption><span>{{ t('Выступление','Live session') }} {{ film.id }}</span>{% if not en %}<time>{{ film.time }}</time>{% endif %}</figcaption>
+      </figure>
+    {% endfor %}</div>
+  </section>
+  {% endif %}
   <section class="pk-body" aria-labelledby="pk-format"><div class="pk-section-title"><p class="pk-kicker">{{ t('Формат вечера','The evening') }}</p><h2 id="pk-format">{% if raim %}{{ t('От первого куплета до общего припева.', 'From the first verse to a roomful of voices.') }}{% else %}{{ t('Одна песня. Один адресат.', 'One song. One dedication.') }}{% endif %}</h2></div>
     <ol class="pk-set">
       <li><div><h3>{{ t('До встречи','Before the event') }}</h3><p>{{ t('Пришлите две-три любимые песни. Вместе с пианистом уточним репертуар и выберем, с чего начать.','Send two or three favourites. We’ll confirm the repertoire with the pianist and choose an opening song.') }}</p></div></li>
