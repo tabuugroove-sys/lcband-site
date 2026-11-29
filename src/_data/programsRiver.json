@@ -1,5 +1,5 @@
 {
- "_comment": "Лента «река» первым блоком на /programs/ (Михаил 29.11): ролики из embedPlaylist + фото со страницы «Костюмы» и с его скриншотов, без дублей. Ролик открывается во встроенном плеере (data-video). Ряды плывут сами, под курсором ряд замедляется, как на apple.com/apple-one.",
+ "_comment": "Лента «река» первым блоком на /programs/ (Михаил 29.11): все ролики сайта (51), без фото и без подписей. Ролик открывается во встроенном плеере (data-video). Ряды плывут сами, под курсором ряд замедляется, как на apple.com/apple-one.",
  "programs": [
   {
    "slug": "italian",
@@ -33,20 +33,10 @@
      "title": "Промо — полная версия"
     },
     {
-     "src": "assets/photos/wall/costumes--beige-glitter-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--beige-glitter-5c3b862cb456-800.webp"
-    },
-    {
      "src": "assets/video/posters/live-baskov-lcb-ru-crop-20261104-720.webp",
      "r": 1.333,
      "video": "live-baskov-lcb",
      "title": "Басков и Luxury Cover Band"
-    },
-    {
-     "src": "assets/photos/wall/costumes--black-silver-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--black-silver-575983ac90b7-800.webp"
     },
     {
      "src": "assets/video/posters/promo-danza-cuduro-2026-720.webp",
@@ -55,19 +45,10 @@
      "title": "Danza Kuduro · Live"
     },
     {
-     "src": "assets/photos/wall/costumes--dark-green-group-520.webp",
-     "r": 1.548
-    },
-    {
      "src": "assets/video/posters/teddy-latina-promo-ru-4x3-720.webp",
      "r": 1.333,
      "video": "teddy-latina-promo",
      "title": "Teddy · Латина"
-    },
-    {
-     "src": "assets/photos/wall/costumes--gold-studio-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--gold-studio-9902109bda96-800.webp"
     },
     {
      "src": "assets/video/posters/promo-loca-loca-720.webp",
@@ -76,20 +57,10 @@
      "title": "Loca Loca · LAZ"
     },
     {
-     "src": "assets/photos/wall/costumes--red-group-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--red-group-a83ff74e7369-800.webp"
-    },
-    {
      "src": "assets/video/posters/live-adele-hello-720.webp",
      "r": 1.778,
      "video": "live-adele-hello",
      "title": "Adele · Hello"
-    },
-    {
-     "src": "assets/photos/wall/costumes--white-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--white-5154cf746f1a-800.webp"
     },
     {
      "src": "assets/video/posters/thematic-italian-720.webp",
@@ -98,19 +69,10 @@
      "title": "Cosa sei · Итальянская"
     },
     {
-     "src": "assets/photos/wall/photos--concert-event-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/photos--concert-event-5c5891455998-800.webp"
-    },
-    {
      "src": "assets/video/posters/live-berezy-720.webp",
      "r": 0.75,
      "video": "live-berezy",
      "title": "Берёзы"
-    },
-    {
-     "src": "assets/photos/wall/photos--birthday-520.webp",
-     "r": 1.548
     },
     {
      "src": "assets/video/posters/interact-laz-coco-jambo-720.webp",
@@ -119,123 +81,57 @@
      "title": "LAZ · Coco Jambo"
     },
     {
-     "src": "assets/photos/wall/photos--promo-b70875efacec-520.webp",
-     "r": 1.548
+     "src": "assets/video/posters/latin-modern-program-ru-4x3-720.webp",
+     "r": 1.333,
+     "video": "latin-modern-program",
+     "title": "Латинская программа современная"
     },
     {
-     "src": "assets/photos/wall/photos--corporate-employee-interactive-live-band-520.webp",
-     "r": 1.548
+     "src": "assets/video/posters/laz-live-06.jpg",
+     "r": 1.779,
+     "video": "laz-live-06",
+     "title": "LAZ · Фрагмент выступления · 0:23"
+    },
+    {
+     "src": "assets/video/posters/laz-video-03.jpg",
+     "r": 1.779,
+     "video": "laz-video-03",
+     "title": "LAZ · Фрагмент выступления · 0:31"
+    },
+    {
+     "src": "assets/video/posters/old-money-band.jpg",
+     "r": 1.779,
+     "video": "old-money-band",
+     "title": "Old Money Band"
+    },
+    {
+     "src": "assets/video/posters/teddy-egor-kreed.jpg",
+     "r": 1.779,
+     "video": "teddy-egor-kreed",
+     "title": "Тедди ft. Егор Крид"
+    },
+    {
+     "src": "assets/video/posters/river-teddy-macarena-vendor-720.webp",
+     "r": 1.778,
+     "video": "teddy-macarena-vendor",
+     "title": "Тедди - MACARENA"
+    },
+    {
+     "src": "assets/video/posters/thematic-retro-boyar-720.webp",
+     "r": 1.778,
+     "video": "thematic-retro-boyar",
+     "title": "Боярский"
+    },
+    {
+     "src": "assets/video/posters/yuriy-acoustic-vocal.webp",
+     "r": 0.75,
+     "video": "yuriy-acoustic-vocal",
+     "title": "Камерное живое исполнение"
     }
    ]
   },
   {
    "speed": 34,
-   "tiles": [
-    {
-     "src": "assets/photos/wall/costumes--all-black-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--all-black-e389ffc4caa8-800.webp"
-    },
-    {
-     "src": "assets/video/posters/promo-egoistka-2026-red-stage-720.webp",
-     "r": 1.778,
-     "video": "promo-egoistka",
-     "title": "Эгоистка"
-    },
-    {
-     "src": "assets/photos/wall/costumes--black-red-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--black-red-c746fa93a7d5-800.webp"
-    },
-    {
-     "src": "assets/video/posters/live-baskov-revva-ru-4x3-v6-20261104-720.webp",
-     "r": 1.333,
-     "video": "live-baskov-revva",
-     "title": "Басков + Ревва · Лайв"
-    },
-    {
-     "src": "assets/photos/wall/costumes--blue-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--blue-cd7be3a07a39-800.webp"
-    },
-    {
-     "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
-     "r": 1.778,
-     "video": "promo-lets-get-it-started",
-     "title": "Let's Get It Started"
-    },
-    {
-     "src": "assets/photos/wall/costumes--flowers-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--flowers-94c68765f1c8-800.webp"
-    },
-    {
-     "src": "assets/video/posters/live-lets-get-loud-720.webp",
-     "r": 0.75,
-     "video": "live-lets-get-loud",
-     "title": "Let's Get Loud · Лайв"
-    },
-    {
-     "src": "assets/photos/wall/costumes--pink-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--pink-4fbf4c82aae0-800.webp"
-    },
-    {
-     "src": "assets/video/posters/promo-letet-720.webp",
-     "r": 1.778,
-     "video": "promo-letet",
-     "title": "Лететь"
-    },
-    {
-     "src": "assets/photos/wall/costumes--vocalists-red-feature-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--vocalists-red-feature-916c1fb411bb-800.webp"
-    },
-    {
-     "src": "assets/video/posters/live-big-lineup-720.webp",
-     "r": 1.778,
-     "video": "live-big-lineup",
-     "title": "Большой состав"
-    },
-    {
-     "src": "assets/photos/wall/photos--concert-big-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/photos--concert-big-61d02172261c-800.webp"
-    },
-    {
-     "src": "assets/video/posters/interact-wedding-shallow-720.webp",
-     "r": 1.778,
-     "video": "interact-wedding-shallow",
-     "title": "Shallow · свадьба"
-    },
-    {
-     "src": "assets/photos/wall/photos--birthday-surprise-live-band-520.webp",
-     "r": 1.548
-    },
-    {
-     "src": "assets/video/posters/live-simple-the-best-720.webp",
-     "r": 0.75,
-     "video": "live-simple-the-best",
-     "title": "Simply the Best · Jazz"
-    },
-    {
-     "src": "assets/photos/wall/photos--sax-band-show-dj-knobs-original-faces-520.webp",
-     "r": 1.548
-    },
-    {
-     "src": "assets/video/posters/live-perfect-wedding-20261029-720.webp",
-     "r": 1.778,
-     "video": "live-perfect",
-     "title": "Первый танец молодых"
-    },
-    {
-     "src": "assets/photos/wall/photos--author-music-stage-520.webp",
-     "r": 1.548
-    }
-   ]
-  },
-  {
-   "speed": 38,
    "tiles": [
     {
      "src": "assets/video/posters/live-icon-ru-epic-wide-20261104-720.webp",
@@ -244,19 +140,10 @@
      "title": "Эпичный лайв · Icon"
     },
     {
-     "src": "assets/photos/wall/costumes--black-couple-520.webp",
-     "r": 1.548
-    },
-    {
      "src": "assets/video/posters/thematic-retro-heart-2026-720.webp",
      "r": 1.778,
      "video": "thematic-retro-heart",
      "title": "You're My Heart · Ретро"
-    },
-    {
-     "src": "assets/photos/wall/costumes--black-white-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--black-white-8947c7768303-800.webp"
     },
     {
      "src": "assets/video/posters/teddy-macarena-ru-20261128-720.webp",
@@ -265,31 +152,16 @@
      "title": "Teddy · Macarena"
     },
     {
-     "src": "assets/photos/wall/costumes--dark-green-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--dark-green-d040986e2ec8-800.webp"
-    },
-    {
      "src": "assets/video/posters/promo-cold-heart-720.webp",
      "r": 1.778,
      "video": "promo-cold-heart",
      "title": "Cold Heart"
     },
     {
-     "src": "assets/photos/wall/costumes--gold-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--gold-b2053986273b-800.webp"
-    },
-    {
-     "src": "assets/video/posters/live-jazz-vintage-720.webp",
-     "r": 1.778,
+     "src": "assets/video/posters/river-live-jazz-vintage-720.webp",
+     "r": 0.75,
      "video": "live-jazz-vintage",
      "title": "Джазовая · Винтажная"
-    },
-    {
-     "src": "assets/photos/wall/costumes--red-520.webp",
-     "r": 1.548,
-     "src2x": "assets/photos/responsive/costumes--red-684064fd7975-800.webp"
     },
     {
      "src": "assets/video/posters/promo-amore-no-720.webp",
@@ -298,28 +170,16 @@
      "title": "Amore No · Итальянская"
     },
     {
-     "src": "assets/photos/wall/photos--promo-3f98b89a72f7-520.webp",
-     "r": 1.548
-    },
-    {
-     "src": "assets/video/posters/live-soho-720.webp",
-     "r": 1.778,
+     "src": "assets/video/posters/river-live-soho-720.webp",
+     "r": 1.5,
      "video": "live-soho",
      "title": "Soho Rooms"
     },
     {
-     "src": "assets/photos/wall/photos--promo-543d62e119cb-520.webp",
-     "r": 1.548
-    },
-    {
-     "src": "assets/video/posters/interact-chainsmokers-720.webp",
-     "r": 1.778,
+     "src": "assets/video/posters/river-interact-chainsmokers-720.webp",
+     "r": 1.5,
      "video": "interact-chainsmokers",
      "title": "Chainsmokers"
-    },
-    {
-     "src": "assets/photos/wall/photos--vocalists-mobile-520.webp",
-     "r": 1.548
     },
     {
      "src": "assets/video/posters/luxury-latin-dance-master-class-ru-4x3-720.webp",
@@ -328,12 +188,159 @@
      "title": "Teddy · Танцевальный мастер-класс"
     },
     {
-     "src": "assets/photos/wall/photos--promo-45bc6a328e48-520.webp",
-     "r": 1.548
+     "src": "assets/video/posters/latin-music-luxury-cover-band-ru-4x3-720.webp",
+     "r": 1.333,
+     "video": "latin-music-luxury-cover-band",
+     "title": "Latin music Luxury Cover Band"
     },
     {
-     "src": "assets/photos/wall/photos--sax-day-520.webp",
-     "r": 1.548
+     "src": "assets/video/posters/laz-live-07.jpg",
+     "r": 1.779,
+     "video": "laz-live-07",
+     "title": "LAZ · Фрагмент выступления · 0:23"
+    },
+    {
+     "src": "assets/video/posters/river-laz-video-04-720.webp",
+     "r": 1.778,
+     "video": "laz-video-04",
+     "title": "LAZ · Фрагмент выступления · 1:03"
+    },
+    {
+     "src": "assets/video/posters/sax-welcome-720.webp",
+     "r": 0.75,
+     "video": "sax-welcome",
+     "title": "Welcome и лаунж"
+    },
+    {
+     "src": "assets/video/posters/teddy-jzhet.jpg",
+     "r": 1.779,
+     "video": "teddy-jzhet",
+     "title": "Тедди жжет"
+    },
+    {
+     "src": "assets/video/posters/thematic-french-720.webp",
+     "r": 1.778,
+     "video": "thematic-french",
+     "title": "French chanson"
+    },
+    {
+     "src": "assets/video/posters/thematic-retro-shes-got-it-720.webp",
+     "r": 1.778,
+     "video": "thematic-retro-shes-got-it",
+     "title": "She’s Got It"
+    },
+    {
+     "src": "assets/video/posters/yuriy-instrumental.webp",
+     "r": 0.75,
+     "video": "yuriy-instrumental",
+     "title": "Спокойный сет без вокала"
+    }
+   ]
+  },
+  {
+   "speed": 38,
+   "tiles": [
+    {
+     "src": "assets/video/posters/promo-egoistka-2026-red-stage-720.webp",
+     "r": 1.778,
+     "video": "promo-egoistka",
+     "title": "Эгоистка"
+    },
+    {
+     "src": "assets/video/posters/live-baskov-revva-ru-4x3-v6-20261104-720.webp",
+     "r": 1.333,
+     "video": "live-baskov-revva",
+     "title": "Басков + Ревва · Лайв"
+    },
+    {
+     "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
+     "r": 1.778,
+     "video": "promo-lets-get-it-started",
+     "title": "Let's Get It Started"
+    },
+    {
+     "src": "assets/video/posters/live-lets-get-loud-720.webp",
+     "r": 0.75,
+     "video": "live-lets-get-loud",
+     "title": "Let's Get Loud · Лайв"
+    },
+    {
+     "src": "assets/video/posters/promo-letet-720.webp",
+     "r": 1.778,
+     "video": "promo-letet",
+     "title": "Лететь"
+    },
+    {
+     "src": "assets/video/posters/live-big-lineup-720.webp",
+     "r": 1.778,
+     "video": "live-big-lineup",
+     "title": "Большой состав"
+    },
+    {
+     "src": "assets/video/posters/interact-wedding-shallow-720.webp",
+     "r": 1.778,
+     "video": "interact-wedding-shallow",
+     "title": "Shallow · свадьба"
+    },
+    {
+     "src": "assets/video/posters/live-simple-the-best-720.webp",
+     "r": 0.75,
+     "video": "live-simple-the-best",
+     "title": "Simply the Best · Jazz"
+    },
+    {
+     "src": "assets/video/posters/live-perfect-wedding-20261029-720.webp",
+     "r": 1.778,
+     "video": "live-perfect",
+     "title": "Первый танец молодых"
+    },
+    {
+     "src": "assets/video/posters/river-laz-live-05-720.webp",
+     "r": 1.778,
+     "video": "laz-live-05",
+     "title": "LAZ · Фрагмент выступления · 0:13"
+    },
+    {
+     "src": "assets/video/posters/laz-video-02.jpg",
+     "r": 1.779,
+     "video": "laz-video-02",
+     "title": "LAZ · Фрагмент выступления · 0:53"
+    },
+    {
+     "src": "assets/video/posters/river-live-sax-wedding-welcome-720.webp",
+     "r": 1.644,
+     "video": "live-sax-wedding-welcome",
+     "title": "Церемония"
+    },
+    {
+     "src": "assets/video/posters/river-stereo-sax-promo-720.webp",
+     "r": 1.503,
+     "video": "stereo-sax-promo",
+     "title": "Welcome-сет"
+    },
+    {
+     "src": "assets/video/posters/river-teddy-live-lcband-720.webp",
+     "r": 1.778,
+     "video": "teddy-live-lcband",
+     "title": "Tедди Лайв с LCBAND"
+    },
+    {
+     "src": "assets/video/posters/thematic-pop-dance-monkey-720.webp",
+     "r": 1.778,
+     "video": "thematic-pop-dance-monkey",
+     "title": "thematic-pop-dance-monkey"
+    },
+    {
+     "src": "assets/video/posters/thematic-retro-stilyagi-720.webp",
+     "r": 1.778,
+     "video": "thematic-retro-stilyagi",
+     "title": "Стиляги"
+    },
+    {
+     "src": "assets/video/posters/yuriy-live-stage.webp",
+     "r": 0.75,
+     "video": "yuriy-live-stage",
+     "title": "Гитара и вокал на площадке"
     }
    ]
   }
