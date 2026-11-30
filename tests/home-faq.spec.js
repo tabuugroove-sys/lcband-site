@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 // Home FAQ: a question opens its answer smoothly and several answers can stay
 // open at once (Mikhail, 29.11). Copy lives in src/_data/homeFaq.json.
+const copy = JSON.parse(readFileSync(new URL('../src/_data/homeFaq.json', import.meta.url), 'utf8'));
 const items = page => page.locator('#faq details.faq__item');
 const snapshot = (page, index, click = false) => items(page).nth(index).evaluate((item, press) => {
 	if (press) item.querySelector('summary').click();
@@ -19,13 +21,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const path of ['/', '/en/']) {
-	test(`${path} shows ten questions before the booking block and repeats them in FAQPage markup`, async ({ page }) => {
+	test(`${path} shows every question from the data file before the booking block and repeats them in FAQPage markup`, async ({ page }) => {
+		const expected = copy[path === '/en/' ? 'en' : 'ru'].items.map(item => item.q);
+		expect(expected.length).toBe(copy.ru.items.length);
 		await page.goto(path);
-		await expect(items(page)).toHaveCount(10);
+		await expect(items(page)).toHaveCount(expected.length);
 		await expect(page.locator('#faq details[open]')).toHaveCount(0);
 		expect(await page.evaluate(() => Boolean(document.querySelector('#faq').compareDocumentPosition(document.querySelector('#book')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
 
 		const questions = await page.locator('#faq .faq__q-text').allInnerTexts();
+		expect(questions).toEqual(expected);
 		const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
 			scripts.map(script => JSON.parse(script.textContent)).find(entry => entry['@type'] === 'FAQPage'));
 		expect(schema.mainEntity.map(entry => entry.name)).toEqual(questions);

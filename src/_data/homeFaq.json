@@ -1,5 +1,5 @@
 {
-	"_about": "Вопросы и ответы на главной (partials/home-faq.njk). Русский текст согласован с Михаилом 29.11. Английский — перевод русского: вопросы идут в том же порядке и меняются вместе.",
+	"_about": "Вопросы и ответы на главной (partials/home-faq.njk). Факты — от Михаила (29–30.11); формулировки по его просьбе пишутся живым литературным слогом, без канцелярита. Английский — перевод русского: вопросы идут в том же порядке и меняются вместе.",
 	"ru": {
 		"eyebrow": "Вопросы",
 		"title": "О чём нас спрашивают",
@@ -18,6 +18,10 @@
 				"a": "Разумеется. Сет-лист составляем индивидуально, ориентируясь на гостей, формат вечера и ваш музыкальный вкус. Песни, которые непременно должны прозвучать, и те, которых быть не должно, согласуем до мероприятия."
 			},
 			{
+				"q": "Что вы можете сыграть на свадьбе?",
+				"a": "Любимую песню пары — для первого танца. Авторскую, написанную по истории молодых, — для лав-стори. А после ужина начнётся живой танцевальный сет."
+			},
+			{
 				"q": "Предоставляете ли вы звук, свет и LED-экраны?",
 				"a": "Да, и занимаемся этим профессионально: звук, свет и LED-экраны — отдельное направление Luxury Cover Band. На нашем звуке держится весь вечер: с ним работают и диджей, и ведущий, и другие шоу-программы. Технический специалист приедет на площадку и составит техническое задание, а по нему и вашим пожеланиям мы рассчитаем смету."
 			},
@@ -32,6 +36,10 @@
 			{
 				"q": "Могут ли гости или виновник торжества выступить сами?",
 				"a": "Да. Мы часто делаем проекты, в которых гости готовят полноценные шоу-номера. Иногда мы репетируем с ними заранее, бывает, и не один раз — и получается действительно первоклассное шоу. Возможен и более простой вариант: именинник или любой из гостей может выйти на сцену и спеть вместе с нами."
+			},
+			{
+				"q": "Поможете ли вы с репетицией и записью песни?",
+				"a": "Да. Кто бы ни решил выйти к микрофону — виновник торжества, кто-то из его близких или руководитель компании, — мы порепетируем с ним заранее. А можем и записать песню на студии: от гимна компании до песни для папы."
 			},
 			{
 				"q": "Проводите ли вы интерактивы?",
@@ -65,6 +73,10 @@
 				"a": "Of course. We build the set list individually around your guests, the format of the evening and your musical taste. The songs you definitely want to hear, and the ones to leave out, are agreed before the event."
 			},
 			{
+				"q": "What can you play at a wedding?",
+				"a": "The couple's favorite song for the first dance. An original song, written from their story, for the love-story moment. And after dinner, a live dance set begins."
+			},
+			{
 				"q": "Do you provide sound, lighting and LED screens?",
 				"a": "Yes, and we take it seriously: sound, lighting and LED screens are a dedicated service of Luxury Cover Band. Our sound carries the whole evening: the DJ, the host and the other show acts all work on it. Our technical specialist visits the venue and prepares a technical brief, and we base the quote on it and on your requests."
 			},
@@ -79,6 +91,10 @@
 			{
 				"q": "Can guests or the guest of honor perform?",
 				"a": "Yes. We often produce events where guests prepare full show numbers. Sometimes we rehearse with them in advance, occasionally more than once — and the result is a truly first-class show. A simpler option is also possible: the guest of honor or any guest can come on stage and sing with us."
+			},
+			{
+				"q": "Can you help with a rehearsal or a studio recording?",
+				"a": "Yes. Whoever decides to step up to the microphone — the guest of honor, someone close to them or the head of the company — we rehearse with them in advance. We can also record the song in a studio: anything from a company anthem to a song for Dad."
 			},
 			{
 				"q": "Do you run interactive segments?",
