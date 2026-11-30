@@ -59,6 +59,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("src/retro-3d.js");
 	eleventyConfig.addPassthroughCopy("src/programs-river.js");
 	eleventyConfig.addPassthroughCopy("src/analytics.js");
+	eleventyConfig.addPassthroughCopy("src/api/ad-attribution");
 	eleventyConfig.addPassthroughCopy("src/video-quality.js");
 	eleventyConfig.addPassthroughCopy("src/video-share.js");
 	eleventyConfig.addPassthroughCopy("src/video-share.css");
