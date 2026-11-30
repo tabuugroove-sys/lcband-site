@@ -23,7 +23,7 @@
       {"q":"Which lineup can we book?","a":"From an acoustic duo for the ceremony and welcome to a full big band. We offer lineups of 2–20 performers depending on the venue, format and budget."},
       {"q":"Can you play our first-dance song?","a":"Send the title or a link to the song. We will discuss the live arrangement, dance length and preparation needed, then confirm whether it is possible for your date."},
       {"q":"Can we sing together with the band?","a":"Yes. We select the song and key beforehand and agree preparation, rehearsal and soundcheck for the specific performance."},
-      {"q":"Do you bring sound equipment?","a":"We bring instruments and part of the equipment. The venue provides the standard technical-rider setup and a sound engineer; we agree the exact list for your venue.","aHtml":"We bring instruments and part of the equipment. The venue provides the setup listed in our <a href=\"/en/riders/\">technical rider</a> and a sound engineer; we agree the exact list for your venue."},
+      {"q":"Do you bring sound equipment?","a":"We bring our own instruments. If you need sound, we provide it, and lighting and LED screens too when required. Our technical specialist visits the venue and prepares a technical brief, and the quote is based on it. If the venue already has a sound system, we check it against our technical rider.","aHtml":"We bring our own instruments. If you need sound, we provide it, and lighting and LED screens too when required. Our technical specialist visits the venue and prepares a technical brief, and the quote is based on it. If the venue already has a sound system, we check it against our <a href=\"/en/riders/\">technical rider</a>."},
       {"q":"How do we book and get a quote?","a":"Message us on WhatsApp with the date, location and format, and we will send a lineup, timing and quote for your event."}
     ]
   },
@@ -75,7 +75,7 @@
       {"q":"Do you perform on 31 December and New Year's Eve?","a":"Yes, by prior arrangement. Send us the date and venue and we will confirm availability."},
       {"q":"Can you perform a themed New Year program?","a":"Yes. We have five themed programs, including Jazz with Irina, and can build a dedicated masquerade, retro or Gatsby set for your evening."},
       {"q":"How much does a December performance cost?","a":"The price depends on lineup, duration, date, venue and additional services. Send the details on WhatsApp; we will prepare a proposal after checking availability."},
-      {"q":"What does the venue need to provide?","a":"The standard technical rider: a stage or performance area, power and basic sound. We bring part of the backline and coordinate the rest with the venue."},
+      {"q":"What does the venue need to provide?","a":"Nothing special: a stage or performance area and power — the details are in our technical riders. We bring our own instruments. If you need sound, we provide it: our technical specialist visits the venue and prepares a technical brief, and the quote is based on it."},
       {"q":"Can employees participate?","a":"Yes. We can discuss an employee performance with live accompaniment. We select the song and agree preparation and the stage entrance with your host."}
     ]
   },
