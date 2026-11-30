@@ -829,8 +829,8 @@
     },
     {
       "path": "assets/video/mp4/promo-costume-bw-01dc7bdc6938-2160.mp4",
-      "bytes": 310338289,
-      "sha256": "01dc7bdc69388b031ff4f8fc744a6e78b492cbbe7ceffae3df3c1085c2aefae7"
+      "bytes": 200149216,
+      "sha256": "c335058bfdaa28670d9a2a164b0acf21459b06d35059ef6c6f829a20a2ce22ca"
     },
     {
       "path": "assets/video/mp4/promo-costume-bw-01dc7bdc6938-720.mp4",
@@ -854,8 +854,8 @@
     },
     {
       "path": "assets/video/mp4/promo-costume-gold-42ce52957175-2160.mp4",
-      "bytes": 299063313,
-      "sha256": "42ce529571750ef4ee523251af79c2d0c1754ceb3749049a7f29ec05714233ed"
+      "bytes": 200019168,
+      "sha256": "a192143fe2b51ace05a3edb30a14241186b52601eb7f47ae9217806d6d0ef1c6"
     },
     {
       "path": "assets/video/mp4/promo-costume-gold-42ce52957175-720.mp4",
@@ -904,8 +904,8 @@
     },
     {
       "path": "assets/video/mp4/promo-costume-white-9d71d4290f9c-2160.mp4",
-      "bytes": 310790326,
-      "sha256": "9d71d4290f9cbaaad501618dc4cc1d4379b509ac6b28877909580873af36e1ce"
+      "bytes": 199850053,
+      "sha256": "b1bab139b0a1a180ba136e5936eb21d12d98e2c6112a7b042165f990374192d0"
     },
     {
       "path": "assets/video/mp4/promo-costume-white-9d71d4290f9c-720.mp4",
@@ -1404,8 +1404,8 @@
     },
     {
       "path": "assets/video/mp4/thematic-retro-main-2160.mp4",
-      "bytes": 426112720,
-      "sha256": "dcc237d1e236d565f4aa366628efa9d00d437694151c6f63a124800915908118"
+      "bytes": 353960004,
+      "sha256": "7e3866b352df0569c0dd950cf01875c80083b17fd7e598026f7d08ba5c0b4c4d"
     },
     {
       "path": "assets/video/mp4/thematic-retro-main-720.mp4",
