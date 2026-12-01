@@ -30,6 +30,13 @@ eleventyExcludeFromCollections: true
 - [{{ post.data.h1 or post.data.title }}]({{ site.url }}{{ post.url }}): {{ post.data.lead }}
 {%- endfor %}
 
+## Цены в Москве
+Программа на полтора часа, без звука, света и выезда; в декабре действует отдельный прайс. В основе состава два вокалиста, третий — хедлайнер: Teddy или Lazzy.
+{%- for lineup in prices.lineups %}
+- {{ lineup.name }} ({{ lineup.onStage | lower }}): от {{ lineup.from }} ₽
+{%- endfor %}
+- Подробно: {{ site.url }}/blog/skolko-stoit-kaver-gruppa/
+
 ## Контакт
 - Telegram: {{ site.telegram }}
 {%- if site.vk %}

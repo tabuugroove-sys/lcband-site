@@ -111,7 +111,7 @@
 					"addressCountry": "RU"
 				},
 				"areaServed": {{ localeCopy.businessAreaServed | dump | safe }},
-				"priceRange": "$$",
+				"priceRange": "{% if not htmlLang or htmlLang == 'ru' %}от {{ prices.lineups[0].from }} ₽{% else %}$${% endif %}",
 				"sameAs": [
 					"{{ contactUrl }}"
 					{% if site.youtube %}, "{{ site.youtube }}"{% endif %}
