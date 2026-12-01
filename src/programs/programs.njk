@@ -112,6 +112,42 @@ eleventyComputed:
 </section>
 {% endif %}
 
+{% if program.slug == 'jazz' %}
+<section class="section section--light jazz-variants" id="variants">
+	<div class="container container--narrow reveal">
+		<p class="section__eyebrow">Два варианта</p>
+		<h2 class="section__title">С женским или с мужским вокалом.</h2>
+		<p class="section__lead">Одна джазовая программа, два звучания. Выберите голос под вечер, а состав подберём под зал.</p>
+	</div>
+	<div class="container reveal">
+		<ul class="caps caps--two">
+			<li class="cap">
+				<a class="cap__link" href="{{ '/programs/jazz-irina/' | url }}">
+					<div class="cap__photo"><img src="{{ '/assets/jazz-irina/portrait-wide.webp' | url }}" alt="Ирина — джаз с женским вокалом, LC Band" loading="lazy" decoding="async"></div>
+					<div class="cap__body">
+						<span class="cap__label">Вариант с женским вокалом</span>
+						<h3 class="cap__title">Ирина</h3>
+						<p class="cap__text">Свинг, соул и джазовые стандарты: от Taking a Chance on Love до Sunny.</p>
+						<span class="cap__more">Смотреть видео ›</span>
+					</div>
+				</a>
+			</li>
+			<li class="cap">
+				<a class="cap__link" href="{{ site.url }}/assets/video/mp4/old-money-band-720.mp4" data-player-src data-video="old-money-band" data-title="Old Money Band">
+					<div class="cap__photo"><img src="{{ '/assets/video/posters/old-money-band.jpg' | url }}" alt="Old Money Band — джаз с мужским вокалом, LC Band" loading="lazy" decoding="async"></div>
+					<div class="cap__body">
+						<span class="cap__label">Вариант с мужским вокалом</span>
+						<h3 class="cap__title">Old Money Band</h3>
+						<p class="cap__text">Джаз и лаундж для встречи гостей и ужина, знакомые хиты в спокойных аранжировках.</p>
+						<span class="cap__more">Смотреть видео ›</span>
+					</div>
+				</a>
+			</li>
+		</ul>
+	</div>
+</section>
+{% endif %}
+
 {% if program.videos and not program.hideVideoCarousel %}
 <section class="section section--light program-video-carousel{% if compactProgram %} program-pair{% endif %}"{% if program.slug == 'retro' %} id="retro-videos"{% endif %}>
 	{% if not compactProgram %}<div class="container container--narrow reveal">

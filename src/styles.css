@@ -2455,6 +2455,9 @@ a.stat--link:hover { opacity: 0.7; }
 
 @media (max-width: 1068px) { .caps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 734px)  { .caps { grid-template-columns: 1fr; } }
+.caps--two { grid-template-columns: repeat(2, 1fr); max-width: 1080px; margin: 0 auto; }
+.caps--two .cap__photo img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+@media (max-width: 734px)  { .caps--two { grid-template-columns: 1fr; } }
 
 /* Instagram-style 3x2 grid — square tiles, tight gaps, minimal chrome */
 .caps--ig {
