@@ -3214,6 +3214,23 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 	margin-top: 12px;
 }
 
+.section--book .book__cta .btn--whatsapp:not(:hover):not(:focus-visible) { color: #19753b; }
+.book__top {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-top: 20px;
+	border-radius: 50%;
+	color: #59595f;
+}
+.book__top:hover { color: #1d1d1f; }
+.book__top:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+	.book__top svg { transition: transform .2s ease-out; }
+	.book__top:is(:hover, :focus-visible) svg { transform: translateY(-4px); }
+}
+
 /* Featured format page: guitarist by the campfire */
 .campfire-hero {
 	position: relative;

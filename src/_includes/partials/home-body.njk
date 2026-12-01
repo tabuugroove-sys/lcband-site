@@ -354,10 +354,8 @@
 		<p class="section__eyebrow">Бронирование</p>
 		{#- Михаил 30.10: вместо «Напишите нам…» и абзаца — одна фраза. -#}
 		<h2 class="section__title">Давайте соберём всех друзей вместе<br><span class="muted">и добавим первоклассное музыкальное шоу.</span></h2>
-		<div class="book__cta">
-			<a class="btn btn--primary" href="{{ site.telegram }}">Написать в Телеграм</a>
-			<a class="btn btn--ghost-dark" href="#top">Наверх</a>
-		</div>
+		{% set bookEnglish = false %}
+		{% include "partials/home-book-actions.njk" %}
 	</div>
 </section>
 
