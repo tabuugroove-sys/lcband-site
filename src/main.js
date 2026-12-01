@@ -128,7 +128,8 @@
 	})();
 
 	// ---------- Home: four silent reels (2×2) ----------
-	// Never under reduced motion, Save-Data or 2g/3g. Phones get square cuts, wider
+	// Never autoplay under reduced motion, Save-Data or 2g. On 3g, load on reveal instead of ahead.
+	// Phones get square cuts, wider
 	// screens 2:1 cuts. «Основная фотка первая загрузилась — сразу пусть загружаются первые
 	// два, чтобы успели, пока он вниз листает», «особенно первое видео» (Mikhail 30.10): once
 	// the first screen's picture is in, the first video loads ahead (paused) on its own, the
@@ -150,7 +151,7 @@
 		let userPaused = false;
 		let started = videos.map(() => true);
 		const allowed = () => !reduceMotion.matches && !navigator.connection?.saveData
-			&& !/2g|3g/.test(navigator.connection?.effectiveType || '');
+			&& !/2g/.test(navigator.connection?.effectiveType || '');
 		const playerOpen = () => document.body.classList.contains('hero-video-open')
 			|| document.getElementById('lightbox')?.classList.contains('is-open');
 		const shouldPlay = () => ready && visible && pageActive && !document.hidden
@@ -162,7 +163,8 @@
 			toggle.hidden = !ready || !allowed() || Boolean(playerOpen());
 		};
 		const sourceFor = video => (squareMedia.matches ? video.dataset.srcSquare : video.dataset.srcWide);
-		const ahead = i => early && pageActive && allowed() && (i === 0 || videos[i - 1].readyState >= 3);
+		const ahead = i => early && pageActive && allowed() && navigator.connection?.effectiveType !== '3g'
+			&& (i === 0 || videos[i - 1].readyState >= 3);
 		const wanted = i => started[i] && shouldPlay();
 		const attach = video => {
 			const source = sourceFor(video);
