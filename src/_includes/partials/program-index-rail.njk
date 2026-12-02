@@ -1,7 +1,7 @@
 <div class="video-rail video-rail--big video-rail--program" role="region" aria-label="{{ p.title }}">
 	<ul class="video-rail__track" data-video-carousel>
 		{% for item in items %}
-		<li class="vtile vtile--big"><a class="vtile__link" href="#" data-video="{{ item.slug }}">
+		<li class="vtile vtile--big"><a class="vtile__link" {% if item.src %}href="{{ item.src | url }}" data-player-src{% else %}href="#" data-video="{{ item.slug }}"{% endif %}>
 			<img class="vtile__poster" src="{{ ('/' + ((item.poster | internationalPoster(item.slug)) if htmlLang == 'en' else item.poster)) | url }}" alt="" loading="lazy" decoding="async">
 			<span class="vtile__play" aria-hidden="true"></span>
 			<span class="vtile__caption"><span class="vtile__eyebrow">{{ item.label }}</span><span class="vtile__title">{{ item.title }}</span></span>
