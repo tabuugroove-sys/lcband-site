@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+pageStylesheet: /styles.css?v=20261202costumes
 title: Костюмы — Luxury Cover Band
 description: "Сценические образы Luxury Cover Band: красные, чёрные блестящие, all black, золото, белый — под свадьбу, корпоратив, ТВ-съёмку и тематическое шоу."
 keywords: "сценические костюмы кавер группа, образы luxury cover band, сценические образы, костюмы для кавер бенда, черные блестящие костюмы кавер группа, вокалисты кавер группы костюмы"
@@ -21,9 +22,9 @@ permalink: /costumes/
 	{% set costumes = promoGallery.costumes %}
 	<ul class="ig-grid">
 		{% for c in costumes %}
-		<li class="ig-tile">
+		<li class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}">
 			<a class="ig-tile__link" href="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" data-lightbox>
-				<img data-photo-layout="costume" src="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" alt="{{ c.alt or (c.title + ' — образ Luxury Cover Band') }}" title="{{ c.imageTitle or (c.title + ' — сценический образ Luxury Cover Band') }}" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
+				<img data-photo-layout="costume"{% if c.fullFrame %} sizes="(max-width: 734px) 50vw, 33.34vw"{% endif %} src="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" alt="{{ c.alt or (c.title + ' — образ Luxury Cover Band') }}" title="{{ c.imageTitle or (c.title + ' — сценический образ Luxury Cover Band') }}" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
 				<span class="ig-tile__caption">{{ c.title }}</span>
 			</a>
 		</li>

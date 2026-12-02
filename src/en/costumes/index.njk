@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+pageStylesheet: /styles.css?v=20261202costumes
 htmlLang: en
 ogLocale: en_US
 title: Costumes — Luxury Cover Band
@@ -20,9 +21,9 @@ permalink: /en/costumes/
 <section class="section section--flush">
 	<ul class="ig-grid">
 		{% for c in promoGallery.costumes %}
-		<li class="ig-tile">
+		<li class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}">
 			<a class="ig-tile__link" href="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" data-lightbox>
-				<img data-photo-layout="costume" src="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" alt="{{ c.titleEn }} — Luxury Cover Band stage look" title="{{ c.titleEn }} — Luxury Cover Band stage look" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
+				<img data-photo-layout="costume"{% if c.fullFrame %} sizes="(max-width: 734px) 50vw, 33.34vw"{% endif %} src="{{ ('/assets/costumes/' + c.slug + '.jpg') | url }}" alt="{{ c.titleEn }} — Luxury Cover Band stage look" title="{{ c.titleEn }} — Luxury Cover Band stage look" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
 				<span class="ig-tile__caption">{{ c.titleEn }}</span>
 			</a>
 		</li>

@@ -443,6 +443,28 @@
       }
     ]
   },
+  "/assets/costumes/wedding-trio-no-stands.jpg": {
+    "sourceSha256": "e66cdb948ffeec4e60911aef91836338c11aaad27f80e75d5bca9349cdf6d4c8",
+    "width": 1143,
+    "height": 1376,
+    "variants": [
+      {
+        "url": "/assets/photos/responsive/costumes--wedding-trio-no-stands-e66cdb948ffe-480.webp",
+        "width": 480,
+        "bytes": 34508
+      },
+      {
+        "url": "/assets/photos/responsive/costumes--wedding-trio-no-stands-e66cdb948ffe-800.webp",
+        "width": 800,
+        "bytes": 72598
+      },
+      {
+        "url": "/assets/photos/responsive/costumes--wedding-trio-no-stands-e66cdb948ffe-1143.webp",
+        "width": 1143,
+        "bytes": 118472
+      }
+    ]
+  },
   "/assets/costumes/white.jpg": {
     "sourceSha256": "5154cf746f1a38200415421464319c172b3a9356d994f4c77e27fa91ada1b2cf",
     "width": 1800,

@@ -39,6 +39,46 @@
       "original": "assets/promo/lcband/949797844031470d1ccc550c.jpg"
     },
     {
+      "slug": "wedding-trio-no-stands",
+      "title": "Бежевый",
+      "titleEn": "Beige Glitter",
+      "priority": false,
+      "original": "assets/costumes/wedding-trio-no-stands.jpg",
+      "fullFrame": true
+    },
+    {
+      "slug": "black-white",
+      "title": "Чёрно-белый",
+      "titleEn": "Black & White",
+      "priority": false,
+      "original": "assets/promo/lcband/b748fb627e5d9eb6f4eb9e18.jpg",
+      "fullFrame": true
+    },
+    {
+      "slug": "gold-studio",
+      "title": "Золотистое",
+      "titleEn": "Gold Studio",
+      "priority": false,
+      "original": "assets/promo/lcband/0e57670466ece55034f10e57.jpeg",
+      "fullFrame": true
+    },
+    {
+      "slug": "shimmer",
+      "title": "Световое шоу",
+      "titleEn": "Light show",
+      "priority": false,
+      "original": "assets/promo/lcband/d36bfa38cad78a5506842cfc.png",
+      "fullFrame": true
+    },
+    {
+      "slug": "blue",
+      "title": "Синий",
+      "titleEn": "Blue",
+      "priority": false,
+      "original": "assets/promo/lcband/f6b8714a84fa4801931a3e98.jpg",
+      "fullFrame": true
+    },
+    {
       "slug": "red",
       "title": "Красный · группа",
       "titleEn": "Red",
@@ -58,13 +98,6 @@
       "titleEn": "All Black",
       "priority": false,
       "original": "assets/promo/lcband/ce78d8367f67c1bc15c026d0.jpeg"
-    },
-    {
-      "slug": "black-white",
-      "title": "Чёрно-белый",
-      "titleEn": "Black & White",
-      "priority": false,
-      "original": "assets/promo/lcband/b748fb627e5d9eb6f4eb9e18.jpg"
     },
     {
       "slug": "black-silver",
@@ -88,39 +121,11 @@
       "original": "assets/promo/lcband/43f59db6cda9248f0dba7d26.jpeg"
     },
     {
-      "slug": "blue",
-      "title": "Синий",
-      "titleEn": "Blue",
-      "priority": false,
-      "original": "assets/promo/lcband/f6b8714a84fa4801931a3e98.jpg"
-    },
-    {
       "slug": "dark-green",
       "title": "Тёмно-зелёный",
       "titleEn": "Dark Green",
       "priority": false,
       "original": "assets/promo/lcband/30d51a0059b8c188802fd349.jpeg"
-    },
-    {
-      "slug": "gold-studio",
-      "title": "Золотистое",
-      "titleEn": "Gold Studio",
-      "priority": false,
-      "original": "assets/promo/lcband/0e57670466ece55034f10e57.jpeg"
-    },
-    {
-      "slug": "beige-glitter",
-      "title": "Бежевый",
-      "titleEn": "Beige Glitter",
-      "priority": false,
-      "original": "assets/promo/lcband/76131f42e4a4dd397e00c7d1.jpg"
-    },
-    {
-      "slug": "shimmer",
-      "title": "Световое шоу",
-      "titleEn": "Light show",
-      "priority": false,
-      "original": "assets/promo/lcband/d36bfa38cad78a5506842cfc.png"
     },
     {
       "slug": "flowers",
