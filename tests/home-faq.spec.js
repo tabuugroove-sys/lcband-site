@@ -48,7 +48,7 @@ test('a question opens its answer gradually, keeps the others open and closes ag
 	expect(opening.moving).toEqual([400]);
 	await expect.poll(async () => (await snapshot(page, 0)).moving.length).toBe(0);
 	expect((await snapshot(page, 0)).height).toBeGreaterThan(40);
-	await expect(items(page).nth(0).locator('.faq__a')).toContainText('90 минут');
+	await expect(items(page).nth(0).locator('.faq__a')).toContainText('цена складывается из состава');
 
 	await snapshot(page, 3, true);
 	await expect.poll(async () => (await snapshot(page, 3)).moving.length).toBe(0);

@@ -1,24 +1,24 @@
 ---
-title: "How Much Does a Cover Band Cost in Moscow in 2026? — LC Band"
-description: "How a live-band quote is calculated: lineup, duration, date, equipment and travel. What to check and which details to send."
-keywords: "cover band cost Moscow, live band price, wedding band price, corporate event band cost"
+title: "How Much Does a Cover Band Cost in the UAE? — LC Band"
+description: "Luxury Cover Band performs in the UAE for AED 20,000 to AED 30,000. What shapes the price within that range and which details to send for an exact quote."
+keywords: "cover band cost UAE, cover band price Dubai, live band price, wedding band price, corporate event band cost"
 permalink: /en/blog/skolko-stoit-kaver-gruppa/
-date: 2026-07-20
+date: 2026-12-01
 eyebrow: "Pricing"
 h1: "How Much Does a Cover Band Cost?"
 lead: "How the lineup, duration, date, equipment and travel affect a live-band quote, and what to agree before booking."
 heroImage: "concert-big.jpg"
 faq:
-  - q: "How much does a cover band cost for a wedding or corporate event in Moscow?"
-    a: "We calculate the price for your date, venue, lineup and duration. Send those details and your budget so we can check musician availability and prepare an itemised quote."
+  - q: "How much does a cover band cost for a wedding or corporate event in the UAE?"
+    a: "Luxury Cover Band performs in the UAE for AED 20,000 to AED 30,000. Where your event lands within that range depends on the lineup, the date and the venue. Send those details and your budget so we can check musician availability and prepare an itemised quote."
   - q: "What is included in the performance price?"
     a: "The proposal specifies the musicians, agreed programme duration, repertoire preparation and equipment. Welcome sets, a DJ, additional sound, lighting, stage and travel are agreed and priced separately when requested."
   - q: "Why are December prices higher?"
     a: "Late December and New Year corporate events are peak season. Musicians may perform several events in one day, so those dates have a separate rate and are booked first."
   - q: "Can we work with a smaller budget?"
     a: "Yes, by adjusting the lineup and duration. A duo or compact band for the welcome and ceremony costs considerably less than a full lineup for the entire evening."
-  - q: "How much does travel outside Moscow cost?"
-    a: "Performances in other cities and abroad include travel, accommodation and schedule costs. Multi-day tours use a daily rate. Send the city and dates for an exact figure."
+  - q: "How much does travel outside the UAE cost?"
+    a: "Performances in other countries include travel, accommodation and schedule costs. Multi-day tours use a daily rate. Send the city and dates for an exact figure."
 related:
   - href: "/en/blog/kaver-gruppa-ili-didzhej/"
     title: "Cover Band or DJ"
@@ -32,6 +32,12 @@ related:
 ---
 
 “How much does a cover band cost?” is the first question for almost every event. The honest answer is that it **depends on the lineup, duration, date and city**. Below are the formats and details used to prepare a quote.
+
+## What Luxury Cover Band costs in the UAE
+
+In the UAE the band performs for **{{ prices.uae.currency }} {{ prices.uae.from }} to {{ prices.uae.currency }} {{ prices.uae.to }}**. Where your evening lands within that range depends on the lineup, the date and the venue.
+
+Tell us about your event and we will come back with an exact figure.
 
 ## Formats to discuss
 

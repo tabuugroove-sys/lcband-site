@@ -21,7 +21,7 @@ eleventyComputed:
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "MusicGroup", "@id": "{{ site.url }}/#musicgroup", "name": "{{ site.name }}", "url": "{{ site.url }}" },
-    { "@type": "Service", "@id": "{{ site.url }}{{ page.url }}#service", "name": "{{ program.title }}", "description": {{ program.lead | dump | safe }}, "serviceType": "Themed live-band program", "provider": { "@id": "{{ site.url }}/#musicgroup" }, "areaServed": ["Moscow", "Russia", "International tours"], "url": "{{ site.url }}{{ page.url }}" }
+    { "@type": "Service", "@id": "{{ site.url }}{{ page.url }}#service", "name": "{{ program.title }}", "description": {{ program.lead | dump | safe }}, "serviceType": "Themed live-band program", "provider": { "@id": "{{ site.url }}/#musicgroup" }, "areaServed": ["United Arab Emirates", "International tours"], "url": "{{ site.url }}{{ page.url }}" }
     {% for item in program.videos | internationalVideos %},
     { "@type": "VideoObject", "@id": "{{ site.url }}{{ page.url }}#video-{{ item.slug }}", "name": "{{ item.title }} — {{ program.title }}", "description": {{ program.lead | dump | safe }}, "thumbnailUrl": "{{ site.url }}/{{ item.poster | internationalPoster(item.slug) }}", "contentUrl": "{{ site.url }}/assets/video/mp4/{{ item.slug }}-720.mp4", "embedUrl": "{{ site.url }}{{ page.url }}", "uploadDate": "2026-06-18", "publisher": { "@id": "{{ site.url }}/#musicgroup" } }
     {% endfor %}

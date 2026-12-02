@@ -40,7 +40,7 @@ layout: layouts/base.njk
 				{
 					"@type": "Question",
 					"name": {{ item.q | dump | safe }},
-					"acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} }
+					"acceptedAnswer": { "@type": "Answer", "text": {{ (item.a + ' ' + prices.taxNote if item.withTaxNote else item.a) | dump | safe }} }
 				}{% if not loop.last %},{% endif %}
 				{%- endfor %}
 			]
@@ -83,7 +83,7 @@ layout: layouts/base.njk
 				{% for item in faq %}
 				<details class="faq__item">
 					<summary class="faq__q">{{ item.q }}</summary>
-					<div class="faq__a"><p>{{ item.a | replace(('WhatsApp' if isEn else 'Телеграм'), '<a href="' + (site.whatsapp if isEn else site.telegram) + '">' + ('WhatsApp' if isEn else 'Телеграм') + '</a>') | safe }}</p></div>
+					<div class="faq__a"><p>{{ item.a | replace(('WhatsApp' if isEn else 'Телеграм'), '<a href="' + (site.whatsapp if isEn else site.telegram) + '">' + ('WhatsApp' if isEn else 'Телеграм') + '</a>') | replace(" 000", "&nbsp;000") | replace(" ₽", "&nbsp;₽") | safe }}{% if item.withTaxNote %}<span class="price-note">{{ prices.taxNote }}</span>{% endif %}</p></div>
 				</details>
 				{% endfor %}
 			</div>

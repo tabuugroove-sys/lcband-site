@@ -114,17 +114,14 @@
       "gold": "Gold look",
       "white": "White look"
     },
-    "description": "Luxury Cover Band (LC Band) — an international cover band from Moscow. 500+ songs in 12 languages for weddings, corporate events and tours.",
-    "city": "Moscow",
+    "description": "Luxury Cover Band (LC Band) — an international cover band based in the UAE. 500+ songs in 12 languages for weddings, corporate events and tours.",
+    "country": "AE",
     "areaServed": [
-      "Moscow",
-      "Russia",
+      "United Arab Emirates",
       "International tours"
     ],
     "businessAreaServed": [
-      "Moscow",
-      "Moscow Region",
-      "Russia",
+      "United Arab Emirates",
       "International tours"
     ],
     "home": "/en/"
@@ -179,17 +176,14 @@
       "gold": "إطلالة ذهبية",
       "white": "إطلالة بيضاء"
     },
-    "description": "Luxury Cover Band فرقة موسيقية دولية من موسكو. أكثر من 500 أغنية بـ12 لغة لحفلات الزفاف وفعاليات الشركات والجولات الدولية.",
-    "city": "موسكو",
+    "description": "Luxury Cover Band فرقة موسيقية دولية مقرّها الإمارات. أكثر من 500 أغنية بـ12 لغة لحفلات الزفاف وفعاليات الشركات والجولات الدولية.",
+    "country": "AE",
     "areaServed": [
-      "موسكو",
-      "روسيا",
+      "الإمارات العربية المتحدة",
       "جولات دولية"
     ],
     "businessAreaServed": [
-      "موسكو",
-      "منطقة موسكو",
-      "روسيا",
+      "الإمارات العربية المتحدة",
       "جولات دولية"
     ],
     "home": "/ae/"

@@ -4700,6 +4700,8 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 .prose tbody tr:last-child td { border-bottom: none; }
 .prose tbody td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
 .prose-table-wrap { overflow-x: auto; }
+/* Сноска к ценам (Михаил, 01.12): мелко, справа под ценой. Текст — prices.taxNote. */
+.price-note { display: block; margin: 0.5em 0 0; text-align: right; font-family: var(--ff-text); font-size: 12px; line-height: 1.35; opacity: 0.7; }
 
 /* Blog hub list */
 .blog-list {

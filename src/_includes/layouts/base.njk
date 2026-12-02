@@ -47,12 +47,12 @@
 		imagesrcset="{{ '/assets/hero/hero-red-1920.webp' | url }} 1920w, {{ '/assets/hero/hero-red-2400.webp' | url }} 2400w">
 	{% elif preloadImage %}<link rel="preload" as="image" href="{{ ('/' + preloadImage) | replace('//', '/') | url }}">{% endif %}
 	{% if showMainNav %}
-	<link rel="stylesheet" href="{{ '/styles.css?v=20261201book' | url }}">
+	<link rel="stylesheet" href="{{ '/styles.css?v=20261202note' | url }}">
 	{% endif %}
 	{% if pageStylesheet %}
 	<link rel="stylesheet" href="{{ pageStylesheet | url }}">
 	{% elif not showMainNav %}
-	<link rel="stylesheet" href="{{ '/styles.css?v=20261201book' | url }}">
+	<link rel="stylesheet" href="{{ '/styles.css?v=20261202note' | url }}">
 	{% endif %}
 	{% if leoSaxPage %}
 	<link rel="up" href="{{ ('/en/sax/' if htmlLang == 'en' else '/sax/') | url }}">
@@ -107,11 +107,11 @@
 				"url": "{{ site.url }}",
 				"address": {
 					"@type": "PostalAddress",
-					"addressLocality": {{ localeCopy.city | dump | safe }},
-					"addressCountry": "RU"
+					{% if localeCopy.city %}"addressLocality": {{ localeCopy.city | dump | safe }},
+					{% endif %}"addressCountry": "{{ localeCopy.country or 'RU' }}"
 				},
 				"areaServed": {{ localeCopy.businessAreaServed | dump | safe }},
-				"priceRange": "{% if not htmlLang or htmlLang == 'ru' %}от {{ prices.lineups[0].from }} ₽{% else %}$${% endif %}",
+				"priceRange": "{% if not htmlLang or htmlLang == 'ru' %}от {{ prices.lineups[0].from }} ₽{% elif htmlLang == 'en' %}{{ prices.uae.currency }} {{ prices.uae.from }}–{{ prices.uae.to }}{% else %}$${% endif %}",
 				"sameAs": [
 					"{{ contactUrl }}"
 					{% if site.youtube %}, "{{ site.youtube }}"{% endif %}

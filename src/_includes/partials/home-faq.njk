@@ -17,7 +17,7 @@
 						<svg class="faq__chevron" viewBox="0 0 20 11" width="20" height="11" aria-hidden="true" focusable="false"><path d="M1.5 1.5 10 9.5l8.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 					</span>
 				</summary>
-				<div class="faq__a"><p>{{ item.a }}</p></div>
+				<div class="faq__a"><p>{{ item.a | escape | replace(" 000", "&nbsp;000") | replace(" ₽", "&nbsp;₽") | safe }}{% if item.withTaxNote %}<span class="price-note">{{ prices.taxNote }}</span>{% endif %}</p></div>
 			</details>
 			{%- endfor %}
 		</div>
@@ -31,7 +31,7 @@
 	"inLanguage": "{{ htmlLang or 'ru' }}",
 	"mainEntity": [
 		{%- for item in homeFaqCopy.items %}
-		{ "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+		{ "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ (item.a + ' ' + prices.taxNote if item.withTaxNote else item.a) | dump | safe }} } }{% if not loop.last %},{% endif %}
 		{%- endfor %}
 	]
 }
