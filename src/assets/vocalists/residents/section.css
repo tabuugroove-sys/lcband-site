@@ -1,0 +1,29 @@
+.residents .section__title { text-align: center; }
+.residents__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 840px;
+  margin: clamp(24px, 4vw, 44px) auto 0;
+  padding: 0;
+  gap: 30px clamp(12px, 2.6vw, 36px);
+  list-style: none;
+}
+.residents__card { display: block; color: inherit; text-align: center; text-decoration: none; }
+.residents__photo {
+  display: block;
+  width: min(100%, 168px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 28%;
+  margin: 0 auto 14px;
+}
+.residents__card h3 { margin: 0; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.2; }
+.residents__card p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #59595f; }
+.residents__more { display: inline-block; margin-top: 8px; color: #06c; font-size: 14px; }
+a.residents__card:hover .residents__more, a.residents__card:focus-visible .residents__more { text-decoration: underline; }
+.residents__card:focus-visible { outline: 2px solid #0071e3; outline-offset: 5px; }
+@media (max-width: 640px) {
+  .residents__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; }
+  .residents__photo { width: min(100%, 144px); }
+}
