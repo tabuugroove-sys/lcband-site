@@ -31,6 +31,7 @@ export default function (eleventyConfig) {
 		"leo-sax",
 		"photos",
 		"piano",
+		"programs",
 		"riders",
 		"stereo-sax",
 		"video/posters",

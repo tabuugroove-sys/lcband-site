@@ -49,6 +49,7 @@
 					{% for p in programs %}
 						<li><a href="{{ (footerBase + '/programs/' + p.slug + '/') | url }}">{{ (footerEn.programs[p.slug] or p.slug) if footerEn else p.title }}</a></li>
 					{% endfor %}
+					{% if not footerEn %}<li><a href="{{ gabrielCarnival.detail | url }}">{{ gabrielCarnival.title }}</a></li>{% endif %}
 				</ul>
 			</div>
 			<div class="footer__col">

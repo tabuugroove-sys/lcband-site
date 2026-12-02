@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Тематические программы — Luxury Cover Band
-description: "Тематические программы Luxury Cover Band: Italia, France, Latin, Ретро 60-х–90-х, джаз с Ириной. 500+ песен на 12 языках."
+description: "Тематические программы Luxury Cover Band: Italia, France, Latin, ретро, джаз с Ириной, караоке под рояль и «Карнавал» с Габриелем Линаресом."
 keywords: "тематические программы кавер группы, русская программа, итальянская кавер группа, французская программа, джаз вокал, инструментальная программа, ретро 60-х 70-х 80-х 90-х"
 permalink: /programs/
 ---
@@ -16,7 +16,7 @@ permalink: /programs/
 		{ src: '/assets/video/mp4/sergey-piano-karaoke-02.mp4', title: 'Караоке с Сергеем', label: 'Выступление 2', portrait: true, poster: 'assets/piano/sergey-piano-karaoke-02.webp' }
 	]
 } %}
-{% set catalog = (programs | list).concat([karaoke]) %}
+{% set catalog = (programs | list).concat([gabrielCarnival, karaoke]) %}
 
 <section class="section section--elev" aria-label="Концертные программы">
 	{% for p in catalog %}
@@ -26,6 +26,7 @@ permalink: /programs/
 				<h2 class="section__title section__title--compact">{{ p.title }}</h2>
 				<p class="section__lead">{{ p.lead }}</p>
 				{% if p.slug == 'italian' %}<p class="section__lead">К итальянскому блоку можно добавить латинский номер Let's Get Loud.</p>{% endif %}
+				{% if p.slug == 'carnival' %}<p><a href="{{ p.detail | url }}">О программе «Карнавал»</a></p>{% endif %}
 				{% if p.slug == 'karaoke' %}
 				<p><a href="{{ '/piano/karaoke/' | url }}">Караоке с RAIM</a> · <a href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем</a> · <a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a></p>
 				{% endif %}
@@ -49,7 +50,7 @@ permalink: /programs/
 		</p>
 		<p class="page-hero__eyebrow">{{ catalog | length }} программ</p>
 		<h1 class="page-hero__title">Тематические программы.</h1>
-		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е, джаз с Ириной и караоке под рояль. У каждой программы свои песни, своя подача и свои образы.</p>
+		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е, джаз с Ириной, «Карнавал» с Габриелем и караоке под рояль. У каждой программы свои песни, своя подача и свои образы.</p>
 	</div>
 </section>
 

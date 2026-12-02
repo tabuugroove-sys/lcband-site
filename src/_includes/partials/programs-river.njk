@@ -1,8 +1,8 @@
 {#- Лента «река» (как apple.com/apple-one): выбор программы сверху, под ним три ряда роликов и фото без подписей. Данные: _data/programsRiver.json, движение: /programs-river.js -#}
 {%- macro prTile(t, clone) -%}
-<div class="pr-t{% if not t.video %} pr-t--photo{% endif %}" style="--r:{{ t.r }}">
-	{%- if t.video %}
-	<a class="vtile__link pr-link" href="#" data-video="{{ t.video }}" aria-label="{{ t.title }}"{% if clone %} tabindex="-1"{% endif %}>
+<div class="pr-t{% if not (t.video or t.mp4) %} pr-t--photo{% endif %}" style="--r:{{ t.r }}">
+	{%- if t.video or t.mp4 %}
+	<a class="vtile__link pr-link" {% if t.mp4 %}href="{{ t.mp4 | url }}" data-player-src{% else %}href="#" data-video="{{ t.video }}"{% endif %} aria-label="{{ t.title }}"{% if clone %} tabindex="-1"{% endif %}>
 		<img src="{{ ('/' + t.src) | url }}"{% if t.src2x %} srcset="{{ ('/' + t.src) | url }} 1x, {{ ('/' + t.src2x) | url }} 2x"{% endif %} alt="" loading="lazy" decoding="async">
 		<span class="pr-hover" aria-hidden="true"><span class="pr-cta">Смотреть</span></span>
 	</a>

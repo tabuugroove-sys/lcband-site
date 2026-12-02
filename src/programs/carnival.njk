@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: /programs/carnival/
+title: Карнавал с Габриелем Линаресом — бразильское шоу | LuxuryBand
+description: Бразильское шоу с Габриелем Линаресом. Живой латиноамериканский вокал, танцовщицы в карнавальных костюмах и общий танец с гостями. Видео выступлений и контакты менеджера.
+ogImage: assets/programs/gabriel-carnival.webp
+preloadImage: assets/programs/gabriel-carnival.webp
+---
+<header class="page-hero" style="padding-block:calc(var(--nav-h) + clamp(28px,4vw,56px)) 0">
+  <div class="container container--narrow">
+    <nav class="page-hero__breadcrumb" aria-label="Хлебные крошки">
+      <a href="{{ '/programs/' | url }}">Тематические программы</a>
+      <span aria-hidden="true">·</span> Карнавал
+    </nav>
+    <h1 class="page-hero__title">Карнавал</h1>
+    <p class="page-hero__lead"><a class="evidence-link" href="{{ '/gabriel-linares/' | url }}">Габриель Линарес</a> поёт латиноамериканские песни. Танцовщицы в карнавальных костюмах выходят со сцены в зал и приглашают гостей повторять движения.</p>
+  </div>
+  <figure class="page-hero__media">
+    <img src="{{ ('/' + gabrielCarnival.poster) | url }}" alt="Промофото программы «Карнавал». Габриель с микрофоном среди танцовщиц в голубых, оранжевых и зелёных перьях" width="1672" height="941" style="display:block;aspect-ratio:auto;object-fit:contain" fetchpriority="high">
+  </figure>
+</header>
+
+<section class="section section--light program-video-carousel" aria-labelledby="carnival-videos">
+  <div class="container container--narrow reveal">
+    <h2 class="section__title" id="carnival-videos">Видео выступлений</h2>
+    <div class="program-video-carousel__controls">
+      <button class="program-video-carousel__btn" type="button" data-video-carousel-prev aria-label="Предыдущее видео">‹</button>
+      <button class="program-video-carousel__btn" type="button" data-video-carousel-next aria-label="Следующее видео">›</button>
+    </div>
+  </div>
+  {% set p = gabrielCarnival %}
+  {% set items = p.videos %}
+  {% include "partials/program-index-rail.njk" %}
+</section>
+
+<section class="section section--book" aria-labelledby="carnival-booking">
+  <div class="container container--narrow reveal">
+    <h2 class="section__title" id="carnival-booking">Пригласить «Карнавал»</h2>
+    <p class="section__lead">Сообщите менеджеру LuxuryBand дату и площадку. Обсудим состав, продолжительность выступления и место для танца с гостями.</p>
+    <div class="book__cta">
+      <a class="btn btn--primary" href="{{ site.telegram }}">Написать в Telegram</a>
+      <a class="btn btn--ghost-dark" href="{{ site.whatsappRu }}">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>

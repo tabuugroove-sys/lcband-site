@@ -1,0 +1,36 @@
+{
+  "slug": "carnival",
+  "label": "Карнавал",
+  "title": "Карнавал с Габриелем Линаресом",
+  "lead": "Габриель поёт, танцовщицы в карнавальных костюмах выходят в зал, а гости присоединяются к общему танцу.",
+  "detail": "/programs/carnival/",
+  "poster": "assets/programs/gabriel-carnival.webp",
+  "videos": [
+    {
+      "src": "/assets/video/mp4/gabriel-linares-brazil.mp4",
+      "title": "Бразильское шоу",
+      "label": "Габриель Линарес",
+      "poster": "assets/programs/gabriel-carnival.webp"
+    },
+    {
+      "src": "/assets/video/mp4/gabriel-linares-show.mp4",
+      "title": "Шоу вживую",
+      "label": "Сцена",
+      "poster": "gabriel-linares/media/show.webp"
+    },
+    {
+      "src": "/assets/video/mp4/gabriel-linares-interactive.mp4",
+      "title": "Танец с гостями",
+      "label": "Интерактив",
+      "poster": "gabriel-linares/media/interactive.webp",
+      "portrait": true
+    },
+    {
+      "src": "/assets/video/mp4/gabriel-linares-dance.mp4",
+      "title": "Карнавальный выход",
+      "label": "Танцовщицы",
+      "poster": "gabriel-linares/media/dance.webp",
+      "portrait": true
+    }
+  ]
+}

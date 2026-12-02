@@ -14,6 +14,10 @@
    "name": "Латина"
   },
   {
+   "slug": "carnival",
+   "name": "Карнавал"
+  },
+  {
    "slug": "retro",
    "name": "Ретро"
   },
@@ -37,6 +41,12 @@
      "r": 1.333,
      "video": "live-baskov-lcb",
      "title": "Басков и Luxury Cover Band"
+    },
+    {
+     "src": "assets/programs/gabriel-carnival.webp",
+     "r": 1.777,
+     "mp4": "/assets/video/mp4/gabriel-linares-brazil.mp4",
+     "title": "Карнавал с Габриелем Линаресом"
     },
     {
      "src": "assets/video/posters/promo-danza-cuduro-2026-720.webp",
