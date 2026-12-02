@@ -78,6 +78,51 @@
       "sha256": "3567a99b10710577b401e4e9d6d33359f75880731ee4257c0501bdc62d0b214b"
     },
     {
+      "path": "assets/video/mp4/gabriel-linares-band.mp4",
+      "bytes": 93915819,
+      "sha256": "55debba1d1e57ac0628636ab82a6daf6a4274ac97980076e4edec8949b9b8eda"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-brazil.mp4",
+      "bytes": 17886270,
+      "sha256": "945ee1c7534332a84c16e8e48cc7e3785b7dd6500d3296516669f70388b193c2"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-concert.mp4",
+      "bytes": 15206083,
+      "sha256": "65843aac3d54cb9a53e24fa49902ad1dd9b88f231ba61455f0425bc05af2da91"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-dance.mp4",
+      "bytes": 5508078,
+      "sha256": "340ef0d2060186c5b95a9ecbab7c9ee387a2c423a0f52f2802f49daa5a174f35"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-ensemble.mp4",
+      "bytes": 30478998,
+      "sha256": "759287f6899b2c65f0cc89cf6394b0f77696bccf427c95704abb4fdd1fec1bd5"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-interactive.mp4",
+      "bytes": 8685886,
+      "sha256": "dc97ef14f9582abfe069e2e1e592425944e11a5a7fc29c86d8491a942b49cc26"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-mariachi.mp4",
+      "bytes": 18330122,
+      "sha256": "0f16461bfaa631263695f4700205421544b84e0d71fcfdb0b015d89e3f03b6c0"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-show.mp4",
+      "bytes": 25960418,
+      "sha256": "9936edc5c5df2378029a163347b724c575994a2e6dd93b2ea7eb8aaf789f7f1a"
+    },
+    {
+      "path": "assets/video/mp4/gabriel-linares-tv.mp4",
+      "bytes": 40302570,
+      "sha256": "5664b32e71f951e037de1596018e4a731eccc29100864140d5c88f71f52158d0"
+    },
+    {
       "path": "assets/video/mp4/interact-chainsmokers-1080.mp4",
       "bytes": 69281171,
       "sha256": "2a2aabc4b03653b6a8872b77302984e7b491fc98610b15ec5bc917633bf90900"
