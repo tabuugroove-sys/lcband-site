@@ -27,6 +27,17 @@
 		filter: drop-shadow(0 3px 3px #000);
 	}
 	.retro-dial__panel--en { background-image: url("{{ '/assets/hero/retro-preset-bezel-en.webp' | url }}"); }
+	@media (min-width: 621px) {
+		.retro-controls {
+			display: grid;
+			grid-template-columns: 42fr 58fr;
+			column-gap: 0;
+			padding-left: max(7%, env(safe-area-inset-left));
+			padding-right: max(7%, env(safe-area-inset-right));
+		}
+		.retro-title { width: min(31.3vw, 43rem); }
+		.retro-dial { justify-self: center; width: min(40.5vw, 32rem); }
+	}
 	@media (max-width: 620px) {
 		.retro-controls { flex-direction: column; align-items: flex-start; gap: 13px; }
 		.retro-title { width: 49%; }
