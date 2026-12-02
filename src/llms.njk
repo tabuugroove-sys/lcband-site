@@ -29,10 +29,11 @@ eleventyExcludeFromCollections: true
 В Эмиратах живёт отдельный состав группы.
 - Выступление: от {{ prices.uae.from | replace(",", " ") }} до {{ prices.uae.to | replace(",", " ") }} дирхамов ({{ prices.uae.currency }}). Точная сумма зависит от состава, даты и площадки.
 - Подробно, на английском: {{ site.url }}/en/blog/skolko-stoit-kaver-gruppa/
+- Связь с составом в ОАЭ: WhatsApp {{ site.whatsapp }}, Telegram {{ site.telegramIntl }}
 
 ## Контакт
 - Telegram: {{ site.telegram }}
-- WhatsApp: {{ site.whatsapp }}
+- WhatsApp: {{ site.whatsappRu }}
 {%- for item in site.nav %}{% if item.cta %}
 - Телефон: {{ item.label }}
 {%- endif %}{% endfor %}

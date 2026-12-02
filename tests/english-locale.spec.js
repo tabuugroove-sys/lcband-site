@@ -67,7 +67,7 @@ for (const path of ENGLISH_ROUTES) {
 
 		const bodyText = await page.locator('body').innerText();
 		expect(bodyText, `${path} should not contain Russian UI text`).not.toMatch(/[А-Яа-яЁё]/);
-		await expect(page.locator('a[href*="t.me"]')).toHaveCount(0);
+		await expect(page.locator('a[href*="t.me"]:not([href="https://t.me/+971502776169"])')).toHaveCount(0);
 		expect(await page.locator('a[href^="https://wa.me/971502776169"]').count()).toBeGreaterThan(0);
 
 		const menuLabels = await page

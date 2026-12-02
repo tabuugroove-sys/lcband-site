@@ -7,7 +7,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit;
 }
-$destinations = ['tg' => 'https://t.me/Luxurycover_ru', 'wa' => 'https://wa.me/971502776169'];
+// Михаил, 02.12: с русских страниц ведём в русский Telegram и на российский WhatsApp, с остальных языков — на номер в ОАЭ.
+$lang = substr(attribution_text($_POST['language'] ?? '', 16), 0, 2);
+$destinations = in_array($lang, ['', 'ru'], true)
+    ? ['tg' => 'https://t.me/Luxurycover_ru', 'wa' => 'https://wa.me/79167111444']
+    : ['tg' => 'https://t.me/+971502776169', 'wa' => 'https://wa.me/971502776169'];
 $channel = attribution_text($_POST['channel'] ?? '', 2);
 if (!isset($destinations[$channel])) {
     http_response_code(400);
@@ -43,7 +47,6 @@ if ($sameSite && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= 16384) {
             $greetings = ['ru' => 'Здравствуйте! Интересует выступление группы.',
                 'en' => "Hello! I’d like to book the band.", 'pt' => 'Olá! Gostaria de contratar a banda.',
                 'ar' => 'مرحباً! أود الاستفسار عن حجز الفرقة.'];
-            $lang = substr(attribution_text($_POST['language'] ?? '', 16), 0, 2);
             if ($draft === '') $draft = $greetings[$lang] ?? $greetings['ru'];
             $draft .= "\n" . $ref;
         } catch (Throwable $error) {

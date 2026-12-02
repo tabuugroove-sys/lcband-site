@@ -103,6 +103,7 @@ Verify **only the one poster** you changed returned HTTP 200 with the new size.
 
 ## Hard rules
 - Mirror public-facing site changes on the matching English page in the same release. Use English copy and English artwork; keep Russian-language songs, videos and mixed reels with Russian tracks off the English site. Preserve the international media allowlist. Do not invent a translated URL.
+- Contacts follow the page language (owner, 02.12.2026). Russian pages link to Telegram `site.telegram` (@Luxurycover_ru) and WhatsApp `site.whatsappRu` (+7 916 711 14 44). Every other language links to Telegram `site.telegramIntl` and WhatsApp `site.whatsapp`, both on the UAE number +971 50 277 6169. The same split lives in `src/api/ad-attribution/contact.php` and `src/analytics.js`: change all three together.
 - Continue from `origin/main` + live state, never from a stale local HEAD.
 - Git first, `scp` never alone.
 - One avatar = one jpg + (maybe) one line. Scope creep is a bug.

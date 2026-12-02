@@ -70,8 +70,9 @@
     const link = event.target.closest('a[href]');
     if (!link) return;
     const url = new URL(link.href, location.href);
-    const channel = url.hostname === 't.me' && /^\/Luxurycover_ru\/?$/i.test(url.pathname) ? 'telegram'
-      : url.hostname === 'wa.me' && /^\/971502776169\/?$/.test(url.pathname) ? 'whatsapp' : null;
+    // Михаил, 02.12: у русских страниц свои контакты, у остальных языков — номер в ОАЭ; считаем оба набора.
+    const channel = url.hostname === 't.me' && /^\/(Luxurycover_ru|\+971502776169)\/?$/i.test(url.pathname) ? 'telegram'
+      : url.hostname === 'wa.me' && /^\/(971502776169|79167111444)\/?$/.test(url.pathname) ? 'whatsapp' : null;
     if (channel) {
       const section = link.closest('[data-analytics-section]')?.dataset.analyticsSection
         || link.closest('section')?.id

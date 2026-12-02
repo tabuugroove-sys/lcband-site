@@ -140,8 +140,8 @@ eleventyComputed:
 		<h2 class="section__title">{{ t('С какой песни начнём?','What’s your first song?') }}</h2>
 		<p class="section__lead">{{ t('Напишите дату, город и песню, которую хочется спеть.','Send us your date, city and the song you’d love to sing.') }}</p>
 		<div class="book__cta">
-			<a class="btn btn--primary" href="{{ site.telegram }}">{{ t('Написать в Телеграм','Message on Telegram') }}</a>
-			<a class="btn btn--ghost-dark" href="{{ site.whatsapp }}">WhatsApp</a>
+			<a class="btn btn--primary" href="{{ site.telegramIntl if en else site.telegram }}">{{ t('Написать в Телеграм','Message on Telegram') }}</a>
+			<a class="btn btn--ghost-dark" href="{{ site.whatsapp if en else site.whatsappRu }}">WhatsApp</a>
 		</div>
 	</div>
 </section>

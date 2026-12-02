@@ -38,7 +38,7 @@ for (const locale of locales) {
     expect(audit.attributes.join(' ')).not.toMatch(/[А-Яа-яЁё]/);
     expect(JSON.stringify(audit.schemas)).not.toMatch(/[А-Яа-яЁё]/);
     expect(audit.wrongLinks).toEqual([]);
-    await expect(page.locator('a[href*="t.me"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="t.me"]:not([href="https://t.me/+971502776169"])')).toHaveCount(0);
     expect(await page.locator('a[href="https://wa.me/971502776169"]').count()).toBeGreaterThan(0);
     expect(errors).toEqual([]);
   });
@@ -96,4 +96,6 @@ test('Russian booking stays on Telegram', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang','ru');
   await expect(page.locator('header .nav__cta')).toHaveAttribute('href','https://t.me/Luxurycover_ru');
   await expect(page.locator('header .nav__cta')).toHaveText('Написать в Телеграм');
+  await expect(page.locator('#book .btn--whatsapp')).toHaveAttribute('href','https://wa.me/79167111444');
+  await expect(page.locator('a[href^="https://wa.me/971502776169"]')).toHaveCount(0);
 });
