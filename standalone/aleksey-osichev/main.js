@@ -100,6 +100,15 @@ const form = document.querySelector('#brief');
 const draft = form.querySelector('.draft');
 const text = document.querySelector('#draft-text');
 const feedback = form.querySelector('.feedback');
+const draftLinks = Array.from(draft.querySelectorAll('[data-draft-link]'));
+function updateDraftLinks() {
+  for (const link of draftLinks) {
+    const url = new URL(link.href);
+    url.searchParams.set('text', text.value);
+    link.href = url.href;
+  }
+}
+text.addEventListener('input', updateDraftLinks);
 form.elements.place.addEventListener('input', () => form.elements.place.setCustomValidity(''));
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -117,6 +126,7 @@ form.addEventListener('submit', event => {
   if (fields.get('details').trim()) lines.push('О мероприятии: ' + fields.get('details').trim());
   if (fields.get('contact').trim()) lines.push('Обратная связь: ' + fields.get('contact').trim());
   text.value = lines.join('\n');
+  updateDraftLinks();
   draft.hidden = false;
   feedback.textContent = '';
   text.focus();

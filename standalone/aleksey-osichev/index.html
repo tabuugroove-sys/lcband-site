@@ -109,13 +109,33 @@
   </section>
   <section class="organizer band" id="organizer" aria-labelledby="organizer-title">
     <div class="section-wrap organizer-grid">
-      <div><p class="line-label">Организаторам</p><h2 class="headline" id="organizer-title">Пригласить<br><em>артиста.</em></h2><p>Подготовьте текст запроса для согласования выступления. Его можно скопировать или скачать.</p><a class="text-link" href="https://disk.yandex.ru/d/skYZAFp_slM1oA" target="_blank" rel="noopener">Пресс-материалы ↗</a></div>
+      <div>
+        <p class="line-label">Организаторам</p>
+        <h2 class="headline" id="organizer-title">Пригласить<br><em>артиста.</em></h2>
+        <p>Напишите менеджеру или подготовьте запрос с датой и площадкой выступления.</p>
+        <div class="manager-contact">
+          <h3>Менеджер LuxuryBand</h3>
+          <div class="draft-actions">
+            <a class="button outline" href="https://t.me/Luxurycover_ru" target="_blank" rel="noopener">Telegram ↗</a>
+            <a class="button outline" href="https://wa.me/79167111444" target="_blank" rel="noopener">WhatsApp ↗</a>
+          </div>
+        </div>
+        <a class="text-link" href="https://disk.yandex.ru/d/skYZAFp_slM1oA" target="_blank" rel="noopener">Пресс-материалы ↗</a>
+      </div>
       <form id="brief">
         <div class="field-pair"><label>Дата<input name="date" type="date"></label><label>Город или площадка<input name="place" required maxlength="180" autocomplete="address-level2" placeholder="Где пройдёт событие"></label></div>
         <label>О мероприятии<textarea name="details" rows="3" maxlength="2000" placeholder="Формат вечера, время, пожелания к программе"></textarea></label>
         <label>Обратная связь<input name="contact" maxlength="180" placeholder="Ваш телефон или e-mail"></label>
         <button class="button light" type="submit">Подготовить запрос <span aria-hidden="true">→</span></button>
-        <div class="draft" hidden><label for="draft-text">Текст запроса</label><textarea id="draft-text" rows="6"></textarea><div class="draft-actions"><button class="button outline" type="button" data-copy>Скопировать</button><button class="button outline" type="button" data-download>Скачать .txt</button></div><p class="feedback" role="status"></p></div>
+        <div class="draft" hidden>
+          <label for="draft-text">Текст запроса</label><textarea id="draft-text" rows="6"></textarea>
+          <div class="draft-actions">
+            <a class="button light" href="https://wa.me/79167111444" target="_blank" rel="noopener" data-draft-link>Открыть в WhatsApp ↗</a>
+            <a class="button outline" href="https://t.me/Luxurycover_ru" target="_blank" rel="noopener" data-draft-link>Открыть в Telegram ↗</a>
+          </div>
+          <div class="draft-actions"><button class="button outline" type="button" data-copy>Скопировать</button><button class="button outline" type="button" data-download>Скачать .txt</button></div>
+          <p class="feedback" role="status"></p>
+        </div>
       </form>
     </div>
   </section>

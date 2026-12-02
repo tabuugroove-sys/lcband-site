@@ -110,6 +110,8 @@ nav a:hover,.press-link:hover,.text-link:hover {color:var(--purple)}
 .organizer {background:radial-gradient(ellipse at 5% 60%,#291037 0%,transparent 52%),#110e14}
 .organizer-grid {align-items:start;grid-template-columns:1fr 1fr}
 .organizer-grid>div>p:not(.line-label) {margin-top:28px}
+.manager-contact {margin-top:24px}
+.manager-contact h3 {font-size:18px;margin:0 0 10px}
 form {display:grid;gap:17px}
 form label {display:grid;gap:5px;font-size:15px;font-weight:550;color:#e8e3e9}
 .field-pair {display:grid;grid-template-columns:.7fr 1fr;gap:16px}
