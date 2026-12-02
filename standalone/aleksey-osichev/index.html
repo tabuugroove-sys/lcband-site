@@ -13,8 +13,14 @@
   <meta property="og:url" content="https://luxuryband.ru/aleksey-osichev/">
   <meta property="og:image" content="https://luxuryband.ru/aleksey-osichev/media/hero.webp">
   <link rel="preload" href="assets/tilda-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="/video-lightbox.css?v=1">
+  <link rel="stylesheet" href="/video-share.css?v=2">
+  <script src="/locale.js?v=1" defer></script>
+  <script src="/video-quality.js?v=4" defer></script>
+  <script src="/video-lightbox.js?v=2" defer></script>
+  <script src="/video-share.js?v=7" defer></script>
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -68,13 +74,16 @@
         <h2 class="headline" id="live-title">Смотреть<br><em>вживую.</em></h2>
         <a class="text-link" href="https://disk.yandex.ru/d/skYZAFp_slM1oA" target="_blank" rel="noopener">Открыть видеоархив ↗</a>
       </div>
-      <div class="player">
-        <video id="performance" controls playsinline preload="none" poster="media/voice.webp" aria-label="Шоу «Голос»"><source src="/assets/video/mp4/osichev-voice.mp4" type="video/mp4"></video>
-        <div class="video-options" role="group" aria-label="Выбрать видео">
-          <button type="button" aria-pressed="true" data-film="voice" data-title="Шоу «Голос»"><img src="media/voice.webp" alt="" loading="lazy"><span>Шоу «Голос»</span></button>
-          <button type="button" aria-pressed="false" data-film="live" data-title="Я буду всегда с тобой — Live"><img src="media/live.webp" alt="" loading="lazy"><span>Я буду всегда с тобой</span></button>
-          <button type="button" aria-pressed="false" data-film="comets" data-title="Кометы"><img src="media/comets.webp" alt="" loading="lazy"><span>Кометы</span></button>
-          <button type="button" aria-pressed="false" data-film="bazar" data-title="Славянский базар"><img src="media/bazar.webp" alt="" loading="lazy"><span>Славянский базар</span></button>
+      <div class="player" data-player-list>
+        <a class="performance-cover" href="/assets/video/mp4/osichev-voice.mp4" data-player-src data-title="Алексей Осичев — шоу «Голос»" aria-label="Смотреть выступление Алексея Осичева в шоу «Голос»">
+          <img src="media/voice.webp" alt="" loading="lazy">
+          <span class="cover-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="video-options" role="group" aria-label="Записи выступлений">
+          <a href="/assets/video/mp4/osichev-voice.mp4" data-player-src data-title="Алексей Осичев — шоу «Голос»"><img src="media/voice.webp" alt="" loading="lazy"><span>Шоу «Голос»</span></a>
+          <a href="/assets/video/mp4/osichev-live.mp4" data-player-src data-title="Алексей Осичев — Я буду всегда с тобой (Live)"><img src="media/live.webp" alt="" loading="lazy"><span>Я буду всегда с тобой</span></a>
+          <a href="/assets/video/mp4/osichev-comets.mp4" data-player-src data-title="Алексей Осичев — Кометы"><img src="media/comets.webp" alt="" loading="lazy"><span>Кометы</span></a>
+          <a href="/assets/video/mp4/osichev-bazar.mp4" data-player-src data-title="Алексей Осичев — Славянский базар"><img src="media/bazar.webp" alt="" loading="lazy"><span>Славянский базар</span></a>
         </div>
       </div>
     </div>
@@ -141,6 +150,11 @@
   </section>
 </main>
 <footer><div class="section-wrap foot"><a href="#top">Алексей Осичев</a><a href="#top">В начало ↑</a></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="performance-title">
+  <p class="performance-title" id="performance-title" aria-live="polite">Видео выступления</p>
+  <button type="button" class="lightbox__close" aria-label="Закрыть"><span>Закрыть</span></button>
+  <img class="lightbox__img" alt="">
+</div>
 <dialog class="photo-dialog" aria-label="Просмотр фотографии"><button class="photo-close" aria-label="Закрыть" type="button">×</button><button class="photo-prev" aria-label="Предыдущее фото" type="button">‹</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button class="photo-next" aria-label="Следующее фото" type="button">›</button></dialog>
 </body>
 </html>

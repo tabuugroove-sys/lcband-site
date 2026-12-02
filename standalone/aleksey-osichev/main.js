@@ -51,19 +51,25 @@ motion.addEventListener('change', syncFilm);
 document.addEventListener('visibilitychange', syncFilm);
 syncFilm();
 
-const performanceVideo = document.querySelector('#performance');
-const choices = Array.from(document.querySelectorAll('[data-film]'));
-choices.forEach(button => button.addEventListener('click', () => {
-  if (button.getAttribute('aria-pressed') !== 'true') {
-    performanceVideo.pause();
-    performanceVideo.parentElement.classList.toggle('portrait', ['live','comets'].includes(button.dataset.film));
-    performanceVideo.poster = 'media/' + button.dataset.film + '.webp';
-    performanceVideo.src = '/assets/video/mp4/osichev-' + button.dataset.film + '.mp4';
-    performanceVideo.setAttribute('aria-label', button.dataset.title);
-    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+const concertBox = document.querySelector('#lightbox');
+const concertTitle = concertBox.querySelector('#performance-title');
+new MutationObserver(() => {
+  const title = concertBox.querySelector('video')?.getAttribute('aria-label');
+  if (title && concertTitle.textContent !== title) concertTitle.textContent = title;
+}).observe(concertBox, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-label']});
+concertBox.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const visible = Array.from(concertBox.querySelectorAll('button, a[href], video[controls]')).filter(node => node.getClientRects().length);
+  const first = visible[0];
+  const last = visible[visible.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
   }
-  performanceVideo.play().catch(() => {});
-}));
+});
 
 const thumbnails = Array.from(document.querySelectorAll('.mosaic a'));
 const dialog = document.querySelector('.photo-dialog');

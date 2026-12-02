@@ -46,6 +46,7 @@ export default function (eleventyConfig) {
 	// as well creates two writers for index.html and makes transforms race.
 	eleventyConfig.addPassthroughCopy("src/assets/artist-audio");
 	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev": "aleksey-osichev" });
+	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev-live": "aleksey-osichev-live" });
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire.pdf");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire-2024.docx");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/images");
