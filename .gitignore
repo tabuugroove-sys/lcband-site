@@ -23,6 +23,7 @@ tools/*
 !tools/upload-video.mjs
 !tools/check-shortlinks.py
 !tools/check-embed.py
+!tools/check-pages.mjs
 !tools/hooks/
 !tools/hooks/pre-push
 output/

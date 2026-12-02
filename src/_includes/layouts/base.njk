@@ -46,13 +46,16 @@
 	<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 735px)" imagesizes="(min-aspect-ratio: 16/9) 100vw, max(100vw, clamp(1138px, 177.78svh, 1778px))"
 		imagesrcset="{{ '/assets/hero/hero-red-1920.webp' | url }} 1920w, {{ '/assets/hero/hero-red-2400.webp' | url }} 2400w">
 	{% elif preloadImage %}<link rel="preload" as="image" href="{{ ('/' + preloadImage) | replace('//', '/') | url }}">{% endif %}
-	{% if showMainNav %}
+	{# The site stylesheet is always loaded. A page stylesheet ADDS to it; only a page whose own stylesheet IS a
+	   styles.css version (e.g. costumes' cache-bust) skips the default copy. 02.12: /vocalists/ lost all styling when a
+	   section stylesheet was set as pageStylesheet. tools/check-pages.mjs fails the build if a page has no styles.css. #}
+	<meta name="lcb-layout" content="base">
+	{% set ownSiteStylesheet = pageStylesheet and pageStylesheet.indexOf('/styles.css') == 0 %}
+	{% if not ownSiteStylesheet %}
 	<link rel="stylesheet" href="{{ '/styles.css?v=20261202note' | url }}">
 	{% endif %}
 	{% if pageStylesheet %}
 	<link rel="stylesheet" href="{{ pageStylesheet | url }}">
-	{% elif not showMainNav %}
-	<link rel="stylesheet" href="{{ '/styles.css?v=20261202note' | url }}">
 	{% endif %}
 	{% if leoSaxPage %}
 	<link rel="up" href="{{ ('/en/sax/' if htmlLang == 'en' else '/sax/') | url }}">

@@ -34,6 +34,9 @@ jobs:
       - name: Verify international pages and media selection
         run: npm run international:check
 
+      - name: Verify every page is styled and its links resolve
+        run: npm run pages:check
+
       - name: Install deploy client
         run: sudo apt-get update && sudo apt-get install -y sshpass
 
