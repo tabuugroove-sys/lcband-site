@@ -743,6 +743,31 @@
       "sha256": "dce85af977a6faee91f81a7be764e23d2178a7c3aa9e8d06d212b19f7faa4902"
     },
     {
+      "path": "assets/video/mp4/osichev-bazar.mp4",
+      "bytes": 18877861,
+      "sha256": "6f68dcc775ca661a192066e0c98d262394d2d21b81e67d6db813939e6deff4c2"
+    },
+    {
+      "path": "assets/video/mp4/osichev-comets.mp4",
+      "bytes": 5209406,
+      "sha256": "e199cb9ce94600272f6131ac21cd92315e84e5942d8bc5089c022c7956791c00"
+    },
+    {
+      "path": "assets/video/mp4/osichev-hero.mp4",
+      "bytes": 4189834,
+      "sha256": "c9dde94b76a165108dadd988da79072977b4f3d1dec4212b6ba7dac5445f46d5"
+    },
+    {
+      "path": "assets/video/mp4/osichev-live.mp4",
+      "bytes": 15521513,
+      "sha256": "fc62bd835ea9b34c7f4d1c2dac595139ec49d3425bb3b1fc98d3b8c0c30f451e"
+    },
+    {
+      "path": "assets/video/mp4/osichev-voice.mp4",
+      "bytes": 14222852,
+      "sha256": "d88ab3d27979b6989df310c5f77e536dbbf81a1b51faee0ddca2056dd3cb4a6b"
+    },
+    {
       "path": "assets/video/mp4/ph-20261030-epic-03-square.mp4",
       "bytes": 1167280,
       "sha256": "bb6fe4170f5c7733560e13c501c2fc6c1a9f2feea1aa627870d30b71282de8ee"
