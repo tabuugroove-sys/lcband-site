@@ -31,6 +31,11 @@ em{color:var(--red);font-style:normal}
 .hero-picture img{object-position:var(--desktop)}
 .hero-loop{opacity:0;transition:opacity .35s}
 .hero-loop.playing{opacity:1}
+@media(min-aspect-ratio:2/1){
+  .hero-loop{left:auto;width:auto;height:100%;max-width:100%;aspect-ratio:16/9;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+  .backdrop:has(.hero-loop.playing){background:linear-gradient(135deg,#231920,#100c10)}
+  .backdrop:has(.hero-loop.playing) .hero-picture{opacity:0}
+}
 .backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080706d9 0%,rgba(8,7,6,.43) 34%,transparent 68%),linear-gradient(0deg,rgba(6,5,5,.72),transparent 40%)}
 .type-only .backdrop{background:radial-gradient(ellipse at 86% 31%,#49151a 0,transparent 48%),linear-gradient(118deg,#070706 20%,#1d1918)}
 .type-only .backdrop:after{background:linear-gradient(90deg,rgba(5,5,4,.2),transparent 50%)}
