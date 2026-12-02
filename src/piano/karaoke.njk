@@ -25,7 +25,7 @@ eleventyComputed:
 			<span>{{ t('Караоке под рояль','Piano karaoke') }}</span>
 		</p>
 		{% if raim %}
-		<h1 class="section__title pk-title">{{ t('Караоке под рояль с RAIM Triger','Piano karaoke with RAIM Triger') }}</h1>
+		<h1 class="section__title pk-title">{{ t('Караоке под рояль с RAIM','Piano karaoke with RAIM') }}</h1>
 		<p class="section__lead pk-lead">{{ t('Гости по очереди выходят к микрофону и поют, а RAIM аккомпанирует им на рояле. Можно начать дуэтом и позвать друзей на припев. Пришлите заранее несколько любимых песен, и мы вместе с пианистом соберём список на вечер.', 'Guests take turns at the microphone and sing while RAIM accompanies them on the piano. Start as a duet and bring your friends in on the chorus. Send us a few favourite songs in advance and we’ll put together the evening’s list with the pianist.') }}</p>
 	</div>
 	<div class="container pk-stats" data-pk-stats aria-labelledby="pk-stats-title">
@@ -36,12 +36,12 @@ eleventyComputed:
 				<img src="{{ '/assets/piano/raim-avatar-320.webp' | url }}" width="320" height="320" alt="">
 			</div>
 			<div class="pk-ig__body">
-				<p class="pk-ig__handle">raimtriger <a class="pk-ig__btn" href="#pk-format">{{ t('О программе','About the show') }}</a></p>
+				<p class="pk-ig__handle">RAIM <a class="pk-ig__btn" href="#pk-format">{{ t('О программе','About the show') }}</a></p>
 				<div class="pk-ig__row">
 					<p><strong><span data-pk-count="480" data-pk-dec="0">480</span>{{ t(' тыс.','K') }}</strong> <span>{{ t('подписчиков','subscribers') }}</span></p>
 					<p><strong><span data-pk-count="159.6" data-pk-dec="1">{{ t('159,6','159.6') }}</span>{{ t(' млн','M') }}</strong> <span>{{ t('просмотров','views') }}</span></p>
 				</div>
-				<p class="pk-ig__bio">RAIM Triger · {{ t('пианист','pianist') }}<br><span>{{ t('Караоке под рояль с Luxury Band','Piano karaoke with Luxury Band') }}</span></p>
+				<p class="pk-ig__bio">RAIM · {{ t('пианист','pianist') }}<br><span>{{ t('Караоке под рояль с Luxury Band','Piano karaoke with Luxury Band') }}</span></p>
 			</div>
 			<ul class="pk-ig__hl">
 				<li>{% if not en %}<a data-player-src data-title="Караоке под живое пианино · RAIM" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}"><i>Piano</i>караоке</a>{% else %}<a href="#pk-format"><i>Piano</i>karaoke</a>{% endif %}</li>
@@ -128,7 +128,7 @@ eleventyComputed:
 		<h2 class="section__title" id="pk-next-title">{{ t('Другой пианист серии.','Another pianist in the series.') }}</h2>
 		<a class="pk-next__card" href="{{ show.other | url }}">
 			<img loading="lazy" decoding="async" src="{{ ('/assets/piano/sergey-piano-karaoke-02.webp' if raim else '/assets/piano/karaoke-hero-640.webp') | url }}" alt="">
-			<span class="pk-next__text"><span class="pk-next__name">{{ ('Sergey' if en else 'Сергей') if raim else 'RAIM Triger' }}</span><span class="pk-next__more">{{ t('Караоке под рояль','Piano karaoke') }} ›</span></span>
+			<span class="pk-next__text"><span class="pk-next__name">{{ ('Sergey' if en else 'Сергей') if raim else 'RAIM' }}</span><span class="pk-next__more">{{ t('Караоке под рояль','Piano karaoke') }} ›</span></span>
 		</a>
 		{% if raim and not en %}<p class="section__lead pk-next__also"><a class="evidence-link" href="{{ '/piano/raim/' | url }}">RAIM · сольное фортепиано</a></p>{% endif %}
 	</div>
