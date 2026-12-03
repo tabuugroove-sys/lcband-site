@@ -8,6 +8,14 @@ keywords: "themed cover band programs, Italian live band, French chanson, Latin 
 permalink: /en/programs/
 ---
 
+<nav class="program-tabs" aria-label="Jump to a program">
+	<div class="container container--narrow program-tabs__inner">
+		{% for p in enContent.programs %}
+			<a class="program-tabs__link" data-program-tab="{{ p.slug }}" href="#program-{{ p.slug }}">{{ p.label }}</a>
+		{% endfor %}
+	</div>
+</nav>
+
 <section class="page-hero page-hero--list">
 	<div class="container container--narrow">
 		<p class="page-hero__breadcrumb">
@@ -19,14 +27,6 @@ permalink: /en/programs/
 		<p class="page-hero__lead">Italian, French, Latin, Retro and Jazz with Irina programs with dedicated repertoire, costumes and stage energy.</p>
 	</div>
 </section>
-
-<nav class="program-tabs" aria-label="Jump to a program">
-	<div class="container container--narrow program-tabs__inner">
-		{% for p in enContent.programs %}
-			<a class="program-tabs__link" data-program-tab="{{ p.slug }}" href="#program-{{ p.slug }}">{{ p.label }}</a>
-		{% endfor %}
-	</div>
-</nav>
 
 <section class="section section--elev">
 	<div class="container container--narrow reveal">

@@ -18,6 +18,16 @@ permalink: /programs/
 } %}
 {% set catalog = (programs | list).concat([gabrielCarnival, karaoke]) %}
 
+<nav class="program-tabs" aria-label="Быстрый переход к программе">
+	<div class="container container--narrow program-tabs__inner">
+		{% for p in catalog %}
+			{% if p.videos %}
+			<a class="program-tabs__link" data-program-tab="{{ p.slug }}" href="#program-{{ p.slug }}">{{ p.label }}</a>
+			{% endif %}
+		{% endfor %}
+	</div>
+</nav>
+
 <section class="section section--elev" aria-label="Концертные программы">
 	{% for p in catalog %}
 		{% if p.videos %}
@@ -25,7 +35,6 @@ permalink: /programs/
 			<div class="container container--narrow reveal">
 				<h2 class="section__title section__title--compact">{{ p.title }}</h2>
 				<p class="section__lead">{{ p.lead }}</p>
-				{% if p.slug == 'italian' %}<p class="section__lead">К итальянскому блоку можно добавить латинский номер Let's Get Loud.</p>{% endif %}
 				{% if p.slug == 'carnival' %}<p><a href="{{ p.detail | url }}">О программе «Карнавал»</a></p>{% endif %}
 				{% if p.slug == 'karaoke' %}
 				<p><a href="{{ '/piano/karaoke/' | url }}">Караоке с RAIM</a> · <a href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем</a> · <a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a></p>
@@ -53,16 +62,6 @@ permalink: /programs/
 		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е, джаз с Ириной, «Карнавал» с Габриелем и караоке под рояль. У каждой программы свои песни, своя подача и свои образы.</p>
 	</div>
 </section>
-
-<nav class="program-tabs" aria-label="Быстрый переход к программе">
-	<div class="container container--narrow program-tabs__inner">
-		{% for p in catalog %}
-			{% if p.videos %}
-			<a class="program-tabs__link" data-program-tab="{{ p.slug }}" href="#program-{{ p.slug }}">{{ p.label }}</a>
-			{% endif %}
-		{% endfor %}
-	</div>
-</nav>
 
 <section class="section section--light">
 	<div class="container container--narrow reveal">
