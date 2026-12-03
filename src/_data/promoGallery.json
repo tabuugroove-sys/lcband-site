@@ -257,6 +257,12 @@
       ],
       "videos": [
         {
+          "slug": "teddy-live-lcband",
+          "title": "Видео Tедди Лайв с LCBAND",
+          "titleEn": "Teddy · Live with Luxury Cover Band",
+          "poster": "assets/video/posters/teddy-live-lcband.jpg"
+        },
+        {
           "slug": "teddy-macarena",
           "title": "ИНТЕРАКТИВ - Teddy · Macarena",
           "titleEn": "Teddy · Macarena",
@@ -279,12 +285,6 @@
           "title": "Видео Tедди ЛАТИНА Промо",
           "titleEn": "Teddy · Latin promo",
           "poster": "assets/video/posters/teddy-latina-promo.jpg"
-        },
-        {
-          "slug": "teddy-live-lcband",
-          "title": "Видео Tедди Лайв с LCBAND",
-          "titleEn": "Teddy · Live with Luxury Cover Band",
-          "poster": "assets/video/posters/teddy-live-lcband.jpg"
         },
         {
           "slug": "teddy-macarena-vendor",
