@@ -4003,29 +4003,47 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 	.page-hero__photo { width: 100%; max-width: 520px; justify-self: center; }
 }
 
-.vocalist-page--teddy { --sec-pad: clamp(104px, 12vw, 176px); }
+.vocalist-page--teddy { --sec-pad: clamp(44px, 5vw, 76px); }
 
 .vocalist-page--teddy .page-hero--vocalist {
-	padding-top: calc(var(--nav-h) + clamp(96px, 9vw, 144px));
-	padding-bottom: clamp(96px, 9vw, 144px);
+	padding-top: calc(var(--nav-h) + clamp(32px, 5vw, 72px));
+	padding-bottom: clamp(12px, 2vw, 32px);
 }
 
-.vocalist-page--teddy .page-hero--split { gap: clamp(48px, 7vw, 112px); }
-.vocalist-page--teddy .page-hero__title { margin-bottom: 28px; }
+.vocalist-page--teddy .page-hero--split { gap: clamp(24px, 5vw, 80px); }
+.vocalist-page--teddy .page-hero__title { margin-bottom: 18px; }
 .vocalist-page--teddy .page-hero__lead { line-height: 1.35; }
-.vocalist-page--teddy .page-hero__body { margin-top: 36px; line-height: 1.65; }
-.vocalist-page--teddy .page-hero__tags { margin-top: 40px; gap: 12px; }
-.vocalist-page--teddy #videos .section__title,
-.vocalist-page--teddy #photos .section__title { margin-bottom: clamp(36px, 4vw, 64px); }
+.vocalist-page--teddy .page-hero__body { margin-top: 20px; line-height: 1.5; }
+.vocalist-page--teddy .page-hero__tags { margin-top: 24px; gap: 8px; }
+.vocalist-page--teddy #videos { padding-bottom: 0; }
+.vocalist-page--teddy #videos .section__title { margin-bottom: 20px; }
+.vocalist-page--teddy #photos { padding-bottom: 0; }
+.teddy-gallery__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(16px, 2vw, 28px); }
+.teddy-gallery__head .section__title { margin: 0; }
+.teddy-gallery__controls:not([hidden]) { display: flex; gap: 8px; }
+.teddy-gallery__controls button { min-width: 44px; min-height: 44px; }
+.teddy-gallery__track {
+	--photo-w: min(78vw, 920px); --gap: clamp(8px, 1.2vw, 18px);
+	display: flex; gap: var(--gap); overflow-x: auto; list-style: none;
+	margin: 0; padding: 0; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+.teddy-gallery__track::-webkit-scrollbar { display: none; }
+.teddy-gallery__track::before, .teddy-gallery__track::after {
+	content: ''; flex: 0 0 max(0px, calc((100% - var(--photo-w)) / 2 - var(--gap)));
+}
+.teddy-gallery__track li { flex: 0 0 var(--photo-w); scroll-snap-align: center; }
+.teddy-gallery__track a { display: block; }
+.teddy-gallery__track a:focus-visible { outline-offset: -4px; }
+.teddy-gallery__track img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
 @media (max-width: 900px) {
 	.vocalist-page--teddy .page-hero--vocalist {
-		padding-top: calc(var(--nav-h) + 64px);
-		padding-bottom: 80px;
+		padding-top: calc(var(--nav-h) + 28px);
+		padding-bottom: 8px;
 	}
-	.vocalist-page--teddy .page-hero--split { gap: 48px; }
-	.vocalist-page--teddy .page-hero__body { margin-top: 28px; }
-	.vocalist-page--teddy .page-hero__tags { margin-top: 32px; }
+	.vocalist-page--teddy .page-hero--split { gap: 24px; }
+	.teddy-gallery__track { --photo-w: 85vw; }
 }
 
 /* Lazzy: keep the introduction open and give the concert story its own space. */

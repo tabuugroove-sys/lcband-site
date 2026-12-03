@@ -24,6 +24,9 @@
 </section>
 {% endif %}
 {% if media.photos.length %}
+{% if vocalist.slug == 'teddy' %}
+{% include "partials/teddy-photo-carousel.njk" %}
+{% else %}
 <section class="section section--flush" id="photos">
 	<div class="container container--narrow reveal"><h2 class="section__title">{% if isEn %}Photos.{% else %}Фото.{% endif %}</h2></div>
 	<ul class="ig-grid">
@@ -32,6 +35,7 @@
 		{% endfor %}
 	</ul>
 </section>
+{% endif %}
 {% endif %}
 {% if media.photos.length or mediaVideos.length %}
 <section class="section section--light">

@@ -1,0 +1,43 @@
+<section class="section teddy-gallery" id="photos" aria-labelledby="teddy-photos-title">
+	<div class="container container--narrow teddy-gallery__head">
+		<h2 id="teddy-photos-title" class="section__title">{{ 'Photos.' if isEn else 'Фото.' }}</h2>
+		<div class="teddy-gallery__controls" hidden>
+			<button class="program-video-carousel__btn" type="button" aria-controls="teddy-photos-track" aria-label="{{ 'Previous photo' if isEn else 'Предыдущее фото' }}" data-step="-1">‹</button>
+			<button class="program-video-carousel__btn" type="button" aria-controls="teddy-photos-track" aria-label="{{ 'Next photo' if isEn else 'Следующее фото' }}" data-step="1">›</button>
+		</div>
+	</div>
+	<ul class="teddy-gallery__track" id="teddy-photos-track" tabindex="0" aria-labelledby="teddy-photos-title">
+		{% for photo in media.photos %}
+		<li><a href="{{ ('/' + photo.original) | url }}" data-lightbox aria-label="{{ ('Open photo ' if isEn else 'Открыть фото ') + loop.index + (' of ' if isEn else ' из ') + loop.length }}">
+			<img src="{{ ('/' + photo.preview) | url }}" alt="{{ (photo.captionEn or 'Teddy with Luxury Cover Band') if isEn else photo.caption }}" loading="lazy" decoding="async">
+		</a></li>
+		{% endfor %}
+	</ul>
+</section>
+<script>
+(() => {
+	const track = document.getElementById('teddy-photos-track');
+	const controls = track.closest('section').querySelector('.teddy-gallery__controls');
+	const slides = Array.from(track.children);
+	if (slides.length < 2) return;
+	controls.hidden = false;
+	function offset(slide) {
+		const box = slide.getBoundingClientRect(), frame = track.getBoundingClientRect();
+		return box.left + box.width / 2 - frame.left - frame.width / 2;
+	}
+	function move(step) {
+		const current = slides.reduce((near, slide) => Math.abs(offset(slide)) < Math.abs(offset(near)) ? slide : near);
+		const target = slides[(slides.indexOf(current) + step + slides.length) % slides.length];
+		track.scrollBy({left: offset(target), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+	}
+	controls.addEventListener('click', event => {
+		const button = event.target.closest('[data-step]');
+		if (button) move(Number(button.dataset.step));
+	});
+	track.addEventListener('keydown', event => {
+		if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+		event.preventDefault();
+		move(event.key === 'ArrowRight' ? 1 : -1);
+	});
+})();
+</script>
