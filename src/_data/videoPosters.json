@@ -1,6 +1,8 @@
 {
   "_comment": "Михаил 30.10: заставка, выбранная для видео, стоит на всех страницах. Одно место: имя файла в assets/video/posters без расширения. all — все языки; ru и en — заставки с текстом на языке страницы.",
   "all": {
+    "teddy-live-lcband": "teddy-live-lcband-solo-20261203",
+    "river-teddy-live-lcband": "teddy-live-lcband-solo-20261203",
     "live-perfect": "live-perfect-wedding-20261029",
     "watch-perfect": "live-perfect-wedding-20261029",
     "promo-main-reel": "promo-main-gold-20261104",

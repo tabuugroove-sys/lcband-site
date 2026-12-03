@@ -57,7 +57,8 @@ for (const [slug, paths] of files) {
       if (!fs.existsSync(dest) || !fs.statSync(dest).size) run('0');
       if (!fs.existsSync(dest) || !fs.statSync(dest).size) throw Error('No video frame for ' + slug);
     }
-    return '/' + out + slug + suffix + '.jpg';
+    const version = overrides.all[slug];
+    return '/' + out + slug + suffix + '.jpg' + (version ? '?v=' + encodeURIComponent(version) : '');
   }
   const poster = jpg('',art);
   const readable = slug.replaceAll('-', ' ').replace(/\b\w/g, ch => ch.toUpperCase());
