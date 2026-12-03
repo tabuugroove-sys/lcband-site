@@ -21,6 +21,11 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
+# Serve each video's Open Graph card in the initial response, also for legacy embeds.
+RewriteRule ^s/[a-z0-9]{1,7}/?$ embed/card.php [END]
+RewriteCond %{QUERY_STRING} (^|&)src=
+RewriteRule ^embed/(?:index\.html)?$ embed/card.php [END]
+
 # 2) Полный каталог репертуара имеет собственный канон /assets/repertoire/.
 #    Его index.html обрабатывает общее правило 3; не возвращаем читателя на landing.
 

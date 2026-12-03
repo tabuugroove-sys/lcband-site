@@ -47,10 +47,7 @@
     if (!url) return;
     sharedTitle = title || 'Luxury Band';
     returnFocus = button;
-    const player = new URL('/embed/', origin);
-    player.searchParams.set('src', url.pathname + url.search);
-    player.searchParams.set('title', sharedTitle);
-    if (lang !== 'ru') player.searchParams.set('lang', lang);
+    const player = window.LCBLocale.videoShareURL(url);
     urlInput.value = player.href;
     embedInput.value = `<iframe src="${player.href.replaceAll('&', '&amp;')}" title="${copy.video} — Luxury Band" width="640" height="360" style="max-width:100%;aspect-ratio:16/9;border:0" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
     dialog.querySelector('.video-share-name').textContent = sharedTitle;

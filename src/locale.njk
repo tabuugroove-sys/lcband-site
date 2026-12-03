@@ -7,5 +7,14 @@ eleventyExcludeFromCollections: true
   const copies = {{ uiCopy | dump | safe }};
   const requested = location.pathname.endsWith('/embed/') ? new URLSearchParams(location.search).get('lang') : document.documentElement.lang;
   const lang = Object.hasOwn(copies, requested) ? requested : 'ru';
-  window.LCBLocale = { lang, copy: copies[lang] };
+  function videoShareURL(source) {
+    const slug = new URL(source, 'https://luxuryband.ru').pathname.split('/').pop()
+      .replace(/\.mp4$/, '').replace(/-(480|720|1080|2160)$/, '').replace(/-[0-9a-f]{12}$/, '');
+    let hash = 2166136261;
+    for (const ch of slug) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+    const link = new URL('/s/' + (hash >>> 0).toString(36), 'https://luxuryband.ru');
+    if (lang !== 'ru') link.searchParams.set('lang', lang);
+    return link;
+  }
+  window.LCBLocale = { lang, copy: copies[lang], videoShareURL };
 })();

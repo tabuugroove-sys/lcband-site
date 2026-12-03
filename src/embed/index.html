@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
-  const source = params.get('src');
+  const source = params.get('src') || document.body.dataset.clipSrc;
   if (!source) { document.getElementById('error').hidden = false; return; }
   const ORIGIN = 'https://luxuryband.ru';
   // One place that validates a player source and applies the legacy / codec fixes.
@@ -131,10 +131,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const url = resolveSource(source);
   if (!url) { document.getElementById('error').hidden = false; return; }
   const video = document.querySelector('video');
+  if (document.body.dataset.clipPoster) video.poster = document.body.dataset.clipPoster;
   video.src = url.href;
   video.addEventListener('error', () => { document.getElementById('error').hidden = false; });
   const genericTitle = 'Luxury Band';
-  const title = params.get('title') || genericTitle;
+  const title = params.get('title') || document.body.dataset.clipTitle || genericTitle;
   function nameVideo(name) {
     video.setAttribute('aria-label', name);
     document.title = name + ' — Luxury Band';
@@ -151,9 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
   share.textContent = copy.share;
   share.hidden = false;
   share.addEventListener('click', async () => {
-    const shareUrl = new URL('/embed/' + location.search, ORIGIN);
-    shareUrl.searchParams.delete('from');
-    const link = shareUrl.href;
+    const link = window.LCBLocale.videoShareURL(video.src).href;
     status.textContent = '';
     if (navigator.share) {
       try { await navigator.share({ title: video.getAttribute('aria-label'), url: link }); return; }
@@ -199,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const query = new URLSearchParams({ src: srcValue, title: titleValue });
     if (lang !== 'ru') query.set('lang', lang);
     if (fromRetro) query.set('from', 'retro');
-    return '?' + query.toString().replace(/%2F/gi, '/');
+    return location.pathname.startsWith('/s/') ? window.LCBLocale.videoShareURL(srcValue).href : location.pathname + '?' + query.toString().replace(/%2F/gi, '/');
   }
   function setPoster(item) {
     if (!item) { video.removeAttribute('poster'); return; }
@@ -221,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setPoster(item);
     video.src = resolved.href;
     nameVideo(titleOf(item));
-    try { history.replaceState(null, '', location.pathname + pageQuery(resolved.pathname + resolved.search, titleOf(item))); } catch {}
+    try { history.replaceState(null, '', pageQuery(resolved.pathname + resolved.search, titleOf(item))); } catch {}
     describeArrows();
     // Reuse the same player for manual navigation and continuous playback.
     const started = video.play();
