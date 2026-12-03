@@ -21,10 +21,13 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
-# Serve each video's Open Graph card in the initial response, also for legacy embeds.
-RewriteRule ^s/[a-z0-9]{1,7}/?$ embed/card.php [END]
+# Sprinthost accepts direct PHP requests but forbids internal rewrites to this PHP handler.
+# Send a normal HTTPS redirect; forward only the supported language on short links.
+RewriteCond %{QUERY_STRING} (?:^|&)lang=(en|ar|pt-BR)(?:&|$)
+RewriteRule ^s/([a-z0-9]{1,7})/?$ https://luxuryband.ru/embed/card.php?clip=$1&lang=%1 [R=302,L,NE]
+RewriteRule ^s/([a-z0-9]{1,7})/?$ https://luxuryband.ru/embed/card.php?clip=$1 [R=302,L,NE]
 RewriteCond %{QUERY_STRING} (^|&)src=
-RewriteRule ^embed/(?:index\.html)?$ embed/card.php [END]
+RewriteRule ^embed/(?:index\.html)?$ https://luxuryband.ru/embed/card.php [R=302,L]
 
 # 2) Полный каталог репертуара имеет собственный канон /assets/repertoire/.
 #    Его index.html обрабатывает общее правило 3; не возвращаем читателя на landing.

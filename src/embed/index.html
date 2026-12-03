@@ -131,6 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const url = resolveSource(source);
   if (!url) { document.getElementById('error').hidden = false; return; }
   const video = document.querySelector('video');
+  if (params.has('clip') && document.body.dataset.clipSrc) {
+    const canonical = document.querySelector('meta[property="og:url"]')?.content;
+    if (canonical && new URL(canonical).origin === location.origin) history.replaceState(null, '', canonical);
+  }
   if (document.body.dataset.clipPoster) video.poster = document.body.dataset.clipPoster;
   video.src = url.href;
   video.addEventListener('error', () => { document.getElementById('error').hidden = false; });

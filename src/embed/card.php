@@ -6,7 +6,11 @@ $cards = json_decode(file_get_contents(__DIR__ . '/cards.json'), true);
 $template = file_get_contents(__DIR__ . '/index.html');
 if (!is_array($cards) || $template === false) { http_response_code(503); exit; }
 $short = preg_match('~^/s/([a-z0-9]{1,7})/?$~D', $path, $matches);
-if ($short) {
+if (isset($_GET['clip'])) {
+    $short = true;
+    $code = $_GET['clip'];
+    if (!is_string($code) || !preg_match('/^[a-z0-9]{1,7}$/D', $code)) { http_response_code(404); exit; }
+} elseif ($short) {
     $code = $matches[1];
 } else {
     $src = $_GET['src'] ?? '';
