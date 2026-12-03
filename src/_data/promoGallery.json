@@ -287,12 +287,6 @@
           "poster": "assets/video/posters/teddy-latina-promo.jpg"
         },
         {
-          "slug": "teddy-macarena-vendor",
-          "title": "Видео Тедди - MACARENA",
-          "titleEn": "Teddy · Macarena live",
-          "poster": "assets/video/posters/teddy-macarena-vendor.jpg"
-        },
-        {
           "slug": "teddy-egor-kreed",
           "title": "Видео Тедди ft. Егор Крид",
           "titleEn": "Teddy · Egor Kreed",
@@ -303,6 +297,12 @@
           "title": "Видео Тедди жжет",
           "titleEn": "Teddy · Live",
           "poster": "assets/video/posters/teddy-jzhet.jpg"
+        },
+        {
+          "slug": "teddy-macarena-vendor",
+          "title": "Видео Тедди - MACARENA",
+          "titleEn": "Teddy · Macarena live",
+          "poster": "assets/video/posters/teddy-macarena-vendor.jpg"
         }
       ]
     },
