@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 const locales = [
-  { path:'/en/', lang:'en', close:'Close', auto:'Auto', share:'Share', download:'Download video', loading:'Loading video…' },
-  { path:'/ae/', lang:'ar', close:'إغلاق', auto:'تلقائي', share:'مشاركة', download:'تنزيل الفيديو', loading:'جارٍ تحميل الفيديو…' },
-  { path:'/br/', lang:'pt-BR', close:'Fechar', auto:'Automático', share:'Compartilhar', download:'Baixar vídeo', loading:'Carregando vídeo…' },
+  { path:'/en/', lang:'en', close:'Close', auto:'Auto', share:'Share', download:'Download video', embedDownload:'Download', error:'Video unavailable. Check the link.', loading:'Loading video…' },
+  { path:'/ae/', lang:'ar', close:'إغلاق', auto:'تلقائي', share:'مشاركة', download:'تنزيل الفيديو', embedDownload:'تنزيل', error:'الفيديو غير متاح. تحقق من الرابط.', loading:'جارٍ تحميل الفيديو…' },
+  { path:'/br/', lang:'pt-BR', close:'Fechar', auto:'Automático', share:'Compartilhar', download:'Baixar vídeo', embedDownload:'Baixar', error:'Vídeo indisponível. Verifique o link.', loading:'Carregando vídeo…' },
 ];
 
 test.beforeEach(async ({ page }) => {
   // These regressions test interface language and destinations, not media delivery.
-  await page.route('**/*.mp4*', route => route.abort());
+  // Abort media files only: the shared player's own URL carries «src=…mp4» in its query and must still load.
+  await page.route((url) => url.pathname.endsWith('.mp4'), route => route.abort());
 });
 
 for (const locale of locales) {
@@ -85,17 +86,37 @@ for (const locale of locales) {
     await page.goto(`/embed/?lang=${locale.lang}`);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
     expect(await page.locator('body').innerText()).not.toMatch(/[А-Яа-яЁё]/);
-    await expect(page.locator('#download')).toContainText(locale.download);
+    // 08aae1f hides download without a source; a3ea275 uses the short action label.
+    await expect(page.locator('#download')).toBeHidden();
+    await expect(page.locator('#download')).not.toHaveAttribute('href');
+    await expect(page.locator('#error')).toHaveText(locale.error);
     await expect(page.locator('#error')).toBeVisible();
     await expect(page.locator('#home')).toHaveAttribute('href','https://luxuryband.ru'+locale.path);
+
+    // Exercise the actual download control with an approved international video.
+    await page.goto(`/embed/?lang=${locale.lang}&src=/assets/video/mp4/promo-lets-get-it-started-720.mp4`);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
+    await expect(page.locator('#download')).toBeVisible();
+    await expect(page.locator('#download')).toHaveText(locale.embedDownload);
+    const download = new URL(await page.locator('#download').getAttribute('href'));
+    expect(download.origin).toBe('https://luxuryband.ru');
+    expect(download.pathname).toBe('/download.php');
+    expect(download.searchParams.get('file')).toBe('promo-lets-get-it-started-720.mp4')  // the download name is the basename of the shared src (video-share.js / embed);
+    expect(download.searchParams.get('lang')).toBe(locale.lang);
+    await expect(page.locator('#home')).toHaveAttribute('href','https://luxuryband.ru'+locale.path);
+    await expect(page.locator('#error')).toHaveText(locale.error);
+    await expect(page.locator('#error')).toBeVisible();
+    expect(await page.locator('body').innerText()).not.toMatch(/[А-Яа-яЁё]/);
   });
 }
 
-test('Russian booking stays on Telegram', async ({ page }) => {
+test('Russian booking uses the header phone and Russian messenger contacts', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang','ru');
-  await expect(page.locator('header .nav__cta')).toHaveAttribute('href','https://t.me/Luxurycover_ru');
-  await expect(page.locator('header .nav__cta')).toHaveText('Написать в Телеграм');
+  // cb0863d replaced the header Telegram action with the owner's phone number.
+  await expect(page.locator('header .nav__cta')).toHaveAttribute('href','tel:+79167111444');
+  await expect(page.locator('header .nav__cta')).toHaveText('+7 916 711 14 44');
+  await expect(page.locator('#book .btn--primary')).toHaveAttribute('href','https://t.me/Luxurycover_ru');
   await expect(page.locator('#book .btn--whatsapp')).toHaveAttribute('href','https://wa.me/79167111444');
   await expect(page.locator('a[href^="https://wa.me/971502776169"]')).toHaveCount(0);
 });

@@ -14,7 +14,7 @@ const ENGLISH_ROUTES = [
 	'/en/programs/latin/',
 	'/en/programs/retro/',
 	'/en/programs/jazz/',
-	'/en/programs/rock/',
+	'/en/programs/jazz-irina/',
 	'/en/events/',
 	'/en/events/corporate/',
 	'/en/events/wedding/',
@@ -83,12 +83,31 @@ for (const path of ENGLISH_ROUTES) {
 				const isInternal = url.origin === window.location.origin;
 				const isPage = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
 				if (!isInternal || !isPage || url.pathname.startsWith('/en/')) return [];
+				// ae3976f / 6aab805: the shared player carries its locale in the query.
+				// Only reviewed international videos may use this non-/en/ route.
+				if (url.pathname === '/embed/' && url.searchParams.get('lang') === 'en'
+					&& link.hasAttribute('data-player-src')
+					&& window.LCBInternationalMedia?.allowedVideos.includes(link.getAttribute('data-video'))
+					&& /^\/assets\/video\/mp4\/[a-zA-Z0-9_-]+\.mp4$/.test(url.searchParams.get('src') || '')
+					&& url.searchParams.get('src').replace(/-(480|720|1080|2160)\.mp4$/, '').replace(/-[a-f0-9]{12}$/, '')
+						=== '/assets/video/mp4/' + link.getAttribute('data-video')) return [];
 				return [{ text: (link.textContent || '').trim(), href: url.pathname }];
 			})
 		);
 		expect(wrongPageLinks, `${path} links to a non-English HTML page`).toEqual([]);
 	});
 }
+
+test('retired rock program has no page or menu entry in either locale', async ({ page }) => {
+	// fa7f12a deliberately retired Rock and introduced Jazz with Irina.
+	for (const prefix of ['', '/en']) {
+		const response = await page.goto(`${prefix}/programs/rock/`);
+		expect(response?.status()).toBe(404);
+		await page.goto(`${prefix}/programs/`);
+		await expect(page.locator(`a[href="${prefix}/programs/rock/"]`)).toHaveCount(0);
+		expect(await page.locator(`a[href="${prefix}/programs/jazz-irina/"]`).count()).toBeGreaterThan(0);
+	}
+});
 
 test('mobile menu keeps navigation in the English locale', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'mobile navigation regression');
@@ -142,7 +161,10 @@ test('costume promo finishes into the page language playlist', async ({ page }) 
 
 for (const route of ['/', '/en/', '/ae/', '/br/']) {
 	test(`${route} costume photo opens its matching locale video`, async ({ page, isMobile }) => {
-		await page.route('**/promo-costume-*.mp4', () => {});
+		// dc40dc7 uses individual international performances, not costume edits.
+		// Hold all MP4s pending: aborting one invokes the 65f85d2 quality fallback
+		// and tests recovery to 720p instead of the initial costume/quality choice.
+		await page.route(url => /\.mp4$/i.test(url.pathname), () => {});
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		const internationalHero = { red: 'promo-lets-get-it-started', bw: 'promo-loca-loca', gold: 'thematic-retro-heart', white: 'interact-wedding-shallow' };
 		for (const costume of ['red', 'bw', 'gold', 'white']) {

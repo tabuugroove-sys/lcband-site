@@ -9,6 +9,12 @@ export async function serveHqMedia(page) {
 		const name = new URL(route.request().url()).pathname.split('/').pop();
 		const local = path.join(process.cwd(), 'src/assets/video/mp4', name);
 		if (fs.existsSync(local)) return route.fulfill({ path: local, contentType: 'video/mp4' });
-		return route.fulfill({ response: await route.fetch({ url: `https://luxuryband.ru/assets/video/mp4/${name}` }) });
+		// A production fetch can still be in flight when its test ends; that is not a test failure (03.12: «route.fetch:
+		// Test ended» was reported as an error outside any test and failed the whole run).
+		try {
+			return await route.fulfill({ response: await route.fetch({ url: `https://luxuryband.ru/assets/video/mp4/${name}` }) });
+		} catch {
+			return route.abort().catch(() => {});
+		}
 	});
 }

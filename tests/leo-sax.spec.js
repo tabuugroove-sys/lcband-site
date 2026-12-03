@@ -3,19 +3,29 @@ import { test, expect } from '@playwright/test';
 
 const path = '/sax/leo-sax/';
 
-test.describe('Leo Sax — structure and vendor-only scope', () => {
-	test('renders exactly four sections with the main navigation but no footer or forms', async ({ page }) => {
+test.describe('Leo Sax — structure and booking', () => {
+	test('renders four presentation sections and booking with main navigation but no footer or forms', async ({ page }) => {
 		const response = await page.goto(path);
 		expect(response?.ok()).toBe(true);
 
-		await expect(page.locator('.leo > section')).toHaveCount(4);
+		// 69b7df6 added a booking section; cb0863d added the shared header phone.
+		await expect(page.locator('.leo > section')).toHaveCount(5);
 		await expect(page.locator('.leo > section').nth(0)).toHaveClass(/leo-hero/);
 		await expect(page.locator('.leo > section').nth(1)).toHaveClass(/leo-gallery/);
 		await expect(page.locator('.leo > section').nth(2)).toHaveClass(/leo-moments/);
 		await expect(page.locator('.leo > section').nth(3)).toHaveClass(/leo-repertoire/);
-		await expect(page.locator('body > header.nav, body > header.nav nav')).toHaveCount(2);
-		await expect(page.locator('body > footer, form')).toHaveCount(0);
-		await expect(page.locator('a[href*="whatsapp" i], a[href*="wa.me" i], a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
+		await expect(page.locator('.leo > section').nth(4)).toHaveAttribute('id', 'booking');
+		await expect(page.locator('#booking .book__cta a')).toHaveCount(2);
+		await expect(page.locator('#booking .btn--primary')).toHaveAttribute('href', 'https://t.me/Luxurycover_ru');
+		await expect(page.locator('#booking .btn--primary')).toHaveText('Написать в Телеграм');
+		await expect(page.locator('#booking .btn--ghost-dark')).toHaveAttribute('href', '/sax/');
+		await expect(page.locator('header .nav__cta')).toHaveAttribute('href', 'tel:+79167111444');
+		// The shared header carries the main navigation (desktop and mobile menus are separate <nav> elements).
+		await expect(page.locator('body > header.nav')).toHaveCount(1);
+		await expect(page.locator('body > header.nav nav').first()).toBeAttached();
+		// The site-wide video share dialog closes with <form method="dialog"> (08aae1f): not a contact form.
+		await expect(page.locator('body > footer, form:not([method="dialog"])')).toHaveCount(0);
+		await expect(page.locator('.leo a[href*="whatsapp" i], .leo a[href*="wa.me" i], .leo a[href^="mailto:"], .leo a[href^="tel:"]')).toHaveCount(0);
 		await expect(page.locator('h1')).toHaveText(/LEO\s+SAX/i);
 		await expect(page.locator('.leo-repertoire__group')).toHaveCount(2);
 		await expect(page.locator('.leo-repertoire__group li')).toHaveCount(70);
