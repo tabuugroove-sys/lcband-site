@@ -39,6 +39,30 @@ function resolveLocal(url, pageFile) {
 }
 
 const isLocal = (u) => u && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|data:|\{\{)/i.test(u);
+// /s/<key> is an Apache route, not a directory produced by Eleventy.
+// Validate its built dependencies; do not exempt the entire /s/ prefix.
+let share;
+function shareLinkProblem(key, href) {
+	if (!share) {
+		const read = (p) => existsSync(join(site, p)) ? readFileSync(join(site, p), 'utf8') : '';
+		const rules = read('.htaccess').split(/\r?\n/);
+		share = {
+			routed: rules.some(line => line.trim().startsWith('RewriteRule ^s/([a-z0-9]{1,7})/?$ https://luxuryband.ru/embed/card.php?clip=$1 ')),
+			handler: existsSync(join(site, 'embed/card.php')) && existsSync(join(site, 'embed/index.html')),
+			cards: JSON.parse(read('embed/cards.json') || '{}'),
+			media: new Set(JSON.parse(readFileSync(new URL('../media/manifest.json', import.meta.url), 'utf8')).files.map(f => '/' + f.path))
+		};
+	}
+	if (!share.routed || !share.handler) return 'missing short-link route or player';
+	if (!Object.hasOwn(share.cards, key)) return 'unknown video short-link key';
+	const card = share.cards[key];
+	if (!/^\/assets\/video\/mp4\/[\w.-]+\.mp4$/i.test(card.src) ||
+		(!share.media.has(card.src) && !existsSync(join(site, card.src)))) return 'missing short-link video';
+	const lang = new URL(href, 'https://luxuryband.ru').searchParams.get('lang') || 'ru';
+	const poster = lang === 'ru' ? card.poster : card.posterEn || card.poster;
+	if (!poster || !/^\/assets\//.test(poster) || !resolveLocal(poster, join(site, 'index.html'))) return 'missing short-link poster';
+	return null;
+}
 const problems = [];
 let pages = 0;
 
@@ -69,6 +93,12 @@ for (const file of walk(site)) {
 	const links = [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map((m) => m[1]).filter(isLocal);
 	// Media files (video, photos, zips, pdf) are uploaded to the host outside git; media:check verifies those.
 	for (const l of new Set(links)) {
+		const shareMatch = /^\/s\/([a-z0-9]{1,7})\/?(?:[?#].*)?$/.exec(l);
+		if (shareMatch) {
+			const reason = shareLinkProblem(shareMatch[1], l);
+			if (reason) problems.push(`${page}: ${reason}: ${l}`);
+			continue;
+		}
 		if (/\.(mp4|webm|mov|zip|jpe?g|png|webp|avif|pdf)(?:[?#]|$)/i.test(l)) continue;
 		if (!resolveLocal(l, file)) problems.push(`${page}: broken link ${l}`);
 	}
