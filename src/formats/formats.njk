@@ -276,6 +276,9 @@ eleventyComputed:
 		<h2 class="section__title">{{ format.cta }}.</h2>
 		<div class="book__cta">
 			<a class="btn btn--primary" href="{{ site.telegram }}">Написать в Телеграм</a>
+			{% if format.slug == 'karaoke' %}
+			<a class="btn btn--ghost-dark" href="{{ '/assets/riders/rider-karaoke-7pc.pdf' | url }}" download>Скачать технический райдер</a>
+			{% endif %}
 			<a class="btn btn--ghost-dark" href="{{ '/formats/' | url }}">Все форматы</a>
 		</div>
 	</div>

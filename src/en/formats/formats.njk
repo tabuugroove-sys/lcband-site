@@ -47,6 +47,9 @@ eleventyComputed:
 		<h2 class="section__title">{{ format.cta }}.</h2>
 		<div class="book__cta">
 			<a class="btn btn--primary" href="{{ site.whatsapp }}">Message on WhatsApp</a>
+			{% if format.slug == 'karaoke' %}
+			<a class="btn btn--ghost-dark" href="{{ site.whatsapp }}?text=Please%20send%20the%20technical%20rider%20for%20seven-piece%20live%20band%20karaoke%20in%20English.">Request the rider in English</a>
+			{% endif %}
 			<a class="btn btn--ghost-dark" href="{{ '/en/formats/' | url }}">All formats</a>
 		</div>
 	</div>
