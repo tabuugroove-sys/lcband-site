@@ -1,352 +1,361 @@
 {
- "_comment": "Лента «река» первым блоком на /programs/ (Михаил 29.11): все ролики сайта (51), без фото и без подписей. Ролик открывается во встроенном плеере (data-video). Ряды плывут сами, под курсором ряд замедляется, как на apple.com/apple-one.",
- "programs": [
-  {
-   "slug": "italian",
-   "name": "Итальянская"
-  },
-  {
-   "slug": "french",
-   "name": "Французская"
-  },
-  {
-   "slug": "latin",
-   "name": "Латина"
-  },
-  {
-   "slug": "carnival",
-   "name": "Карнавал"
-  },
-  {
-   "slug": "retro",
-   "name": "Ретро"
-  },
-  {
-   "slug": "jazz-irina",
-   "name": "Джаз с Ириной"
-  }
- ],
- "rows": [
-  {
-   "speed": 30,
-   "tiles": [
+  "_comment": "Лента «река» первым блоком на /programs/ (Михаил 29.11): все ролики сайта (51), без фото и без подписей. Ролик открывается во встроенном плеере (data-video). Ряды плывут сами, под курсором ряд замедляется, как на apple.com/apple-one.",
+  "programs": [
     {
-     "src": "assets/video/posters/promo-main-gold-20261104-720.webp",
-     "r": 1.778,
-     "video": "promo-main-reel",
-     "title": "Промо — полная версия"
+      "slug": "italian",
+      "name": "Итальянская"
     },
     {
-     "src": "assets/video/posters/live-baskov-lcb-ru-crop-20261104-720.webp",
-     "r": 1.333,
-     "video": "live-baskov-lcb",
-     "title": "Басков и Luxury Cover Band"
+      "slug": "french",
+      "name": "Французская"
     },
     {
-     "src": "assets/programs/gabriel-carnival.webp",
-     "r": 1.777,
-     "mp4": "/assets/video/mp4/gabriel-linares-brazil.mp4",
-     "title": "Карнавал с Габриелем Линаресом"
+      "slug": "latin",
+      "name": "Латина"
     },
     {
-     "src": "assets/video/posters/promo-danza-cuduro-2026-720.webp",
-     "r": 1.778,
-     "video": "promo-danza-cuduro",
-     "title": "Danza Kuduro · Live"
+      "slug": "carnival",
+      "name": "Карнавал"
     },
     {
-     "src": "assets/video/posters/teddy-latina-promo-ru-4x3-720.webp",
-     "r": 1.333,
-     "video": "teddy-latina-promo",
-     "title": "Teddy · Латина"
+      "slug": "retro",
+      "name": "Ретро"
     },
     {
-     "src": "assets/video/posters/promo-loca-loca-720.webp",
-     "r": 1.778,
-     "video": "promo-loca-loca",
-     "title": "Loca Loca · LAZ"
-    },
-    {
-     "src": "assets/video/posters/live-adele-hello-720.webp",
-     "r": 1.778,
-     "video": "live-adele-hello",
-     "title": "Adele · Hello"
-    },
-    {
-     "src": "assets/video/posters/thematic-italian-720.webp",
-     "r": 1.778,
-     "video": "thematic-italian",
-     "title": "Cosa sei · Итальянская"
-    },
-    {
-     "src": "assets/video/posters/live-berezy-720.webp",
-     "r": 0.75,
-     "video": "live-berezy",
-     "title": "Берёзы"
-    },
-    {
-     "src": "assets/video/posters/river-interact-laz-coco-jambo-720.webp",
-     "r": 0.75,
-     "video": "interact-laz-coco-jambo",
-     "title": "LAZ · Coco Jambo"
-    },
-    {
-     "src": "assets/video/posters/latin-modern-program-ru-4x3-720.webp",
-     "r": 1.333,
-     "video": "latin-modern-program",
-     "title": "Латинская программа современная"
-    },
-    {
-     "src": "assets/video/posters/river-laz-live-06-720.webp",
-     "r": 0.75,
-     "video": "laz-live-06",
-     "title": "LAZ · Фрагмент выступления · 0:23"
-    },
-    {
-     "src": "assets/video/posters/laz-video-03.jpg",
-     "r": 1.779,
-     "video": "laz-video-03",
-     "title": "LAZ · Фрагмент выступления · 0:31"
-    },
-    {
-     "src": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp",
-     "r": 1.778,
-     "video": "irina-jazz-taking-a-chance",
-     "title": "Джаз с Ириной · Taking a Chance on Love"
-    },
-    {
-     "src": "assets/video/posters/river-teddy-egor-kreed-720.webp",
-     "r": 0.75,
-     "video": "teddy-egor-kreed",
-     "title": "Тедди ft. Егор Крид"
-    },
-    {
-     "src": "assets/video/posters/river-teddy-macarena-vendor-720.webp",
-     "r": 1.778,
-     "video": "teddy-macarena-vendor",
-     "title": "Тедди - MACARENA"
-    },
-    {
-     "src": "assets/video/posters/thematic-retro-boyar-720.webp",
-     "r": 1.778,
-     "video": "thematic-retro-boyar",
-     "title": "Боярский"
-    },
-    {
-     "src": "assets/video/posters/yuriy-acoustic-vocal.webp",
-     "r": 0.75,
-     "video": "yuriy-acoustic-vocal",
-     "title": "Камерное живое исполнение"
+      "slug": "jazz-irina",
+      "name": "Джаз с Ириной"
     }
-   ]
-  },
-  {
-   "speed": 34,
-   "tiles": [
+  ],
+  "rows": [
     {
-     "src": "assets/video/posters/live-icon-ru-epic-wide-20261104-720.webp",
-     "r": 1.333,
-     "video": "live-icon",
-     "title": "Эпичный лайв · Icon"
+      "speed": 30,
+      "tiles": [
+        {
+          "src": "assets/video/posters/promo-main-gold-20261104-720.webp",
+          "r": 1.778,
+          "video": "promo-main-reel",
+          "title": "Промо — полная версия"
+        },
+        {
+          "src": "assets/video/posters/live-baskov-lcb-ru-crop-20261104-720.webp",
+          "r": 1.333,
+          "video": "live-baskov-lcb",
+          "title": "Басков и Luxury Cover Band"
+        },
+        {
+          "src": "assets/programs/gabriel-carnival.webp",
+          "r": 1.777,
+          "mp4": "/assets/video/mp4/gabriel-linares-brazil.mp4",
+          "title": "Карнавал с Габриелем Линаресом"
+        },
+        {
+          "src": "assets/video/posters/promo-danza-cuduro-2026-720.webp",
+          "r": 1.778,
+          "video": "promo-danza-cuduro",
+          "title": "Danza Kuduro · Live"
+        },
+        {
+          "src": "assets/video/posters/teddy-latina-promo-ru-4x3-720.webp",
+          "r": 1.333,
+          "video": "teddy-latina-promo",
+          "title": "Teddy · Латина"
+        },
+        {
+          "src": "assets/video/posters/promo-loca-loca-720.webp",
+          "r": 1.778,
+          "video": "promo-loca-loca",
+          "title": "Loca Loca · LAZ"
+        },
+        {
+          "src": "assets/video/posters/live-adele-hello-720.webp",
+          "r": 1.778,
+          "video": "live-adele-hello",
+          "title": "Adele · Hello"
+        },
+        {
+          "src": "assets/video/posters/thematic-italian-720.webp",
+          "r": 1.778,
+          "video": "thematic-italian",
+          "title": "Cosa sei · Итальянская"
+        },
+        {
+          "src": "assets/video/posters/live-berezy-720.webp",
+          "r": 0.75,
+          "video": "live-berezy",
+          "title": "Берёзы"
+        },
+        {
+          "src": "assets/video/posters/interact-laz-coco-jambo-720.webp",
+          "r": 1.778,
+          "video": "interact-laz-coco-jambo",
+          "title": "LAZ · Coco Jambo",
+          "src2x": "assets/video/posters/interact-laz-coco-jambo-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/latin-modern-program-ru-4x3-720.webp",
+          "r": 1.333,
+          "video": "latin-modern-program",
+          "title": "Латинская программа современная"
+        },
+        {
+          "src": "assets/video/posters/river-laz-live-06-720.webp",
+          "r": 0.75,
+          "video": "laz-live-06",
+          "title": "LAZ · Фрагмент выступления · 0:23"
+        },
+        {
+          "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
+          "r": 1.778,
+          "video": "laz-video-03",
+          "title": "LAZ · Let's Get It Started",
+          "src2x": "assets/video/posters/promo-lets-get-it-started-1080.webp"
+        },
+        {
+          "src": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp",
+          "r": 1.778,
+          "video": "irina-jazz-taking-a-chance",
+          "title": "Джаз с Ириной · Taking a Chance on Love"
+        },
+        {
+          "src": "assets/video/posters/teddy-egor-kreed-live-20261203-720.webp",
+          "r": 1.333,
+          "video": "teddy-egor-kreed",
+          "title": "Тедди ft. Егор Крид",
+          "src2x": "assets/video/posters/teddy-egor-kreed-live-20261203-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/river-teddy-macarena-vendor-720.webp",
+          "r": 1.778,
+          "video": "teddy-macarena-vendor",
+          "title": "Тедди - MACARENA"
+        },
+        {
+          "src": "assets/video/posters/thematic-retro-boyar-720.webp",
+          "r": 1.778,
+          "video": "thematic-retro-boyar",
+          "title": "Боярский"
+        },
+        {
+          "src": "assets/video/posters/yuriy-acoustic-vocal.webp",
+          "r": 0.75,
+          "video": "yuriy-acoustic-vocal",
+          "title": "Камерное живое исполнение"
+        }
+      ]
     },
     {
-     "src": "assets/video/posters/thematic-retro-heart-2026-720.webp",
-     "r": 1.778,
-     "video": "thematic-retro-heart",
-     "title": "You're My Heart · Ретро"
+      "speed": 34,
+      "tiles": [
+        {
+          "src": "assets/video/posters/live-icon-ru-epic-wide-20261104-720.webp",
+          "r": 1.333,
+          "video": "live-icon",
+          "title": "Эпичный лайв · Icon"
+        },
+        {
+          "src": "assets/video/posters/thematic-retro-heart-2026-720.webp",
+          "r": 1.778,
+          "video": "thematic-retro-heart",
+          "title": "You're My Heart · Ретро"
+        },
+        {
+          "src": "assets/video/posters/teddy-macarena-ru-20261128-720.webp",
+          "r": 1.333,
+          "video": "teddy-macarena",
+          "title": "Teddy · Macarena"
+        },
+        {
+          "src": "assets/video/posters/promo-cold-heart-720.webp",
+          "r": 1.778,
+          "video": "promo-cold-heart",
+          "title": "Cold Heart"
+        },
+        {
+          "src": "assets/video/posters/live-jazz-vintage-720.webp",
+          "r": 1.778,
+          "video": "live-jazz-vintage",
+          "title": "Джазовая · Винтажная",
+          "src2x": "assets/video/posters/live-jazz-vintage-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/promo-amore-no-720.webp",
+          "r": 1.778,
+          "video": "promo-amore-no",
+          "title": "Amore No · Итальянская"
+        },
+        {
+          "src": "assets/video/posters/live-soho-720.webp",
+          "r": 1.778,
+          "video": "live-soho",
+          "title": "Soho Rooms",
+          "src2x": "assets/video/posters/live-soho-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/interact-chainsmokers-720.webp",
+          "r": 1.778,
+          "video": "interact-chainsmokers",
+          "title": "Chainsmokers",
+          "src2x": "assets/video/posters/interact-chainsmokers-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/luxury-latin-dance-master-class-ru-4x3-720.webp",
+          "r": 1.333,
+          "video": "luxury-latin-dance-master-class",
+          "title": "Teddy · Танцевальный мастер-класс"
+        },
+        {
+          "src": "assets/video/posters/latin-music-luxury-cover-band-ru-4x3-720.webp",
+          "r": 1.333,
+          "video": "latin-music-luxury-cover-band",
+          "title": "Latin music Luxury Cover Band"
+        },
+        {
+          "src": "assets/video/posters/laz-live-07.jpg",
+          "r": 1.779,
+          "video": "laz-live-07",
+          "title": "LAZ · Фрагмент выступления · 0:23"
+        },
+        {
+          "src": "assets/video/posters/river-laz-video-04-720.webp",
+          "r": 1.778,
+          "video": "laz-video-04",
+          "title": "LAZ · Фрагмент выступления · 1:03"
+        },
+        {
+          "src": "assets/video/posters/sax-welcome-720.webp",
+          "r": 0.75,
+          "video": "sax-welcome",
+          "title": "Welcome и лаунж"
+        },
+        {
+          "src": "assets/video/posters/teddy-jzhet-live-20261203-720.webp",
+          "r": 1.333,
+          "video": "teddy-jzhet",
+          "title": "Тедди жжет",
+          "src2x": "assets/video/posters/teddy-jzhet-live-20261203-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/thematic-french-720.webp",
+          "r": 1.778,
+          "video": "thematic-french",
+          "title": "French chanson"
+        },
+        {
+          "src": "assets/video/posters/thematic-retro-shes-got-it-720.webp",
+          "r": 1.778,
+          "video": "thematic-retro-shes-got-it",
+          "title": "She’s Got It"
+        },
+        {
+          "src": "assets/video/posters/yuriy-instrumental.webp",
+          "r": 0.75,
+          "video": "yuriy-instrumental",
+          "title": "Спокойный сет без вокала"
+        }
+      ]
     },
     {
-     "src": "assets/video/posters/teddy-macarena-ru-20261128-720.webp",
-     "r": 1.333,
-     "video": "teddy-macarena",
-     "title": "Teddy · Macarena"
-    },
-    {
-     "src": "assets/video/posters/promo-cold-heart-720.webp",
-     "r": 1.778,
-     "video": "promo-cold-heart",
-     "title": "Cold Heart"
-    },
-    {
-     "src": "assets/video/posters/river-live-jazz-vintage-720.webp",
-     "r": 1.778,
-     "video": "live-jazz-vintage",
-     "title": "Джазовая · Винтажная"
-    },
-    {
-     "src": "assets/video/posters/promo-amore-no-720.webp",
-     "r": 1.778,
-     "video": "promo-amore-no",
-     "title": "Amore No · Итальянская"
-    },
-    {
-     "src": "assets/video/posters/river-live-soho-720.webp",
-     "r": 1.5,
-     "video": "live-soho",
-     "title": "Soho Rooms"
-    },
-    {
-     "src": "assets/video/posters/river-interact-chainsmokers-720.webp",
-     "r": 1.5,
-     "video": "interact-chainsmokers",
-     "title": "Chainsmokers"
-    },
-    {
-     "src": "assets/video/posters/luxury-latin-dance-master-class-ru-4x3-720.webp",
-     "r": 1.333,
-     "video": "luxury-latin-dance-master-class",
-     "title": "Teddy · Танцевальный мастер-класс"
-    },
-    {
-     "src": "assets/video/posters/latin-music-luxury-cover-band-ru-4x3-720.webp",
-     "r": 1.333,
-     "video": "latin-music-luxury-cover-band",
-     "title": "Latin music Luxury Cover Band"
-    },
-    {
-     "src": "assets/video/posters/laz-live-07.jpg",
-     "r": 1.779,
-     "video": "laz-live-07",
-     "title": "LAZ · Фрагмент выступления · 0:23"
-    },
-    {
-     "src": "assets/video/posters/river-laz-video-04-720.webp",
-     "r": 1.778,
-     "video": "laz-video-04",
-     "title": "LAZ · Фрагмент выступления · 1:03"
-    },
-    {
-     "src": "assets/video/posters/sax-welcome-720.webp",
-     "r": 0.75,
-     "video": "sax-welcome",
-     "title": "Welcome и лаунж"
-    },
-    {
-     "src": "assets/video/posters/river-teddy-jzhet-720.webp",
-     "r": 0.75,
-     "video": "teddy-jzhet",
-     "title": "Тедди жжет"
-    },
-    {
-     "src": "assets/video/posters/thematic-french-720.webp",
-     "r": 1.778,
-     "video": "thematic-french",
-     "title": "French chanson"
-    },
-    {
-     "src": "assets/video/posters/thematic-retro-shes-got-it-720.webp",
-     "r": 1.778,
-     "video": "thematic-retro-shes-got-it",
-     "title": "She’s Got It"
-    },
-    {
-     "src": "assets/video/posters/yuriy-instrumental.webp",
-     "r": 0.75,
-     "video": "yuriy-instrumental",
-     "title": "Спокойный сет без вокала"
+      "speed": 38,
+      "tiles": [
+        {
+          "src": "assets/video/posters/promo-egoistka-2026-red-stage-720.webp",
+          "r": 1.778,
+          "video": "promo-egoistka",
+          "title": "Эгоистка"
+        },
+        {
+          "src": "assets/video/posters/live-baskov-revva-ru-4x3-v6-20261104-720.webp",
+          "r": 1.333,
+          "video": "live-baskov-revva",
+          "title": "Басков + Ревва · Лайв"
+        },
+        {
+          "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
+          "r": 1.778,
+          "video": "promo-lets-get-it-started",
+          "title": "Let's Get It Started"
+        },
+        {
+          "src": "assets/video/posters/live-lets-get-loud-720.webp",
+          "r": 0.75,
+          "video": "live-lets-get-loud",
+          "title": "Let's Get Loud · Лайв"
+        },
+        {
+          "src": "assets/video/posters/promo-letet-720.webp",
+          "r": 1.778,
+          "video": "promo-letet",
+          "title": "Лететь"
+        },
+        {
+          "src": "assets/video/posters/live-big-lineup-720.webp",
+          "r": 1.778,
+          "video": "live-big-lineup",
+          "title": "Большой состав"
+        },
+        {
+          "src": "assets/video/posters/interact-wedding-shallow-720.webp",
+          "r": 1.778,
+          "video": "interact-wedding-shallow",
+          "title": "Shallow · свадьба"
+        },
+        {
+          "src": "assets/video/posters/live-simple-the-best-720.webp",
+          "r": 0.75,
+          "video": "live-simple-the-best",
+          "title": "Simply the Best · Jazz"
+        },
+        {
+          "src": "assets/video/posters/live-perfect-wedding-20261029-720.webp",
+          "r": 1.778,
+          "video": "live-perfect",
+          "title": "Первый танец молодых",
+          "src2x": "assets/video/posters/live-perfect-wedding-20261029-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/river-laz-live-05-720.webp",
+          "r": 1.778,
+          "video": "laz-live-05",
+          "title": "LAZ · Фрагмент выступления · 0:13"
+        },
+        {
+          "src": "assets/video/posters/laz-video-02.jpg",
+          "r": 1.779,
+          "video": "laz-video-02",
+          "title": "LAZ · Фрагмент выступления · 0:53"
+        },
+        {
+          "src": "assets/video/posters/river-stereo-sax-promo-720.webp",
+          "r": 1.78,
+          "video": "stereo-sax-promo",
+          "title": "Welcome-сет"
+        },
+        {
+          "src": "assets/video/posters/teddy-live-lcband-solo-20261203-720.webp",
+          "r": 1.778,
+          "video": "teddy-live-lcband",
+          "title": "Tедди Лайв с LCBAND",
+          "src2x": "assets/video/posters/teddy-live-lcband-solo-20261203-1080.webp"
+        },
+        {
+          "src": "assets/video/posters/river-thematic-pop-dance-monkey-720.webp",
+          "r": 1.778,
+          "video": "thematic-pop-dance-monkey",
+          "title": "thematic-pop-dance-monkey"
+        },
+        {
+          "src": "assets/video/posters/thematic-retro-stilyagi-720.webp",
+          "r": 1.778,
+          "video": "thematic-retro-stilyagi",
+          "title": "Стиляги"
+        },
+        {
+          "src": "assets/video/posters/yuriy-live-stage.webp",
+          "r": 0.75,
+          "video": "yuriy-live-stage",
+          "title": "Гитара и вокал на площадке"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "speed": 38,
-   "tiles": [
-    {
-     "src": "assets/video/posters/promo-egoistka-2026-red-stage-720.webp",
-     "r": 1.778,
-     "video": "promo-egoistka",
-     "title": "Эгоистка"
-    },
-    {
-     "src": "assets/video/posters/live-baskov-revva-ru-4x3-v6-20261104-720.webp",
-     "r": 1.333,
-     "video": "live-baskov-revva",
-     "title": "Басков + Ревва · Лайв"
-    },
-    {
-     "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
-     "r": 1.778,
-     "video": "promo-lets-get-it-started",
-     "title": "Let's Get It Started"
-    },
-    {
-     "src": "assets/video/posters/live-lets-get-loud-720.webp",
-     "r": 0.75,
-     "video": "live-lets-get-loud",
-     "title": "Let's Get Loud · Лайв"
-    },
-    {
-     "src": "assets/video/posters/promo-letet-720.webp",
-     "r": 1.778,
-     "video": "promo-letet",
-     "title": "Лететь"
-    },
-    {
-     "src": "assets/video/posters/live-big-lineup-720.webp",
-     "r": 1.778,
-     "video": "live-big-lineup",
-     "title": "Большой состав"
-    },
-    {
-     "src": "assets/video/posters/interact-wedding-shallow-720.webp",
-     "r": 1.778,
-     "video": "interact-wedding-shallow",
-     "title": "Shallow · свадьба"
-    },
-    {
-     "src": "assets/video/posters/live-simple-the-best-720.webp",
-     "r": 0.75,
-     "video": "live-simple-the-best",
-     "title": "Simply the Best · Jazz"
-    },
-    {
-     "src": "assets/video/posters/river-live-perfect-720.webp",
-     "r": 0.75,
-     "video": "live-perfect",
-     "title": "Первый танец молодых"
-    },
-    {
-     "src": "assets/video/posters/river-laz-live-05-720.webp",
-     "r": 1.778,
-     "video": "laz-live-05",
-     "title": "LAZ · Фрагмент выступления · 0:13"
-    },
-    {
-     "src": "assets/video/posters/laz-video-02.jpg",
-     "r": 1.779,
-     "video": "laz-video-02",
-     "title": "LAZ · Фрагмент выступления · 0:53"
-    },
-    {
-     "src": "assets/video/posters/river-stereo-sax-promo-720.webp",
-     "r": 1.78,
-     "video": "stereo-sax-promo",
-     "title": "Welcome-сет"
-    },
-    {
-     "src": "assets/video/posters/river-teddy-live-lcband-720.webp",
-     "r": 1.778,
-     "video": "teddy-live-lcband",
-     "title": "Tедди Лайв с LCBAND"
-    },
-    {
-     "src": "assets/video/posters/river-thematic-pop-dance-monkey-720.webp",
-     "r": 1.778,
-     "video": "thematic-pop-dance-monkey",
-     "title": "thematic-pop-dance-monkey"
-    },
-    {
-     "src": "assets/video/posters/thematic-retro-stilyagi-720.webp",
-     "r": 1.778,
-     "video": "thematic-retro-stilyagi",
-     "title": "Стиляги"
-    },
-    {
-     "src": "assets/video/posters/yuriy-live-stage.webp",
-     "r": 0.75,
-     "video": "yuriy-live-stage",
-     "title": "Гитара и вокал на площадке"
-    }
-   ]
-  }
- ]
+  ]
 }
