@@ -12,8 +12,8 @@ showMainNav: true
 pageStylesheet: /assets/jazz-irina/page.css?v=7
 pageScript: /assets/jazz-irina/page.js?v=7
 ---
-{% macro photo(slug, alt, ratio) %}
-<li class="ji-card ji-card--photo"{% if ratio %} style="--photo-ratio:{{ ratio }}"{% endif %}><a href="{{ ('/assets/jazz-irina/' + slug + '.webp') | url }}" class="ji-media" data-kind="photo" data-title="{{ alt }}" aria-label="Увеличить фото: {{ alt }}"><img src="{{ ('/assets/jazz-irina/' + slug + '.webp') | url }}" alt="{{ alt }}"{% if slug == 'hero' %} fetchpriority="high" loading="eager"{% else %} loading="lazy"{% endif %} decoding="async" draggable="false"><span class="ji-expand" aria-hidden="true">↗</span></a></li>
+{% macro photo(slug, alt, ratio, thumbPosition) %}
+<li class="ji-card ji-card--photo"{% if ratio %} style="--photo-ratio:{{ ratio }}"{% endif %}><a href="{{ ('/assets/jazz-irina/' + slug + '.webp') | url }}" class="ji-media" data-kind="photo" data-title="{{ alt }}" aria-label="Увеличить фото: {{ alt }}"><img src="{{ ('/assets/jazz-irina/' + slug + '.webp') | url }}" alt="{{ alt }}"{% if thumbPosition %} style="object-fit:cover;object-position:{{ thumbPosition }}"{% endif %}{% if slug == 'hero' %} fetchpriority="high" loading="eager"{% else %} loading="lazy"{% endif %} decoding="async" draggable="false"><span class="ji-expand" aria-hidden="true">↗</span></a></li>
 {% endmacro %}
 {% macro video(v, portrait=false) %}
 <li class="ji-card ji-card--video{% if portrait %} ji-card--portrait{% endif %}"><a href="{{ site.url }}/assets/video/mp4/{{ v.slug }}-720.mp4" class="ji-media" data-player-src data-video="{{ v.slug }}" data-title="{{ v.title }}" aria-label="Смотреть видео: {{ v.title }}"><img src="{{ ('/assets/jazz-irina/' + (v.poster or (v.slug + '-cover-20261129.webp'))) | url }}" alt="" loading="lazy" decoding="async" draggable="false"><span class="ji-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span><span class="ji-card-caption"><span>{{ v.title }}</span><span>{{ v.duration }}</span></span></a></li>
@@ -43,7 +43,7 @@ pageScript: /assets/jazz-irina/page.js?v=7
   </section>
   <section class="ji-collection ji-collection--photos" id="photos" aria-label="Фотографии Ирины" aria-roledescription="карусель">
     <ul class="ji-track" aria-label="Фотографии Ирины">
-      {% for p in jazzIrina.photos %}{{ photo(p.slug, p.alt, p.ratio) }}{% endfor %}
+      {% for p in jazzIrina.photos %}{{ photo(p.slug, p.alt, p.ratio, p.thumbPosition) }}{% endfor %}
     </ul>
     {{ controls('Ирина. В кадре.') }}
   </section>
