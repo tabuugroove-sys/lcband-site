@@ -339,3 +339,14 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
 .repertoire-list .song-name { flex: 1; min-width: 0; }
 .song-detail { display: block; margin-top: 3px; font-size: 12px; color: #6e6e73; letter-spacing: 0; }
 @media(max-width:650px) { .repertoire-heading { display: block; } .repertoire-heading .text-link { display: inline-block; margin-top: 20px; } .repertoire-list { columns: 1; } }
+
+/* Mobile first screen: keep the download button above the fold. */
+@media(max-width:650px) {
+  .hero { padding-top: 72px; gap: 46px; }
+  .hero .calligraphy-title { width: 84%; margin-left: auto; }
+  .hero .intro { font-size: 16px; line-height: 1.42; margin-block: 12px 0; }
+  .hero .intro + .intro { margin-top: 10px; }
+  .hero-copy > p:has(.text-link) { margin-top: 12px; }
+  .hero .brush-button { width: min(280px, 100%); padding: 17px 0 0 56px; font-size: 14px; margin-top: -10px; }
+  #erhu-download-info { margin-top: -6px; }
+}
