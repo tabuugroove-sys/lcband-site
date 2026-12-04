@@ -2018,3 +2018,27 @@ void main(){
 	}
 
 })();
+
+
+// Keep the desktop lineup column below the text of its own navigation link.
+(() => {
+  function setupLineupMenu() {
+    const item = document.querySelector('.nav__item[data-nav-path$="/vocalists/"]');
+    const link = item?.querySelector('.nav__primary-row .nav__link');
+    const panel = item?.querySelector('.nav__dropdown');
+    if (!link || !panel) return;
+    const align = () => {
+      if (getComputedStyle(panel).position !== 'fixed') return;
+      const inset = parseFloat(getComputedStyle(link).paddingLeft) || 0;
+      const x = link.getBoundingClientRect().left + inset - panel.getBoundingClientRect().left;
+      item.style.setProperty('--lineup-link-x', Math.max(0, x) + 'px');
+    };
+    align();
+    item.addEventListener('pointerenter', align);
+    item.addEventListener('focusin', align);
+    window.addEventListener('resize', align, { passive: true });
+    if (document.fonts) document.fonts.ready.then(align);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupLineupMenu, { once: true });
+  else setupLineupMenu();
+})();
