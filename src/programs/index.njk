@@ -17,6 +17,15 @@ permalink: /programs/
 	]
 } %}
 {% set catalog = (programs | list).concat([gabrielCarnival, karaoke]) %}
+{% set previewCopy = {
+	italian: 'От Челентано до Лауры Паузини: итальянские песни в исполнении живой группы.',
+	french: 'Французский шансон и поп: песни Эдит Пиаф, Шарля Азнавура и ZAZ.',
+	latin: 'Тедди Фуэнтес зовёт гостей танцевать Макарену, а группа играет хиты Ricky Martin и Shakira.',
+	retro: 'Стиляги 60-х, советская эстрада 70–80-х и танцевальные хиты 90-х.',
+	'jazz-irina': 'Ирина и живой бенд играют свинг, соул и джазовые стандарты: от Taking a Chance on Love до Sunny.',
+	carnival: 'Габриель Линарес поёт, а танцовщицы в карнавальных костюмах приглашают гостей в круг.',
+	karaoke: 'Гости выбирают песни и поют. За роялем им аккомпанирует RAIM или Сергей.'
+} %}
 
 <nav class="program-tabs" aria-label="Быстрый переход к программе">
 	<div class="container container--narrow program-tabs__inner">
@@ -31,16 +40,19 @@ permalink: /programs/
 {% include "partials/programs-river.njk" %}
 
 <section class="section section--elev" aria-label="Концертные программы">
+	<header class="container container--narrow">
+		<h1 class="section__title section__title--compact">Тематические программы</h1>
+	</header>
 	{% for p in catalog %}
 		{% if p.videos %}
 		<div class="program-video-carousel program-video-carousel--index" id="program-{{ p.slug }}">
 			<div class="container container--narrow reveal">
 				<h2 class="section__title section__title--compact">{{ p.title }}</h2>
-				<p class="section__lead">{{ p.lead }}</p>
-				{% if p.slug == 'carnival' %}<p><a href="{{ p.detail | url }}">О программе «Карнавал»</a></p>{% endif %}
-				{% if p.slug == 'karaoke' %}
-				<p><a href="{{ '/piano/karaoke/' | url }}">Караоке с RAIM</a> · <a href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем</a> · <a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a></p>
-				{% endif %}
+				<p class="section__lead">{{ previewCopy[p.slug] or p.lead }}</p>
+				<p>
+					<a class="cap__more" href="{{ p.detail | url if p.detail else ('/programs/' + p.slug + '/') | url }}" aria-label="Смотреть полную программу: {{ p.title }}">Смотреть полную программу <span aria-hidden="true">›</span></a>
+					{% if p.slug == 'karaoke' %} · <a href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем</a> · <a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a>{% endif %}
+				</p>
 				{% set items = p.videos %}
 				{% if items | length > 1 %}<div class="program-video-carousel__controls" aria-label="Навигация по видео {{ p.title }}">
 					<button class="program-video-carousel__btn" type="button" data-video-carousel-prev aria-label="Предыдущее видео">‹</button>
@@ -53,32 +65,3 @@ permalink: /programs/
 	{% endfor %}
 </section>
 
-<section class="page-hero page-hero--list">
-	<div class="container container--narrow">
-		<p class="page-hero__breadcrumb">
-			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
-			<span>Тематические программы</span>
-		</p>
-		<p class="page-hero__eyebrow">{{ catalog | length }} программ</p>
-		<h1 class="page-hero__title">Тематические программы.</h1>
-		<p class="page-hero__lead">Итальянская, французская, латина, ретро с 60-х по 90-е, джаз с Ириной, «Карнавал» с Габриелем и караоке под рояль. У каждой программы свои песни, своя подача и свои образы.</p>
-	</div>
-</section>
-
-
-
-<section class="section section--light">
-	<div class="container reveal">
-		<ul class="caps">
-			{% for p in catalog %}
-			<li class="cap">
-				<a class="cap__link" href="{{ p.detail | url if p.detail else ('/programs/' + p.slug + '/') | url }}">
-					<h3 class="cap__title">{{ p.title }}</h3>
-					<p class="cap__text">{{ p.lead }}</p>
-					<span class="cap__more">Смотреть программу ›</span>
-				</a>
-			</li>
-			{% endfor %}
-		</ul>
-	</div>
-</section>
