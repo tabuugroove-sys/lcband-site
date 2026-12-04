@@ -379,3 +379,6 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
   #lightbox .lightbox__close { top: max(10px, env(safe-area-inset-top)); right: 10px; height: 38px; min-width: 88px; }
   #lightbox > .video-share-actions { top: calc(max(10px, env(safe-area-inset-top)) + 42px); }
 }
+
+.masthead .brand--home { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 44px; white-space: nowrap; text-transform: none; letter-spacing: -.035em; font-size: clamp(15px, 1.4vw, 20px); font-weight: 650; line-height: 1; }
+.masthead .brand--home img { width: clamp(28px, 3vw, 34px); height: auto; flex: none; }
