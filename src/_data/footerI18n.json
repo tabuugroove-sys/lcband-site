@@ -11,7 +11,7 @@
 			"italian": "Italian Program",
 			"french": "French Program",
 			"latin": "Latin Show",
-			"retro": "Retro Program",
+			"retro": "Retro",
 			"jazz-irina": "Jazz with Irina"
 		},
 		"formats": {
@@ -91,7 +91,7 @@
 			"italian": "البرنامج الإيطالي",
 			"french": "البرنامج الفرنسي",
 			"latin": "العرض اللاتيني",
-			"retro": "أغاني الريترو",
+			"retro": "ريترو",
 			"jazz-irina": "الجاز مع إيرينا"
 		},
 		"vocalists": {
@@ -128,7 +128,7 @@
 				"italian": "أغاني إيطالية كلاسيكية ومعاصرة من Adriano Celentano إلى Eros Ramazzotti وLaura Pausini، لحفلات الزفاف والعشاء والأمسيات الإيطالية.",
 				"french": "من Edith Piaf إلى ZAZ. برنامج فرنسي لحفلات الاستقبال والأمسيات الهادئة، مع اختيار الأغاني حسب الضيوف.",
 				"latin": "فرقة حية مع تيدي، وأغانٍ مثل Macarena وBailando، وفقرات رقص ومشاركة الجمهور.",
-				"retro": "أغانٍ من الستينيات حتى التسعينيات. نختار الحقبة والأغاني بما يناسب جمهور الحفل.",
+				"retro": "أغانٍ كلاسيكية. نختار الحقبة والأغاني بما يناسب جمهور الحفل.",
 				"jazz-irina": "تؤدي إيرينا مع الفرقة أغاني الجاز والسوينغ خلال الاستقبال أو العشاء."
 			},
 			"formats": {
@@ -226,7 +226,7 @@
 			"italian": "Programa italiano",
 			"french": "Programa francês",
 			"latin": "Show latino",
-			"retro": "Programa retrô",
+			"retro": "Retrô",
 			"jazz-irina": "Jazz com Irina"
 		},
 		"vocalists": {
@@ -263,7 +263,7 @@
 				"italian": "Clássicos e hits italianos de Adriano Celentano, Eros Ramazzotti e Laura Pausini para casamentos, jantares e eventos temáticos.",
 				"french": "De Edith Piaf a ZAZ. Um programa francês para recepções e noites intimistas, com a seleção ajustada ao público.",
 				"latin": "Banda ao vivo com Teddy, músicas como Macarena e Bailando, dança e participação dos convidados.",
-				"retro": "Músicas dos anos 60 aos 90. Escolhemos as décadas e os sucessos de acordo com o público da festa.",
+				"retro": "Clássicos retrô. Escolhemos as décadas e os sucessos de acordo com o público da festa.",
 				"jazz-irina": "Irina canta jazz, swing e soul com a banda ao vivo na recepção ou no jantar."
 			},
 			"formats": {

@@ -172,19 +172,19 @@
 		},
 		{
 			"slug": "retro",
-			"title": "Retro Program",
+			"title": "Retro",
 			"label": "Retro",
 			"eyebrow": "Retro",
 			"headline": "Stylish decades, disco and classics.",
-			"lead": "A flexible retro program with 60s, 70s, 80s and 90s blocks, international dance classics and signature costumes matched to the era.",
+			"lead": "International dance classics and signature costumes matched to each era.",
 			"bullets": ["Dance classics from the 60s and 70s", "1980s pop and disco", "International retro hits including Modern Talking", "A 1990s dance block", "Signature costumes for every era"],
 			"poster": "assets/video/posters/thematic-retro-heart-2026.jpg",
 			"video": "thematic-retro-main",
 			"videos": [
 			{"slug": "thematic-retro-heart", "title": "You're My Heart", "label": "Classic", "poster": "assets/video/posters/thematic-retro-heart.jpg"},
-			{"slug": "thematic-italian", "title": "Cosa sei", "label": "Retro 80s", "poster": "assets/video/posters/thematic-italian.jpg"},
-			{"slug": "thematic-retro-shes-got-it", "title": "She’s Got It", "label": "Retro 80s", "poster": "assets/video/posters/thematic-retro-shes-got-it.jpg"},
-			{"slug": "teddy-macarena", "title": "Macarena", "label": "Retro 90s", "poster": "assets/video/posters/teddy-macarena.jpg"},
+			{"slug": "thematic-italian", "title": "Cosa sei", "label": "Retro", "poster": "assets/video/posters/thematic-italian.jpg"},
+			{"slug": "thematic-retro-shes-got-it", "title": "She’s Got It", "label": "Retro", "poster": "assets/video/posters/thematic-retro-shes-got-it.jpg"},
+			{"slug": "teddy-macarena", "title": "Macarena", "label": "Retro", "poster": "assets/video/posters/teddy-macarena.jpg"},
 			{"slug": "promo-amore-no", "title": "Amore No", "label": "Retro Italia", "poster": "assets/video/posters/promo-amore-no.jpg"}
 		]
 		},
