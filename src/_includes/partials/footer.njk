@@ -92,6 +92,7 @@
 					<li><a href="{{ (footerBase + '/repertoire/') | url }}">{{ footerEn.links.repertoire if footerEn else 'Репертуар' }}</a></li>
 					<li><a href="{{ (footerBase + '/riders/') | url }}">{{ footerEn.links.riders if footerEn else 'Райдеры' }}</a></li>
 					{% if not footerEn %}<li><a href="{{ '/agencies/' | url }}">Агентствам</a></li>{% endif %}
+					<li><a href="{{ (footerBase + '/privacy/') | url }}">{{ 'Privacy Policy' if footerEn else 'Политика конфиденциальности' }}</a></li>
 				</ul>
 			</div>
 		</div>

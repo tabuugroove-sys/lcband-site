@@ -34,6 +34,7 @@ addGroup([
 const staticPairs = [
 	['/piano/karaoke/', '/en/piano/karaoke/'],
 	['/piano/karaoke-sergey/', '/en/piano/karaoke-sergey/'],
+	['/privacy/', '/en/privacy/'],
 	['/about/', '/en/about/'],
 	['/watch/laz-coco-jambo/', '/en/watch/laz-coco-jambo/'],
 	['/watch/volare-baskov/', '/en/watch/volare-baskov/'],
@@ -62,7 +63,10 @@ const collections = [
 ];
 for (const [section, russianPages, englishPages] of collections) {
 	const englishSlugs = new Set(englishPages.map(({ slug }) => slug));
-	for (const { slug } of russianPages) {
+	for (const { slug, targetUrl } of russianPages) {
+		// A Russian page with targetUrl is only a redirect to another page (see src/.htaccess),
+		// so it is not a language equivalent: pairing it would point hreflang at a redirect.
+		if (targetUrl) continue;
 		if (englishSlugs.has(slug)) addPair(`/${section}/${slug}/`, `/en/${section}/${slug}/`);
 	}
 }

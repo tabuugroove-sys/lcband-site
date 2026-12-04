@@ -21,7 +21,7 @@ related:
   - href: "/blog/skolko-stoit-kaver-gruppa/"
     title: "Сколько стоит кавер-группа"
     sub: "Почему цена бывает разной"
-  - href: "/formats/welcome/"
+  - href: "/sax/"
     title: "Welcome-программа"
     sub: "Джаз, пока гости собираются"
   - href: "/events/wedding/"
