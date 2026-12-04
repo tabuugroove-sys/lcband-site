@@ -39,6 +39,7 @@ eleventyExcludeFromCollections: true
         <p><a class="text-link" href="{{ site.telegram }}">Обсудить выступление эрху в Telegram →</a></p>
         <a class="primary brush-button" href="{{ erhuPromo.url }}" download="Erhu-Promo.zip" aria-describedby="erhu-download-info">Скачать фото и видео</a>
         <small id="erhu-download-info" style="display:block">Одним архивом · ZIP, {{ erhuPromo.sizeMB }} МБ · Репертуар внутри</small>
+        <p><a class="text-link" href="/assets/erhu/repertoire.pdf" download="Erhu-Repertoire.pdf">Скачать репертуар (PDF)</a> · <a class="text-link" href="https://drive.google.com/drive/folders/1d9dS6L7lHlbROonWRyD0ModH0tyQTt4m">Фото и видео в Google Drive</a></p>
       </div>
       <div class="living-scene">
         <img class="scene-photo" src="/assets/erhu/erhu-blossom-scene-960.webp" width="960" height="960" alt="" aria-hidden="true" decoding="async">
@@ -110,7 +111,7 @@ eleventyExcludeFromCollections: true
     </section>
     </div>
     <section class="repertoire wrap" id="repertoire" aria-labelledby="repertoire-title">
-      <div class="repertoire-heading"><h2 id="repertoire-title">Репертуар <span class="slash">/</span> <span lang="zh-Hans">曲目</span></h2><a class="text-link" href="/assets/erhu/repertoire.txt?v=5" download>Скачать полный репертуар <span aria-hidden="true">↓</span></a></div>
+      <div class="repertoire-heading"><h2 id="repertoire-title">Репертуар <span class="slash">/</span> <span lang="zh-Hans">曲目</span></h2><a class="text-link" href="/assets/erhu/repertoire.pdf" download="Erhu-Repertoire.pdf">Скачать репертуар (PDF) <span aria-hidden="true">↓</span></a></div>
       <ol class="song-list repertoire-list" role="list">
       {% for song in erhuRepertoire %}
         <li><span class="song-number" aria-hidden="true">{{ loop.index }}</span><span class="song-name">{{ song.title }} <span class="slash">/</span> <span lang="zh-Hans">{{ song.titleZh }}</span>{% if song.note or song.key %}<small class="song-detail">{{ song.note }}{{ song.key }}</small>{% endif %}</span></li>
