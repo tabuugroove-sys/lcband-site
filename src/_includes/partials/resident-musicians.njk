@@ -1,32 +1,28 @@
 {% set english = htmlLang == 'en' %}
-{% set roster = [
-  { id: 'aleksey', ru: 'Алексей Осичев', en: 'Aleksey Osichev', role: 'Вокал, фортепиано, саксофон', roleEn: 'Vocals, piano and saxophone', url: '/aleksey-osichev-live/' },
-  { id: 'anna', ru: 'Анна', en: 'Anna', role: 'Эрху · китайская скрипка', roleEn: 'Erhu · Chinese fiddle', url: '/promo/erhu/' },
-  { id: 'yuriy', ru: 'Юрий Шурховецкий', en: 'Yuriy Shurkhovetskiy', role: 'Гитарист у костра', roleEn: 'Campfire guitarist', url: '/formats/gitarist-u-kostra/', urlEn: '/en/formats/gitarist-u-kostra/' },
-  { id: 'gabriel', ru: 'Габриель', en: 'Gabriel', role: 'Бразильское шоу и латина', roleEn: 'Brazilian show and Latin music' },
-  { id: 'alisa', ru: 'Алиса Врабие', en: 'Alisa Vrabie', role: 'Вокал', roleEn: 'Vocals' },
-  { id: 'davica', ru: 'DAVICA', en: 'DAVICA', role: 'Вокал', roleEn: 'Vocals' },
-  { id: 'kseniya', ru: 'Ксения Дубовская', en: 'Ksenia Dubovskaya', role: 'Вокал', roleEn: 'Vocals' },
-  { id: 'karina', ru: 'Карина Ломака', en: 'Karina Lomaka', role: 'Вокал', roleEn: 'Vocals' },
-  { id: 'raim', ru: 'RAIM', en: 'RAIM', role: 'Караоке под рояль', roleEn: 'Live piano karaoke', url: '/piano/karaoke/', urlEn: '/en/piano/karaoke/' },
-  { id: 'sergey', ru: 'Сергей', en: 'Sergey', role: 'Караоке под рояль', roleEn: 'Live piano karaoke', url: '/piano/karaoke-sergey/', urlEn: '/en/piano/karaoke-sergey/' },
-  { id: 'jack', ru: 'Jack', en: 'Jack', role: 'Джазовый вокал', roleEn: 'Jazz vocals' },
-  { id: 'old-money', ru: 'Old Money Band', en: 'Old Money Band', role: 'Джаз и свинг', roleEn: 'Jazz and swing', url: '/programs/jazz/', urlEn: '/en/programs/jazz/' }
-] %}
-<section class="section residents" id="residents" aria-labelledby="residents-title">
-  <div class="container">
-    <h2 class="section__title" id="residents-title">{{ 'Our resident artists' if english else 'Наши резиденты' }}</h2>
-    <ul class="residents__list" role="list">
-      {% for person in roster %}
-      <li>
-        {% if person.url %}<a class="residents__card" href="{{ ((person.urlEn or person.url) if english else person.url) | url }}"{% if english and not person.urlEn %} hreflang="ru"{% endif %}>{% else %}<div class="residents__card">{% endif %}
-          <img class="residents__photo" src="{{ ('/assets/vocalists/residents/covers-20261204/' + person.id + '.webp') | url }}" width="528" height="660" alt="" loading="lazy" decoding="async">
-          <h3>{{ person.en if english else person.ru }}</h3>
-          <p>{{ person.roleEn if english else person.role }}</p>
-          {% if person.url %}<span class="residents__more">{{ ('Details (in Russian)' if not person.urlEn else 'Details') if english else 'Подробнее' }} <span aria-hidden="true">›</span></span>{% endif %}
-        {% if person.url %}</a>{% else %}</div>{% endif %}
+<section id="residents" class="res-live" aria-labelledby="residents-title" data-resident-reel>
+  <header class="res-live__intro">
+    <h2 id="residents-title">{{ 'Our residents.' if english else 'Наши резиденты.' }}<br><span>{{ 'Live on stage.' if english else 'На сцене.' }}</span></h2>
+    <p>{{ 'Choose a portrait to watch a performance, or open the artist’s page.' if english else 'Нажмите на портрет, чтобы посмотреть выступление, или откройте страницу артиста.' }}</p>
+  </header>
+  <div class="res-live__window" tabindex="0" aria-label="{{ 'Artists' if english else 'Артисты' }}" id="resident-window" data-r-window>
+    <ul class="res-live__strip">
+      {% for person in residentArtists %}
+      {% set name = person.en if english else person.name %}
+      {% set profile = '/aleksey-osichev-live/' if person.id == 'aleksey' else (('/en' if english else '') ~ '/residents/' ~ person.id ~ '/') %}
+      <li class="res-live__item" style="--caption:{{ person.color }}">
+        <a class="res-live__photo" href="{{ person.tracks[0].src }}" data-player-src="{{ person.tracks[0].src }}" data-title="{{ person.tracks[0].titleEn if english else person.tracks[0].title }}" aria-label="{{ 'Watch' if english else 'Смотреть выступление:' }} {{ name }}">
+          <img width="720" height="720" src="{{ person.cover }}" alt="{{ name }}" loading="lazy" decoding="async">
+          <span class="res-live__play" aria-hidden="true">&#9654;</span>
+        </a>
+        <div class="res-live__caption"><h3><a href="{{ profile }}">{{ name }}</a></h3><p>{{ person.roleEn if english else person.role }}</p><a class="res-live__more" href="{{ profile }}">{{ 'Artist page' if english else 'Подробнее' }} <span aria-hidden="true">&#8599;</span></a></div>
       </li>
       {% endfor %}
     </ul>
   </div>
+  <div class="res-live__buttons" hidden>
+    <button type="button" data-r-prev aria-controls="resident-window" aria-label="{{ 'Previous artist' if english else 'Предыдущий артист' }}">&#8592;</button>
+    <button type="button" data-r-pause aria-controls="resident-window" data-pause="{{ 'Pause' if english else 'Остановить движение' }}" data-resume="{{ 'Resume' if english else 'Возобновить движение' }}"></button>
+    <button type="button" data-r-next aria-controls="resident-window" aria-label="{{ 'Next artist' if english else 'Следующий артист' }}">&#8594;</button>
+  </div>
 </section>
+<script defer src="/assets/vocalists/residents/carousel.js?v=1"></script>

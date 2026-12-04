@@ -1,0 +1,348 @@
+[
+  {
+    "id": "aleksey",
+    "name": "Алексей Осичев",
+    "en": "Aleksey Osichev",
+    "role": "Вокал, фортепиано, саксофон",
+    "roleEn": "Vocals, piano and saxophone",
+    "color": "#64332c",
+    "cover": "/assets/vocalists/residents/photos-live/aleksey.webp",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "boxuj7",
+        "slug": "osichev-live",
+        "src": "/assets/video/mp4/osichev-live.mp4",
+        "title": "Osichev Live",
+        "titleEn": "Osichev Live",
+        "poster": "/assets/video/posters/share/osichev-live.jpg"
+      }
+    ]
+  },
+  {
+    "id": "anna",
+    "name": "Анна",
+    "en": "Anna",
+    "role": "Эрху · китайская скрипка",
+    "roleEn": "Erhu · Chinese fiddle",
+    "color": "#434337",
+    "cover": "/assets/vocalists/residents/photos-live/anna.webp",
+    "about": "Две струны и смычок. Анна играет на эрху, китайской скрипке. В её программе камерная мелодия «Цветок жасмина» соседствует с быстрыми переливами пьесы о лошадях.",
+    "aboutEn": "Anna plays the erhu, a two-stringed Chinese fiddle. Hear the lyrical Jasmine Flower alongside the faster bowing in Horses.",
+    "photos": [
+      "/assets/erhu/photos/erhu-79865-960.webp",
+      "/assets/erhu/photos/erhu-79864-960.webp",
+      "/assets/erhu/photos/erhu-79863-960.webp"
+    ],
+    "tracks": [
+      {
+        "key": "lpmjj6",
+        "slug": "erhu-02-jasmine",
+        "src": "/assets/video/mp4/erhu-02-jasmine.mp4",
+        "title": "Цветок жасмина",
+        "titleEn": "Erhu 02 Jasmine",
+        "poster": "/assets/video/posters/share/erhu-02-jasmine.jpg"
+      },
+      {
+        "key": "1c4ldtq",
+        "slug": "erhu-03-horses",
+        "src": "/assets/video/mp4/erhu-03-horses.mp4",
+        "title": "Скачка лошадей",
+        "titleEn": "Erhu 03 Horses",
+        "poster": "/assets/video/posters/share/erhu-03-horses.jpg"
+      },
+      {
+        "key": "ecapso",
+        "slug": "erhu-01-rain",
+        "src": "/assets/video/mp4/erhu-01-rain.mp4",
+        "title": "Erhu 01 Rain",
+        "titleEn": "Erhu 01 Rain",
+        "poster": "/assets/video/posters/share/erhu-01-rain.jpg"
+      }
+    ]
+  },
+  {
+    "id": "yuriy",
+    "name": "Юрий Шурховецкий",
+    "en": "Yuriy Shurkhovetskiy",
+    "role": "Гитарист у костра",
+    "roleEn": "Campfire guitarist",
+    "color": "#312f51",
+    "cover": "/assets/vocalists/residents/photos-live/yuriy.webp",
+    "about": "Голос и гитара, как у костра: здесь собраны акустический номер, инструментальная запись и концертное выступление Юрия.",
+    "aboutEn": "Voice and guitar, around the campfire or on stage. Listen to Yuriy in an acoustic set, an instrumental and a live performance.",
+    "photos": [
+      "/assets/photos/formats/gitarist-u-kostra/yuriy-shurkhovetskiy-na-scene.webp",
+      "/assets/photos/formats/gitarist-u-kostra/yuriy-shurkhovetskiy-gitarist-vokalist.webp",
+      "/assets/photos/formats/gitarist-u-kostra/yuriy-shurkhovetskiy-pesni-u-kostra.webp"
+    ],
+    "tracks": [
+      {
+        "key": "bpujwj",
+        "slug": "yuriy-acoustic-vocal",
+        "src": "/assets/video/mp4/yuriy-acoustic-vocal-720.mp4",
+        "title": "Камерное живое исполнение",
+        "titleEn": "Yuriy Acoustic Vocal",
+        "poster": "/assets/video/posters/share/yuriy-acoustic-vocal.jpg"
+      },
+      {
+        "key": "fdv3cc",
+        "slug": "yuriy-instrumental",
+        "src": "/assets/video/mp4/yuriy-instrumental-720.mp4",
+        "title": "Спокойный сет без вокала",
+        "titleEn": "Yuriy Instrumental",
+        "poster": "/assets/video/posters/share/yuriy-instrumental.jpg"
+      },
+      {
+        "key": "pxwj8t",
+        "slug": "yuriy-live-stage",
+        "src": "/assets/video/mp4/yuriy-live-stage-720.mp4",
+        "title": "Гитара и вокал на площадке",
+        "titleEn": "Yuriy Live Stage",
+        "poster": "/assets/video/posters/share/yuriy-live-stage.jpg"
+      }
+    ]
+  },
+  {
+    "id": "gabriel",
+    "name": "Габриель",
+    "en": "Gabriel",
+    "role": "Бразильское шоу и латина",
+    "roleEn": "Brazilian show and Latin music",
+    "color": "#655035",
+    "cover": "/assets/vocalists/residents/photos-live/gabriel.webp",
+    "about": "Габриель Линарес представляет бразильскую программу. В подборке можно увидеть его с группой и в танцевальных номерах.",
+    "aboutEn": "Gabriel Linares brings a Brazilian show to the stage. The selection includes his live band and dance performances.",
+    "photos": [
+      "/gabriel-linares/media/hero.webp",
+      "/gabriel-linares/media/photo-02.webp",
+      "/gabriel-linares/media/photo-03.webp"
+    ],
+    "tracks": [
+      {
+        "key": "1wwx23n",
+        "slug": "gabriel-linares-concert",
+        "src": "/assets/video/mp4/gabriel-linares-concert.mp4",
+        "title": "Gabriel Linares Concert",
+        "titleEn": "Gabriel Linares Concert",
+        "poster": "/assets/video/posters/share/gabriel-linares-concert.jpg"
+      },
+      {
+        "key": "1p06oil",
+        "slug": "gabriel-linares-brazil",
+        "src": "/assets/video/mp4/gabriel-linares-brazil.mp4",
+        "title": "Бразильское шоу",
+        "titleEn": "Gabriel Linares Brazil",
+        "poster": "/assets/video/posters/share/gabriel-linares-brazil.jpg"
+      },
+      {
+        "key": "6rz64i",
+        "slug": "gabriel-linares-dance",
+        "src": "/assets/video/mp4/gabriel-linares-dance.mp4",
+        "title": "Карнавальный выход",
+        "titleEn": "Gabriel Linares Dance",
+        "poster": "/assets/video/posters/share/gabriel-linares-dance.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alisa",
+    "name": "Алиса Врабие",
+    "en": "Alisa Vrabie",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#623739",
+    "cover": "/assets/vocalists/residents/photos-live/alisa.webp",
+    "about": "В репертуаре Алисы есть «Улетаю» А-Студио и «Босая» группы 2Маши. Начните с видеозаписи, чтобы услышать её голос.",
+    "aboutEn": "Alisa’s repertoire includes A-Studio’s Uletayu and Bosaya by 2Mashi. Listen to her voice in the performance below.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "was1v9",
+        "slug": "resident-alisa-live",
+        "src": "/assets/video/mp4/resident-alisa-live.mp4",
+        "title": "Алиса Врабие вживую",
+        "titleEn": "Alisa Vrabie live",
+        "poster": "/assets/video/posters/share/resident-alisa-live.jpg"
+      }
+    ]
+  },
+  {
+    "id": "davica",
+    "name": "DAVICA",
+    "en": "DAVICA",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#42364c",
+    "cover": "/assets/vocalists/residents/photos-live/davica.webp",
+    "about": "DAVICA поёт собственные песни и каверы. Поп, джаз и соул звучат по-разному в акустике и с полным составом. В её репертуаре есть Valerie и If I Ain’t Got You.",
+    "aboutEn": "DAVICA sings original songs and covers, performing acoustic sets and with a full band. Her repertoire includes Valerie and If I Ain’t Got You.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "170mker",
+        "slug": "resident-davica-live",
+        "src": "/assets/video/mp4/resident-davica-live.mp4",
+        "title": "DAVICA вживую",
+        "titleEn": "DAVICA live",
+        "poster": "/assets/video/posters/share/resident-davica-live.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kseniya",
+    "name": "Ксения Дубовская",
+    "en": "Ksenia Dubovskaya",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#343438",
+    "cover": "/assets/vocalists/residents/photos-live/kseniya.webp",
+    "about": "Ксения представила нам женский вокальный ансамбль Cantabile. Ниже фрагмент концертной записи ансамбля, а не сольное выступление.",
+    "aboutEn": "Ksenia introduced us to the women’s vocal ensemble Cantabile. The concert excerpt below features the ensemble; it is not a solo performance.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "9ob0az",
+        "slug": "resident-kseniya-live",
+        "src": "/assets/video/mp4/resident-kseniya-live.mp4",
+        "title": "Cantabile: концертная запись",
+        "titleEn": "Cantabile: live ensemble performance",
+        "poster": "/assets/video/posters/share/resident-kseniya-live.jpg"
+      }
+    ]
+  },
+  {
+    "id": "karina",
+    "name": "Карина Ломака",
+    "en": "Karina Lomaka",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#543331",
+    "cover": "/assets/vocalists/residents/photos-live/karina.webp",
+    "about": "Карина выступала по контрактам в разных странах. Здесь можно услышать её концертный вокал.",
+    "aboutEn": "Karina has performed internationally. Hear her live vocals in the performance below.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "m4vrh5",
+        "slug": "resident-karina-live",
+        "src": "/assets/video/mp4/resident-karina-live.mp4",
+        "title": "Карина Ломака вживую",
+        "titleEn": "Karina Lomaka live",
+        "poster": "/assets/video/posters/share/resident-karina-live.jpg"
+      }
+    ]
+  },
+  {
+    "id": "raim",
+    "name": "RAIM",
+    "en": "RAIM",
+    "role": "Караоке под рояль",
+    "roleEn": "Live piano karaoke",
+    "color": "#464036",
+    "cover": "/assets/vocalists/residents/photos-live/raim.webp",
+    "about": "RAIM играет на рояле и аккомпанирует гостям. Посмотрите, как звучит караоке под живое фортепиано.",
+    "aboutEn": "RAIM plays piano and accompanies guests as they sing. Watch a live piano karaoke session.",
+    "photos": [
+      "/assets/piano/raim-photo-1-1200.webp",
+      "/assets/piano/raim-photo-2-1200.webp",
+      "/assets/piano/raim-photo-3-1200.webp"
+    ],
+    "tracks": [
+      {
+        "key": "xhqqlh",
+        "slug": "raim-piano-karaoke",
+        "src": "/assets/video/mp4/raim-piano-karaoke.mp4",
+        "title": "Raim Piano Karaoke",
+        "titleEn": "Raim Piano Karaoke",
+        "poster": "/assets/video/posters/share/raim-piano-karaoke.jpg"
+      },
+      {
+        "key": "3km760",
+        "slug": "raim-piano-promo",
+        "src": "/assets/video/mp4/raim-piano-promo.mp4",
+        "title": "Raim Piano Promo",
+        "titleEn": "Raim Piano Promo",
+        "poster": "/assets/video/posters/share/raim-piano-promo.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sergey",
+    "name": "Сергей",
+    "en": "Sergey",
+    "role": "Караоке под рояль",
+    "roleEn": "Live piano karaoke",
+    "color": "#393c40",
+    "cover": "/assets/vocalists/residents/photos-live/sergey.webp",
+    "about": "Сергей аккомпанирует на фортепиано, а у микрофона выступают гости. В подборке две записи живого караоке.",
+    "aboutEn": "Sergey accompanies guests on piano as they take the microphone. Watch two recordings from live karaoke sessions.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "1afx2ah",
+        "slug": "sergey-piano-karaoke-01",
+        "src": "/assets/video/mp4/sergey-piano-karaoke-01.mp4",
+        "title": "Sergey Piano Karaoke 01",
+        "titleEn": "Sergey Piano Karaoke 01",
+        "poster": "/assets/video/posters/share/sergey-piano-karaoke-01.jpg"
+      },
+      {
+        "key": "19ly97k",
+        "slug": "sergey-piano-karaoke-02",
+        "src": "/assets/video/mp4/sergey-piano-karaoke-02.mp4",
+        "title": "Sergey Piano Karaoke 02",
+        "titleEn": "Sergey Piano Karaoke 02",
+        "poster": "/assets/video/posters/share/sergey-piano-karaoke-02.jpg"
+      }
+    ]
+  },
+  {
+    "id": "jack",
+    "name": "Jack",
+    "en": "Jack",
+    "role": "Джазовый вокал",
+    "roleEn": "Jazz vocals",
+    "color": "#3d3741",
+    "cover": "/assets/vocalists/residents/photos-live/jack.webp",
+    "about": "Джазовый вокал в живом исполнении. На записи можно услышать голос Джека, его фразировку и работу с микрофоном.",
+    "aboutEn": "Jazz vocals in a live performance. Listen to Jack’s phrasing and the way he uses the microphone.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "1k3mrgn",
+        "slug": "resident-jack-jazz",
+        "src": "/assets/video/mp4/resident-jack-jazz.mp4",
+        "title": "Jack вживую",
+        "titleEn": "Jack live",
+        "poster": "/assets/video/posters/share/resident-jack-jazz.jpg"
+      }
+    ]
+  },
+  {
+    "id": "old-money",
+    "name": "Old Money Band",
+    "en": "Old Money Band",
+    "role": "Джаз и свинг",
+    "roleEn": "Jazz and swing",
+    "color": "#4f4234",
+    "cover": "/assets/vocalists/residents/photos-live/old-money.webp",
+    "about": "Джаз и свинг в исполнении Old Money Band. Концертная запись и фотографии со сцены показывают ансамбль в работе.",
+    "aboutEn": "Jazz and swing from Old Money Band. A live recording and stage photographs show the ensemble in performance.",
+    "photos": [
+      "/assets/photos/old-money-band/stage-full-band.jpg",
+      "/assets/photos/old-money-band/bass-stage.jpg",
+      "/assets/photos/old-money-band/stage-hat-trio.jpg"
+    ],
+    "tracks": [
+      {
+        "key": "uoryyp",
+        "slug": "old-money-band",
+        "src": "/assets/video/mp4/old-money-band-720.mp4",
+        "title": "Old Money Band",
+        "titleEn": "Old Money Band",
+        "poster": "/assets/video/posters/share/old-money-band.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+.artist-live .masthead{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.artist-live .masthead nav{display:flex;position:static;background:none;width:auto;flex-direction:row;align-items:center;gap:24px;padding:0}
+.mast-book{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:white;border-bottom:1px solid var(--red);padding:9px 0}
+.artist-live .hero{height:min(86svh,940px);min-height:560px;background:#090909;isolation:isolate}
+.artist-live .backdrop{background:#0d0d0e;z-index:0}
+.artist-live .backdrop img{float:right;width:66%;height:100%;object-fit:cover;object-position:center 30%}
+.artist-live .backdrop::after{background:linear-gradient(90deg,#090909 12%,#090909e8 33%,transparent 75%),linear-gradient(0deg,#090909 0,transparent 20%)}
+.artist-live .hero-content{max-width:65%;padding-bottom:6vw;z-index:1}
+.artist-live .hero h1{line-height:.95;text-wrap:balance}
+.artist-live .occasion{font-size:clamp(17px,2vw,28px);color:#eee;margin-top:15px}
+.artist-live .artist-about{min-height:0;background:none}
+.artist-about .about-copy{max-width:1200px;padding:clamp(48px,6vw,88px) 40px}
+.artist-about .about-columns{display:block;max-width:55ch;margin:0}
+.artist-live footer::before{background:linear-gradient(120deg,#202020,#080808);opacity:1}
+.artist-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}
+.artist-films video{display:block;max-height:75svh;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:6px}
+.artist-films figcaption{padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}
+.artist-films figcaption a{font-size:12px;color:#c8c8c8;text-underline-offset:4px;text-decoration:underline;flex:none}
+.artist-gallery{margin-block:60px}.artist-gallery h2{font-size:clamp(38px,5vw,74px);letter-spacing:-.04em;margin:16px 0 28px}
+.artist-gallery>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.artist-gallery img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:750px){.artist-live .masthead{height:64px;padding:0 16px}.artist-live .masthead nav{gap:12px}.artist-live .masthead nav a,.mast-book{font-size:10px}.artist-live .masthead .brand{font-size:15px}.artist-live .hero{min-height:510px;height:78svh}.artist-live .backdrop img{width:100%;object-position:50% 22%}.artist-live .backdrop::after{background:linear-gradient(0deg,#090909 1%,#090909cf 15%,#09090911 63%)}.artist-live .hero-content{max-width:100%;padding:0 18px 38px}.artist-live .hero h1{font-size:clamp(40px,12vw,72px)}.artist-live .hero-actions{flex-wrap:wrap;gap:8px;margin-top:18px}.artist-live .action{padding:12px 15px;font-size:10px}.artist-about .about-copy{padding:46px 20px}.artist-gallery>div{display:flex;overflow-x:auto}.artist-gallery a{flex:0 0 78%}.artist-films{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

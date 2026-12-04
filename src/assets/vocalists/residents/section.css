@@ -1,29 +1,22 @@
-.residents .section__title { text-align: center; }
-.residents__list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: 1120px;
-  margin: clamp(24px, 4vw, 44px) auto 0;
-  padding: 0;
-  gap: clamp(32px, 5vw, 58px) clamp(12px, 1.6vw, 24px);
-  list-style: none;
-}
-.residents__card { display: block; color: inherit; text-align: center; text-decoration: none; }
-.residents__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center;
-  margin: 0 auto 14px;
-}
-.residents__card h3 { margin: 0; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.2; }
-.residents__card p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #59595f; }
-.residents__more { display: inline-block; margin-top: 8px; color: #06c; font-size: 14px; }
-a.residents__card:hover .residents__more, a.residents__card:focus-visible .residents__more { text-decoration: underline; }
-.residents__card:focus-visible { outline: 2px solid #0071e3; outline-offset: 5px; }
-@media (max-width: 734px) {
-  .residents__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
-  .residents__card h3 { font-size: clamp(16px, 3.7vw, 20px); }
-}
+.res-live{--w:clamp(236px,23.25vw,420px);--gap:clamp(12px,1.25vw,24px);background:#f5f5f7;color:#171719;padding:clamp(64px,7vw,126px) 0 clamp(38px,4vw,72px);overflow:hidden}
+.res-live__intro{text-align:center;padding:0 24px;margin:0 auto clamp(32px,4.8vw,80px);max-width:800px}
+.res-live__intro h2{font:inherit;font-size:clamp(44px,6vw,100px);font-weight:650;line-height:1.02;letter-spacing:-.062em;margin:0}
+.res-live__intro h2 span{color:#9741bd;background:linear-gradient(105deg,#b166bb,#9239ce 60%,#6523ac);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.res-live__intro p{margin:22px auto 0;max-width:39ch;font-size:clamp(17px,1.4vw,23px);line-height:1.38;text-wrap:balance}
+.res-live__window{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overflow-anchor:none;scrollbar-width:none;direction:ltr}
+.res-live__window::-webkit-scrollbar{display:none}
+.res-live__strip{display:flex;gap:var(--gap);margin:0;padding:4px var(--gap);width:max-content;list-style:none}
+.res-live__item{background:var(--caption);color:white;width:var(--w);flex:none;border-radius:clamp(12px,1.25vw,20px);overflow:hidden;display:flex;flex-direction:column}
+.res-live__photo{display:block;position:relative;aspect-ratio:1;background:#282729;color:#171719}
+.res-live__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.res-live__play{position:absolute;bottom:14px;right:14px;border-radius:50%;display:grid;place-items:center;width:42px;height:42px;background:#fffffff0;color:#171719;padding-left:2px;font:16px/1 sans-serif;box-shadow:0 2px 12px #0003}
+.res-live__photo:hover .res-live__play{background:white}
+.res-live__caption{text-align:center;padding:19px 14px 20px;flex:1;display:flex;flex-direction:column;align-items:center}
+.res-live__caption h3{font:inherit;font-size:clamp(22px,1.9vw,33px);font-weight:650;letter-spacing:-.045em;line-height:1.06;margin:0;text-wrap:balance}
+.res-live__caption a{color:inherit;text-decoration:none}.res-live__caption a:hover{text-decoration:underline}
+.res-live__caption p{margin:6px 0 12px;font-size:clamp(15px,1.1vw,19px);line-height:1.2;color:#ffffffe0}
+.res-live__more{font-size:14px;margin-top:auto;text-underline-offset:3px}
+.res-live__buttons{display:flex;justify-content:flex-end;gap:8px;padding:16px max(18px,3vw) 0}.res-live__buttons[hidden]{display:none}
+.res-live__buttons button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c9c9cf;color:#1d1d1f;background:transparent;border-radius:50%;font:20px/1 sans-serif;cursor:pointer}
+.res-live__buttons button:hover{background:white}.res-live a:focus-visible{outline:3px solid white;outline-offset:-4px}.res-live__window:focus-visible,.res-live button:focus-visible{outline:3px solid #006bc5;outline-offset:-3px}
+@media(max-width:650px){.res-live{--w:min(76vw,320px);--gap:12px}.res-live__caption{padding:16px 12px}.res-live__intro{margin-bottom:30px}}

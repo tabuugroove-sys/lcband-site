@@ -1183,6 +1183,31 @@
       "sha256": "f17a43707021d0788f5ce390269d43b73218f290382bd5b314e7feb24eb53617"
     },
     {
+      "path": "assets/video/mp4/resident-alisa-live.mp4",
+      "bytes": 14490936,
+      "sha256": "0e52b4e9237231404b2d92599de5e1e04b42ee14632225e26b05ec11a2cf5cd5"
+    },
+    {
+      "path": "assets/video/mp4/resident-davica-live.mp4",
+      "bytes": 16406131,
+      "sha256": "26087ca01f8b96f3b30c2286fd9eae60860708ef32bddf945b3b224ceb605340"
+    },
+    {
+      "path": "assets/video/mp4/resident-jack-jazz.mp4",
+      "bytes": 25736794,
+      "sha256": "ff8eb42e8cf4451ec3ad9f0b13d2d002c83c540f3a10ff332bc55223e7573eb5"
+    },
+    {
+      "path": "assets/video/mp4/resident-karina-live.mp4",
+      "bytes": 1351816,
+      "sha256": "28e7f4b8673ce6d9346ee0a8c91c0e91d91a592837ce6543e42c59da68d51ff7"
+    },
+    {
+      "path": "assets/video/mp4/resident-kseniya-live.mp4",
+      "bytes": 4374751,
+      "sha256": "a93d6a4ff01625ca14722f35cb07e1ac341f4ae863ded6492b31ba5f1acd9ce2"
+    },
+    {
       "path": "assets/video/mp4/sax-hero.mp4",
       "bytes": 3737627,
       "sha256": "45bde160d581c22a6c44b84ba3394dfae979d5344e152c0dff8770c9429ebe54"

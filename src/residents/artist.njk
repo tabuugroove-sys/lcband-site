@@ -1,0 +1,33 @@
+---
+pagination:
+  data: residentProfiles
+  size: 1
+  alias: artist
+  addAllPagesToCollections: true
+permalink: "{{ artist.url }}index.html"
+eleventyComputed:
+  title: "{{ artist.display }} | Luxury Cover Band"
+  description: "{{ artist.intro }}"
+---
+{% set en = artist.lang == 'en' %}
+{% set directory = '/en/vocalists/#residents' if en else '/vocalists/#residents' %}
+<!doctype html>
+<html lang="{{ artist.lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ artist.display }} | Luxury Cover Band</title><meta name="description" content="{{ artist.intro }}">
+<link rel="canonical" href="{{ site.url }}{{ artist.url }}"><link rel="alternate" hreflang="ru" href="{{ site.url }}/residents/{{ artist.id }}/"><link rel="alternate" hreflang="en" href="{{ site.url }}/en/residents/{{ artist.id }}/">
+<meta property="og:title" content="{{ artist.display }} | Luxury Cover Band"><meta property="og:description" content="{{ artist.intro }}"><meta property="og:type" content="website"><meta property="og:url" content="{{ site.url }}{{ artist.url }}"><meta property="og:image" content="{{ site.url }}{{ artist.cover }}">
+<link rel="stylesheet" href="/aleksey-osichev-live/site.css"><link rel="stylesheet" href="/assets/vocalists/residents/profile.css?v=1">
+</head><body class="artist-live">
+<a class="skip" href="#main">{{ 'Skip to content' if en else 'К содержанию' }}</a>
+<header class="masthead"><a class="brand" href="{{ directory }}"><span>Luxury</span><span>Cover Band</span></a>
+<nav aria-label="{{ 'Artist navigation' if en else 'Навигация по странице' }}"><a href="{{ directory }}">{{ 'Residents' if en else 'Резиденты' }}</a><a href="#video">{{ 'Video' if en else 'Видео' }}</a>{% if artist.photos.length %}<a href="#gallery">{{ 'Photos' if en else 'Фото' }}</a>{% endif %}</nav>
+<a class="mast-book" href="#materials">{{ 'Booking' if en else 'Связаться' }} &#8599;</a></header>
+<main id="main"><section class="hero" aria-labelledby="artist-title"><div class="backdrop"><img src="{{ artist.cover }}" width="720" height="720" alt="" fetchpriority="high"></div>
+<div class="hero-content"><p class="eyebrow">Luxury Cover Band / {{ 'Residents' if en else 'Резиденты' }}</p><h1 id="artist-title">{{ artist.display }}</h1><p class="occasion">{{ artist.instrument }}</p><div class="hero-actions"><a class="action red" href="#video">{{ 'Watch live' if en else 'Смотреть видео' }} &#8594;</a><a class="action ghost" href="#materials">{{ 'Booking' if en else 'Обсудить выступление' }}</a></div></div></section>
+<section class="about artist-about" aria-labelledby="about-title"><div class="about-copy"><p class="section-label">02 / {{ 'On stage' if en else 'На сцене' }}</p><h2 id="about-title">{{ artist.instrument }}<em>.</em></h2><div class="about-columns"><p>{{ artist.intro }}</p></div></div></section>
+<section class="films measure" id="video" aria-labelledby="video-title"><header><p class="section-label">03 / {{ 'Video' if en else 'Видео' }}</p><h2 id="video-title">{{ 'Live' if en else 'Живое' }}<br><em>{{ 'performance.' if en else 'выступление.' }}</em></h2></header>
+<div class="artist-films">{% for clip in artist.tracks %}<figure><video playsinline controls preload="none" poster="{{ clip.poster }}" aria-label="{{ clip.titleEn if en else clip.title }}" src="{{ clip.src }}"></video><figcaption>{{ clip.titleEn if en else clip.title }} <a href="/s/{{ clip.key }}" aria-label="{{ 'Short link to the video' if en else 'Короткая ссылка на видео' }}">{{ 'Video link' if en else 'Ссылка на видео' }} &#8599;</a></figcaption></figure>{% endfor %}</div></section>
+{% if artist.photos.length %}<section class="measure artist-gallery" id="gallery"><p class="section-label">04 / {{ 'Photographs' if en else 'Фотографии' }}</p><h2>{{ 'From the stage.' if en else 'Со сцены.' }}</h2><div>{% for src in artist.photos %}<a href="{{ src }}"><img src="{{ src }}" alt="{{ artist.display }}, {{ 'photo' if en else 'фото' }} {{ loop.index }}" loading="lazy"></a>{% endfor %}</div></section>{% endif %}</main>
+<footer id="materials"><div class="contact-inner"><section><p class="section-label">Luxury Cover Band / {{ 'Booking' if en else 'Контакты' }}</p><h2>{{ 'For' if en else 'Для' }}<br><em>{{ 'organizers.' if en else 'организаторов.' }}</em></h2><p class="contact-text">{{ 'Tell us the date, city and format of your event.' if en else 'Напишите дату, город и формат мероприятия.' }}</p></section><section class="social"><h3 class="section-label">{{ artist.display }} / Luxury Cover Band</h3><a href="{{ site.telegramIntl if en else site.telegram }}">{{ 'Message on Telegram' if en else 'Написать в Telegram' }} <b>&#8599;</b></a><a href="{{ site.whatsapp if en else site.whatsappRu }}">{{ 'Message on WhatsApp' if en else 'Написать в WhatsApp' }} <b>&#8599;</b></a><a href="{{ directory }}">{{ 'All residents' if en else 'Все резиденты' }} <b>&#8594;</b></a></section></div></footer>
+</body></html>
