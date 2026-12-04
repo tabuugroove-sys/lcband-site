@@ -35,8 +35,8 @@ RewriteRule ^embed/(?:index\.html)?$ https://luxuryband.ru/embed/card.php [R=302
 # 2a) страница цен: канон живёт в блоге (/blog/skolko-stoit-kaver-gruppa/).
 #     Ожидаемый по плану URL /faq/stoimost-kaver-gruppy/ → 301 на канон,
 #     чтобы не плодить дубль под запрос «сколько стоит кавер-группа».
-RewriteRule ^formats/welcome(?:/index\.html|/?)$ /sax/ [L,R=301]
-RewriteRule ^formats/home-band(?:/index\.html|/?)$ /formats/karaoke/ [L,R=301]
+RewriteRule ^formats/welcome(?:/index\.html|/?)$ https://luxuryband.ru/sax/ [L,R=301]
+RewriteRule ^formats/home-band(?:/index\.html|/?)$ https://luxuryband.ru/formats/karaoke/ [L,R=301]
 
 RewriteRule ^faq/stoimost-kaver-gruppy/?$ https://luxuryband.ru/blog/skolko-stoit-kaver-gruppa/ [L,R=301]
 
@@ -44,7 +44,7 @@ RewriteRule ^faq/stoimost-kaver-gruppy/?$ https://luxuryband.ru/blog/skolko-stoi
 #     (RU и EN). Цель абсолютная https — см. предупреждение выше. Страница-заглушка со
 #     canonical и refresh лежит на старом адресе на случай, если сервер отдаст физический
 #     файл раньше rewrite (деплой распаковывает архив поверх и старые файлы не удаляет).
-RewriteRule ^(en/)?programs/rock(?:/index\.html|/?)$ /$1programs/ [L,R=301]
+RewriteRule ^(en/)?programs/rock(?:/index\.html|/?)$ https://luxuryband.ru/$1programs/ [L,R=301]
 RewriteRule ^programs/spanish/?$ https://luxuryband.ru/programs/latin/ [L,R=301]
 RewriteRule ^en/programs/spanish/?$ https://luxuryband.ru/en/programs/latin/ [L,R=301]
 
@@ -140,6 +140,14 @@ RewriteRule ^assets/video/mp4/live-icon-(?:(?:658a05cb8405|f2aea6a94310)-)?(720|
 RewriteCond %{QUERY_STRING} (^|&)file=live-icon-(?:(?:658a05cb8405|f2aea6a94310)-)?(720|1080)\.mp4(&|$)
 RewriteRule ^download\.php$ https://luxuryband.ru/download.php?file=live-icon-c970843de9c5-%2.mp4 [L,R=301,NE]
 
+# 2z) Каталог без завершающего слэша (/about, /en, /events/wedding) → тот же адрес со
+#     слэшем, сразу на https. Без этого правила слэш дописывает сам Apache (mod_dir), а он
+#     за прокси считает схему http и отправляет посетителя на http://… — лишний переход
+#     через незащищённый протокол (аудит 04.12.2026). Стоит после коротких ссылок выше,
+#     чтобы /promo, /live и подобные по-прежнему уходили на свои цели одним переходом.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://luxuryband.ru/$1/ [L,R=301,NE]
+
 # 3) /index.html → /  (корень и подпапки) — убирает дубль главной и вложенных
 RewriteCond %{THE_REQUEST} \s/+(([^\s?]*/)?)index\.html[\s?] [NC]
 RewriteRule ^(([^/]+/)*)index\.html$ https://luxuryband.ru/%1 [L,R=301,NE]
@@ -163,4 +171,15 @@ RewriteRule ^(([^/]+/)*)index\.html$ https://luxuryband.ru/%1 [L,R=301,NE]
 	<FilesMatch "\.(avif|webp|mp4|webm)$">
 		Header set Cache-Control "public, max-age=604800"
 	</FilesMatch>
+</IfModule>
+
+# 6) HSTS: браузер запоминает, что сайт открывается только по https, и больше не делает
+#    первый запрос по http. Заголовок отдаём только на https-запросах (признак за прокси —
+#    X-Forwarded-Proto, см. выше). Срок 30 дней, без includeSubDomains и preload: поддомены
+#    не затрагиваются, а срок можно увеличить после проверки.
+<IfModule mod_headers.c>
+	<IfModule mod_setenvif.c>
+		SetEnvIf X-Forwarded-Proto "^https$" LCB_HTTPS=1
+		Header always set Strict-Transport-Security "max-age=2592000" env=LCB_HTTPS
+	</IfModule>
 </IfModule>
