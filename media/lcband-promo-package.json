@@ -1,77 +1,77 @@
 {
-  "version": "20261104-exclude-live-dance-monkey",
+  "version": "20261204-production-sync",
   "timestamp": 1793806163,
   "archiveName": "LCBAND-promo-4K-original.zip",
   "files": [
     {
       "name": "01 PROMO LCBAND/ВИДЕО/_ПРОМО ВИДЕО  4K.mp4",
       "path": "assets/video/mp4/promo-main-reel-4ef6085a27d4-2160.mp4",
-      "bytes": 321807682,
-      "sha256": "4ef6085a27d4eb64da5a1e35b66f3ef977c9761241a1eac8e9d90f9aed4c3634",
-      "crc32": "e1f76547"
+      "bytes": 200007652,
+      "sha256": "5c8f0717ddedf94b3498d26333cc9b22f8df4e76c69ff1e4c84415c52418c611",
+      "crc32": "0f3cd31e"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/01 Эгоистка .mp4",
       "path": "assets/video/mp4/promo-egoistka-76bde926f919-2160.mp4",
-      "bytes": 170722298,
-      "sha256": "76bde926f919a85f73cd8f4d75cc3fc4a16c2b25ec2c931e644d1c69b9007cf5",
-      "crc32": "b0e144da"
+      "bytes": 69641038,
+      "sha256": "24aa0f9ddeb3cbfd5c0a404b1f00b3c0aab338fcdbf87f50eca8c3a35a5f0727",
+      "crc32": "1919e63b"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/02 РЕТРО — You're my heart, You're my soul.mp4",
       "path": "assets/video/mp4/thematic-retro-heart-3d35c67e279b-2160.mp4",
-      "bytes": 113468836,
-      "sha256": "3d35c67e279b13fcd8a0fa6570cdd2bd7a0b9ea5dccdde9679c0e7ad9ff9ea22",
-      "crc32": "a0112a71"
+      "bytes": 80823285,
+      "sha256": "ed0a3d0cacddc6ff29be30ce57129e93101c6e512b6e755805aeca26f2d314e9",
+      "crc32": "74f1c87b"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/03 РЕТРО  —  Италия  - Amore no.mp4",
       "path": "assets/video/mp4/promo-amore-no-b15ab05a955f-2160.mp4",
-      "bytes": 223468463,
-      "sha256": "b15ab05a955f22f0987d33506d84ba1dda5bf2a14ba00a135c9a46dc5481bafc",
-      "crc32": "b70d42a4"
+      "bytes": 119838509,
+      "sha256": "0473c2f93d35d5bfd78a50d3c5003ec8b06d717db29131daebf6ee9d9117a370",
+      "crc32": "3a0e1b0a"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/04 Итальянская программа Cosa sei.mp4",
       "path": "assets/video/mp4/thematic-italian-f8d3a074839c-2160.mp4",
-      "bytes": 110412963,
-      "sha256": "f8d3a074839cd80176b8caa829fdc917d0f5e168b65165380351e93636f0fe05",
-      "crc32": "353cecd9"
+      "bytes": 76993142,
+      "sha256": "07c21e6696a88fd457c74f35522eec00bc14a9509db117cd9fcb8babbd225f16",
+      "crc32": "41749a99"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/LAZ Cold Heart .mp4",
       "path": "assets/video/mp4/promo-cold-heart-861f4fa4ed16-2160.mp4",
-      "bytes": 180809340,
-      "sha256": "861f4fa4ed161fec85b3af5ede99848ae79536e98391ed35b534101235f76699",
-      "crc32": "daef1d6d"
+      "bytes": 114649426,
+      "sha256": "baac49615888907fbf5190ead00c45da6eb437db6816cea9ff0ab1cc8a351414",
+      "crc32": "8d3cdf68"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/LAZ Let's get it started.mp4",
       "path": "assets/video/mp4/promo-lets-get-it-started-20f68040ec37-2160.mp4",
-      "bytes": 105683855,
-      "sha256": "20f68040ec37741c35b6607f74892083641fa49a06043286906fa51a7fc9b336",
-      "crc32": "b90faff7"
+      "bytes": 58429235,
+      "sha256": "4d0ba9d19f75895ab1a5fa6f061046afbf2e945d5e53e13953dbfd5399a2648f",
+      "crc32": "0ccdb87c"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/LAZ Loca Loca — монтаж под sound loca.mp4",
       "path": "assets/video/mp4/promo-loca-loca-146380546c25-2160.mp4",
-      "bytes": 103617313,
-      "sha256": "146380546c25718f125ff33cd91f57b079dc607d34e99c687e0e59e9ce5ad76d",
-      "crc32": "4a2a6153"
+      "bytes": 57739616,
+      "sha256": "4028f0a5812f0975614e017ca0ec4651ce96e5f8a66c89d61535a88cc1b075f9",
+      "crc32": "25c5cf22"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/LAZ Первый свадебный танец Shallow.mp4",
       "path": "assets/video/mp4/interact-wedding-shallow-71c06b8df348-2160.mp4",
-      "bytes": 176224335,
-      "sha256": "71c06b8df348a5d35836dc52c5d4c56a6e1e7f56bca2817225fdf43248bf416f",
-      "crc32": "9cab2395"
+      "bytes": 117220763,
+      "sha256": "9b9ed9fbc71ee23cffa9d578f1cf595f63fc71c6ae4019b249661dbf91548c86",
+      "crc32": "e5430b84"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ВСЕ ПРОМО/Лететь по белому свету — без первых 2 секунд.mp4",
       "path": "assets/video/mp4/promo-letet-16c584e1181b-2160.mp4",
-      "bytes": 103071127,
-      "sha256": "16c584e1181b9db7b17d5b95295c2f7bef22e970ecc05617e8128600090cd9ff",
-      "crc32": "bc440d55"
+      "bytes": 64075765,
+      "sha256": "7c59d0a2ceeb8d7e31a98e060a4d45911b99861ab61eaab3d5971e34cddd420f",
+      "crc32": "d74aaddf"
     },
     {
       "name": "01 PROMO LCBAND/ВИДЕО/ЛАЙВЫ и Интерактивы/Басков  Ревва · Лайв.mp4",
@@ -433,23 +433,23 @@
     {
       "name": "01 PROMO LCBAND/ЛЕЙЗИ  (black eyed peas стиль)/02 Видео LAZ .mp4",
       "path": "assets/video/mp4/laz-video-02-6e03fbfccac7-2160.mp4",
-      "bytes": 183803116,
-      "sha256": "6e03fbfccac7fc868b01f558db7e6a104db34a7bfe2b556b3eb2c6293d1e12d3",
-      "crc32": "bef2d3b7"
+      "bytes": 101334789,
+      "sha256": "2000479601b853a76d59d6ab2b01d096368def4a4299e73faa349cf1f48b2cbb",
+      "crc32": "b2dc9fba"
     },
     {
       "name": "01 PROMO LCBAND/ЛЕЙЗИ  (black eyed peas стиль)/03 Видео LAZ .mp4.mp4",
       "path": "assets/video/mp4/laz-video-03-c2e4674ab9db-2160.mp4",
-      "bytes": 106873089,
-      "sha256": "c2e4674ab9db336c19b7f5a8e943b40c1faaf518dda85fe18cb029cbdc01d991",
-      "crc32": "fb1502a7"
+      "bytes": 58436484,
+      "sha256": "16b44d6ac222a199a82252eaa5225bc1b113d578c704f59907e32cab4669377e",
+      "crc32": "7250f597"
     },
     {
       "name": "01 PROMO LCBAND/ЛЕЙЗИ  (black eyed peas стиль)/04 Видео LAZ .mp4",
       "path": "assets/video/mp4/laz-video-04-432fb7cf841b-2160.mp4",
-      "bytes": 183224462,
-      "sha256": "432fb7cf841b8f77b4a940b24f894b9a70742f1ca24607d9b13063462272ab7b",
-      "crc32": "390df988"
+      "bytes": 120979475,
+      "sha256": "d0d22f83377536c6c75aac1524b93235cd11b1694815077dd3dd78b86566c3b5",
+      "crc32": "8bcede68"
     },
     {
       "name": "01 PROMO LCBAND/ЛЕЙЗИ  (black eyed peas стиль)/05 ЛАЙВ LAZ .MOV",
@@ -1086,7 +1086,7 @@
       }
     }
   },
-  "bytes": 3697243958,
+  "bytes": 2854226258,
   "variants": {
     "720": {
       "archiveName": "LCBAND-promo-720p.zip",

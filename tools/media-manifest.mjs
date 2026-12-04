@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { verifyProductionMediaEntry } from "./media-production-check.mjs";
+import { stalePromoEntries } from "./sync-promo-catalogue.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const mediaDirectory = path.join(root, "src", "assets", "video", "mp4");
@@ -67,6 +68,14 @@ async function checkProduction() {
 		throw new Error(`Production media check failed:\n${failures.join("\n")}`);
 	}
 	console.log(`Production media: ${manifest.files.length} file(s) verified on ${manifest.origin}.`);
+	// /promo-package.php answers 503 for the whole archive when a listed file has
+	// another size on the server, so a stale catalogue must not reach production.
+	const catalogue = JSON.parse(fs.readFileSync(path.join(root, "media", "lcband-promo-package.json"), "utf8"));
+	const stale = await stalePromoEntries(catalogue, manifest.origin);
+	if (stale.length) {
+		throw new Error(`Promo catalogue is stale for ${stale.length} file(s):\n${stale.map(item => item.reason).join("\n")}\nRun: node tools/sync-promo-catalogue.mjs --write`);
+	}
+	console.log(`Promo catalogue: listed files match ${manifest.origin}.`);
 }
 
 if (options.has("--write")) writeManifest();

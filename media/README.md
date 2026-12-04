@@ -42,6 +42,11 @@ are retained in downloads; immutable public video paths contain a SHA-256 prefix
 second archive on the hosting account. It supports HEAD and single byte ranges
 for download resumption. Publish all media before deploying a new catalogue.
 
+It answers 503 for the whole archive when a listed file has another size on the
+server. After re-encoding a listed video, refresh the catalogue with
+`node tools/sync-promo-catalogue.mjs --write`; `npm run media:check` (run before
+every deploy) fails while the catalogue is stale.
+
 Hosting access uses the existing SSH key directly:
 
 ```bash
