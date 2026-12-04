@@ -1,0 +1,61 @@
+<section class="page-hero">
+	<div class="container container--narrow">
+		<p class="page-hero__breadcrumb">
+			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
+			<a href="{{ '/formats/' | url }}">Форматы</a> <span>·</span>
+			<span>{{ format.title }}</span>
+		</p>
+		<p class="page-hero__eyebrow">{{ format.eyebrow }}</p>
+		<h1 class="page-hero__title">{{ format.headline }}</h1>
+		<p class="page-hero__lead">{{ format.lead }}</p>
+	</div>
+</section>
+
+{% if format.slug == 'karaoke' %}
+{% include "partials/guests-sing-gallery.njk" %}
+<section class="section section--light">
+  <div class="container container--narrow reveal">
+    <p class="section__eyebrow">Живое караоке</p>
+    <h2 class="section__title">Как проходит<br><span class="muted">выступление.</span></h2>
+  </div>
+</section>
+{% set details = [
+  { heading: 'Вы выбираете песню', photo: 2 },
+  { heading: 'За вами играет бенд', photo: 6 },
+  { heading: 'Ведущий передаёт микрофон', photo: 3 },
+  { heading: 'Выходы и паузы', photo: 10 }
+] %}
+{% for item in details %}
+{% set photo = guestsSing[item.photo] %}
+<section class="feature-block {% if loop.index0 % 2 %}feature-block--elev feature-block--reverse{% else %}feature-block--light{% endif %}">
+  <div class="feature-block__inner reveal">
+    <div class="feature-block__media"><img src="{{ ('/assets/photos/' + photo.src) | url }}" alt="{{ photo.alt }}" width="{{ photo.w }}" height="{{ photo.h }}" loading="lazy" decoding="async"></div>
+    <div class="feature-block__body">
+      <h3 class="feature-block__title">{{ item.heading }}</h3>
+      <p class="feature-block__text">{{ format.bullets[loop.index0] }}.</p>
+      {% if loop.first %}<a href="{{ '/repertoire/' | url }}">Выбрать песню из репертуара ›</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<section class="feature-block feature-block--light">
+  <div class="feature-block__inner reveal">
+    <div class="feature-block__media"><img src="{{ ('/' + format.heroImage) | url }}" alt="{{ format.heroAlt }}" decoding="async"></div>
+    <div class="feature-block__body">
+      <p class="section__eyebrow">На сцене с автором</p>
+      <h2 class="feature-block__title">Новая версия, в которой слышно вас.</h2>
+      <p class="feature-block__text">Можно начать с одной гитары и голоса, а последний припев спеть всем хором. Можно наоборот: открыть песню без инструментов, на несколько голосов. Выбираем то, что подходит вашей мелодии и тексту.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--light">
+  <div class="container container--narrow reveal">
+    <p class="section__eyebrow">Подготовка</p>
+    <h2 class="section__title">От первой записи<br><span class="muted">до выхода на сцену.</span></h2>
+    <ol class="bullets">{% for line in format.bullets %}
+      <li class="bullet"><span class="bullet__check" aria-hidden="true">{{ loop.index }}</span><span class="bullet__text">{{ line }}</span></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

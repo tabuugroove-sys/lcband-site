@@ -171,7 +171,7 @@
 									<p class="nav__dropdown-label">Форматы</p>
 									<ul class="nav__dropdown-related">
 										{% for f in formats %}
-										<li role="none"><a role="menuitem" href="{{ ('/formats/' + f.slug + '/') | url }}">{{ f.title }}</a></li>
+										{% if not f.hideFromRuFormats %}<li role="none"><a role="menuitem" href="{{ (f.targetUrl or ('/formats/' + f.slug + '/')) | url }}">{{ f.title }}</a></li>{% endif %}
 										{% endfor %}
 										<li><a href="{{ '/formats/' | url }}">Все форматы ›</a></li>
 									</ul>

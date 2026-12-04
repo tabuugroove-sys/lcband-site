@@ -100,23 +100,7 @@ eleventyComputed:
      останавливается по мыши, касанию, фокусу и кнопке. Новое фото — строка в
      _data/guestsSing.json. Чтобы показать на другой странице события, добавьте её slug
      в условие выше. -->
-<section class="guests-sing" aria-label="Гости поют с группой">
-	<div class="container container--narrow reveal">
-		<h2 class="guests-sing__title">Когда гости <span class="muted">поют&nbsp;сами.</span></h2>
-	</div>
-	<div class="reviews-rail" data-reviews-rail>
-		<div class="reviews-rail__track guests-sing__track">
-			{%- for p in guestsSing %}
-			<figure class="guests-sing__slide"><img src="{{ ('/assets/photos/' + p.src) | url }}" alt="{{ p.alt }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" decoding="async" draggable="false"></figure>
-			{%- endfor %}
-		</div>
-		<div class="container reviews-rail__controls">
-			<button class="reviews-rail__toggle" type="button" data-reviews-toggle hidden
-				data-label-pause="Остановить фото" data-label-resume="Прокручивать фото"
-				aria-label="Остановить фото"></button>
-		</div>
-	</div>
-</section>
+{% include "partials/guests-sing-gallery.njk" %}
 {% else %}
 <!-- =============== ЦИФРЫ (F1, чёрный) =============== -->
 {%- set countTheme = 'dark' %}
@@ -210,8 +194,8 @@ eleventyComputed:
 	<div class="container reveal">
 		<ul class="formats">
 			{% for f in formats %}
-			<li class="format">
-				<a class="format__link" href="{{ ('/formats/' + f.slug + '/') | url }}">
+			{% if not f.hideFromRuFormats %}<li class="format">
+				<a class="format__link" href="{{ (f.targetUrl or ('/formats/' + f.slug + '/')) | url }}">
 					<div class="format__photo"><img src="{{ ('/' + f.poster) | url }}" alt="{{ f.title }} — формат LC Band" loading="lazy"></div>
 					<div class="format__body">
 						<span class="format__label">{{ f.eyebrow }}</span>
@@ -220,7 +204,7 @@ eleventyComputed:
 						<span class="format__more">Подробнее ›</span>
 					</div>
 				</a>
-			</li>
+			</li>{% endif %}
 			{% endfor %}
 		</ul>
 	</div>

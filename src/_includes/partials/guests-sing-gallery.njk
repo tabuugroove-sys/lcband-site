@@ -1,0 +1,17 @@
+<section class="guests-sing" aria-label="Гости поют с группой">
+	<div class="container container--narrow reveal">
+		<h2 class="guests-sing__title">Когда гости <span class="muted">поют&nbsp;сами.</span></h2>
+	</div>
+	<div class="reviews-rail" data-reviews-rail>
+		<div class="reviews-rail__track guests-sing__track">
+			{%- for p in guestsSing %}
+			<figure class="guests-sing__slide"><img src="{{ ('/assets/photos/' + p.src) | url }}" alt="{{ p.alt }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" decoding="async" draggable="false"></figure>
+			{%- endfor %}
+		</div>
+		<div class="container reviews-rail__controls">
+			<button class="reviews-rail__toggle" type="button" data-reviews-toggle hidden
+				data-label-pause="Остановить фото" data-label-resume="Прокручивать фото"
+				aria-label="Остановить фото"></button>
+		</div>
+	</div>
+</section>

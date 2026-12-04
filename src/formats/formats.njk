@@ -237,6 +237,8 @@ eleventyComputed:
 	</div>
 </section>
 
+{% elif format.slug == "karaoke" or format.slug == "choir-collab" %}
+{% include "partials/format-live-story.njk" %}
 {% else %}
 <section class="page-hero">
 	<div class="container container--narrow">

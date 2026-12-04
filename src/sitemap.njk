@@ -35,7 +35,7 @@ eleventyExcludeFromCollections: true
 	<url><loc>{{ site.url }}/vocalists/{{ v.slug }}/</loc><priority>0.7</priority></url>
 	{% endfor %}
 	{% for f in formats %}
-	<url><loc>{{ site.url }}/formats/{{ f.slug }}/</loc><priority>0.7</priority></url>
+	{% if not f.targetUrl %}<url><loc>{{ site.url }}/formats/{{ f.slug }}/</loc><priority>0.7</priority></url>{% endif %}
 	{% endfor %}
 	{% for e in events %}
 	<url><loc>{{ site.url }}/events/{{ e.slug }}/</loc><priority>0.7</priority></url>

@@ -64,7 +64,7 @@
 				<h3 class="footer__col-title">{{ footerEn.headings.formats if footerEn else 'Форматы' }}</h3>
 				<ul>
 					{% for f in formats %}
-						<li><a href="{{ (footerBase + '/formats/' + f.slug + '/') | url }}">{{ (footerEn.formats[f.slug] or f.slug) if footerEn else f.title }}</a></li>
+						{% if footerEn or not f.hideFromRuFormats %}<li><a href="{{ ((footerBase + '/formats/' + f.slug + '/') if footerEn else (f.targetUrl or ('/formats/' + f.slug + '/'))) | url }}">{{ (footerEn.formats[f.slug] or f.slug) if footerEn else f.title }}</a></li>{% endif %}
 					{% endfor %}
 					{% if not footerEn %}
 					<li><a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a></li>

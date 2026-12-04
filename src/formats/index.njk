@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Форматы работы — Luxury Cover Band
-description: "Пять форматов работы: хор-коллаборация, home-band, караоке с живым бендом, welcome-программа и гитарист у костра."
+description: "Хор-коллаборация, караоке с живым бендом, саксофон на welcome и гитарист у костра."
 keywords: "форматы кавер группы, хор на корпоратив, хаус бенд, живое караоке, welcome программа, гитарист у костра"
 permalink: /formats/
 ---
@@ -12,9 +12,9 @@ permalink: /formats/
 			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
 			<span>Форматы</span>
 		</p>
-		<p class="page-hero__eyebrow">Пять форматов</p>
+		<p class="page-hero__eyebrow">Форматы LC Band</p>
 		<h1 class="page-hero__title">Форматы<br><span class="muted">работы.</span></h1>
-		<p class="page-hero__lead">Кроме обычного концерта у нас есть ещё пять форматов. С нами можно спеть хором, устроить живое караоке или позвать гитариста к костру.</p>
+		<p class="page-hero__lead">Спойте свою песню с хором, выйдите к микрофону с живым бендом или пригласите музыканта на камерный вечер.</p>
 	</div>
 </section>
 
@@ -22,8 +22,8 @@ permalink: /formats/
 	<div class="container reveal">
 		<ul class="formats">
 			{% for f in formats %}
-			<li class="format">
-				<a class="format__link" href="{{ ('/formats/' + f.slug + '/') | url }}">
+			{% if not f.hideFromRuFormats %}<li class="format">
+				<a class="format__link" href="{{ (f.targetUrl or ('/formats/' + f.slug + '/')) | url }}">
 					<div class="format__photo"><img src="{{ ('/' + f.poster) | url }}" alt="{{ f.title }} — формат LC Band" loading="lazy"></div>
 					<div class="format__body">
 						<span class="format__label">{{ f.eyebrow }}</span>
@@ -32,7 +32,7 @@ permalink: /formats/
 						<span class="format__more">Подробнее ›</span>
 					</div>
 				</a>
-			</li>
+			</li>{% endif %}
 			{% endfor %}
 		</ul>
 		<div style="margin-top:48px;max-width:760px;">

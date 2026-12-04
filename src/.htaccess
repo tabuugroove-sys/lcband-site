@@ -35,6 +35,9 @@ RewriteRule ^embed/(?:index\.html)?$ https://luxuryband.ru/embed/card.php [R=302
 # 2a) страница цен: канон живёт в блоге (/blog/skolko-stoit-kaver-gruppa/).
 #     Ожидаемый по плану URL /faq/stoimost-kaver-gruppy/ → 301 на канон,
 #     чтобы не плодить дубль под запрос «сколько стоит кавер-группа».
+RewriteRule ^formats/welcome(?:/index\.html|/?)$ /sax/ [L,R=301]
+RewriteRule ^formats/home-band(?:/index\.html|/?)$ /formats/karaoke/ [L,R=301]
+
 RewriteRule ^faq/stoimost-kaver-gruppy/?$ https://luxuryband.ru/blog/skolko-stoit-kaver-gruppa/ [L,R=301]
 
 # 2b) программа «Испанская» стала «Латинское шоу»: /programs/spanish/ → /programs/latin/
