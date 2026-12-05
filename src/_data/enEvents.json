@@ -2,6 +2,8 @@
   {
     "slug": "wedding",
     "title": "Weddings",
+    "seoTitle": "Cover Band for Weddings: Ceremony, First Dance, Party — LC Band",
+    "seoDescription": "A live cover band for the whole wedding day: ceremony, saxophone welcome, first dance and an evening dancefloor. 500+ songs in 12 languages, 2–20 musicians.",
     "eyebrow": "Wedding",
     "headline": "A cover band for your wedding.",
     "lead": "One live band for the entire wedding day — from the ceremony and first dance to the evening dancefloor.",
@@ -31,6 +33,7 @@
   {
     "slug": "corporate",
     "title": "Corporate Events",
+    "seoTitle": "Cover Band for Corporate Events — Live Music | LC Band",
     "eyebrow": "Corporate",
     "headline": "Live music for a corporate event.",
     "lead": "Live music for corporate events — from the business program to the dancefloor, tailored to your audience, venue and budget.",
@@ -84,6 +87,8 @@
   {
     "slug": "birthday",
     "title": "Birthdays / Anniversaries",
+    "seoTitle": "Cover Band for Birthdays and Anniversaries — LC Band",
+    "seoDescription": "A birthday concert built around the guest of honor: their favorite era, artists and songs. Friends can sing with the band. Surprise gift sets of 3–5 songs.",
     "eyebrow": "Birthday / Anniversary",
     "headline": "A live concert for a birthday.",
     "lead": "A birthday concert built around the guest of honor: their favorite era, artists and songs.",
