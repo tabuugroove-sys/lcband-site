@@ -7,6 +7,16 @@ const OUT_DIR = path.join(ROOT, "output");
 const SITE_URL = "https://luxuryband.ru";
 const MEDIA_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, "media", "manifest.json"), "utf8"));
 const PUBLISHED_MEDIA = new Set(MEDIA_MANIFEST.files.map(file => file.path));
+// /s/<key> is an Apache route to the video card player (see src/.htaccess and
+// tools/check-pages.mjs), not a directory Eleventy builds. A key is valid when
+// the built card catalogue knows it.
+const SHARE_LINK = /^\/s\/([a-z0-9]{1,7})\/?$/;
+const SHARE_CARDS_FILE = path.join(SITE_DIR, "embed", "cards.json");
+const SHARE_CARDS = fs.existsSync(SHARE_CARDS_FILE) ? JSON.parse(fs.readFileSync(SHARE_CARDS_FILE, "utf8")) : {};
+// Photos, archives and PDFs may be uploaded to the host outside git, so their
+// absence from _site is not a broken link; it just cannot be verified offline.
+const HOSTED_MEDIA = /\.(mp4|webm|mov|zip|jpe?g|png|webp|avif|pdf)$/i;
+const ENTITY = /&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi;
 
 function walk(dir, predicate = () => true) {
 	const out = [];
@@ -19,9 +29,35 @@ function walk(dir, predicate = () => true) {
 	return out;
 }
 
+// A value may contain the other quote character (content="the band's…"), and
+// `src` must not match `data-src`, so match each quote style separately and
+// require whitespace before the attribute name.
 function attr(tag, name) {
-	const re = new RegExp(`${name}=["']([^"']*)["']`, "i");
-	return tag.match(re)?.[1] || "";
+	const match = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
+	return match ? match[1] ?? match[2] ?? "" : "";
+}
+
+function decodeEntities(text) {
+	const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+	return text.replace(ENTITY, (all, code) => {
+		if (!code.startsWith("#")) return named[code.toLowerCase()] ?? all;
+		const number = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+		return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : all;
+	});
+}
+
+function metaContent(html, key, value) {
+	for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+		if (attr(match[0], key).toLowerCase() === value) return attr(match[0], "content");
+	}
+	return "";
+}
+
+function linkHref(html, rel) {
+	for (const match of html.matchAll(/<link\b[^>]*>/gi)) {
+		if (attr(match[0], "rel").toLowerCase() === rel) return attr(match[0], "href");
+	}
+	return "";
 }
 
 function stripTags(html) {
@@ -63,6 +99,29 @@ function existsUrlTarget(url, pageFile) {
 	return false;
 }
 
+// Path of a same-site URL as the server would see it, or null for other hosts.
+function sitePath(url, page) {
+	try {
+		const parsed = new URL(url, SITE_URL + page);
+		return parsed.origin === SITE_URL ? parsed.pathname : null;
+	} catch {
+		return null;
+	}
+}
+
+function linkIssue(href, pageFile, page) {
+	if (existsUrlTarget(href, pageFile)) return null;
+	const target = sitePath(href, page) || "";
+	const share = SHARE_LINK.exec(target);
+	if (share) {
+		return Object.hasOwn(SHARE_CARDS, share[1]) ? null : { level: "error", issue: `unknown video short link: ${href}` };
+	}
+	if (HOSTED_MEDIA.test(target)) {
+		return { level: "info", issue: `media link outside git and the media manifest, not verified here: ${href}` };
+	}
+	return { level: "error", issue: `broken internal link: ${href}` };
+}
+
 function parseJsonLd(html) {
 	const blocks = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
 	const parsed = [];
@@ -91,6 +150,7 @@ function textQuality(text) {
 const htmlFiles = walk(SITE_DIR, f => f.endsWith(".html"));
 const issues = [];
 const pages = [];
+const indexable = [];
 
 for (const file of htmlFiles) {
 	const rel = "/" + path.relative(SITE_DIR, file).replace(/\\/g, "/").replace(/index\.html$/, "");
@@ -99,9 +159,16 @@ for (const file of htmlFiles) {
 	if (/^\/(google[0-9a-f]+|yandex_[0-9a-f]+)\.html$/.test(rel)) continue;
 	if (rel.startsWith("/assets/repertoire/")) continue;
 	const html = fs.readFileSync(file, "utf8");
-	const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "";
-	const desc = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || "";
-	const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i)?.[1] || "";
+	// Redirect stubs only forward the visitor; nothing on them is meant to rank.
+	if (/<meta[^>]+http-equiv=["']?refresh/i.test(html)) continue;
+	const rawTitle = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "";
+	const rawDesc = metaContent(html, "name", "description");
+	const title = decodeEntities(rawTitle);
+	const desc = decodeEntities(rawDesc);
+	const canonical = linkHref(html, "canonical");
+	// A noindex page (player, internal draft) is kept out of search on purpose,
+	// so title/description/h1/canonical/markup advice does not apply to it.
+	const noindex = /\bnoindex\b/i.test(metaContent(html, "name", "robots"));
 	const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => stripTags(m[1]));
 	const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => ({
 		src: attr(m[0], "src"),
@@ -114,37 +181,70 @@ for (const file of htmlFiles) {
 	const visibleText = stripTags(html);
 	const quality = textQuality(visibleText);
 
-	if (title.length < 25 || title.length > 75) issues.push({ level: "warn", page: rel, issue: `title length ${title.length}` });
-	if (desc.length < 90 || desc.length > 170) issues.push({ level: "warn", page: rel, issue: `description length ${desc.length}` });
-	if (h1s.length !== 1) issues.push({ level: "error", page: rel, issue: `h1 count ${h1s.length}` });
-	if (!canonical.startsWith(SITE_URL)) issues.push({ level: "error", page: rel, issue: `bad canonical ${canonical}` });
-	if (!jsonLd.count) issues.push({ level: "warn", page: rel, issue: "missing JSON-LD" });
+	if (!noindex) {
+		if (title.length < 25 || title.length > 75) issues.push({ level: "warn", page: rel, issue: `title length ${title.length}` });
+		if (desc.length < 90 || desc.length > 170) issues.push({ level: "warn", page: rel, issue: `description length ${desc.length}` });
+		if (h1s.length !== 1) issues.push({ level: "error", page: rel, issue: `h1 count ${h1s.length}` });
+		if (!canonical.startsWith(SITE_URL)) issues.push({ level: "error", page: rel, issue: `bad canonical ${canonical}` });
+		if (!jsonLd.count) issues.push({ level: "warn", page: rel, issue: "missing JSON-LD" });
+		// An entity that survives one decoding was escaped twice by the templates
+		// and reaches the search result as literal "&amp;" or "&#39;".
+		const shown = [
+			["title", title],
+			["description", desc],
+			["og:title", decodeEntities(metaContent(html, "property", "og:title"))],
+			["og:description", decodeEntities(metaContent(html, "property", "og:description"))],
+		];
+		for (const [field, value] of shown) {
+			const leftover = value.match(ENTITY);
+			if (leftover) issues.push({ level: "error", page: rel, issue: `double-escaped ${field}: shows "${leftover[0]}" as text` });
+		}
+		if (canonical === SITE_URL + rel) indexable.push({ page: rel, title, description: desc });
+	}
 	for (const err of jsonLd.errors) issues.push({ level: "error", page: rel, issue: `invalid JSON-LD: ${err}` });
 	for (const img of images) {
 		// alt="" is valid HTML for decorative/tracking images (e.g. the Metrika
 		// pixel); only a MISSING attribute or a short non-empty value is a defect.
 		if (!img.hasAlt) issues.push({ level: "warn", page: rel, issue: `missing img alt: ${img.src}` });
-		else if (img.alt && img.alt.length < 8) issues.push({ level: "warn", page: rel, issue: `weak img alt: ${img.src}` });
+		else if (!noindex && img.alt && img.alt.length < 8) issues.push({ level: "warn", page: rel, issue: `weak img alt: ${img.src}` });
 		if (!existsUrlTarget(img.src, file)) issues.push({ level: "error", page: rel, issue: `missing image: ${img.src}` });
 	}
-	for (const href of links) {
-		if (!existsUrlTarget(href, file)) issues.push({ level: "error", page: rel, issue: `broken internal link: ${href}` });
+	for (const href of new Set(links)) {
+		const problem = linkIssue(href, file, rel);
+		if (problem) issues.push({ level: problem.level, page: rel, issue: problem.issue });
 	}
-	for (const slug of videos) {
+	for (const slug of new Set(videos)) {
 		// 720 is the baseline every player slug must have; higher qualities are
-		// optional — the player degrades gracefully and hides unavailable ones.
+		// optional — the player degrades gracefully and hides unavailable ones,
+		// so a missing 1080 is a note for the media backlog, not a search issue.
 		for (const q of ["720", "1080"]) {
 			const mp4 = `assets/video/mp4/${slug}-${q}.mp4`;
 			if (!PUBLISHED_MEDIA.has(mp4)) {
 				issues.push({
-					level: q === "720" ? "error" : "warn",
+					level: q === "720" ? "error" : "info",
 					page: rel,
 					issue: `missing production video in media manifest: /${mp4}`,
 				});
 			}
 		}
 	}
-	pages.push({ page: rel, title, descriptionLength: desc.length, h1: h1s[0] || "", jsonLd: jsonLd.count, images: images.length, videos: [...new Set(videos)].length, words: quality.words, seoTerms: quality.terms });
+	pages.push({ page: rel, title, descriptionLength: desc.length, noindex, h1: h1s[0] || "", jsonLd: jsonLd.count, images: images.length, videos: [...new Set(videos)].length, words: quality.words, seoTerms: quality.terms });
+}
+
+// Yandex Webmaster and Google both report pages that share a title or a
+// description; search engines then pick the snippet text themselves.
+for (const field of ["title", "description"]) {
+	const groups = new Map();
+	for (const entry of indexable) {
+		if (!entry[field]) continue;
+		groups.set(entry[field], [...(groups.get(entry[field]) || []), entry.page]);
+	}
+	for (const group of groups.values()) {
+		if (group.length < 2) continue;
+		for (const page of group) {
+			issues.push({ level: "warn", page, issue: `duplicate ${field}, also on ${group.filter(other => other !== page).join(", ")}` });
+		}
+	}
 }
 
 for (const sitemap of ["sitemap.xml", "image-sitemap.xml", "video-sitemap.xml", "robots.txt"]) {
@@ -157,6 +257,7 @@ const summary = {
 	pagesChecked: pages.length,
 	errors: issues.filter(i => i.level === "error").length,
 	warnings: issues.filter(i => i.level === "warn").length,
+	notes: issues.filter(i => i.level === "info").length,
 	pages,
 	issues
 };
@@ -169,6 +270,7 @@ const md = [
 	`Pages checked: ${summary.pagesChecked}`,
 	`Errors: ${summary.errors}`,
 	`Warnings: ${summary.warnings}`,
+	`Notes: ${summary.notes}`,
 	"",
 	"## Issues",
 	"",
@@ -176,10 +278,10 @@ const md = [
 	"",
 	"## Pages",
 	"",
-	...pages.map(p => `- ${p.page}: ${p.words} words, ${p.images} images, ${p.videos} videos, JSON-LD ${p.jsonLd}, terms: ${p.seoTerms.join(", ") || "none"}`)
+	...pages.map(p => `- ${p.page}: ${p.words} words, ${p.images} images, ${p.videos} videos, JSON-LD ${p.jsonLd}, terms: ${p.seoTerms.join(", ") || "none"}${p.noindex ? ", noindex" : ""}`)
 ];
 fs.writeFileSync(path.join(OUT_DIR, "seo-report.md"), md.join("\n") + "\n");
 
-console.log(`SEO audit: ${summary.errors} error(s), ${summary.warnings} warning(s).`);
+console.log(`SEO audit: ${summary.errors} error(s), ${summary.warnings} warning(s), ${summary.notes} note(s).`);
 console.log(`Report: ${path.join(OUT_DIR, "seo-report.md")}`);
 if (summary.errors) process.exit(1);
