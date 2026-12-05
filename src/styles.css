@@ -333,11 +333,11 @@ h1, h2, h3, p { margin: 0; }
 		padding-inline-start: var(--lineup-link-x, max(22px, calc((100vw - 1024px) / 2 + 154px)));
 	}
 	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-cols {
-		grid-template-columns: repeat(3, max-content);
+		grid-template-columns: repeat(2, max-content);
 		gap: clamp(28px, 5vw, 76px);
 	}
 	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-col--main { grid-column: 1; }
-	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-col--related { grid-column: 2; }
+	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-col--cta { grid-column: 2; }
 
 	.nav__dropdown-col--main {
 		grid-column: 2;
