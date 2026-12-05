@@ -5,6 +5,7 @@ export default ['ru', 'en'].flatMap(lang => ['raim', 'sergey'].map(id => {
   return {
     id, lang, name, path: route(id), other: route(id === 'raim' ? 'sergey' : 'raim'),
     title: en ? 'Piano karaoke with ' + name + ' | Luxury Band' : 'Караоке под рояль ' + (id === 'raim' ? 'с RAIM' : 'с Сергеем') + ' | Luxury Band',
-    description: en ? 'Sing your song with live piano. Explore the format and discuss your event with Luxury Band.' : 'Гости выбирают и поют песни под живое фортепиано. Узнайте, как проходит вечер, и обсудите свою дату с Luxury Band.',
+    // The pianist's name keeps the two karaoke pages from sharing one description.
+    description: en ? 'Piano karaoke with ' + name + ': sing your song with live piano. Explore the format and discuss your event with Luxury Band.' : 'Караоке под рояль ' + (id === 'raim' ? 'с RAIM' : 'с Сергеем') + ': гости выбирают и поют песни под живое фортепиано. Узнайте, как проходит вечер, и обсудите свою дату с Luxury Band.',
   };
 }));

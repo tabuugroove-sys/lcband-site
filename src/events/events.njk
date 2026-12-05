@@ -7,7 +7,7 @@ permalink: "/events/{{ event.slug }}/"
 layout: layouts/base.njk
 eleventyComputed:
   title: "{% if event.seoTitle %}{{ event.seoTitle }}{% else %}{{ event.title }} — кавер-группа в Москве · {{ site.shortName }}{% endif %}"
-  description: "{{ event.lead }}"
+  description: "{{ (event.seoDescription or event.lead) | safe }}"
   keywords: "{{ event.keywords }}"
 ---
 

@@ -8,8 +8,8 @@ layout: layouts/base.njk
 htmlLang: en
 ogLocale: en_US
 eleventyComputed:
-  title: "{% if event.seoTitle %}{{ event.seoTitle }}{% else %}{{ event.title }} — Luxury Cover Band{% endif %}"
-  description: "{{ event.lead }}"
+  title: "{% if event.seoTitle %}{{ event.seoTitle | safe }}{% else %}{{ event.title | safe }} — Luxury Cover Band{% endif %}"
+  description: "{{ (event.seoDescription or event.lead) | safe }}"
   keywords: "{{ event.keywords }}"
 ---
 

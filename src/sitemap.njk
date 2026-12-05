@@ -34,6 +34,9 @@ eleventyExcludeFromCollections: true
 	{% for v in vocalists %}
 	<url><loc>{{ site.url }}/vocalists/{{ v.slug }}/</loc><priority>0.7</priority></url>
 	{% endfor %}
+	{% for artist in residentProfiles %}
+	<url><loc>{{ site.url }}{{ artist.url }}</loc><priority>0.5</priority></url>
+	{% endfor %}
 	{% for f in formats %}
 	{% if not f.targetUrl %}<url><loc>{{ site.url }}/formats/{{ f.slug }}/</loc><priority>0.7</priority></url>{% endif %}
 	{% endfor %}

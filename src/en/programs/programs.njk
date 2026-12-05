@@ -8,8 +8,8 @@ layout: layouts/base.njk
 htmlLang: en
 ogLocale: en_US
 eleventyComputed:
-  title: "{{ program.title }} — {{ site.shortName }}"
-  description: "{{ 'The LC Band rock program is in development.' if program.slug == 'rock' else program.lead }}"
+  title: "{{ (program.seoTitle or (program.title + ' — ' + site.shortName)) | safe }}"
+  description: "{{ ('The LC Band rock program is in development.' if program.slug == 'rock' else (program.seoDescription or program.lead)) | safe }}"
   keywords: "{{ program.keywords }}"
   ogImage: "{{ program.poster }}"
 ---
