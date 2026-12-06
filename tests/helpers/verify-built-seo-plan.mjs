@@ -26,7 +26,8 @@ assert.ok(erhu.indexOf('https://t.me/Luxurycover_ru') < erhu.indexOf('id="galler
 
 const sitemap = fs.readFileSync(path.join(builtRoot, 'sitemap.xml'), 'utf8');
 const videoSitemap = fs.readFileSync(path.join(builtRoot, 'video-sitemap.xml'), 'utf8');
-const durations = { 'laz-coco-jambo': 'PT32S', 'volare-baskov': 'PT8S', perfect: 'PT163S' };
+// Measured from the published 720p files; the Perfect recording is the 1:37 cut.
+const durations = { 'laz-coco-jambo': 'PT32S', 'volare-baskov': 'PT8S', perfect: 'PT97S' };
 for (const [slug, duration] of Object.entries(durations)) {
   for (const prefix of ['', '/en']) {
     const route = `${prefix}/watch/${slug}/`;
