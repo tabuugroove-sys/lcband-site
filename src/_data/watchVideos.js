@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const media = JSON.parse(readFileSync(new URL('../../media/lcband-promo-package.json', import.meta.url), 'utf8')).videos;
 const performances = [
   {
-    slug: 'laz-coco-jambo', mediaSlug: 'interact-laz-coco-jambo',
+    slug: 'laz-coco-jambo', mediaSlug: 'interact-laz-coco-jambo', published: '2026-08-28T21:21:56Z',
     ru: {
       title: 'LAZ — Coco Jambo',
       description: 'Фрагмент живого выступления с Coco Jambo, вокалистом LAZ и Luxury Cover Band. Посмотрите запись и обсудите программу с участием LAZ.',
@@ -18,7 +18,7 @@ const performances = [
     },
   },
   {
-    slug: 'volare-baskov', mediaSlug: 'live-baskov-lcb',
+    slug: 'volare-baskov', mediaSlug: 'live-baskov-lcb', published: '2026-06-15T22:48:59Z',
     ru: {
       title: 'Volare — Николай Басков и Luxury Cover Band',
       description: 'Короткая запись совместного исполнения Volare Николаем Басковым и Luxury Cover Band. Концертный фрагмент продолжительностью около восьми секунд.',
@@ -33,7 +33,7 @@ const performances = [
     },
   },
   {
-    slug: 'perfect', mediaSlug: 'live-perfect',
+    slug: 'perfect', mediaSlug: 'live-perfect', published: '2026-10-30T07:28:28Z',
     ru: {
       title: 'Perfect — живое исполнение Luxury Cover Band',
       description: 'Живая версия Perfect в исполнении Luxury Cover Band: запись около 1 минуты 37 секунд. Послушайте песню и обсудите музыку для первого танца.',
@@ -50,16 +50,20 @@ const performances = [
 ];
 
 // The media manifest supplies duration, dimensions and stable content URLs.
-// Original upload dates are not documented; do not substitute event or build dates.
+// `published` is when the original file was uploaded to the production server
+// (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
+// do not substitute event or build dates.
 export default performances.flatMap(performance => {
   const asset = media[performance.mediaSlug];
   if (!asset?.family || !asset.duration || !asset.has720) throw new Error(`Missing watch video metadata: ${performance.mediaSlug}`);
+  if (!performance.published) throw new Error(`Missing watch video publication date: ${performance.slug}`);
   const seconds = Math.round(asset.duration);
   return ['ru', 'en'].map(lang => ({
     ...performance[lang],
     lang,
     slug: performance.slug,
     mediaSlug: performance.mediaSlug,
+    uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
     poster: `assets/video/posters/watch-${performance.slug}.jpg`,

@@ -52,6 +52,7 @@ eleventyComputed:
       "description": {{ video.description | dump | safe }},
       "thumbnailUrl": "{{ site.url }}/{{ video.poster }}",
       "contentUrl": "{{ site.url }}/{{ video.contentPath }}",
+      "uploadDate": "{{ video.uploadDate }}",
       "duration": "{{ video.durationISO }}",
       "mainEntityOfPage": {"@id": "{{ site.url }}{{ video.url }}#webpage"}
     }
