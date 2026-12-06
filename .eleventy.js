@@ -180,6 +180,65 @@ export default function (eleventyConfig) {
 		});
 	});
 
+	// Structured data, finished after the poster and file-name transforms above.
+	//
+	// JSON-LD is plain text, but templates escape it as HTML, so "You're" reached
+	// search engines as "You&#39;re". Undo that escaping in every block.
+	//
+	// Yandex video search indexes a clip only when its VideoObject also has url,
+	// duration, isFamilyFriendly and a thumbnail ImageObject; Google does not ask
+	// for them. Templates describe each clip once, and this fills in whichever of
+	// the four are missing: the address of the page that plays the clip, its
+	// length from the catalogue, and the size of the poster the page finally
+	// points at.
+	// https://yandex.ru/support/video/ru/partners/schema-org.html
+	const siteUrl = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8")).url;
+	const videoSeconds = new Map(Object.entries(JSON.parse(fs.readFileSync("src/_data/videoDurations.json", "utf8")).seconds));
+	for (const video of Object.values(promoCatalogue?.videos || {})) {
+		if (video.family && video.duration) videoSeconds.set(video.family, video.duration);
+	}
+	const isoDuration = (seconds) => {
+		const total = Math.round(seconds);
+		const minutes = Math.floor(total / 60);
+		return `PT${minutes ? `${minutes}M` : ""}${total % 60 || !minutes ? `${total % 60}S` : ""}`;
+	};
+	const htmlEntities = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
+	const decodeEntities = (text) => text.replace(/&(amp|lt|gt|quot|#39);/g, (entity, name) => htmlEntities[name]);
+	eleventyConfig.addTransform("structuredData", function (content) {
+		if (!this.page.outputPath?.endsWith(".html")) return content;
+		const pageUrl = this.page.url;
+		return content.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (block, open, json, close) => {
+			let data;
+			try { data = JSON.parse(json); } catch { return block; /* the SEO audit reports invalid JSON-LD */ }
+			let changed = false;
+			const videos = [];
+			const visit = (node) => {
+				if (!node || typeof node !== "object") return;
+				for (const [key, value] of Object.entries(node)) {
+					if (typeof value !== "string") { visit(value); continue; }
+					const text = decodeEntities(value);
+					if (text !== value) { node[key] = text; changed = true; }
+				}
+				if (node["@type"] === "VideoObject" && typeof node.contentUrl === "string") videos.push(node);
+			};
+			visit(data);
+			for (const video of videos) {
+				const before = Object.keys(video).length;
+				const file = video.contentUrl.match(/\/assets\/video\/mp4\/([a-z0-9-]+)-(?:480|720|1080|2160)\.mp4/)?.[1];
+				if (!video.url) video.url = siteUrl + pageUrl;
+				if (!video.duration && videoSeconds.has(file)) video.duration = isoDuration(videoSeconds.get(file));
+				if (video.isFamilyFriendly === undefined) video.isFamilyFriendly = true;
+				if (!video.thumbnail && typeof video.thumbnailUrl === "string") {
+					const poster = video.thumbnailUrl.startsWith(`${siteUrl}/`) ? video.thumbnailUrl.slice(siteUrl.length).split("?")[0] : "";
+					const size = poster ? readImageSize(path.join("src", poster)) : null;
+					video.thumbnail = { "@type": "ImageObject", contentUrl: video.thumbnailUrl, ...(size?.w && size.h ? { width: size.w, height: size.h } : {}) };
+				}
+				if (Object.keys(video).length !== before) changed = true;
+			}
+			return changed ? `${open}\n${JSON.stringify(data, null, "\t").replace(/</g, "\\u003c")}\n${close}` : block;
+		});
+	});
+
 	// Keep original JPEG links for the lightbox; cards select a versioned WebP.
 	const responsivePhotos = JSON.parse(fs.readFileSync(new URL('./media/responsive-photos.json', import.meta.url), 'utf8'));
 	for (const [url, photo] of Object.entries(responsivePhotos)) {
