@@ -17,6 +17,10 @@ const SHARE_CARDS = fs.existsSync(SHARE_CARDS_FILE) ? JSON.parse(fs.readFileSync
 // absence from _site is not a broken link; it just cannot be verified offline.
 const HOSTED_MEDIA = /\.(mp4|webm|mov|zip|jpe?g|png|webp|avif|pdf)$/i;
 const ENTITY = /&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi;
+// Google shows a clip in video results with name, thumbnailUrl and uploadDate.
+// Yandex video search also needs url, description, duration, isFamilyFriendly
+// and a thumbnail object: https://yandex.ru/support/video/ru/partners/schema-org.html
+const VIDEO_FIELDS = ["name", "description", "thumbnailUrl", "uploadDate", "url", "duration", "isFamilyFriendly", "thumbnail"];
 
 function walk(dir, predicate = () => true) {
 	const out = [];
@@ -198,6 +202,25 @@ for (const file of htmlFiles) {
 		for (const [field, value] of shown) {
 			const leftover = value.match(ENTITY);
 			if (leftover) issues.push({ level: "error", page: rel, issue: `double-escaped ${field}: shows "${leftover[0]}" as text` });
+		}
+		// JSON-LD is read as plain text, so an HTML entity in it is shown as is.
+		const nodes = [];
+		const collect = node => {
+			if (!node || typeof node !== "object") return;
+			if (!Array.isArray(node)) nodes.push(node);
+			Object.values(node).forEach(collect);
+		};
+		jsonLd.parsed.forEach(collect);
+		const escaped = nodes.flatMap(node => Object.values(node)).find(value => typeof value === "string" && value.match(ENTITY));
+		if (escaped) issues.push({ level: "error", page: rel, issue: `HTML entity inside JSON-LD: shows "${escaped.match(ENTITY)[0]}" as text` });
+		const ids = new Set([...html.matchAll(/\sid\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]));
+		for (const video of nodes.filter(node => node["@type"] === "VideoObject" && node.contentUrl)) {
+			const missing = VIDEO_FIELDS.filter(field => video[field] === undefined || video[field] === "");
+			if (missing.length) issues.push({ level: "warn", page: rel, issue: `video markup without ${missing.join(", ")}: ${video.name || video.contentUrl}` });
+			// A clip's own address on this page (#video-…) must lead to the clip.
+			const here = `${SITE_URL}${rel}#`;
+			const anchor = typeof video.url === "string" && video.url.startsWith(here) ? video.url.slice(here.length) : "";
+			if (anchor && !ids.has(anchor)) issues.push({ level: "warn", page: rel, issue: `video url points at #${anchor}, which is not on the page` });
 		}
 		if (canonical === SITE_URL + rel) indexable.push({ page: rel, title, description: desc });
 	}

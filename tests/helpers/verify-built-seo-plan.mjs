@@ -49,6 +49,11 @@ for (const [slug, duration] of Object.entries(durations)) {
     assert.equal(video.duration, duration);
     assert.equal(video.uploadDate, published[slug], `${route}: upload date is the documented server upload time, not an event or build date`);
     assert.ok(videoSitemap.includes(`<video:publication_date>${published[slug]}</video:publication_date>`), `${route}: video sitemap carries the same date`);
+    // Yandex video search needs these on top of the fields Google requires.
+    assert.equal(video.url, `https://luxuryband.ru${route}`, `${route}: video url is the page that plays it`);
+    assert.equal(video.isFamilyFriendly, true, `${route}: isFamilyFriendly`);
+    assert.equal(video.thumbnail?.contentUrl, video.thumbnailUrl, `${route}: thumbnail object matches thumbnailUrl`);
+    assert.ok(video.thumbnail.width > 0 && video.thumbnail.height > 0, `${route}: thumbnail has real dimensions`);
     assert.ok(main.includes(video.contentUrl), `${route}: schema content URL must match the actual player`);
     assert.ok(sitemap.includes(`<loc>https://luxuryband.ru${route}</loc>`), `${route}: regular sitemap`);
     assert.ok(videoSitemap.includes(`<loc>https://luxuryband.ru${route}</loc>`), `${route}: video sitemap`);
