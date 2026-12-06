@@ -6,8 +6,8 @@ pagination:
   alias: locale
 permalink: "{{ locale.permalink }}"
 eleventyComputed:
-  title: "{{ locale.title }}"
-  description: "{{ locale.description }}"
+  title: "{{ locale.title | safe }}"
+  description: "{{ locale.description | safe }}"
   keywords: "{{ locale.keywords }}"
   htmlLang: "{{ locale.lang }}"
   ogLocale: "{% if locale.lang == 'en' %}en_US{% else %}ru_RU{% endif %}"

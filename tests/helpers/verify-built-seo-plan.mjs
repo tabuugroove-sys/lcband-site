@@ -26,7 +26,10 @@ assert.ok(erhu.indexOf('https://t.me/Luxurycover_ru') < erhu.indexOf('id="galler
 
 const sitemap = fs.readFileSync(path.join(builtRoot, 'sitemap.xml'), 'utf8');
 const videoSitemap = fs.readFileSync(path.join(builtRoot, 'video-sitemap.xml'), 'utf8');
-const durations = { 'laz-coco-jambo': 'PT32S', 'volare-baskov': 'PT8S', perfect: 'PT163S' };
+// Measured from the published 720p files; the Perfect recording is the 1:37 cut.
+const durations = { 'laz-coco-jambo': 'PT32S', 'volare-baskov': 'PT8S', perfect: 'PT97S' };
+// When each original file was uploaded to production; the owner's chosen publication dates.
+const published = { 'laz-coco-jambo': '2026-08-28T21:21:56Z', 'volare-baskov': '2026-06-15T22:48:59Z', perfect: '2026-10-30T07:28:28Z' };
 for (const [slug, duration] of Object.entries(durations)) {
   for (const prefix of ['', '/en']) {
     const route = `${prefix}/watch/${slug}/`;
@@ -44,7 +47,8 @@ for (const [slug, duration] of Object.entries(durations)) {
     const video = schemas.find(item => item['@type'] === 'VideoObject');
     assert.ok(video?.contentUrl && video.thumbnailUrl && video.name && video.description, `${route}: video metadata must be populated`);
     assert.equal(video.duration, duration);
-    assert.equal(video.uploadDate, undefined, `${route}: do not invent an undocumented upload date`);
+    assert.equal(video.uploadDate, published[slug], `${route}: upload date is the documented server upload time, not an event or build date`);
+    assert.ok(videoSitemap.includes(`<video:publication_date>${published[slug]}</video:publication_date>`), `${route}: video sitemap carries the same date`);
     assert.ok(main.includes(video.contentUrl), `${route}: schema content URL must match the actual player`);
     assert.ok(sitemap.includes(`<loc>https://luxuryband.ru${route}</loc>`), `${route}: regular sitemap`);
     assert.ok(videoSitemap.includes(`<loc>https://luxuryband.ru${route}</loc>`), `${route}: video sitemap`);
@@ -58,4 +62,4 @@ for (const [slug, duration] of Object.entries(durations)) {
   }
 }
 assert.match(read('/embed/'), /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/, 'Technical embed must retain noindex');
-console.log(JSON.stringify({ builtRoot, headingPages: 10, watchPages: 6, repertoireTitlesDistinct: true, erhuContactBeforeGallery: true, unknownUploadDatesNotInvented: true }));
+console.log(JSON.stringify({ builtRoot, headingPages: 10, watchPages: 6, repertoireTitlesDistinct: true, erhuContactBeforeGallery: true, uploadDatesDocumented: true }));

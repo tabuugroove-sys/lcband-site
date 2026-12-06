@@ -13,6 +13,7 @@ eleventyExcludeFromCollections: true
 			<video:description>{{ video.description }}</video:description>
 			<video:content_loc>{{ site.url }}/{{ video.contentPath }}</video:content_loc>
 			<video:duration>{{ video.durationSeconds }}</video:duration>
+			<video:publication_date>{{ video.uploadDate }}</video:publication_date>
 		</video:video>
 	</url>
 	{% endfor %}

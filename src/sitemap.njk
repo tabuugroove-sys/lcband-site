@@ -16,6 +16,7 @@ eleventyExcludeFromCollections: true
 	<url><loc>{{ site.url }}/programs/</loc><priority>0.8</priority></url>
 	<url><loc>{{ site.url }}{{ gabrielCarnival.detail }}</loc><priority>0.7</priority></url>
 	<url><loc>{{ site.url }}/gabriel-linares/</loc><priority>0.7</priority></url>
+	<url><loc>{{ site.url }}/aleksey-osichev-live/</loc><priority>0.7</priority></url>
 	<url><loc>{{ site.url }}/vocalists/</loc><priority>0.8</priority></url>
 	<url><loc>{{ site.url }}/artists/</loc><priority>0.7</priority></url>
 	<url><loc>{{ site.url }}/promo/erhu/</loc><priority>0.7</priority></url>
@@ -33,6 +34,9 @@ eleventyExcludeFromCollections: true
 	{% endfor %}
 	{% for v in vocalists %}
 	<url><loc>{{ site.url }}/vocalists/{{ v.slug }}/</loc><priority>0.7</priority></url>
+	{% endfor %}
+	{% for artist in residentProfiles %}
+	<url><loc>{{ site.url }}{{ artist.url }}</loc><priority>0.5</priority></url>
 	{% endfor %}
 	{% for f in formats %}
 	{% if not f.targetUrl %}<url><loc>{{ site.url }}/formats/{{ f.slug }}/</loc><priority>0.7</priority></url>{% endif %}
