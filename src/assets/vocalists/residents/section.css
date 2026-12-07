@@ -6,7 +6,7 @@
 .res-live__window{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overflow-anchor:none;scrollbar-width:none;direction:ltr}
 .res-live__window::-webkit-scrollbar{display:none}
 .res-live__strip{display:flex;gap:var(--gap);margin:0;padding:4px var(--gap);width:max-content;list-style:none}
-.res-live__item{background:var(--caption);color:white;width:var(--w);flex:none;border-radius:clamp(12px,1.25vw,20px);overflow:hidden;display:flex;flex-direction:column}
+.res-live__item{background:var(--caption);color:var(--caption-ink,white);width:var(--w);flex:none;border-radius:clamp(12px,1.25vw,20px);overflow:hidden;display:flex;flex-direction:column}
 .res-live__photo{display:block;position:relative;aspect-ratio:4/5;background:#282729;color:#171719}
 .res-live__photo img{display:block;width:100%;height:100%;object-fit:cover}
 .res-live__photo img.res-live__studio{object-fit:contain}
@@ -15,7 +15,7 @@
 .res-live__caption{text-align:center;padding:19px 14px 20px;flex:1;display:flex;flex-direction:column;align-items:center}
 .res-live__caption h3{font:inherit;font-size:clamp(22px,1.9vw,33px);font-weight:650;letter-spacing:-.045em;line-height:1.06;margin:0;text-wrap:balance}
 .res-live__caption a{color:inherit;text-decoration:none}.res-live__caption a:hover{text-decoration:underline}
-.res-live__caption p{margin:6px 0 12px;font-size:clamp(15px,1.1vw,19px);line-height:1.2;color:#ffffffe0}
+.res-live__caption p{margin:6px 0 12px;font-size:clamp(15px,1.1vw,19px);line-height:1.2;color:var(--caption-ink,#ffffffe0)}
 .res-live__more{font-size:14px;margin-top:auto;text-underline-offset:3px}
 .res-live__buttons{display:flex;justify-content:flex-end;gap:8px;padding:16px max(18px,3vw) 0}.res-live__buttons[hidden]{display:none}
 .res-live__buttons button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c9c9cf;color:#1d1d1f;background:transparent;border-radius:50%;font:20px/1 sans-serif;cursor:pointer}

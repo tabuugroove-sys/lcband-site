@@ -9,7 +9,7 @@
       {% for person in residentArtists %}
       {% set name = person.en if english else person.name %}
       {% set profile = '/aleksey-osichev-live/' if person.id == 'aleksey' else (('/en' if english else '') ~ '/residents/' ~ person.id ~ '/') %}
-      <li class="res-live__item" style="--caption:{{ person.color }}">
+      <li class="res-live__item" style="--caption:{{ person.color }}{% if person.captionInk %};--caption-ink:{{ person.captionInk }}{% endif %}">
         <a class="res-live__photo" href="{{ person.tracks[0].src }}" data-player-src="{{ person.tracks[0].src }}" data-title="{{ person.tracks[0].titleEn if english else person.tracks[0].title }}" aria-label="{{ 'Watch' if english else 'Смотреть выступление:' }} {{ name }}">
           <img width="720" height="900" src="{{ person.cardCover or person.cover }}"{% if person.cardCover %} class="res-live__studio"{% endif %} alt="{{ name }}" loading="lazy" decoding="async">
           <span class="res-live__play" aria-hidden="true">&#9654;</span>

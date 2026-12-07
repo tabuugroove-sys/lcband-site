@@ -67,7 +67,7 @@
     "en": "Yuriy",
     "role": "Гитарист у костра",
     "roleEn": "Campfire guitarist",
-    "color": "#3c2914",
+    "color": "#d8bb9a",
     "cover": "/assets/vocalists/residents/photos-live/yuriy.webp",
     "about": "Голос и гитара, как у костра: здесь собраны акустический номер, инструментальная запись и концертное выступление Юрия.",
     "aboutEn": "Voice and guitar, around the campfire or on stage. Listen to Yuriy in an acoustic set, an instrumental and a live performance.",
@@ -101,7 +101,8 @@
         "titleEn": "Yuriy Live Stage",
         "poster": "/assets/video/posters/share/yuriy-live-stage.jpg"
       }
-    ]
+    ],
+    "captionInk": "#35291f"
   },
   {
     "id": "gabriel",
