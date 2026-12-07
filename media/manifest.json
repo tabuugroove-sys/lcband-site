@@ -1183,6 +1183,16 @@
       "sha256": "f17a43707021d0788f5ce390269d43b73218f290382bd5b314e7feb24eb53617"
     },
     {
+      "path": "assets/video/mp4/resident-alisa-live-after-18.mp4",
+      "bytes": 11816976,
+      "sha256": "3817be3a4e7358b9ac8b698c58a379d3e30fed8153cf5b90ee182999430a5c58"
+    },
+    {
+      "path": "assets/video/mp4/resident-alisa-live-first-18.mp4",
+      "bytes": 7906028,
+      "sha256": "310fb124cc99182c27f6418788f160775e7d0929b88abffa8d83fba6a3d9afe1"
+    },
+    {
       "path": "assets/video/mp4/resident-alisa-live.mp4",
       "bytes": 14490936,
       "sha256": "0e52b4e9237231404b2d92599de5e1e04b42ee14632225e26b05ec11a2cf5cd5"

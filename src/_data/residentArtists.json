@@ -1,29 +1,5 @@
 [
   {
-    "id": "aleksey",
-    "name": "Алексей",
-    "en": "Aleksey",
-    "role": "Вокал, фортепиано, саксофон",
-    "roleEn": "Vocals, piano and saxophone",
-    "color": "#903d3a",
-    "cover": "/assets/vocalists/residents/photos-live/aleksey.webp",
-    "photos": [],
-    "tracks": [
-      {
-        "key": "boxuj7",
-        "slug": "osichev-live",
-        "src": "/assets/video/mp4/osichev-live.mp4",
-        "title": "Osichev Live",
-        "titleEn": "Osichev Live",
-        "poster": "/assets/video/posters/share/osichev-live.jpg"
-      }
-    ],
-    "frame": {
-      "scale": 1.065,
-      "y": -6.49
-    }
-  },
-  {
     "id": "anna",
     "name": "Анна",
     "en": "Anna",
@@ -117,6 +93,109 @@
     }
   },
   {
+    "id": "raim",
+    "name": "RAIM",
+    "en": "RAIM",
+    "role": "Караоке под рояль",
+    "roleEn": "Live piano karaoke",
+    "color": "#075b6a",
+    "cover": "/assets/vocalists/residents/photos-live/raim.webp",
+    "cardCover": "/assets/vocalists/residents/covers-20261204/raim.webp",
+    "about": "RAIM играет на рояле и аккомпанирует гостям. Посмотрите, как звучит караоке под живое фортепиано.",
+    "aboutEn": "RAIM plays piano and accompanies guests as they sing. Watch a live piano karaoke session.",
+    "photos": [
+      "/assets/piano/raim-photo-1-1200.webp",
+      "/assets/piano/raim-photo-2-1200.webp",
+      "/assets/piano/raim-photo-3-1200.webp"
+    ],
+    "tracks": [
+      {
+        "key": "xhqqlh",
+        "slug": "raim-piano-karaoke",
+        "src": "/assets/video/mp4/raim-piano-karaoke.mp4",
+        "title": "Raim Piano Karaoke",
+        "titleEn": "Raim Piano Karaoke",
+        "poster": "/assets/video/posters/share/raim-piano-karaoke.jpg"
+      },
+      {
+        "key": "3km760",
+        "slug": "raim-piano-promo",
+        "src": "/assets/video/mp4/raim-piano-promo.mp4",
+        "title": "Raim Piano Promo",
+        "titleEn": "Raim Piano Promo",
+        "poster": "/assets/video/posters/share/raim-piano-promo.jpg"
+      }
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 3,
+      "fill": "linear-gradient(to right,#034C5E,#045466)"
+    }
+  },
+  {
+    "id": "aleksey",
+    "name": "Алексей",
+    "en": "Aleksey",
+    "role": "Вокал, фортепиано, саксофон",
+    "roleEn": "Vocals, piano and saxophone",
+    "color": "#903d3a",
+    "cover": "/assets/vocalists/residents/photos-live/aleksey.webp",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "boxuj7",
+        "slug": "osichev-live",
+        "src": "/assets/video/mp4/osichev-live.mp4",
+        "title": "Osichev Live",
+        "titleEn": "Osichev Live",
+        "poster": "/assets/video/posters/share/osichev-live.jpg"
+      }
+    ],
+    "frame": {
+      "scale": 1.065,
+      "y": -6.49
+    }
+  },
+  {
+    "id": "alisa",
+    "name": "Алиса",
+    "en": "Alisa",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#963c20",
+    "cover": "/assets/vocalists/residents/photos-live/alisa.webp",
+    "about": "В репертуаре Алисы есть «Улетаю» А-Студио и «Босая» группы 2Маши. Начните с видеозаписи, чтобы услышать её голос.",
+    "aboutEn": "Alisa’s repertoire includes A-Studio’s Uletayu and Bosaya by 2Mashi. Listen to her voice in the performance below.",
+    "photos": [
+      "/assets/vocalists/residents/alisa-stage/red-stage.webp",
+      "/assets/vocalists/residents/alisa-stage/amber-stage.webp"
+    ],
+    "tracks": [
+      {
+        "key": "cmkuas",
+        "slug": "resident-alisa-live-after-18",
+        "src": "/assets/video/mp4/resident-alisa-live-after-18.mp4",
+        "title": "Концертный фрагмент",
+        "titleEn": "Live performance",
+        "poster": "/assets/video/posters/share/resident-alisa-live-after-18.jpg"
+      },
+      {
+        "key": "htgqt4",
+        "slug": "resident-alisa-live-first-18",
+        "src": "/assets/video/mp4/resident-alisa-live-first-18.mp4",
+        "title": "Начало выступления",
+        "titleEn": "Opening of the performance",
+        "poster": "/assets/video/posters/share/resident-alisa-live-first-18.jpg"
+      }
+    ],
+    "cardCover": "/assets/vocalists/residents/covers-20261204/alisa.webp",
+    "frame": {
+      "scale": 1.041,
+      "y": -4.1
+    },
+    "stagedPhotos": true
+  },
+  {
     "id": "gabriel",
     "name": "Габриель",
     "en": "Gabriel",
@@ -162,128 +241,6 @@
       "scale": 1,
       "y": 6.33,
       "fill": "linear-gradient(to right,#B97101,#AC6900)"
-    }
-  },
-  {
-    "id": "alisa",
-    "name": "Алиса",
-    "en": "Alisa",
-    "role": "Вокал",
-    "roleEn": "Vocals",
-    "color": "#963c20",
-    "cover": "/assets/vocalists/residents/photos-live/alisa.webp",
-    "about": "В репертуаре Алисы есть «Улетаю» А-Студио и «Босая» группы 2Маши. Начните с видеозаписи, чтобы услышать её голос.",
-    "aboutEn": "Alisa’s repertoire includes A-Studio’s Uletayu and Bosaya by 2Mashi. Listen to her voice in the performance below.",
-    "photos": [],
-    "tracks": [
-      {
-        "key": "was1v9",
-        "slug": "resident-alisa-live",
-        "src": "/assets/video/mp4/resident-alisa-live.mp4",
-        "title": "Алиса вживую",
-        "titleEn": "Alisa live",
-        "poster": "/assets/video/posters/share/resident-alisa-live.jpg"
-      }
-    ],
-    "cardCover": "/assets/vocalists/residents/covers-20261204/alisa.webp",
-    "frame": {
-      "scale": 1.041,
-      "y": -4.1
-    }
-  },
-  {
-    "id": "davica",
-    "name": "DAVICA",
-    "en": "DAVICA",
-    "role": "Вокал",
-    "roleEn": "Vocals",
-    "color": "#006570",
-    "cover": "/assets/vocalists/residents/photos-live/davica.webp",
-    "cardCover": "/assets/vocalists/residents/covers-20261204/davica.webp",
-    "about": "DAVICA поёт собственные песни и каверы. Поп, джаз и соул звучат по-разному в акустике и с полным составом. В её репертуаре есть Valerie и If I Ain’t Got You.",
-    "aboutEn": "DAVICA sings original songs and covers, performing acoustic sets and with a full band. Her repertoire includes Valerie and If I Ain’t Got You.",
-    "photos": [],
-    "tracks": [
-      {
-        "key": "170mker",
-        "slug": "resident-davica-live",
-        "src": "/assets/video/mp4/resident-davica-live.mp4",
-        "title": "DAVICA вживую",
-        "titleEn": "DAVICA live",
-        "poster": "/assets/video/posters/share/resident-davica-live.jpg"
-      }
-    ],
-    "frame": {
-      "scale": 1,
-      "y": 7,
-      "fill": "linear-gradient(to right,#0D9BAC,#18ADBF)"
-    }
-  },
-  {
-    "id": "karina",
-    "name": "Карина",
-    "en": "Karina",
-    "role": "Вокал",
-    "roleEn": "Vocals",
-    "color": "#762143",
-    "cover": "/assets/vocalists/residents/photos-live/karina.webp",
-    "about": "Карина выступала по контрактам в разных странах. Здесь можно услышать её концертный вокал.",
-    "aboutEn": "Karina has performed internationally. Hear her live vocals in the performance below.",
-    "photos": [],
-    "tracks": [
-      {
-        "key": "m4vrh5",
-        "slug": "resident-karina-live",
-        "src": "/assets/video/mp4/resident-karina-live.mp4",
-        "title": "Карина вживую",
-        "titleEn": "Karina live",
-        "poster": "/assets/video/posters/share/resident-karina-live.jpg"
-      }
-    ],
-    "cardCover": "/assets/vocalists/residents/covers-20261204/karina.webp",
-    "frame": {
-      "scale": 1.081,
-      "y": -8.14
-    }
-  },
-  {
-    "id": "raim",
-    "name": "RAIM",
-    "en": "RAIM",
-    "role": "Караоке под рояль",
-    "roleEn": "Live piano karaoke",
-    "color": "#075b6a",
-    "cover": "/assets/vocalists/residents/photos-live/raim.webp",
-    "cardCover": "/assets/vocalists/residents/covers-20261204/raim.webp",
-    "about": "RAIM играет на рояле и аккомпанирует гостям. Посмотрите, как звучит караоке под живое фортепиано.",
-    "aboutEn": "RAIM plays piano and accompanies guests as they sing. Watch a live piano karaoke session.",
-    "photos": [
-      "/assets/piano/raim-photo-1-1200.webp",
-      "/assets/piano/raim-photo-2-1200.webp",
-      "/assets/piano/raim-photo-3-1200.webp"
-    ],
-    "tracks": [
-      {
-        "key": "xhqqlh",
-        "slug": "raim-piano-karaoke",
-        "src": "/assets/video/mp4/raim-piano-karaoke.mp4",
-        "title": "Raim Piano Karaoke",
-        "titleEn": "Raim Piano Karaoke",
-        "poster": "/assets/video/posters/share/raim-piano-karaoke.jpg"
-      },
-      {
-        "key": "3km760",
-        "slug": "raim-piano-promo",
-        "src": "/assets/video/mp4/raim-piano-promo.mp4",
-        "title": "Raim Piano Promo",
-        "titleEn": "Raim Piano Promo",
-        "poster": "/assets/video/posters/share/raim-piano-promo.jpg"
-      }
-    ],
-    "frame": {
-      "scale": 1,
-      "y": 3,
-      "fill": "linear-gradient(to right,#034C5E,#045466)"
     }
   },
   {
@@ -376,6 +333,61 @@
     "frame": {
       "scale": 1.09,
       "y": -8.98
+    }
+  },
+  {
+    "id": "davica",
+    "name": "DAVICA",
+    "en": "DAVICA",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#006570",
+    "cover": "/assets/vocalists/residents/photos-live/davica.webp",
+    "cardCover": "/assets/vocalists/residents/covers-20261204/davica.webp",
+    "about": "DAVICA поёт собственные песни и каверы. Поп, джаз и соул звучат по-разному в акустике и с полным составом. В её репертуаре есть Valerie и If I Ain’t Got You.",
+    "aboutEn": "DAVICA sings original songs and covers, performing acoustic sets and with a full band. Her repertoire includes Valerie and If I Ain’t Got You.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "170mker",
+        "slug": "resident-davica-live",
+        "src": "/assets/video/mp4/resident-davica-live.mp4",
+        "title": "DAVICA вживую",
+        "titleEn": "DAVICA live",
+        "poster": "/assets/video/posters/share/resident-davica-live.jpg"
+      }
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 7,
+      "fill": "linear-gradient(to right,#0D9BAC,#18ADBF)"
+    }
+  },
+  {
+    "id": "karina",
+    "name": "Карина",
+    "en": "Karina",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#762143",
+    "cover": "/assets/vocalists/residents/photos-live/karina.webp",
+    "about": "Карина выступала по контрактам в разных странах. Здесь можно услышать её концертный вокал.",
+    "aboutEn": "Karina has performed internationally. Hear her live vocals in the performance below.",
+    "photos": [],
+    "tracks": [
+      {
+        "key": "m4vrh5",
+        "slug": "resident-karina-live",
+        "src": "/assets/video/mp4/resident-karina-live.mp4",
+        "title": "Карина вживую",
+        "titleEn": "Karina live",
+        "poster": "/assets/video/posters/share/resident-karina-live.jpg"
+      }
+    ],
+    "cardCover": "/assets/vocalists/residents/covers-20261204/karina.webp",
+    "frame": {
+      "scale": 1.081,
+      "y": -8.14
     }
   }
 ]

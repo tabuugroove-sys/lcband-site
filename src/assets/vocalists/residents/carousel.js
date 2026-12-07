@@ -28,7 +28,9 @@
     function wake() { if (!frame && visible && !document.hidden && !paused) {last=0;frame=requestAnimationFrame(animate);} }
     function jump(dir) { align(dir);resumeAt=performance.now()+1100;port.scrollBy({left:dir*step(),behavior:motion.matches?'instant':'smooth'}); }
     controls.hidden=false; label();
-    strip.prepend(strip.lastElementChild); port.scrollLeft=step()-Math.min(68,port.clientWidth*.065);
+    const center=strip.querySelector('[data-resident-id="alisa"]');
+    if (center) port.scrollLeft+=center.getBoundingClientRect().left-port.getBoundingClientRect().left-(port.clientWidth-center.offsetWidth)/2;
+    let firstView=true;
     controls.querySelector('[data-r-prev]').onclick=()=>jump(-1); controls.querySelector('[data-r-next]').onclick=()=>jump(1);
     toggle.onclick=()=>{paused=!paused;label();if(!paused){toggle.blur();over=false;}wake();};
     port.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(e.key==='ArrowLeft'?-1:1);}});
@@ -40,7 +42,7 @@
     port.addEventListener('wheel',()=>{resumeAt=performance.now()+1000;},{passive:true});
     document.addEventListener('visibilitychange',wake);
     motion.addEventListener('change',e=>{paused=e.matches;label();wake();});
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake();}).observe(reel);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible && firstView){resumeAt=performance.now()+3200;firstView=false;}wake();}).observe(reel);
     else {visible=true;wake();}
   }
 })();
