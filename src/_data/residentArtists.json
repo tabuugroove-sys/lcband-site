@@ -17,7 +17,11 @@
         "titleEn": "Osichev Live",
         "poster": "/assets/video/posters/share/osichev-live.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1.065,
+      "y": -6.49
+    }
   },
   {
     "id": "anna",
@@ -59,7 +63,11 @@
         "titleEn": "Erhu 01 Rain",
         "poster": "/assets/video/posters/share/erhu-01-rain.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1.213,
+      "y": -21.3
+    }
   },
   {
     "id": "yuriy",
@@ -102,7 +110,11 @@
         "poster": "/assets/video/posters/share/yuriy-live-stage.jpg"
       }
     ],
-    "captionInk": "#35291f"
+    "captionInk": "#35291f",
+    "frame": {
+      "scale": 1.162,
+      "y": -16.25
+    }
   },
   {
     "id": "gabriel",
@@ -145,7 +157,12 @@
         "titleEn": "Gabriel Linares Dance",
         "poster": "/assets/video/posters/share/gabriel-linares-dance.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 6.33,
+      "fill": "linear-gradient(to right,#B97101,#AC6900)"
+    }
   },
   {
     "id": "alisa",
@@ -168,7 +185,11 @@
         "poster": "/assets/video/posters/share/resident-alisa-live.jpg"
       }
     ],
-    "cardCover": "/assets/vocalists/residents/covers-20261204/alisa.webp"
+    "cardCover": "/assets/vocalists/residents/covers-20261204/alisa.webp",
+    "frame": {
+      "scale": 1.041,
+      "y": -4.1
+    }
   },
   {
     "id": "davica",
@@ -191,7 +212,12 @@
         "titleEn": "DAVICA live",
         "poster": "/assets/video/posters/share/resident-davica-live.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 7,
+      "fill": "linear-gradient(to right,#0D9BAC,#18ADBF)"
+    }
   },
   {
     "id": "karina",
@@ -214,7 +240,11 @@
         "poster": "/assets/video/posters/share/resident-karina-live.jpg"
       }
     ],
-    "cardCover": "/assets/vocalists/residents/covers-20261204/karina.webp"
+    "cardCover": "/assets/vocalists/residents/covers-20261204/karina.webp",
+    "frame": {
+      "scale": 1.081,
+      "y": -8.14
+    }
   },
   {
     "id": "raim",
@@ -249,7 +279,12 @@
         "titleEn": "Raim Piano Promo",
         "poster": "/assets/video/posters/share/raim-piano-promo.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 3,
+      "fill": "linear-gradient(to right,#034C5E,#045466)"
+    }
   },
   {
     "id": "sergey",
@@ -280,7 +315,12 @@
         "poster": "/assets/video/posters/share/sergey-piano-karaoke-02.jpg"
       }
     ],
-    "cardCover": "/assets/vocalists/residents/covers-20261204/sergey.webp"
+    "cardCover": "/assets/vocalists/residents/covers-20261204/sergey.webp",
+    "frame": {
+      "scale": 1,
+      "y": 5.67,
+      "fill": "linear-gradient(to right,#821F06,#3E1209)"
+    }
   },
   {
     "id": "jack",
@@ -302,7 +342,11 @@
         "titleEn": "Jack live",
         "poster": "/assets/video/posters/share/resident-jack-jazz.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1.268,
+      "y": -26.82
+    }
   },
   {
     "id": "old-money",
@@ -328,6 +372,10 @@
         "titleEn": "Old Money Band",
         "poster": "/assets/video/posters/share/old-money-band.jpg"
       }
-    ]
+    ],
+    "frame": {
+      "scale": 1.09,
+      "y": -8.98
+    }
   }
 ]

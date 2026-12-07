@@ -7,8 +7,8 @@
 .res-live__window::-webkit-scrollbar{display:none}
 .res-live__strip{display:flex;gap:var(--gap);margin:0;padding:4px var(--gap);width:max-content;list-style:none}
 .res-live__item{background:var(--caption);color:var(--caption-ink,white);width:var(--w);flex:none;border-radius:clamp(12px,1.25vw,20px);overflow:hidden;display:flex;flex-direction:column}
-.res-live__photo{display:block;position:relative;aspect-ratio:4/5;background:#282729;color:#171719}
-.res-live__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.res-live__photo{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--head-fill,#282729);color:#171719}
+.res-live__photo img{transform-origin:center top;transform:translateY(var(--head-y,0%)) scale(var(--head-scale,1));display:block;width:100%;height:100%;object-fit:cover}
 .res-live__photo img.res-live__studio{object-fit:contain}
 .res-live__play{position:absolute;bottom:14px;right:14px;border-radius:50%;display:grid;place-items:center;width:42px;height:42px;background:#fffffff0;color:#171719;padding-left:2px;font:16px/1 sans-serif;box-shadow:0 2px 12px #0003}
 .res-live__photo:hover .res-live__play{background:white}
