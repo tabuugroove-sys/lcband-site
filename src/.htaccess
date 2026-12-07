@@ -7,6 +7,9 @@
 
 RewriteEngine On
 
+# Previously published resident profile; deployments do not delete old HTML.
+RewriteRule ^(?:en/)?residents/kseniya(?:/index\.html|/?)$ - [G,L,NC]
+
 # ВАЖНО про цели редиректов: за прокси Apache считает схему http, поэтому
 # ОТНОСИТЕЛЬНАЯ цель (/path) превращается в http://… и роняет посетителя на
 # незащищённый протокол — проверено 25.07.2026 на /index.html. Во всех правилах

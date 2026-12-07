@@ -1,8 +1,8 @@
 [
   {
     "id": "aleksey",
-    "name": "Алексей Осичев",
-    "en": "Aleksey Osichev",
+    "name": "Алексей",
+    "en": "Aleksey",
     "role": "Вокал, фортепиано, саксофон",
     "roleEn": "Vocals, piano and saxophone",
     "color": "#64332c",
@@ -63,8 +63,8 @@
   },
   {
     "id": "yuriy",
-    "name": "Юрий Шурховецкий",
-    "en": "Yuriy Shurkhovetskiy",
+    "name": "Юрий",
+    "en": "Yuriy",
     "role": "Гитарист у костра",
     "roleEn": "Campfire guitarist",
     "color": "#312f51",
@@ -147,8 +147,8 @@
   },
   {
     "id": "alisa",
-    "name": "Алиса Врабие",
-    "en": "Alisa Vrabie",
+    "name": "Алиса",
+    "en": "Alisa",
     "role": "Вокал",
     "roleEn": "Vocals",
     "color": "#623739",
@@ -161,8 +161,8 @@
         "key": "was1v9",
         "slug": "resident-alisa-live",
         "src": "/assets/video/mp4/resident-alisa-live.mp4",
-        "title": "Алиса Врабие вживую",
-        "titleEn": "Alisa Vrabie live",
+        "title": "Алиса вживую",
+        "titleEn": "Alisa live",
         "poster": "/assets/video/posters/share/resident-alisa-live.jpg"
       }
     ]
@@ -190,31 +190,9 @@
     ]
   },
   {
-    "id": "kseniya",
-    "name": "Ксения Дубовская",
-    "en": "Ksenia Dubovskaya",
-    "role": "Вокал",
-    "roleEn": "Vocals",
-    "color": "#343438",
-    "cover": "/assets/vocalists/residents/photos-live/kseniya.webp",
-    "about": "Ксения представила нам женский вокальный ансамбль Cantabile. Ниже фрагмент концертной записи ансамбля, а не сольное выступление.",
-    "aboutEn": "Ksenia introduced us to the women’s vocal ensemble Cantabile. The concert excerpt below features the ensemble; it is not a solo performance.",
-    "photos": [],
-    "tracks": [
-      {
-        "key": "9ob0az",
-        "slug": "resident-kseniya-live",
-        "src": "/assets/video/mp4/resident-kseniya-live.mp4",
-        "title": "Cantabile: концертная запись",
-        "titleEn": "Cantabile: live ensemble performance",
-        "poster": "/assets/video/posters/share/resident-kseniya-live.jpg"
-      }
-    ]
-  },
-  {
     "id": "karina",
-    "name": "Карина Ломака",
-    "en": "Karina Lomaka",
+    "name": "Карина",
+    "en": "Karina",
     "role": "Вокал",
     "roleEn": "Vocals",
     "color": "#543331",
@@ -227,11 +205,12 @@
         "key": "m4vrh5",
         "slug": "resident-karina-live",
         "src": "/assets/video/mp4/resident-karina-live.mp4",
-        "title": "Карина Ломака вживую",
-        "titleEn": "Karina Lomaka live",
+        "title": "Карина вживую",
+        "titleEn": "Karina live",
         "poster": "/assets/video/posters/share/resident-karina-live.jpg"
       }
-    ]
+    ],
+    "cardCover": "/assets/vocalists/residents/covers-20261204/karina.webp"
   },
   {
     "id": "raim",
@@ -295,7 +274,8 @@
         "titleEn": "Sergey Piano Karaoke 02",
         "poster": "/assets/video/posters/share/sergey-piano-karaoke-02.jpg"
       }
-    ]
+    ],
+    "cardCover": "/assets/vocalists/residents/covers-20261204/sergey.webp"
   },
   {
     "id": "jack",
