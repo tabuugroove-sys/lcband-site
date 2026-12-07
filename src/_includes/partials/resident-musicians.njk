@@ -11,7 +11,7 @@
       {% set profile = '/aleksey-osichev-live/' if person.id == 'aleksey' else (('/en' if english else '') ~ '/residents/' ~ person.id ~ '/') %}
       <li class="res-live__item" style="--caption:{{ person.color }}">
         <a class="res-live__photo" href="{{ person.tracks[0].src }}" data-player-src="{{ person.tracks[0].src }}" data-title="{{ person.tracks[0].titleEn if english else person.tracks[0].title }}" aria-label="{{ 'Watch' if english else 'Смотреть выступление:' }} {{ name }}">
-          <img width="720" height="720" src="{{ person.cardCover or person.cover }}"{% if person.cardCover %} style="object-position:center 15%"{% endif %} alt="{{ name }}" loading="lazy" decoding="async">
+          <img width="720" height="900" src="{{ person.cardCover or person.cover }}"{% if person.cardCover %} class="res-live__studio"{% endif %} alt="{{ name }}" loading="lazy" decoding="async">
           <span class="res-live__play" aria-hidden="true">&#9654;</span>
         </a>
         <div class="res-live__caption"><h3><a href="{{ profile }}">{{ name }}</a></h3><p>{{ person.roleEn if english else person.role }}</p>{% if person.id == "raim" %}{% include "partials/resident-instagram-stat.njk" %}{% endif %}<a class="res-live__more" href="{{ profile }}">{{ 'Artist page' if english else 'Подробнее' }} <span aria-hidden="true">&#8599;</span></a></div>
