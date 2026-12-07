@@ -21,7 +21,7 @@ eleventyComputed:
 <link rel="stylesheet" href="/aleksey-osichev-live/site.css"><link rel="stylesheet" href="/assets/vocalists/residents/profile.css?v=20261207-rep">
 </head><body class="artist-live">
 <a class="skip" href="#main">{{ 'Skip to content' if en else 'К содержанию' }}</a>
-<header class="masthead"><a class="brand" href="{{ directory }}"><span>Luxury</span><span>Cover Band</span></a>
+<header class="masthead"><a class="brand" href="{{ ('/en/' if en else '/') | url }}" aria-label="{{ 'Luxury Cover Band: home' if en else 'Luxury Cover Band: на главную' }}"><span>Luxury</span><span>Cover Band</span></a>
 <nav aria-label="{{ 'Artist navigation' if en else 'Навигация по странице' }}"><a href="{{ directory }}">{{ 'Residents' if en else 'Резиденты' }}</a><a href="#video">{{ 'Video' if en else 'Видео' }}</a>{% if artist.photos.length %}<a href="#gallery">{{ 'Photos' if en else 'Фото' }}</a>{% endif %}{% if artist.id == "alisa" %}<a href="#repertoire">Репертуар</a>{% endif %}</nav>
 <a class="mast-book" href="#materials">{{ 'Booking' if en else 'Связаться' }} &#8599;</a></header>
 <main id="main"><section class="hero" style="--hero-accent:{{ artist.color }}" aria-labelledby="artist-title"><div class="backdrop"><img src="{{ heroPortrait }}" width="720" height="900" alt="" fetchpriority="high"></div>

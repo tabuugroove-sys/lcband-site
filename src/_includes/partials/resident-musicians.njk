@@ -8,7 +8,9 @@
     <ul class="res-live__strip">
       {% for person in residentArtists %}
       {% set name = person.en if english else person.name %}
-      {% set profile = '/promo/erhu/' if person.id == 'anna' else '/aleksey-osichev-live/' if person.id == 'aleksey' else (('/en' if english else '') ~ '/residents/' ~ person.id ~ '/') %}
+      {% set profile = ('/en' if english else '') ~ '/residents/' ~ person.id ~ '/' %}
+      {% if person.id == 'anna' %}{% set profile = '/promo/erhu/' %}{% endif %}
+      {% if person.id == 'aleksey' %}{% set profile = '/aleksey-osichev-live/' %}{% endif %}
       <li data-resident-id="{{ person.id }}" class="res-live__item" style="--head-scale:{{ person.frame.scale }};--head-y:{{ person.frame.y }}%;{% if person.frame.fill %}--head-fill:{{ person.frame.fill }};{% endif %}--caption:{{ person.color }}{% if person.captionInk %};--caption-ink:{{ person.captionInk }}{% endif %}">
         <a class="res-live__photo" href="{{ person.tracks[0].src }}" data-player-src="{{ person.tracks[0].src }}" data-title="{{ person.tracks[0].titleEn if english else person.tracks[0].title }}" aria-label="{{ 'Watch' if english else 'Смотреть выступление:' }} {{ name }}">
           <img width="720" height="900" src="{{ person.cardCover or person.cover }}"{% if person.cardCover %} class="res-live__studio"{% endif %} alt="{{ name }}" loading="lazy" decoding="async">

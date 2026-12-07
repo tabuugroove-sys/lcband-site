@@ -138,7 +138,7 @@
     "en": "Aleksey",
     "role": "Вокал, фортепиано, саксофон",
     "roleEn": "Vocals, piano and saxophone",
-    "color": "#903d3a",
+    "color": "#302724",
     "cover": "/assets/vocalists/residents/photos-live/aleksey.webp",
     "photos": [],
     "tracks": [
@@ -152,9 +152,10 @@
       }
     ],
     "frame": {
-      "scale": 1.065,
-      "y": -6.49
-    }
+      "scale": 1.021,
+      "y": -2.1
+    },
+    "cardCover": "/assets/vocalists/residents/aleksey-copper-final.webp"
   },
   {
     "id": "alisa",

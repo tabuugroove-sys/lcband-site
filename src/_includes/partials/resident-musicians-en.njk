@@ -19,7 +19,9 @@
       {% for person in roster %}
       <li>
         {% if person.url %}<a class="residents__card" href="{{ ((person.urlEn or person.url) if english else person.url) | url }}"{% if english and not person.urlEn %} hreflang="ru"{% endif %}>{% else %}<div class="residents__card">{% endif %}
-          <img class="residents__photo" src="{{ ('/assets/vocalists/residents/covers-20261204/' + person.id + '.webp') | url }}" width="528" height="660" alt="" loading="lazy" decoding="async">
+          {% set portrait = '/assets/vocalists/residents/covers-20261204/' + person.id + '.webp' %}
+          {% if person.id == 'aleksey' %}{% set portrait = '/assets/vocalists/residents/aleksey-copper-final.webp' %}{% endif %}
+          <img class="residents__photo" src="{{ portrait | url }}" width="528" height="660" alt="" loading="lazy" decoding="async">
           <h3>{{ person.en if english else person.ru }}</h3>
           <p>{{ person.roleEn if english else person.role }}</p>
           {% if person.id == "raim" %}{% include "partials/resident-instagram-stat.njk" %}{% endif %}
