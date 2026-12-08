@@ -32,6 +32,8 @@
 	{# Черновики/превью дизайна: исключены из выдачи, но доступны по прямой ссылке #}
 	{% if noindex or program.slug == "jazz" %}<meta name="robots" content="noindex,nofollow">{% endif %}
 	<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | url }}">
+	<link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="48x48">
+	<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | url }}">
 	<link rel="mask-icon" href="{{ '/assets/favicon.svg' | url }}" color="#000000">
 	{# preloadImage может быть с ведущим слэшем и без — нормализуем к абсолютному,
 	   иначе на /ae/ и /br/ preload резолвится в /ae/assets/... и бьёт в 404.

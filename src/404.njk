@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: Страница не найдена — Luxury Cover Band
+description: "Такой страницы на сайте Luxury Cover Band нет. Перейдите на главную, к составу, программам, репертуару или напишите нам."
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+
+<section class="page-hero page-hero--list">
+	<div class="container container--narrow">
+		<p class="page-hero__breadcrumb">
+			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
+			<span>404</span>
+		</p>
+		<h1 class="page-hero__title" style="font-size:clamp(28px,6vw,56px);overflow-wrap:anywhere;">Такой страницы нет</h1>
+		<p class="page-hero__lead">Возможно, адрес изменился или в ссылке опечатка. Ниже разделы, с которых удобно начать.</p>
+	</div>
+</section>
+
+<section class="section section--elev">
+	<div class="container container--narrow">
+		<div class="prose">
+			<ul>
+				<li><a href="{{ '/' | url }}">Главная</a></li>
+				<li><a href="{{ '/vocalists/' | url }}">Состав</a></li>
+				<li><a href="{{ '/programs/' | url }}">Программы и форматы</a></li>
+				<li><a href="{{ '/repertoire/' | url }}">Репертуар</a></li>
+				<li><a href="{{ '/blog/skolko-stoit-kaver-gruppa/' | url }}">Цены</a></li>
+				<li><a href="{{ site.telegram }}" rel="noopener">Написать в Telegram</a></li>
+			</ul>
+			<p lang="en">This page does not exist. Go to the <a href="{{ '/en/' | url }}" hreflang="en">English home page</a>.</p>
+		</div>
+	</div>
+</section>

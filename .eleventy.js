@@ -53,6 +53,9 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire-2024.docx");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/images");
 	eleventyConfig.addPassthroughCopy({ "src/assets/favicon.svg": "assets/favicon.svg" });
+	// Значки, которые браузеры и iPhone запрашивают по фиксированным адресам в корне сайта.
+	eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
+	eleventyConfig.addPassthroughCopy({ "src/apple-touch-icon.png": "apple-touch-icon.png" });
 	eleventyConfig.addPassthroughCopy("src/assets/blog-list.css");
 	eleventyConfig.addPassthroughCopy("src/styles.css");
 	eleventyConfig.addPassthroughCopy("src/stat-icons.css");

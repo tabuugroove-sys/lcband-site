@@ -5,6 +5,9 @@
 # не отражает реальную схему запроса. Поддержка Спринтхоста подтвердила рабочий признак —
 # заголовок X-Forwarded-Proto (правило ниже взято из их документации, help.sprinthost.ru).
 
+# Своя страница 404 вместо серверной (та показывала версию Apache).
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 
 # Previously published resident profile; deployments do not delete old HTML.
