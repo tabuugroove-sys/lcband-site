@@ -42,3 +42,37 @@ eleventyExcludeFromCollections: true
 {%- endif %}
 - Event-агентствам: особые условия, по запросу.
 - Где выступаем: {{ site.city }} и вся Россия, ОАЭ, зарубежные туры.
+
+---
+
+# {{ site.name }} ({{ site.shortName }}) — in English
+
+> {{ site.name }} ({{ site.shortName }}) is an international cover band with two lineups: one based in Moscow and one in the UAE. {{ site.stats.songs }} songs in {{ site.stats.languages }} languages for weddings, corporate events and tours. English site: {{ site.url }}/en/
+
+## What sets the band apart
+- The show is closer to a musical mini-play than to a regular cover band set: around 20 interactive segments, built so that all guests are involved.
+- {{ site.stats.songs }} songs in {{ site.stats.languages }} languages. Searchable song list: {{ site.url }}/en/repertoire/
+- {{ site.stats.shows }} shows in {{ site.stats.countries }} countries, from weddings to receptions for heads of state.
+- Each vocalist leads their own part of the programme; they are combined into duos, trios and larger lineups to fit the event. Vocalists: {{ site.url }}/en/vocalists/
+- Sound, lighting and LED screens are a dedicated service: a technical specialist visits the venue and prepares a technical brief, and the quote is based on it.
+- Guests can come on stage and sing with the band. Show numbers are rehearsed with them in advance, and a song can be recorded in a studio.
+- A saxophonist, a pianist or an ensemble can play a jazz or lounge welcome set while guests arrive.
+- A standard programme runs for about 90 minutes and is split into sets to fit the evening.
+
+## Price in the UAE
+- {{ prices.uae.currency }} {{ prices.uae.from }} to {{ prices.uae.currency }} {{ prices.uae.to }} per performance. The exact figure depends on the lineup, the date and the venue.
+- Details: {{ site.url }}/en/blog/skolko-stoit-kaver-gruppa/
+
+## Prices in Moscow
+- From {{ prices.lineups[0].from }} RUB for the smallest lineup, a vocalist and a musician: a 90-minute programme without sound, lighting and travel, tax not included.
+- The full price list by lineup is in the Russian section above and at {{ site.url }}/blog/skolko-stoit-kaver-gruppa/
+
+## Booking
+- A date can be held free of charge for a few days after a request. It is confirmed once the contract is signed and a 30–50% deposit is paid.
+- Event agencies: special terms on request.
+
+## Contact
+- UAE and international: WhatsApp {{ site.whatsapp }}, Telegram {{ site.telegramIntl }}
+- Moscow and Russia: Telegram {{ site.telegram }}, WhatsApp {{ site.whatsappRu }}
+{%- for item in site.nav %}{% if item.cta %}, phone {{ item.label }}{% endif %}{% endfor %}
+- Where we perform: Moscow and all of Russia, the UAE, international tours.

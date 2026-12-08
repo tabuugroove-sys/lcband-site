@@ -108,7 +108,9 @@
 				"description": {{ localeCopy.description | dump | safe }},
 				"image": "{{ site.url }}/{{ site.defaultOgImage }}",
 				"url": "{{ site.url }}",
-				"address": {
+				{# Телефон есть только у московского состава: берём его из кнопки звонка в меню. #}
+				{% if not htmlLang or htmlLang == 'ru' %}{% for item in site.nav %}{% if item.cta %}"telephone": "{{ item.href | replace('tel:', '') }}",
+				{% endif %}{% endfor %}{% endif %}"address": {
 					"@type": "PostalAddress",
 					{% if localeCopy.city %}"addressLocality": {{ localeCopy.city | dump | safe }},
 					{% endif %}"addressCountry": "{{ localeCopy.country or 'RU' }}"
@@ -120,6 +122,9 @@
 					{% if site.youtube %}, "{{ site.youtube }}"{% endif %}
 					{% if site.vk %}, "{{ site.vk }}"{% endif %}
 					{% if site.instagram %}, "{{ site.instagram }}"{% endif %}
+					, "https://uslugi.yandex.ru/profile/LuxuryCoverBand-2278177"
+					, "https://profi.ru/profile/treda_2177/"
+					, "https://moskva.artist.ru/Luxury_Cover_Band/"
 				]
 			},
 			{
