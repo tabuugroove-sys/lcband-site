@@ -9,12 +9,31 @@
     function label() {
       toggle.textContent = paused ? '\u25b6' : '\u2161'; toggle.setAttribute('aria-label', paused ? toggle.dataset.resume : toggle.dataset.pause);
     }
-    function align(dir) {
-      const w = step();
-      if (!w) return;
-      if (dir < 0 && port.scrollLeft < w) { strip.prepend(strip.lastElementChild); port.scrollLeft += w; }
-      if (dir > 0 && port.scrollLeft > strip.scrollWidth - port.clientWidth - 2*w) { strip.append(strip.firstElementChild); port.scrollLeft -= w; }
+    // Keep a complete neighbouring cycle on each side, including during native swipes.
+    const originals=Array.from(strip.children);
+    const copy=()=>{const frag=document.createDocumentFragment();for(const el of originals){
+      const twin=el.cloneNode(true);twin.setAttribute('aria-hidden','true');
+      twin.querySelectorAll('a,button,[tabindex]').forEach(a=>a.tabIndex=-1);
+      frag.append(twin);
+    }return frag;};
+    strip.prepend(copy());strip.append(copy());
+    let cycle=0,start=0;
+    function measure(){
+      const first=originals[0].getBoundingClientRect();
+      cycle=first.left-strip.firstElementChild.getBoundingClientRect().left;
+      start=first.left-port.getBoundingClientRect().left+port.scrollLeft;
     }
+    function align(){
+      if(!cycle)return;const x=port.scrollLeft;
+      // Rebase well away from physical ends, without cancelling ordinary arrow animations.
+      if(x<start-cycle*.45||x>=start+cycle*1.35){
+        const at=start+((x-start)%cycle+cycle)%cycle;
+        port.scrollTo({left:at,behavior:'instant'});
+      }
+    }
+    measure();port.scrollLeft=start;
+    port.addEventListener('scroll',align,{passive:true});
+    if(window.ResizeObserver)new ResizeObserver(()=>{measure();align()}).observe(port);
     function running() { return visible && !document.hidden && !paused && !over && !touching && !reel.contains(document.activeElement) && !document.querySelector('dialog[open], .lightbox.is-open, .video-lightbox.is-open'); }
     function animate(t) {
       frame = 0;
@@ -28,7 +47,7 @@
     function wake() { if (!frame && visible && !document.hidden && !paused) {last=0;frame=requestAnimationFrame(animate);} }
     function jump(dir) { align(dir);resumeAt=performance.now()+1100;port.scrollBy({left:dir*step(),behavior:motion.matches?'instant':'smooth'}); }
     controls.hidden=false; label();
-    const center=strip.querySelector('[data-resident-id="alisa"]');
+    const center=originals.find(el=>el.dataset.residentId==='alisa');
     if (center) port.scrollLeft+=center.getBoundingClientRect().left-port.getBoundingClientRect().left-(port.clientWidth-center.offsetWidth)/2;
     let firstView=true;
     controls.querySelector('[data-r-prev]').onclick=()=>jump(-1); controls.querySelector('[data-r-next]').onclick=()=>jump(1);

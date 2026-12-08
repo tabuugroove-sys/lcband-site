@@ -54,6 +54,7 @@ eleventyComputed:
 </section>
 
 {% include "partials/vocalist-media.njk" %}
+{% include "partials/vocalist-repertoire.njk" %}
 
 {% if vocalist.story and vocalist.story.length %}
 <section class="section section--light vocalist-story" aria-labelledby="vocalist-story-title">
@@ -96,8 +97,8 @@ eleventyComputed:
 		<h2 class="section__title">Ask about {{ vocalist.name }}.</h2>
 		<p class="section__lead">Send the date and event format — we will suggest the right lineup.</p>
 		<div class="book__cta">
-			<a class="btn btn--primary" href="{{ site.whatsapp }}">Message on WhatsApp</a>
+			<a class="btn btn--primary" href="#artist-contact-options">Contact</a>
 			<a class="btn btn--ghost-dark" href="{{ '/en/vocalists/' | url }}">All vocalists</a>
 		</div>
-	</div>
-</section>
+{% include "partials/artist-channels.njk" %}
+</div></section>

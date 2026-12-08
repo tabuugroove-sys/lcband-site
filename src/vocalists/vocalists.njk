@@ -67,6 +67,7 @@ eleventyComputed:
 
 {% from "partials/review.njk" import reviewBubble %}
 {% include "partials/vocalist-media.njk" %}
+{% include "partials/vocalist-repertoire.njk" %}
 {% set vocalistReview = reviews.byId[reviews.vocalists[vocalist.slug]] %}
 
 {% if vocalist.voice and vocalist.voice.length %}
@@ -136,8 +137,8 @@ eleventyComputed:
 		<h2 class="section__title">Обсудить выступление {{ bookingNames[vocalist.slug] or vocalist.name }}.</h2>
 		<p class="section__lead">Уточните дату и формат — подберём состав под программу.</p>
 		<div class="book__cta">
-			<a class="btn btn--primary" href="{{ site.telegram }}">Написать в Телеграм</a>
+			<a class="btn btn--primary" href="#artist-contact-options">Связаться</a>
 			<a class="btn btn--ghost-dark" href="{{ '/vocalists/' | url }}">Все вокалисты</a>
 		</div>
-	</div>
-</section>
+{% include "partials/artist-channels.njk" %}
+</div></section>

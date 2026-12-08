@@ -133,6 +133,36 @@
     }
   },
   {
+    "id": "darya",
+    "name": "Дарья",
+    "en": "Darya",
+    "role": "Вокал",
+    "roleEn": "Vocals",
+    "color": "#273650",
+    "cover": "/assets/vocalists/residents/darya/stage.jpg",
+    "heroCover": "/assets/vocalists/residents/darya/hero-live.jpg",
+    "about": "Дарья поёт и преподаёт вокал. На сцене у неё есть два разных звучания: лаунж с элементами джаза и авторские песни проекта RUNNA.",
+    "aboutEn": "Darya is a singer and vocal coach. Her work spans jazz-influenced lounge sets and original music with RUNNA.",
+    "photos": [
+      "/assets/vocalists/residents/darya/hero-live.jpg",
+      "/assets/vocalists/residents/darya/stage.jpg"
+    ],
+    "tracks": [
+      {
+        "key": "ov4ch6",
+        "slug": "resident-darya-duet",
+        "src": "/assets/video/mp4/resident-darya-duet.mp4",
+        "title": "Концертный дуэт",
+        "titleEn": "Live duet",
+        "poster": "/assets/video/posters/share/resident-darya-duet.jpg"
+      }
+    ],
+    "frame": {
+      "scale": 1,
+      "y": 35
+    }
+  },
+  {
     "id": "aleksey",
     "name": "Алексей",
     "en": "Aleksey",

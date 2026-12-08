@@ -1198,6 +1198,11 @@
       "sha256": "0e52b4e9237231404b2d92599de5e1e04b42ee14632225e26b05ec11a2cf5cd5"
     },
     {
+      "path": "assets/video/mp4/resident-darya-duet.mp4",
+      "bytes": 4859339,
+      "sha256": "2892afe8d2374a51a5211d86b6691c8b04c44db000cd858e93966195e5799d20"
+    },
+    {
       "path": "assets/video/mp4/resident-davica-live.mp4",
       "bytes": 16406131,
       "sha256": "26087ca01f8b96f3b30c2286fd9eae60860708ef32bddf945b3b224ceb605340"

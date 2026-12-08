@@ -3,6 +3,7 @@
   { id: 'anna', ru: 'Анна', en: 'Anna', role: 'Эрху · китайская скрипка', roleEn: 'Erhu · Chinese fiddle', url: '/promo/erhu/' },
   { id: 'yuriy', ru: 'Юрий', en: 'Yuriy', role: 'Гитарист у костра', roleEn: 'Campfire guitarist', url: '/formats/gitarist-u-kostra/', urlEn: '/en/formats/gitarist-u-kostra/' },
   { id: 'raim', ru: 'RAIM', en: 'RAIM', role: 'Караоке под рояль', roleEn: 'Live piano karaoke', url: '/piano/karaoke/', urlEn: '/en/piano/karaoke/' },
+  { id: 'darya', ru: 'Дарья', en: 'Darya', role: 'Вокал', roleEn: 'Vocals', url: '/residents/darya/' },
   { id: 'aleksey', ru: 'Алексей', en: 'Aleksey', role: 'Вокал, фортепиано, саксофон', roleEn: 'Vocals, piano and saxophone', url: '/aleksey-osichev-live/' },
   { id: 'alisa', ru: 'Алиса', en: 'Alisa', role: 'Вокал', roleEn: 'Vocals' },
   { id: 'gabriel', ru: 'Габриель', en: 'Gabriel', role: 'Бразильское шоу и латина', roleEn: 'Brazilian show and Latin music' },
@@ -20,6 +21,7 @@
       <li>
         {% if person.url %}<a class="residents__card" href="{{ ((person.urlEn or person.url) if english else person.url) | url }}"{% if english and not person.urlEn %} hreflang="ru"{% endif %}>{% else %}<div class="residents__card">{% endif %}
           {% set portrait = '/assets/vocalists/residents/covers-20261204/' + person.id + '.webp' %}
+          {% if person.id == 'darya' %}{% set portrait = '/assets/vocalists/residents/darya/stage.jpg' %}{% endif %}
           {% if person.id == 'aleksey' %}{% set portrait = '/assets/vocalists/residents/aleksey-copper-final.webp' %}{% endif %}
           <img class="residents__photo" src="{{ portrait | url }}" width="528" height="660" alt="" loading="lazy" decoding="async">
           <h3>{{ person.en if english else person.ru }}</h3>
