@@ -69,8 +69,11 @@
 		</button>
 	</div>
 	<div class="hero__content">
-		<p class="hero__eyebrow">Интернациональная кавер-группа</p>
-		<h1 class="hero__title">{{ site.brandName }}</h1>
+		{# Один H1 на весь заголовок первого экрана: бренд и «кавер-группа в Москве». Надпись стоит в коде после бренда, а показывается над ним (order в .hero__heading). #}
+		<h1 class="hero__heading">
+			<span class="hero__title">{{ site.brandName }}</span><span class="sr-only"> — </span>
+			<span class="hero__eyebrow">Интернациональная кавер-группа в Москве</span>
+		</h1>
 		<div class="hero__cta">
 			<a class="btn btn--primary" href="{{ site.telegram }}">Написать в Телеграм</a>
 			<a class="btn btn--whatsapp" href="{{ site.whatsappRu }}">Написать в WhatsApp</a>
