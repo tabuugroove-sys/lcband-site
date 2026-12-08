@@ -6,7 +6,7 @@ pagination:
 permalink: "/programs/{{ program.slug }}/"
 layout: layouts/base.njk
 eleventyComputed:
-  title: "{{ program.seoTitle or (program.title + ' — ' + site.shortName) }}"
+  title: "{{ program.seoTitle or (program.title + ' — ' + site.name) }}"
   description: "{{ 'Рок-программа LC Band в разработке.' if program.slug == 'rock' else (program.seoDescription or program.lead) }}"
   keywords: "{{ program.keywords }}"
   ogImage: "{{ program.poster }}"

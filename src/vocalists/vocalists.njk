@@ -7,7 +7,7 @@ permalink: "/vocalists/{{ vocalist.slug }}/"
 layout: layouts/base.njk
 eleventyComputed:
   bodyClass: "vocalist-page--{{ vocalist.slug }}"
-  title: "{{ vocalist.name }} — {{ vocalist.role }} · {{ site.shortName }}"
+  title: "{{ vocalist.name }} — {{ vocalist.role }} — {{ site.name }}"
   description: "{{ vocalist.name }} ({{ vocalist.role }}) — {{ site.name }}. {{ vocalist.tagline }}"
   keywords: "{{ vocalist.keywords }}"
   ogImage: "{{ vocalist.photo }}"

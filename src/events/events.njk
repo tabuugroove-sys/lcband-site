@@ -6,7 +6,7 @@ pagination:
 permalink: "/events/{{ event.slug }}/"
 layout: layouts/base.njk
 eleventyComputed:
-  title: "{% if event.seoTitle %}{{ event.seoTitle }}{% else %}{{ event.title }} — кавер-группа в Москве · {{ site.shortName }}{% endif %}"
+  title: "{% if event.seoTitle %}{{ event.seoTitle }}{% else %}{{ event.title }} — кавер-группа в Москве — {{ site.name }}{% endif %}"
   description: "{{ (event.seoDescription or event.lead) | safe }}"
   keywords: "{{ event.keywords }}"
 ---

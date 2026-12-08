@@ -1,5 +1,5 @@
 ---
-title: "Cover Band or DJ for an Event: What to Choose — LC Band"
+title: "Cover Band or DJ for an Event: What to Choose — Luxury Cover Band"
 description: "Cover band or DJ for a wedding or corporate event: choosing by musical style, the evening's programme and each artist's role — and when to combine both."
 keywords: "cover band or DJ, live band vs DJ, wedding music, corporate event music"
 permalink: /en/blog/kaver-gruppa-ili-didzhej/

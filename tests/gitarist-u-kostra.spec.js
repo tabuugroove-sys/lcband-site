@@ -12,7 +12,7 @@ test.describe('гитарист у костра — rich media page', () => {
 	test('renders SEO copy, three videos and four distinct photos without PDF', async ({ page }) => {
 		await page.goto(PATH);
 
-		await expect(page).toHaveTitle('Гитарист у костра в Москве — заказать на праздник — LC Band');
+		await expect(page).toHaveTitle('Гитарист у костра в Москве — заказать на праздник — Luxury Cover Band');
 		await expect(page.locator('h1')).toHaveText('Гитарист у костра на праздник в Москве');
 		await expect(page.locator('.video-card--portrait')).toHaveCount(3);
 

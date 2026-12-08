@@ -6,7 +6,7 @@ pagination:
 permalink: "/formats/{{ format.slug }}/"
 layout: layouts/base.njk
 eleventyComputed:
-  title: "{{ format.seoTitle or format.title }} — {{ site.shortName }}"
+  title: "{{ format.seoTitle or format.title }} — {{ site.name }}"
   description: "{{ format.metaDescription or format.lead }}"
   keywords: "{{ format.keywords }}"
   ogImage: "{{ format.heroImage or format.poster }}"

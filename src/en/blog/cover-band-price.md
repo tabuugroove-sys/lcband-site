@@ -1,5 +1,5 @@
 ---
-title: "How Much Does a Cover Band Cost in the UAE? — LC Band"
+title: "How Much Does a Cover Band Cost in the UAE? — Luxury Cover Band"
 description: "Luxury Cover Band performs in the UAE for AED 20,000 to AED 30,000. What shapes the price within that range and which details to send for an exact quote."
 keywords: "cover band cost UAE, cover band price Dubai, live band price, wedding band price, corporate event band cost"
 permalink: /en/blog/skolko-stoit-kaver-gruppa/
