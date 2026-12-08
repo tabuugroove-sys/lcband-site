@@ -194,7 +194,7 @@ pageScript: /assets/stereo-sax/stereo-sax.js?v=20261129shared
 		<div class="container container--narrow">
 			<h2 class="section__title">{% if isEn %}Discuss a Stereo Sax performance.{% else %}Обсудить выступление Stereo Sax.{% endif %}</h2>
 			<p class="section__lead">{% if isEn %}Send the date, venue and format: welcome, ceremony, dinner or a set with a DJ. We will check availability and agree songs, duration and sound equipment.{% else %}Напишите дату, площадку и что нужно: welcome, церемония, ужин или сет с диджеем. Проверим, свободен ли Андрей, а потом вместе выберем песни, решим, сколько играть и какой нужен звук.{% endif %}</p>
-			<div class="book__cta"><a class="btn btn--primary" href="{{ site.whatsapp if isEn else site.telegram }}">{% if isEn %}Message on WhatsApp{% else %}Написать в Телеграм{% endif %}</a><a class="btn btn--ghost-dark" href="{{ ('/en/sax/' if isEn else '/sax/') | url }}">{% if isEn %}All saxophone formats{% else %}Все форматы с саксофоном{% endif %}</a></div>
+			<div class="book__cta"><a class="btn btn--primary" href="{{ site.whatsapp if isEn else site.telegram }}">{% if isEn %}Message on WhatsApp{% else %}Написать в Телеграм{% endif %}</a><a class="btn btn--ghost-dark" href="{{ ('/en/sax/' if isEn else '/sax/') | url }}">{% if isEn %}All saxophone formats{% else %}Все форматы с саксофоном{% endif %}</a><a class="btn btn--ghost-dark" href="{{ ('/en/sax/leo-sax/' if isEn else '/sax/leo-sax/') | url }}">{% if isEn %}Compare with Leo Sax{% else %}Сравнить с Leo Sax{% endif %}</a></div>
 		</div>
 	</section>
 </div>

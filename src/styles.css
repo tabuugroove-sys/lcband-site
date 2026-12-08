@@ -5779,14 +5779,14 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 	}
 	.story-rooms__frame { width: 100%; max-width: 560px; }
 	/* полоса по высоте текста, текст сразу под закреплённым экраном:
-	   шапка + 16px + кадр 16:9 + рамка 2×3px + зазор 32px. Раньше полоса
+	   шапка + 16px + кадр 16:9 + рамка 2×3px + зазор 16px. Раньше полоса
 	   была в экран высотой с текстом у нижнего края — под видео оставалось
 	   ~320px пустого цвета. Шторка видео от высоты полос не зависит. */
 	.story-rooms.is-enhanced .story-room {
 		min-height: 0;
 		align-items: flex-start;
-		padding-top: calc(var(--nav-h) + 16px + min(100vw - 48px, 560px) * 0.5625 + 6px + 32px);
-		padding-bottom: 64px;
+		padding-top: calc(var(--nav-h) + 16px + min(100vw - 48px, 560px) * 0.5625 + 6px + 16px);
+		padding-bottom: clamp(32px, 7vw, 48px);
 	}
 	.story-rooms.is-enhanced .story-room__copy { padding-right: 0; }
 }

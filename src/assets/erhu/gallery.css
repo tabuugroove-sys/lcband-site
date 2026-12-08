@@ -350,3 +350,7 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
   .hero .brush-button { width: min(280px, 100%); padding: 17px 0 0 56px; font-size: 14px; margin-top: -10px; }
   #erhu-download-info { margin-top: -6px; }
 }
+
+.hero .erhu-hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin-top:16px; }
+.hero .erhu-hero-actions .text-link { display:inline-flex; align-items:center; min-height:44px; margin:0; }
+.hero .erhu-hero-actions .brush-button { position:relative; inset:auto; margin:0; flex:none; }

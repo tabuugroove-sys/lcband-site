@@ -79,6 +79,10 @@
         || (link.closest('header,nav') ? 'navigation' : link.closest('footer') ? 'footer' : 'content');
       report('contact_click', {channel, section});
       openPaidContact(event, link, url, channel);
+    } else if (url.protocol === 'tel:' && ['+79167111444','+971502776169'].includes(url.pathname.replace(/[^+0-9]/g, ''))) {
+      report('contact_click', {channel:'phone', section:link.closest('section')?.id || 'content'});
+    } else if (url.pathname === '/assets/docs/luxury-band-preview-live.zip') {
+      report('promo_download', {quality:'preview'});
     } else if (url.pathname.endsWith('/promo-package.php')) {
       report('promo_download', {quality:url.searchParams.get('quality') || 'original'});
     } else if (/\.pdf$/i.test(url.pathname)) {

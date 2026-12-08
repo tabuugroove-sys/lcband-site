@@ -185,44 +185,44 @@
         },
         {
           "slug": "interact-laz-coco-jambo",
-          "title": "Lazzy — ИНТЕРАКТИВ",
-          "titleEn": "Lazzy — Audience interaction",
+          "title": "Coco Jambo · Lazzy с гостями",
+          "titleEn": "Coco Jambo · Lazzy with the audience",
           "poster": "assets/video/posters/interact-laz-coco-jambo.jpg"
         },
         {
           "slug": "laz-video-02",
-          "title": "LAZ · Фрагмент выступления · 0:53",
-          "titleEn": "LAZ · Performance excerpt · 0:53",
+          "title": "В белом · вокал и саксофон · 0:53",
+          "titleEn": "In white · vocals and saxophone · 0:53",
           "poster": "assets/video/posters/laz-video-02.jpg"
         },
         {
           "slug": "laz-video-03",
-          "title": "LAZ · Фрагмент выступления · 0:31",
-          "titleEn": "LAZ · Performance excerpt · 0:31",
+          "title": "Танцевальный номер в красном · 0:31",
+          "titleEn": "A dance number in red · 0:31",
           "poster": "assets/video/posters/laz-video-03.jpg"
         },
         {
           "slug": "laz-video-04",
-          "title": "LAZ · Фрагмент выступления · 1:03",
-          "titleEn": "LAZ · Performance excerpt · 1:03",
+          "title": "Вся группа на сцене · 1:03",
+          "titleEn": "The full band on stage · 1:03",
           "poster": "assets/video/posters/laz-video-04.jpg"
         },
         {
           "slug": "laz-live-05",
-          "title": "LAZ · Фрагмент выступления · 0:13",
-          "titleEn": "LAZ · Performance excerpt · 0:13",
+          "title": "У зрителей в первом ряду · 0:13",
+          "titleEn": "At the front row · 0:13",
           "poster": "assets/video/posters/laz-live-05.jpg"
         },
         {
           "slug": "laz-live-06",
-          "title": "LAZ · Фрагмент выступления · 0:23",
-          "titleEn": "LAZ · Performance excerpt · 0:23",
+          "title": "Вокал крупным планом · 0:23",
+          "titleEn": "Close-up at the microphone · 0:23",
           "poster": "assets/video/posters/laz-live-06.jpg"
         },
         {
           "slug": "laz-live-07",
-          "title": "LAZ · Фрагмент выступления · 0:23",
-          "titleEn": "LAZ · Performance excerpt · 0:23",
+          "title": "Вечернее выступление из зала · 0:23",
+          "titleEn": "An evening set from the audience · 0:23",
           "poster": "assets/video/posters/laz-live-07.jpg"
         }
       ]

@@ -1,7 +1,17 @@
 {% set media = promoGallery.vocalists[vocalist.slug] %}
 {% set isEn = htmlLang == 'en' %}
 {% set mediaVideos = (media.videos | internationalVideos) if isEn else media.videos %}
-{% if mediaVideos.length %}
+{% if vocalist.slug == 'irina' %}
+<section class="section" id="videos"><div class="container reveal">
+  <p class="section__eyebrow">{{ vocalist.name }}</p>
+  <h2 class="section__title">{% if isEn %}Hear Irina live.{% else %}Послушайте Ирину вживую.{% endif %}</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+    {% for sample in [{id:'irina-jazz-hit-the-road-jack',title:'Hit the Road Jack'},{id:'irina-jazz-sunny',title:'Sunny'}] %}
+    <figure style="margin:0"><video controls playsinline preload="none" aria-label="{{ sample.title }}" poster="/assets/video/posters/share/{{ sample.id }}.jpg" src="/assets/video/mp4/{{ sample.id }}-720.mp4" style="display:block;width:100%;aspect-ratio:16/9;background:#151515;border-radius:12px"></video><figcaption>{{ sample.title }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</div></section>
+{% elif mediaVideos.length %}
 <section class="section" id="videos">
 	<div class="container container--narrow reveal">
 		<p class="section__eyebrow">{{ vocalist.name }}</p>

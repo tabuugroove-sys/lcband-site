@@ -173,6 +173,14 @@ eleventyComputed:
 {% endif %}
 
 {% from "partials/review.njk" import reviewBubble %}
+{% if event.slug == 'corporate' %}
+<section class="section section--light"><div class="container container--narrow">
+  <p class="section__eyebrow">Организатору</p><h2 class="section__title">Как встроить группу в корпоратив.</h2>
+  <p class="section__lead">Пример сценария: встреча гостей под саксофон, пауза на награждение, затем танцевальный сет с группой. Если сотрудники хотят спеть, заранее выберем песню и поставим их выход в расписание.</p>
+  <h3>Отзыв с городского концерта в Лабытнангах</h3>
+  <div class="reviews reviews--single">{{ reviewBubble(reviews.byId['labytnangi-organizer-2026-09']) }}</div>
+</div></section>
+{% endif %}
 {% set eventReview = reviews.byId[reviews.events[event.slug]] %}
 {% if eventReview %}
 <section class="section section--light" id="review">
