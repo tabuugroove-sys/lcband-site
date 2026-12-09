@@ -2,58 +2,11 @@
 layout: layouts/base.njk
 htmlLang: en
 ogLocale: en_US
-title: Technical Riders — Luxury Cover Band
-description: "Technical and hospitality riders by Luxury Cover Band: 4, 5, 6 and 7-piece lineups, open-air and international English rider."
-keywords: "technical rider, hospitality rider, cover band rider, English rider"
+title: Rider builder — Luxury Cover Band
+description: "Choose your Luxury Cover Band lineup, review the stage plot and equipment, and download the technical and hospitality riders for your venue."
 permalink: /en/riders/
 ---
-
-<section class="page-hero page-hero--list">
-	<div class="container container--narrow">
-		<p class="page-hero__breadcrumb"><a href="{{ '/en/' | url }}">{{ site.shortName }}</a> <span>·</span><span>Riders</span></p>
-		<p class="page-hero__eyebrow">Technical riders</p>
-		<h1 class="page-hero__title">Main lineup<br><span class="muted">plus event-specific options.</span></h1>
-		<p class="page-hero__lead">The core rider is a 6-piece lineup. We can adapt the setup to 4, 5 or 7 musicians, open-air stages and international tours. Download the English international rider below, or request the specifications for your lineup on WhatsApp.</p>
-		<p class="page-hero__lead">The listed riders cover 4–7 musicians. Requirements for a duo, larger band or other lineup are agreed separately. <a href="{{ site.whatsapp }}">Request the rider for your lineup</a>.</p>
-	</div>
-</section>
-
-<section class="section section--elev">
-	<div class="container reveal">
-		<ul class="riders">
-			<li class="rider">
-				<h2 class="rider__title">Rider for your lineup</h2>
-				<p class="rider__text">Tell us your lineup to receive the stage plot, equipment list and hospitality requirements in English.</p>
-				<a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%20technical%20and%20hospitality%20riders%20in%20English%20for%20our%20chosen%20lineup.">Request a tailored rider →</a>
-			</li>
-			<li class="rider rider--main">
-				<div class="rider__badge">Main</div>
-				<h2 class="rider__title">6-piece · 3+3</h2>
-				<p class="rider__text">Main lineup: 3 vocals + 3 instrumentalists. We check performance space and sound requirements with the venue.</p>
-				<a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%206-piece%203%2B3%20main%20technical%20rider.">Request this rider on WhatsApp →</a>
-			</li>
-			<li class="rider"><h2 class="rider__title">6-piece · Open air</h2><p class="rider__text">For outdoor stages and open-air venues.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%206-piece%20open-air%20technical%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider"><h2 class="rider__title">7-piece · 3+4</h2><p class="rider__text">Expanded lineup for larger stages and richer harmony.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%207-piece%203%2B4%20technical%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider">
-				<h2 class="rider__title">Live band karaoke · 7 musicians</h2>
-				<p class="rider__text">Sample stage plot, equipment list and patch list for a seven-piece band with five guest microphones.</p>
-				<a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%20technical%20rider%20for%20seven-piece%20live%20band%20karaoke%20in%20English.">Request the rider in English →</a>
-			</li>
-			<li class="rider"><h2 class="rider__title">5-piece</h2><p class="rider__text">A compact lineup without losing the live-band energy.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%205-piece%20technical%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider"><h2 class="rider__title">4-piece</h2><p class="rider__text">Voc + sax + guitar + drums/keys for smaller venues.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%204-piece%20technical%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider"><h2 class="rider__title">Tour · 6-piece</h2><p class="rider__text">Tour rider with hospitality and travel-specific details.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%206-piece%20tour%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider">
-				<h2 class="rider__title">Lounge / Jazz · 4-piece</h2>
-				<p class="rider__text">Female vocalist, drums, saxophone and keyboards. Equipment requirements and patch list.</p>
-				<a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%20four-piece%20Lounge%20%2F%20Jazz%20technical%20rider%20in%20English.">Request the rider in English →</a>
-			</li>
-			<li class="rider"><h2 class="rider__title">Hospitality · 6-piece</h2><p class="rider__text">Accommodation, catering, transfer and backstage requirements.</p><a class="rider__link" href="{{ site.whatsapp }}?text=Please%20send%20the%206-piece%20hospitality%20rider.">Request this rider on WhatsApp →</a></li>
-			<li class="rider rider--eng">
-				<div class="rider__badge">English</div>
-				<h2 class="rider__title">International Technical Rider · 7 pc · 3+4</h2>
-				<p class="rider__text">Approved English rider for international fly-outs, tours and venues.</p>
-				<a class="rider__link" href="{{ '/assets/riders/rider-international-7pc-en.pdf' | url }}" download>Download PDF →</a>
-			</li>
-		</ul>
-	</div>
-</section>
+{% set builderHeading = "Rider builder" %}
+{% set builderIntro = "Select your musicians to build the stage plot, equipment list, patch list and hospitality rider." %}
+{% set builderPath = "/en/riders/builder/" %}
+{% include "partials/rider-builder-page.njk" %}

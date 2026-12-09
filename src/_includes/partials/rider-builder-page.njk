@@ -1,0 +1,36 @@
+<style>
+  .rider-builder-page { padding-top: var(--nav-h, 44px); background: #101717; color: #faf7ed; }
+  .rider-builder-intro { box-sizing: border-box; max-width: 1450px; margin: auto; padding: 35px 48px 29px; }
+  .rider-builder-intro h1 { margin: 0; font: 400 clamp(39px,5.6vw,85px)/.98 "Instrument Serif",Georgia,serif; letter-spacing: -.055em; }
+  .rider-builder-intro p { margin: 14px 0 0; color: #a4b6b1; font: 400 16px/1.5 "Instrument Sans","Avenir Next","Segoe UI",sans-serif; }
+  .rider-builder-page iframe { display: block; width: 100%; height: 100vh; border: 0; background: #101717; }
+  @media (max-width:1190px) { .rider-builder-intro { padding-inline: 22px; } }
+  @media (max-width:760px) { .rider-builder-intro { padding: 26px 16px 20px; } }
+</style>
+<section class="rider-builder-page" aria-labelledby="rider-builder-title">
+  <header class="rider-builder-intro">
+    <h1 id="rider-builder-title">{{ builderHeading }}</h1>
+    <p>{{ builderIntro }}</p>
+  </header>
+  <iframe data-rider-builder src="{{ builderPath | url }}" title="{{ builderHeading }}"></iframe>
+</section>
+<script>
+  (() => {
+    const frame = document.querySelector('iframe[data-rider-builder]');
+    let observer;
+    function fit() {
+      const screen = frame.contentDocument?.querySelector('.screen');
+      if (!screen) return;
+      observer?.disconnect();
+      const resize = () => {
+        const height = Math.ceil(screen.getBoundingClientRect().height);
+        if (height > 0) frame.style.height = height + 'px';
+      };
+      observer = new ResizeObserver(resize);
+      observer.observe(screen);
+      resize();
+    }
+    frame.addEventListener('load', fit);
+    fit();
+  })();
+</script>

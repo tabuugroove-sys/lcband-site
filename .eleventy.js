@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderRiderBuilder } from "./standalone/rider-builder/render.js";
 import { createHash } from "node:crypto";
 
 export default function (eleventyConfig) {
@@ -49,7 +50,8 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev": "aleksey-osichev" });
 	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev-live": "aleksey-osichev-live" });
 	eleventyConfig.addPassthroughCopy({ "standalone/gabriel-linares": "gabriel-linares" });
-	eleventyConfig.addPassthroughCopy({ "standalone/rider-builder": "riders/builder" });
+	eleventyConfig.addShortcode("riderBuilder", renderRiderBuilder);
+	eleventyConfig.addWatchTarget("standalone/rider-builder/");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire.pdf");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire-2024.docx");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/images");
