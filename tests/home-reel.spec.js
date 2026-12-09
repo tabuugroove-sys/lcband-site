@@ -15,7 +15,7 @@ test.describe('Homepage reel', () => {
 		await page.goto('/');
 		const reel = page.locator('section#about[data-reel]');
 		await expect(reel.locator('.reel__title')).toHaveText('Просто одна из лучших кавер-групп в Москве, или музыкальный мини-спектакль с убойными интерактивами?');
-		await expect(reel.locator('.reel__more')).toHaveText('Выяснить');
+		await expect(reel.locator('.reel__more')).toHaveText('Наша фишка');
 		await expect(reel.locator('.reel__more')).toHaveAttribute('href', '/about/');
 		await expect(reel.locator('.reel__tile')).toHaveCount(4);
 		const grid = await reel.locator('[data-reel-grid]').boundingBox();

@@ -77,7 +77,30 @@
 		<div class="hero__cta">
 			<a class="btn btn--primary" href="{{ site.telegram }}">Написать в Телеграм</a>
 			<a class="btn btn--whatsapp" href="{{ site.whatsappRu }}">Написать в WhatsApp</a>
-			<a class="btn btn--ghost" href="/assets/docs/luxury-band-preview-live.zip" download>Скачать промо · 4 МБ</a>
+			{#- Михаил, 09.12: вместо ссылки на короткий архив (4 МБ) — меню из четырёх вариантов с размерами: ролик Full HD / 4K и весь промо-пакет Full HD / 4K. -#}
+			<details class="hero-download" data-hero-download>
+				<summary class="btn btn--ghost hero-download__button">Скачать промо</summary>
+				<ul class="hero-download__menu" aria-label="Что скачать">
+					<li><a href="{{ ('/' + heroPromo.reelFullHd.href.slice(1)) | url }}" download="{{ heroPromo.reelFullHd.file }}"><span>Промо-ролик · Full HD</span><b>{{ heroPromo.reelFullHd.size }}</b></a></li>
+					<li><a href="{{ ('/' + heroPromo.reel4k.href.slice(1)) | url }}" download="{{ heroPromo.reel4k.file }}"><span>Промо-ролик · 4K</span><b>{{ heroPromo.reel4k.size }}</b></a></li>
+					<li><a href="{{ heroPromo.packageFullHd.href | url }}"><span>Весь промо-пакет · Full HD</span><b>{{ heroPromo.packageFullHd.size }}</b></a></li>
+					<li><a href="{{ heroPromo.package4k.href | url }}"><span>Весь промо-пакет · 4K</span><b>{{ heroPromo.package4k.size }}</b></a></li>
+				</ul>
+			</details>
+			<script>
+			(() => {
+				const box = document.currentScript.previousElementSibling;
+				if (!box) return;
+				let timer = 0;
+				const open = () => { clearTimeout(timer); box.open = true; };
+				const closeSoon = () => { clearTimeout(timer); timer = setTimeout(() => { box.open = false; }, 280); };
+				// Hover opens the list for a mouse; touch and keyboard use the native click/Enter toggle.
+				box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
+				box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeSoon(); });
+				box.addEventListener('keydown', e => { if (e.key === 'Escape') { box.open = false; box.querySelector('summary').focus(); } });
+				document.addEventListener('click', e => { if (box.open && !box.contains(e.target)) box.open = false; });
+			})();
+			</script>
 		</div>
 		<div class="hero__picker" role="tablist" aria-label="Выбор образа">
 			<button class="hero__dot hero__dot--red is-active"  data-hero-dot="red"   role="tab" aria-label="Красный образ"       aria-selected="true"></button>
@@ -90,11 +113,11 @@
 </section>
 
 <!-- =============== ВИДЕО 2×2 (вместо фото блока «О группе»; Михаил 29.10) =============== -->
-{#- 30.11 (Михаил): под первым экраном — вопрос и кнопка «ВЫЯСНИТЬ» с анимацией (заглавные — в styles.css). -#}
+{#- 30.11 (Михаил): под первым экраном — вопрос и кнопка «НАША ФИШКА» (до 09.12 была «ВЫЯСНИТЬ») с анимацией (заглавные — в styles.css). -#}
 {#- Неразрывные пробелы и nowrap — чтобы короткие слова и дефисные слова не рвались по строкам; вторая строка начинается с «или». -#}
 {%- set reelTitle = 'Просто одна из&nbsp;лучших <span class="reel__nowrap">кавер-групп</span> в&nbsp;Москве, или&nbsp;музыкальный <span class="reel__nowrap">мини-спектакль</span> с&nbsp;убойными интерактивами?' %}
 {%- set reelHref = '/about/' %}
-{%- set reelMore = 'Выяснить' %}
+{%- set reelMore = 'Наша фишка' %}
 {%- set reelAsk = true %}
 {% include "partials/home-reel.njk" %}
 

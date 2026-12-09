@@ -861,6 +861,68 @@ h1, h2, h3, p { margin: 0; }
 	margin-top: 48px;
 }
 
+/* «Скачать промо» на главной: список из четырёх вариантов (ролик и пакет, Full HD и 4K) всплывает над кнопкой. */
+.hero__cta { position: relative; }
+.hero-download__button {
+	cursor: pointer;
+	list-style: none;
+	gap: 8px;
+}
+.hero-download__button::-webkit-details-marker { display: none; }
+.hero-download__button::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: translateY(-2px) rotate(-135deg);
+	transition: transform 0.2s ease;
+}
+.hero-download:not([open]) .hero-download__button::after { transform: translateY(-1px) rotate(45deg); }
+.hero-download:not([open]) .hero-download__menu { display: none; }
+.hero-download__button:hover { background: rgba(255,255,255,0.08); }
+.hero-download__menu {
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 12px);
+	transform: translateX(-50%);
+	z-index: 5;
+	width: min(92vw, 380px);
+	margin: 0;
+	padding: 8px;
+	list-style: none;
+	text-align: left;
+	border: 1px solid rgba(255,255,255,0.18);
+	border-radius: 18px;
+	background: rgba(20,20,22,0.92);
+	box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+	-webkit-backdrop-filter: blur(18px);
+	backdrop-filter: blur(18px);
+}
+.hero-download__menu a {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 44px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	color: #fff;
+	font-family: var(--ff-display);
+	font-size: 16px;
+	line-height: 1.25;
+	letter-spacing: -0.016em;
+}
+.hero-download__menu a:hover,
+.hero-download__menu a:focus-visible { background: rgba(255,255,255,0.14); outline: none; }
+.hero-download__menu b {
+	flex: none;
+	font-weight: 400;
+	color: rgba(255,255,255,0.62);
+	font-variant-numeric: tabular-nums;
+}
+.hero-download__menu li:nth-child(2) { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+
 .hero__dot {
 	width: 14px;
 	height: 14px;
