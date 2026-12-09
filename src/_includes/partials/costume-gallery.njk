@@ -1,5 +1,5 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=2' | url }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=3' | url }}">
 <section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}" data-site-url="{{ site.url }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
@@ -23,7 +23,7 @@
 		{% for c in promoGallery.costumes %}
 		{% set lookName = c.titleEn if costumeEnglish else c.title %}
 		{% set photo = ('/assets/costumes/' + c.slug + '.jpg') | url %}
-		<li data-look="{{ c.slug }}" class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}{% if c.lineup %} ig-tile--lineup{% endif %}{% if c.cropY %} ig-tile--crop{% endif %}"{% if c.lineup %} style="--tile-ratio: {{ c.ratio }}"{% elif c.cropY %} style="--crop-y: {{ c.cropY }}%{% if c.hoverY %}; --hover-y: {{ c.hoverY }}%{% endif %}; --photo-ratio: {{ (c.ratio / (c.zoom or 1)) | round(3) }}{% if c.zoom %}; --zoom: {{ c.zoom }}{% endif %}"{% endif %}>
+		<li data-look="{{ c.slug }}" class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}{% if c.lineup %} ig-tile--lineup{% endif %}{% if c.cropY %} ig-tile--crop{% if c.portraitShoes %} ig-tile--measured{% endif %}{% endif %}"{% if c.lineup %} style="--tile-ratio: {{ c.ratio }}"{% elif c.cropY %} style="--crop-y: {{ c.cropY }}%{% if c.hoverY %}; --hover-y: {{ c.hoverY }}%{% endif %}; --photo-ratio: {{ (c.ratio / (c.zoom or 1)) | round(3) }}{% if c.zoom %}; --zoom: {{ c.zoom }}{% endif %}{% if c.portraitShoes %}; --portrait-scale: {{ c.portraitScale or 1 }}; --portrait-head: {{ (c.portraitHead * (c.portraitScale or 1) / c.ratio) | round(4) }}; --portrait-span: {{ ((c.portraitShoes - c.portraitHead) * (c.portraitScale or 1) / c.ratio) | round(4) }}{% endif %}"{% endif %}>
 			<a class="ig-tile__link" href="{{ photo }}" data-costume-photo data-title="{{ lookName }}">
 				<img data-photo-layout="costume"{% if c.fullFrame and not c.lineup %} sizes="(max-width: 734px) 50vw, 33.34vw"{% endif %} src="{{ photo }}" alt="{{ (lookName + ' — Luxury Cover Band stage look') if costumeEnglish else (c.alt or (lookName + ' — образ Luxury Cover Band')) }}" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
 				<span class="ig-tile__caption">{{ lookName }}</span>

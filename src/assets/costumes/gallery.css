@@ -159,3 +159,26 @@ html:has(.costume-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 	.costume-gallery .ig-tile--crop img { transition: none; }
 }
+
+/* Measurements are fractions of the source height, converted to tile-width
+   units in the template. The original photo remains behind the click target. */
+@media (hover: hover) and (min-width: 735px) {
+	.costume-gallery .ig-tile--measured {
+		--portrait-head-gap: 12px;
+		--portrait-shoe-gap: 5px;
+	}
+	.costume-gallery .ig-tile--measured .ig-tile__link img {
+		position: absolute;
+		inset: 0 auto auto 50%;
+		width: calc(100% * var(--portrait-scale));
+		max-width: none;
+		height: auto;
+		margin-top: calc(var(--portrait-head-gap) - var(--portrait-head) * 100%);
+		transform: translateX(-50%);
+		scale: none;
+		transition: none;
+	}
+	.costume-gallery .ig-tile--measured:hover .ig-tile__link {
+		bottom: min(0px, calc((1 - var(--portrait-span)) * 100% - var(--portrait-head-gap) - var(--portrait-shoe-gap)));
+	}
+}

@@ -28,6 +28,8 @@
     },
     {
       "slug": "vocalists-red-feature",
+      "portraitHead": 0.185,
+      "portraitShoes": 0.932,
       "title": "Красные · вокалисты",
       "titleEn": "Red Stage Look",
       "priority": true,
@@ -46,6 +48,8 @@
     },
     {
       "slug": "wedding-trio-no-stands",
+      "portraitHead": 0.089,
+      "portraitShoes": 0.971,
       "title": "Бежевый",
       "titleEn": "Beige Glitter",
       "priority": false,
@@ -66,6 +70,8 @@
     },
     {
       "slug": "gold-studio",
+      "portraitHead": 0.106,
+      "portraitShoes": 0.933,
       "title": "Золотистое",
       "titleEn": "Gold Studio",
       "priority": false,
@@ -85,6 +91,8 @@
     },
     {
       "slug": "black-silver",
+      "portraitHead": 0.1,
+      "portraitShoes": 0.982,
       "title": "Чёрно-серебряный",
       "titleEn": "Black & Silver",
       "priority": false,
@@ -104,6 +112,8 @@
     },
     {
       "slug": "black-gold-art-deco-duet",
+      "portraitHead": 0.119,
+      "portraitShoes": 0.96,
       "title": "Чёрный и золото · дуэт",
       "titleEn": "Black & Gold · Duet",
       "priority": false,
@@ -123,6 +133,9 @@
     },
     {
       "slug": "red-group",
+      "portraitHead": 0.141,
+      "portraitShoes": 0.902,
+      "portraitScale": 1.17,
       "title": "Бордовый",
       "titleEn": "Burgundy",
       "priority": false,
@@ -133,6 +146,8 @@
     },
     {
       "slug": "black-red",
+      "portraitHead": 0.077,
+      "portraitShoes": 0.968,
       "title": "Чёрно-красный",
       "titleEn": "Black & Red",
       "priority": false,
@@ -153,6 +168,8 @@
     },
     {
       "slug": "dark-green",
+      "portraitHead": 0.11,
+      "portraitShoes": 0.967,
       "title": "Тёмно-зелёный",
       "titleEn": "Dark Green",
       "priority": false,
@@ -181,6 +198,8 @@
     },
     {
       "slug": "black-sequin-stage-costumes-cover-band-vocalists",
+      "portraitHead": 0.122,
+      "portraitShoes": 0.971,
       "title": "Чёрный · пайетки",
       "titleEn": "Black Glitter",
       "priority": false,
