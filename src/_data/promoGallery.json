@@ -82,14 +82,14 @@
       "fullFrame": true
     },
     {
-      "slug": "shimmer",
-      "title": "Световое шоу",
-      "titleEn": "Light show",
+      "slug": "black-sequins-live-group",
+      "title": "Чёрный · пайетки",
+      "titleEn": "Black Glitter",
       "priority": false,
-      "original": "assets/promo/lcband/d36bfa38cad78a5506842cfc.png",
+      "original": "assets/costumes/black-sequins-live-group.jpg",
       "fullFrame": true,
       "lineup": true,
-      "ratio": 1.232
+      "ratio": 1.5
     },
     {
       "slug": "red-group",
@@ -141,14 +141,14 @@
       "ratio": 0.75
     },
     {
-      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
-      "title": "Чёрный · пайетки",
-      "titleEn": "Black Glitter",
+      "slug": "shimmer",
+      "title": "Световое шоу",
+      "titleEn": "Light show",
       "priority": false,
-      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png",
-      "cropY": 33,
-      "hoverY": 100,
-      "ratio": 0.668
+      "original": "assets/promo/lcband/d36bfa38cad78a5506842cfc.png",
+      "fullFrame": true,
+      "lineup": true,
+      "ratio": 1.232
     },
     {
       "slug": "dark-green",
