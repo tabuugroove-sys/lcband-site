@@ -74,34 +74,6 @@
       "ratio": 0.842
     },
     {
-      "slug": "black-gold-art-deco-duet",
-      "title": "Чёрный и золото · дуэт",
-      "titleEn": "Black & Gold · Duet",
-      "priority": false,
-      "original": "assets/costumes/black-gold-art-deco-duet.jpg",
-      "fullFrame": true
-    },
-    {
-      "slug": "black-sequins-live-group",
-      "title": "Чёрный · пайетки",
-      "titleEn": "Black Glitter",
-      "priority": false,
-      "original": "assets/costumes/black-sequins-live-group.jpg",
-      "fullFrame": true,
-      "lineup": true,
-      "ratio": 1.5
-    },
-    {
-      "slug": "red-group",
-      "title": "Бордовый",
-      "titleEn": "Burgundy",
-      "priority": false,
-      "original": "assets/promo/lcband/6ceecae4dff0083f7002e947.jpeg",
-      "cropY": 62,
-      "ratio": 0.887,
-      "zoom": 1.12
-    },
-    {
       "slug": "blue",
       "title": "Синий",
       "titleEn": "Blue",
@@ -129,6 +101,34 @@
       "original": "assets/promo/lcband/066a5c79f05580ad133fdc9a.jpg",
       "lineup": true,
       "ratio": 1.386
+    },
+    {
+      "slug": "black-gold-art-deco-duet",
+      "title": "Чёрный и золото · дуэт",
+      "titleEn": "Black & Gold · Duet",
+      "priority": false,
+      "original": "assets/costumes/black-gold-art-deco-duet.jpg",
+      "fullFrame": true
+    },
+    {
+      "slug": "black-sequins-live-group",
+      "title": "Чёрный · пайетки",
+      "titleEn": "Black Glitter",
+      "priority": false,
+      "original": "assets/costumes/black-sequins-live-group.jpg",
+      "fullFrame": true,
+      "lineup": true,
+      "ratio": 1.5
+    },
+    {
+      "slug": "red-group",
+      "title": "Бордовый",
+      "titleEn": "Burgundy",
+      "priority": false,
+      "original": "assets/promo/lcband/6ceecae4dff0083f7002e947.jpeg",
+      "cropY": 62,
+      "ratio": 0.887,
+      "zoom": 1.12
     },
     {
       "slug": "black-red",

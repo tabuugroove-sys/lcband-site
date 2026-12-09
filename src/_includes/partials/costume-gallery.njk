@@ -1,0 +1,53 @@
+{% set costumeEnglish = htmlLang == 'en' %}
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=1' | url }}">
+<section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}" data-site-url="{{ site.url }}">
+	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
+		<div class="costume-gallery__toolbar-inner">
+			<p class="costume-gallery__status" data-costume-status aria-live="polite">{{ 'Tick the looks you like' if costumeEnglish else 'Отметьте понравившиеся костюмы' }}</p>
+			<div class="costume-gallery__actions" data-costume-actions hidden>
+				<button type="button" class="costume-gallery__clear" data-costume-clear>{{ 'Clear' if costumeEnglish else 'Сбросить' }}</button>
+				<details class="costume-gallery__send" data-costume-menu>
+					<summary>
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						{{ 'Send' if costumeEnglish else 'Отправить' }}
+					</summary>
+					<div class="costume-gallery__destinations">
+						<a href="{{ site.whatsapp if costumeEnglish else site.whatsappRu }}" data-costume-channel target="_blank" rel="noopener">WhatsApp</a>
+						<a href="{{ site.telegramIntl if costumeEnglish else site.telegram }}" data-costume-channel target="_blank" rel="noopener">Telegram</a>
+					</div>
+				</details>
+			</div>
+		</div>
+	</div>
+	<ul class="ig-grid">
+		{% for c in promoGallery.costumes %}
+		{% set lookName = c.titleEn if costumeEnglish else c.title %}
+		{% set photo = ('/assets/costumes/' + c.slug + '.jpg') | url %}
+		<li data-look="{{ c.slug }}" class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}{% if c.lineup %} ig-tile--lineup{% endif %}{% if c.cropY %} ig-tile--crop{% endif %}"{% if c.lineup %} style="--tile-ratio: {{ c.ratio }}"{% elif c.cropY %} style="--crop-y: {{ c.cropY }}%{% if c.hoverY %}; --hover-y: {{ c.hoverY }}%{% endif %}; --photo-ratio: {{ (c.ratio / (c.zoom or 1)) | round(3) }}{% if c.zoom %}; --zoom: {{ c.zoom }}{% endif %}"{% endif %}>
+			<a class="ig-tile__link" href="{{ photo }}" data-costume-photo data-title="{{ lookName }}">
+				<img data-photo-layout="costume"{% if c.fullFrame and not c.lineup %} sizes="(max-width: 734px) 50vw, 33.34vw"{% endif %} src="{{ photo }}" alt="{{ (lookName + ' — Luxury Cover Band stage look') if costumeEnglish else (c.alt or (lookName + ' — образ Luxury Cover Band')) }}" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
+				<span class="ig-tile__caption">{{ lookName }}</span>
+			</a>
+			<label class="costume-gallery__check" hidden>
+				<input type="checkbox" data-costume-check aria-label="{{ ('Select: ' if costumeEnglish else 'Выбрать: ') + lookName }}">
+			</label>
+		</li>
+		{% endfor %}
+	</ul>
+	<dialog class="costume-viewer" data-costume-viewer aria-labelledby="costume-viewer-title">
+		<div class="costume-viewer__main">
+			<button type="button" class="costume-viewer__close" data-costume-close aria-label="{{ 'Close' if costumeEnglish else 'Закрыть' }}" autofocus>&times;</button>
+			<button type="button" class="costume-viewer__prev" data-costume-prev aria-label="{{ 'Previous photo' if costumeEnglish else 'Предыдущее фото' }}">&#8592;</button>
+			<img class="costume-viewer__photo" data-costume-large alt="">
+			<button type="button" class="costume-viewer__next" data-costume-next aria-label="{{ 'Next photo' if costumeEnglish else 'Следующее фото' }}">&#8594;</button>
+		</div>
+		<div class="costume-viewer__footer">
+			<div aria-live="polite">
+				<strong id="costume-viewer-title" data-costume-title></strong>
+				<span data-costume-position></span>
+			</div>
+			<label><input type="checkbox" data-costume-viewer-check> {{ 'Select this look' if costumeEnglish else 'Выбрать образ' }}</label>
+		</div>
+	</dialog>
+</section>
+<script defer src="{{ '/assets/costumes/gallery.js?v=1' | url }}"></script>
