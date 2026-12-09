@@ -71,7 +71,6 @@
 										<li role="none"><a role="menuitem" href="{% if child.href %}{{ child.href | url }}{% else %}{{ (item.href + child.slug + '/') | url }}{% endif %}">{{ child[labelField] }}</a></li>
 										{% endfor %}
 										{% if item.href == '/en/programs/' %}
-										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/events/corporate/#interactives' | url }}">Audience participation</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/events/' | url }}">All events ›</a></li>
 										{% endif %}
@@ -81,7 +80,6 @@
 								<div class="nav__dropdown-col nav__dropdown-col--related">
 									<p class="nav__dropdown-label">Formats</p>
 									<ul class="nav__dropdown-related">
-										<li role="none"><a role="menuitem" href="{{ '/en/events/corporate/#interactives' | url }}">Audience participation</a></li>
 										{% for f in enContent.formats %}{% if not f.hideFromFormats %}<li role="none"><a role="menuitem" href="{{ ('/en/formats/' + f.slug + '/') | url }}">{{ f.title }}</a></li>{% endif %}{% endfor %}
 										<li><a href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 									</ul>
