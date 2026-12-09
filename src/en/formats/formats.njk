@@ -42,6 +42,10 @@ eleventyComputed:
 	</div>
 </section>
 
+{% if format.slug == 'karaoke' %}
+{% include "partials/corporate-interactives.njk" %}
+{% endif %}
+
 <section class="section section--book">
 	<div class="container container--narrow reveal">
 		<h2 class="section__title">{{ format.cta }}.</h2>

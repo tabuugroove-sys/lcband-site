@@ -139,6 +139,10 @@ eleventyComputed:
 </section>
 {% endfor %}
 
+{% if event.slug == 'corporate' %}
+{% include "partials/corporate-interactives.njk" %}
+{% endif %}
+
 {% if event.slug == 'wedding' or event.slug == 'corporate' %}
 <section class="section section--light" id="booking-details">
 	<div class="container container--narrow reveal">
@@ -197,7 +201,7 @@ eleventyComputed:
 	<div class="container container--narrow reveal">
 		<p class="section__eyebrow">Форматы работы</p>
 		<h2 class="section__title">Форматы выступления<br><span class="muted">на корпоративе.</span></h2>
-		<p class="section__lead">Выступаем с хором, аккомпанируем сотрудникам и гостям, проводим караоке с живой группой.</p>
+		<p class="section__lead">Аккомпанируем сотрудникам и гостям, проводим караоке с живой группой.</p>
 	</div>
 	<div class="container reveal">
 		<ul class="formats">

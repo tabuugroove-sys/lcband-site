@@ -44,10 +44,8 @@
     "blocks": [
       {"title":"Employee Interaction","text":"Employees sing with the live band. For a prepared performance, we choose the song in advance and coordinate the stage entrance with your host.","image":"corporate-employee-interactive-live-band.jpg","imageAlt":"Employee interaction with Luxury Cover Band at a corporate event"},
       {"title":"Welcome Set","text":"A subtle acoustic background for reception, buffet and networking.","image":"sax.jpg"},
-      {"title":"Main Program","text":"2×45 or 3×30 minutes, built around the brand and occasion. We can integrate a company anthem, jokes and award categories.","image":"concert-big.jpg"},
-      {"title":"Dancefloor","text":"A final set of current pop, rock and Latin hits.","image":"corporate-dancefloor-live-cover-band.jpg","imageAlt":"Corporate dancefloor with Luxury Cover Band"}
+      {"title":"Main Program","text":"2×45 or 3×30 minutes, built around the brand and occasion. We can integrate a company anthem, jokes and award categories.","image":"concert-big.jpg"}
     ],
-    "featuredVideo": "interact-chainsmokers",
     "faq": [
       {"q":"Which formats work for a corporate event?","a":"From a welcome set and main concert to the final dancefloor. We integrate the band into anything from a product launch to a New Year party."},
       {"q":"Can employees perform with the band?","a":"Yes. We select the song and coordinate the stage entrance with your host. Preparation and rehearsal requirements depend on the chosen performance."},

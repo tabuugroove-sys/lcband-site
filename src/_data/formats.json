@@ -1,6 +1,7 @@
 [
 	{
 		"slug": "choir-collab",
+		"hideFromRuFormats": true,
 		"title": "Хор-коллаборация",
 		"eyebrow": "Автор · Хор · Живой бенд",
 		"headline": "Ваша песня в голосах хора.",

@@ -334,7 +334,7 @@ h1, h2, h3, p { margin: 0; }
 	}
 	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-cols {
 		grid-template-columns: repeat(2, max-content);
-		gap: clamp(28px, 5vw, 76px);
+		gap: clamp(36px, 8vw, 112px);
 	}
 	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-col--main { grid-column: 1; }
 	.nav__item[data-nav-path$="/vocalists/"] .nav__dropdown-col--cta { grid-column: 2; }

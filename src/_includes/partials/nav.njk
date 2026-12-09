@@ -71,6 +71,7 @@
 										<li role="none"><a role="menuitem" href="{% if child.href %}{{ child.href | url }}{% else %}{{ (item.href + child.slug + '/') | url }}{% endif %}">{{ child[labelField] }}</a></li>
 										{% endfor %}
 										{% if item.href == '/en/programs/' %}
+										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/events/corporate/#interactives' | url }}">Audience participation</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/events/' | url }}">All events ›</a></li>
 										{% endif %}
@@ -80,7 +81,8 @@
 								<div class="nav__dropdown-col nav__dropdown-col--related">
 									<p class="nav__dropdown-label">Formats</p>
 									<ul class="nav__dropdown-related">
-										{% for f in enContent.formats %}<li role="none"><a role="menuitem" href="{{ ('/en/formats/' + f.slug + '/') | url }}">{{ f.title }}</a></li>{% endfor %}
+										<li role="none"><a role="menuitem" href="{{ '/en/events/corporate/#interactives' | url }}">Audience participation</a></li>
+										{% for f in enContent.formats %}{% if not f.hideFromFormats %}<li role="none"><a role="menuitem" href="{{ ('/en/formats/' + f.slug + '/') | url }}">{{ f.title }}</a></li>{% endif %}{% endfor %}
 										<li><a href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 									</ul>
 								</div>
@@ -102,7 +104,11 @@
 								{% endif %}
 								<div class="nav__dropdown-col nav__dropdown-col--cta">
 									<p class="nav__dropdown-label">Write to us</p>
-									<ul class="nav__dropdown-related"><li><a href="{{ site.whatsapp }}">Message on WhatsApp</a></li><li><a href="{{ '/en/#videos' | url }}">Watch videos</a></li></ul>
+									<ul class="nav__dropdown-related">
+										{% if item.href == '/en/vocalists/' %}<li><a href="{{ site.telegramIntl }}">Message on Telegram</a></li>{% endif %}
+										<li><a href="{{ site.whatsapp }}">Message on WhatsApp</a></li>
+										<li><a href="{{ '/en/#videos' | url }}">Watch videos</a></li>
+									</ul>
 								</div>
 								{% endif %}
 							</div>
@@ -163,6 +169,7 @@
 										<li role="none"><a role="menuitem" href="{% if child.href %}{{ child.href | url }}{% else %}{{ (item.href + child.slug + '/') | url }}{% endif %}">{{ child[labelField] }}</a></li>
 										{% endfor %}
 										{% if item.href == '/programs/' %}
+										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/events/corporate/#interactives' | url }}">Интерактивы</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/formats/' | url }}">Все форматы ›</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/events/' | url }}">Все события ›</a></li>
 										{% endif %}
@@ -172,6 +179,7 @@
 								<div class="nav__dropdown-col nav__dropdown-col--related">
 									<p class="nav__dropdown-label">Форматы</p>
 									<ul class="nav__dropdown-related">
+										<li role="none"><a role="menuitem" href="{{ '/events/corporate/#interactives' | url }}">Интерактивы</a></li>
 										{% for f in formats %}
 										{% if not f.hideFromRuFormats %}<li role="none"><a role="menuitem" href="{{ (f.targetUrl or ('/formats/' + f.slug + '/')) | url }}">{{ f.title }}</a></li>{% endif %}
 										{% endfor %}
@@ -204,6 +212,7 @@
 									<p class="nav__dropdown-label">Написать нам</p>
 									<ul class="nav__dropdown-related">
 										<li><a href="{{ site.telegram }}">Написать в Телеграм</a></li>
+										{% if item.href == '/vocalists/' %}<li><a href="{{ site.whatsappRu }}">Написать в WhatsApp</a></li>{% endif %}
 										<li><a href="{{ '/#videos' | url }}">Смотреть видео</a></li>
 									</ul>
 								</div>

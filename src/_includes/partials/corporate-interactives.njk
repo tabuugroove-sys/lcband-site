@@ -1,0 +1,15 @@
+{% set english = htmlLang == 'en' %}
+{% set items = (corporateInteractives.en | internationalVideos) if english else corporateInteractives.ru %}
+{% set p = {title: 'Audience participation' if english else 'Интерактивы'} %}
+<section class="section section--elev program-video-carousel" id="interactives" aria-labelledby="interactives-title">
+	<div class="container container--narrow reveal">
+		<h2 class="section__title" id="interactives-title">{{ 'Want to get guests involved?' if english else 'Хотели интерактивов?' }}<br><span class="stage-gradient-text">{{ 'We have you covered.' if english else 'Есть у меня' }}</span></h2>
+		{% if items | length > 1 %}
+		<div class="program-video-carousel__controls" aria-label="{{ 'Video carousel controls' if english else 'Управление видеокаруселью' }}">
+			<button class="program-video-carousel__btn" type="button" data-video-carousel-prev aria-label="{{ 'Previous video' if english else 'Предыдущее видео' }}">&#8249;</button>
+			<button class="program-video-carousel__btn" type="button" data-video-carousel-next aria-label="{{ 'Next video' if english else 'Следующее видео' }}">&#8250;</button>
+		</div>
+		{% endif %}
+	</div>
+	{% include "partials/program-index-rail.njk" %}
+</section>

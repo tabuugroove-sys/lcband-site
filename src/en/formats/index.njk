@@ -3,16 +3,16 @@ layout: layouts/base.njk
 htmlLang: en
 ogLocale: en_US
 title: Formats — Luxury Cover Band
-description: "Live formats by Luxury Cover Band: choir collaboration, corporate home band, live karaoke, welcome program and a campfire guitarist."
+description: "Live formats by Luxury Cover Band: corporate home band, live karaoke, welcome program and a campfire guitarist."
 permalink: /en/formats/
 ---
 
 <section class="page-hero page-hero--list">
 	<div class="container container--narrow">
 		<p class="page-hero__breadcrumb"><a href="{{ '/en/' | url }}">{{ site.shortName }}</a> <span>·</span><span>Formats</span></p>
-		<p class="page-hero__eyebrow">Five formats</p>
+		<p class="page-hero__eyebrow">Live music</p>
 		<h1 class="page-hero__title">Live formats<br><span class="muted">for your event.</span></h1>
-		<p class="page-hero__lead">From choir collaborations and live karaoke to a welcome set or intimate songs by the fire.</p>
+		<p class="page-hero__lead">From live karaoke and a welcome set to intimate songs by the fire.</p>
 	</div>
 </section>
 
@@ -20,7 +20,7 @@ permalink: /en/formats/
 	<div class="container reveal">
 		<ul class="formats">
 			{% for f in enContent.formats %}
-			<li class="format">
+			{% if not f.hideFromFormats %}<li class="format">
 				<a class="format__link" href="{{ ('/en/formats/' + f.slug + '/') | url }}">
 					<div class="format__photo"><img src="{{ ('/' + f.poster) | url }}" alt="{{ f.title }} — LC Band format" loading="lazy"></div>
 					<div class="format__body">
@@ -30,7 +30,7 @@ permalink: /en/formats/
 						<span class="format__more">Learn more ›</span>
 					</div>
 				</a>
-			</li>
+			</li>{% endif %}
 			{% endfor %}
 		</ul>
 	</div>
