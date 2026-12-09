@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $lang = substr(attribution_text($_POST['language'] ?? '', 16), 0, 2);
 $destinations = in_array($lang, ['', 'ru'], true)
     ? ['tg' => 'https://t.me/LuxuryBand_ru', 'wa' => 'https://wa.me/79167111444']
-    : ['tg' => 'https://t.me/+971502776169', 'wa' => 'https://wa.me/971502776169'];
+    : ['tg' => 'https://t.me/LuxuryBand_ru', 'wa' => 'https://wa.me/971502776169'];
 $channel = attribution_text($_POST['channel'] ?? '', 2);
 if (!isset($destinations[$channel])) {
     http_response_code(400);

@@ -39,7 +39,7 @@ for (const locale of locales) {
     expect(audit.attributes.join(' ')).not.toMatch(/[А-Яа-яЁё]/);
     expect(JSON.stringify(audit.schemas)).not.toMatch(/[А-Яа-яЁё]/);
     expect(audit.wrongLinks).toEqual([]);
-    await expect(page.locator('a[href*="t.me"]:not([href="https://t.me/+971502776169"])')).toHaveCount(0);
+    await expect(page.locator('a[href*="t.me"]:not([href="https://t.me/LuxuryBand_ru"])')).toHaveCount(0);
     expect(await page.locator('a[href="https://wa.me/971502776169"]').count()).toBeGreaterThan(0);
     expect(errors).toEqual([]);
   });
