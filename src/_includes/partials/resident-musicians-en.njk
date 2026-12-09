@@ -18,6 +18,7 @@
     <h2 class="section__title" id="residents-title">{{ 'Our resident artists' if english else 'Наши резиденты' }}</h2>
     <ul class="residents__list" role="list">
       {% for person in roster %}
+      {% if not (person.id in hiddenResidentIds) %}
       <li>
         {% if person.url %}<a class="residents__card" href="{{ ((person.urlEn or person.url) if english else person.url) | url }}"{% if english and not person.urlEn %} hreflang="ru"{% endif %}>{% else %}<div class="residents__card">{% endif %}
           {% set portrait = '/assets/vocalists/residents/covers-20261204/' + person.id + '.webp' %}
@@ -30,6 +31,7 @@
           {% if person.url %}<span class="residents__more">{{ ('Details (in Russian)' if not person.urlEn else 'Details') if english else 'Подробнее' }} <span aria-hidden="true">›</span></span>{% endif %}
         {% if person.url %}</a>{% else %}</div>{% endif %}
       </li>
+      {% endif %}
       {% endfor %}
     </ul>
   </div>

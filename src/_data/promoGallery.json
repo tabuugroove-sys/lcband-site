@@ -74,6 +74,14 @@
       "ratio": 0.842
     },
     {
+      "slug": "black-gold-art-deco-duet",
+      "title": "Чёрный и золото · дуэт",
+      "titleEn": "Black & Gold · Duet",
+      "priority": false,
+      "original": "assets/costumes/black-gold-art-deco-duet.jpg",
+      "fullFrame": true
+    },
+    {
       "slug": "shimmer",
       "title": "Световое шоу",
       "titleEn": "Light show",
@@ -133,13 +141,14 @@
       "ratio": 0.75
     },
     {
-      "slug": "all-black",
-      "title": "All Black",
-      "titleEn": "All Black",
+      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
+      "title": "Чёрный · пайетки",
+      "titleEn": "Black Glitter",
       "priority": false,
-      "original": "assets/promo/lcband/ce78d8367f67c1bc15c026d0.jpeg",
-      "lineup": true,
-      "ratio": 1.134
+      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png",
+      "cropY": 33,
+      "hoverY": 100,
+      "ratio": 0.668
     },
     {
       "slug": "dark-green",
@@ -159,16 +168,6 @@
       "original": "assets/promo/lcband/43f59db6cda9248f0dba7d26.jpeg",
       "lineup": true,
       "ratio": 1.134
-    },
-    {
-      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
-      "title": "Чёрный · пайетки",
-      "titleEn": "Black Glitter",
-      "priority": false,
-      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png",
-      "cropY": 33,
-      "hoverY": 100,
-      "ratio": 0.668
     },
     {
       "slug": "flowers",
