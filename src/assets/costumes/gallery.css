@@ -164,8 +164,12 @@ html:has(.costume-viewer[open]) { overflow: hidden; }
    units in the template. The original photo remains behind the click target. */
 @media (hover: hover) and (min-width: 735px) {
 	.costume-gallery .ig-tile--measured {
-		--portrait-head-gap: 12px;
-		--portrait-shoe-gap: 5px;
+		--portrait-head-gap: 16px;
+		--portrait-shoe-gap: 1px;
+	}
+	.costume-gallery .ig-tile--measured:is([data-look="black-silver"], [data-look="wedding-trio-no-stands"], [data-look="black-red"]) {
+		--portrait-head-gap: 15px;
+		--portrait-shoe-gap: 2px;
 	}
 	.costume-gallery .ig-tile--measured .ig-tile__link img {
 		position: absolute;
