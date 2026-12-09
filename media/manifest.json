@@ -813,6 +813,26 @@
       "sha256": "d88ab3d27979b6989df310c5f77e536dbbf81a1b51faee0ddca2056dd3cb4a6b"
     },
     {
+      "path": "assets/video/mp4/pavel-kirsuber-akustika.mp4",
+      "bytes": 3760648,
+      "sha256": "68fcc75eefa1b86732c08c434fe94a818cc7fb6cd158dc334418cb6cf4587e6a"
+    },
+    {
+      "path": "assets/video/mp4/pavel-kirsuber-scena.mp4",
+      "bytes": 5022710,
+      "sha256": "bb77fbbd9cb6467e55e487f769ce623aa6de946a01d2651d8b88194f88ca74b9"
+    },
+    {
+      "path": "assets/video/mp4/pavel-kirsuber-u-kostra.mp4",
+      "bytes": 9835541,
+      "sha256": "09713196c178b604d6687e4b9903741af5808cd8c257427d585f1b9c4e0b46de"
+    },
+    {
+      "path": "assets/video/mp4/pavel-kirsuber-vmeste.mp4",
+      "bytes": 6046784,
+      "sha256": "90b4ae0d21ae378a66c276db6df0e1b738856fe8fc7b3b036945afe9da872809"
+    },
+    {
       "path": "assets/video/mp4/ph-20261030-epic-03-square.mp4",
       "bytes": 1167280,
       "sha256": "bb6fe4170f5c7733560e13c501c2fc6c1a9f2feea1aa627870d30b71282de8ee"

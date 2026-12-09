@@ -50,6 +50,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev": "aleksey-osichev" });
 	eleventyConfig.addPassthroughCopy({ "standalone/aleksey-osichev-live": "aleksey-osichev-live" });
 	eleventyConfig.addPassthroughCopy({ "standalone/gabriel-linares": "gabriel-linares" });
+	eleventyConfig.addPassthroughCopy({ "standalone/pavel-kirsuber": "pavel-kirsuber" });
 	eleventyConfig.addShortcode("riderBuilder", renderRiderBuilder);
 	eleventyConfig.addWatchTarget("standalone/rider-builder/");
 	eleventyConfig.addPassthroughCopy("src/assets/repertoire/repertoire.pdf");
