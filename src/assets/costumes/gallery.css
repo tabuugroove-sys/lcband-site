@@ -142,3 +142,20 @@ html:has(.costume-viewer[open]) { overflow: hidden; }
 @media (max-width: 440px) {
 	.costume-viewer__main { height: 72dvh; }
 }
+
+/* Shorten the desktop portrait reveal while retaining the original floor. */
+@media (hover: hover) and (min-width: 735px) {
+	.costume-gallery .ig-tile--crop img {
+		transition: object-position 1s cubic-bezier(.22, .8, .2, 1), scale 1s cubic-bezier(.22, .8, .2, 1);
+	}
+	.costume-gallery .ig-tile--crop:hover img {
+		object-position: 50% 100%;
+		scale: 1;
+	}
+	.costume-gallery .ig-tile--crop:hover .ig-tile__link {
+		bottom: min(0px, calc((1 - 1 / var(--photo-ratio, 1)) * 100% + 18px));
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.costume-gallery .ig-tile--crop img { transition: none; }
+}
