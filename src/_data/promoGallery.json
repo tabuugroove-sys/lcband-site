@@ -108,7 +108,8 @@
       "titleEn": "Black & Gold · Duet",
       "priority": false,
       "original": "assets/costumes/black-gold-art-deco-duet.jpg",
-      "fullFrame": true
+      "cropY": 12,
+      "ratio": 0.8
     },
     {
       "slug": "black-sequins-live-group",
