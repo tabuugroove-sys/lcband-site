@@ -21,6 +21,7 @@
       <li>
         {% if person.url %}<a class="residents__card" href="{{ ((person.urlEn or person.url) if english else person.url) | url }}"{% if english and not person.urlEn %} hreflang="ru"{% endif %}>{% else %}<div class="residents__card">{% endif %}
           {% set portrait = '/assets/vocalists/residents/covers-20261204/' + person.id + '.webp' %}
+          {% if person.id == 'jack' %}{% set portrait = '/assets/vocalists/residents/jack-burgundy-live.webp' %}{% endif %}
           {% if person.id == 'aleksey' %}{% set portrait = '/assets/vocalists/residents/aleksey-copper-final.webp' %}{% endif %}
           {% if person.id == "darya" %}{% include "partials/darya-card-portrait.njk" %}{% else %}<img class="residents__photo" src="{{ portrait | url }}" width="528" height="660" alt="" loading="lazy" decoding="async">{% endif %}
           <h3>{{ person.en if english else person.ru }}</h3>

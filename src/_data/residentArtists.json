@@ -138,7 +138,7 @@
     "en": "Darya",
     "role": "Вокал",
     "roleEn": "Vocals",
-    "color": "#695043",
+    "color": "#57232c",
     "cover": "/assets/vocalists/residents/darya/stage.jpg",
     "heroCover": "/assets/vocalists/residents/darya/hero-live.jpg",
     "about": "Дарья поёт и преподаёт вокал. На сцене у неё есть два разных звучания: лаунж с элементами джаза и авторские песни проекта RUNNA.",
@@ -152,15 +152,17 @@
         "key": "ov4ch6",
         "slug": "resident-darya-duet",
         "src": "/assets/video/mp4/resident-darya-duet.mp4",
-        "title": "Концертный дуэт",
-        "titleEn": "Live duet",
+        "title": "Dance Monkey · концертный дуэт",
+        "titleEn": "Dance Monkey · live duet",
         "poster": "/assets/video/posters/share/resident-darya-duet.jpg"
       }
     ],
     "frame": {
       "scale": 1,
-      "y": 0
-    }
+      "y": 0,
+      "fill": "#40161c"
+    },
+    "cardCover": "/assets/vocalists/residents/darya/portrait-burgundy.webp"
   },
   {
     "id": "aleksey",
@@ -197,10 +199,7 @@
     "cover": "/assets/vocalists/residents/photos-live/alisa.webp",
     "about": "В репертуаре Алисы есть «Улетаю» А-Студио и «Босая» группы 2Маши. Начните с видеозаписи, чтобы услышать её голос.",
     "aboutEn": "Alisa’s repertoire includes A-Studio’s Uletayu and Bosaya by 2Mashi. Listen to her voice in the performance below.",
-    "photos": [
-      "/assets/vocalists/residents/alisa-stage/red-stage.webp",
-      "/assets/vocalists/residents/alisa-stage/amber-stage.webp"
-    ],
+    "photos": [],
     "tracks": [
       {
         "key": "cmkuas",
@@ -223,8 +222,7 @@
     "frame": {
       "scale": 1.041,
       "y": -4.1
-    },
-    "stagedPhotos": true
+    }
   },
   {
     "id": "gabriel",
@@ -316,7 +314,7 @@
     "en": "Jack",
     "role": "Джазовый вокал",
     "roleEn": "Jazz vocals",
-    "color": "#080ac2",
+    "color": "#541827",
     "cover": "/assets/vocalists/residents/photos-live/jack.webp",
     "about": "Джазовый вокал в живом исполнении. На записи можно услышать голос Джека, его фразировку и работу с микрофоном.",
     "aboutEn": "Jazz vocals in a live performance. Listen to Jack’s phrasing and the way he uses the microphone.",
@@ -326,15 +324,17 @@
         "key": "1k3mrgn",
         "slug": "resident-jack-jazz",
         "src": "/assets/video/mp4/resident-jack-jazz.mp4",
-        "title": "Jack вживую",
-        "titleEn": "Jack live",
+        "title": "Georgia on My Mind · вживую",
+        "titleEn": "Georgia on My Mind · live",
         "poster": "/assets/video/posters/share/resident-jack-jazz.jpg"
       }
     ],
     "frame": {
-      "scale": 1.268,
-      "y": -26.82
-    }
+      "scale": 1,
+      "y": 0,
+      "fill": "#40101e"
+    },
+    "cardCover": "/assets/vocalists/residents/jack-burgundy-live.webp"
   },
   {
     "id": "old-money",

@@ -3,6 +3,107 @@
     "note": "Лаунж с джазовыми интонациями и боса-новой. У Дарьи есть и авторский проект RUNNA: в нём она поёт на русском языке.",
     "groups": [
       {
+        "label": "Основной сет",
+        "songs": [
+          "ANNA ASTI · Царица",
+          "Люся Чеботина · Солнце Монако",
+          "Люся Чеботина · Плакал Голливуд",
+          "BEARWOLF · Один в поле воин",
+          "Миа Бойка · Экспонат",
+          "Dua Lipa · Don’t Start Now",
+          "SEREBRO · Между нами любовь",
+          "ANNA ASTI · По барам",
+          "Дима Билан · Это была любовь",
+          "Татьяна Куртукова · Матушка",
+          "Mark Ronson feat. Bruno Mars · Uptown Funk",
+          "MONATIK · Кружит",
+          "Alice Merton · No Roots",
+          "IOWA · Улыбайся",
+          "2Маши · Босая",
+          "2Маши · Мама, я танцую",
+          "Сливки · Venus",
+          "Sia · Cheap Thrills",
+          "Tones and I · Dance Monkey",
+          "Валерий Меладзе · Текила-любовь",
+          "Валерий Меладзе · Салют, Вера!",
+          "Zivert · Credo",
+          "Zivert · Beverly Hills",
+          "Zivert · Life",
+          "Aerosmith · I Don’t Want to Miss a Thing",
+          "Вера Брежнева · Реальная жизнь",
+          "LOBODA · Твои глаза",
+          "LOBODA · SuperSTAR",
+          "Блестящие · За четыре моря",
+          "SEREBRO · Мама Люба",
+          "Paradisio · Bailando",
+          "Boney M. · Sunny",
+          "Moloko · Sing It Back",
+          "Анжелика Варум и Леонид Агутин · Всё в твоих руках",
+          "Sam Smith · I’m Not the Only One",
+          "Gloria Gaynor · I Will Survive",
+          "Jennifer Lopez · Let’s Get Loud",
+          "Tina Turner · The Best",
+          "Let It Snow! Let It Snow! Let It Snow!",
+          "Ева Польна · Почему ты",
+          "Kylie Minogue · In Your Eyes",
+          "The Baseballs · Umbrella",
+          "IOWA · Бьёт бит",
+          "Modjo · Lady (Hear Me Tonight)",
+          "Леонид Агутин · Как не думать о тебе",
+          "Жанна Агузарова · Ленинградский рок-н-ролл",
+          "Ассорти · Синий иней",
+          "Maroon 5 · This Love",
+          "Настя Каменских · Хуторянка",
+          "Мираж · Музыка нас связала",
+          "Ray Charles · Hit the Road Jack",
+          "The Pussycat Dolls · Sway",
+          "L-O-V-E",
+          "Elton John · Sorry Seems to Be the Hardest Word",
+          "Чичерина · Ту-лу-ла",
+          "ВИА Гра · Мир, о котором я не знала до тебя",
+          "ВИА Гра · Бриллианты",
+          "Rihanna · We Found Love",
+          "Duffy · Mercy",
+          "Дмитрий Маликов · Снежинка",
+          "А’Студио · Ты и я",
+          "Полина Гагарина · Спектакль окончен",
+          "Жанна Агузарова · А снег идёт",
+          "Shouse · Love Tonight"
+        ]
+      },
+      {
+        "label": "Лаунж и встреча гостей",
+        "songs": [
+          "Sunny",
+          "No Doubt · Don’t Speak",
+          "Dean Martin · Let It Snow!",
+          "Chris Isaak · Wicked Game",
+          "Artik & Asti · Грустный дэнс",
+          "Gloria Gaynor · I Will Survive",
+          "The Pussycat Dolls · Sway",
+          "Ed Sheeran · Perfect",
+          "Ева Польна · Почему ты",
+          "Duffy · Mercy",
+          "Runnin’ (Lose It All)",
+          "Анжелика Варум и Леонид Агутин · Всё в твоих руках",
+          "Как не думать о тебе",
+          "Maroon 5 · This Love",
+          "Modjo · Lady (Hear Me Tonight)",
+          "The Police · Every Breath You Take",
+          "Elton John · Sorry Seems to Be the Hardest Word",
+          "Killing Me Softly",
+          "Shawn Mendes и Camila Cabello · Señorita",
+          "Eurythmics · Sweet Dreams",
+          "Tones and I · Dance Monkey",
+          "2Маши · Босая",
+          "IOWA · Улыбайся",
+          "А’Студио · Любовь-река",
+          "José James · Trouble",
+          "John Legend · All of Me",
+          "Sting · Desert Rose"
+        ]
+      },
+      {
         "label": "Авторская запись RUNNA",
         "songs": [
           "Мантра"
@@ -19,9 +120,21 @@
         "songs": [
           "Танцуй (Baila)"
         ]
+      },
+      {
+        "label": "Песни Габриеля",
+        "songs": [
+          "Baila Africa",
+          "Mi Libertad",
+          "Somos Alma",
+          "Amigo",
+          "На Рождество"
+        ]
       }
     ],
-    "note": "В карнавальной программе вокальные номера чередуются с танцевальными выходами."
+    "note": "В карнавальной программе вокальные номера чередуются с танцевальными выходами.",
+    "source": "https://music.apple.com/us/artist/gabriel-linares/1153772792",
+    "sourceLabel": "Записи Габриеля"
   },
   "karina": {
     "groups": [
@@ -52,10 +165,27 @@
     "sourceLabel": "Авторская музыка RAIM"
   },
   "sergey": {
-    "note": "Здесь поёте вы, а Сергей сопровождает вас на рояле. Пришлите названия песен и удобную тональность, чтобы заранее согласовать аккомпанемент."
+    "note": "Здесь поёте вы, а Сергей сопровождает вас на рояле. Пришлите названия песен и удобную тональность, чтобы заранее согласовать аккомпанемент.",
+    "groups": [
+      {
+        "label": "Гости поют под рояль",
+        "en": "From a live piano karaoke set",
+        "songs": [
+          "Отпетые мошенники · Люби меня, люби"
+        ]
+      }
+    ]
   },
   "jack": {
-    "note": "Сольная программа Джека строится вокруг джазового вокала. Если хотите услышать определённый стандарт, уточните его у менеджера перед выступлением."
+    "note": "Сольная программа Джека строится вокруг джазового вокала. Если хотите услышать определённый стандарт, уточните его у менеджера перед выступлением.",
+    "groups": [
+      {
+        "label": "Из концертной записи",
+        "songs": [
+          "Ray Charles · Georgia on My Mind"
+        ]
+      }
+    ]
   },
   "davica": {
     "groups": [
@@ -92,7 +222,9 @@
         "label": "Латинская программа",
         "en": "Latin set",
         "songs": [
-          "Los del Río · Macarena"
+          "Los del Río · Macarena",
+          "Enrique Iglesias · Bailando",
+          "Luis Fonsi · Despacito"
         ]
       }
     ]
@@ -104,6 +236,14 @@
         "en": "The Black Eyed Peas tribute",
         "songs": [
           "Let’s Get It Started"
+        ]
+      },
+      {
+        "label": "В живой программе",
+        "en": "Live with the band",
+        "songs": [
+          "Elton John & Dua Lipa · Cold Heart",
+          "Mr. President · Coco Jamboo"
         ]
       }
     ]

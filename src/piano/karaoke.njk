@@ -122,6 +122,12 @@ eleventyComputed:
 </section>
 
 
+<section id="repertoire" class="section" aria-labelledby="piano-repertoire-title"><div class="container container--narrow">
+  <p class="section__eyebrow">{{ show.name }}</p><h2 class="section__title" id="piano-repertoire-title">{{ t('Репертуар','Repertoire') }}</h2>
+  {% if raim %}<h3>{{ t('Авторские песни RAIM','Original songs by RAIM') }}</h3><ul>{% for song in artistSetlists.raim.groups[0].songs %}<li>{{ (artistSongTitlesEn[song] or song) if en else song }}</li>{% endfor %}</ul>
+  {% else %}<h3>{{ t('Из живой записи караоке','From a live karaoke performance') }}</h3><ul><li>{{ t(artistSetlists.sergey.groups[0].songs[0], 'Otpetye Moshenniki · Lyubi menya, lyubi') }}</li></ul>{% endif %}
+  <p>{{ t('Для караоке пришлите песни, которые хотите спеть сами. Тональность и аранжировку согласуем с пианистом.','For karaoke, send the songs you want to sing. We’ll agree on the key and arrangement with the pianist.') }}</p>
+</div></section>
 <section class="section section--light pk-next" aria-labelledby="pk-next-title">
 	<div class="container container--narrow">
 		<p class="section__eyebrow">Piano Sessions</p>
