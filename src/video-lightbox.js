@@ -29,6 +29,12 @@
 	let lightboxPicker = null;
 	let lightboxPrev = null;
 	let lightboxNext = null;
+	let lightboxEnd = null;
+	let lightboxEndGrid = null;
+	let lightboxEndAgain = null;
+	let endItems = [];
+	let playlistItems = null;
+	let playlistLoading = null;
 	let currentVideoKey = null;
 	let currentVideoTitle = '';
 	let currentVideoPoster = '';
@@ -83,6 +89,29 @@
 		lightboxNext.innerHTML = '<span aria-hidden="true">›</span>';
 		lightbox.appendChild(lightboxNext);
 
+		// «Watch next» end screen: offered when a clip finishes, over the same list the arrows use.
+		lightboxEnd = document.createElement('div');
+		lightboxEnd.className = 'lightbox__end';
+		lightboxEnd.hidden = true;
+		lightboxEnd.setAttribute('role', 'region');
+		lightboxEnd.setAttribute('aria-label', copy.watchNext);
+		lightboxEnd.innerHTML = '<div class="lightbox__end-box"><h2 class="lightbox__end-title"></h2><ul class="lightbox__end-grid"></ul><button type="button" class="lightbox__end-again"></button></div>';
+		lightboxEnd.querySelector('.lightbox__end-title').textContent = copy.watchNext;
+		lightboxEndGrid = lightboxEnd.querySelector('.lightbox__end-grid');
+		lightboxEndAgain = lightboxEnd.querySelector('.lightbox__end-again');
+		lightboxEndAgain.textContent = copy.watchAgain;
+		lightbox.appendChild(lightboxEnd);
+		lightboxEndAgain.addEventListener('click', () => {
+			hideEnd();
+			lightboxVideoEl.currentTime = 0;
+			lightboxVideoEl.play().catch(() => {});
+		});
+		lightboxEndGrid.addEventListener('click', (e) => {
+			const tile = e.target.closest('button[data-end-index]');
+			const item = tile && endItems[Number(tile.dataset.endIndex)];
+			if (item) openVideo(item.key, item.title, item.poster);
+		});
+
 		lightboxPrev.addEventListener('click', (e) => {
 			e.stopPropagation();
 			openAdjacentMedia(-1);
@@ -93,16 +122,11 @@
 			openAdjacentMedia(1);
 		});
 
-		const advanceBeforeEnd = () => {
-			if (!currentVideoKey || !lightbox.classList.contains('is-open') || lightboxVideoEl.style.display === 'none') return;
-			if (document.hidden || document.querySelector('.video-share-dialog[open]') || lightboxVideoEl.seeking) return;
-			if (lightboxVideoEl.paused && !lightboxVideoEl.ended) return;
-			const duration = lightboxVideoEl.duration;
-			if (!Number.isFinite(duration) || duration <= 0) return;
-			if (duration - lightboxVideoEl.currentTime <= Math.min(3, duration / 2)) openAdjacentVideo(1);
-		};
-		lightboxVideoEl.addEventListener('timeupdate', advanceBeforeEnd);
-		lightboxVideoEl.addEventListener('ended', advanceBeforeEnd);
+		lightboxVideoEl.addEventListener('ended', () => {
+			if (!currentVideoKey || !lightbox.classList.contains('is-open')) return;
+			playlistReady().then(() => { if (lightboxVideoEl.ended && currentVideoKey) showEnd(); });
+		});
+		lightboxVideoEl.addEventListener('playing', hideEnd);
 
 		lightboxPicker.addEventListener('click', (e) => {
 			const btn = e.target.closest('button');
@@ -274,8 +298,87 @@
 		}, []);
 	}
 
+	// The site-wide list (/embed/playlist.json) backs a clip that has no neighbours of its own,
+	// e.g. a single «watch» button in a hero, so arrows and the end screen exist for every video.
+	function playlistReady() {
+		if (!playlistLoading) {
+			const lang = document.documentElement.lang.slice(0, 2);
+			playlistLoading = fetch('/embed/playlist.json', { cache: 'no-cache' })
+				.then(response => response.ok ? response.json() : Promise.reject(new Error('playlist ' + response.status)))
+				.then(data => {
+					playlistItems = (data.items || [])
+						.filter(item => item.slug && item.poster && (lang === 'ru' || item.intl))
+						.map(item => ({
+							key: item.slug,
+							title: (lang !== 'ru' && item.titleEn) || item.title,
+							poster: `/assets/video/posters/${(lang !== 'ru' && item.posterIntl) || item.poster}-720.webp`
+						}));
+					updateVideoNav();
+				})
+				.catch(() => { playlistItems = []; });
+		}
+		return playlistLoading;
+	}
+
+	function getNavItems() {
+		const local = getVideoItems();
+		if (local.length > 1 && local.some(item => item.key === currentVideoKey)) return local;
+		const shared = (playlistItems || []).filter(item => allowedVideoForLocale(item.key));
+		return shared.length ? shared : local;
+	}
+
+	function hideEnd() {
+		if (!lightboxEnd || lightboxEnd.hidden) return false;
+		lightboxEnd.hidden = true;
+		lightboxEndGrid.replaceChildren();
+		endItems = [];
+		return true;
+	}
+
+	function showEnd() {
+		if (!lightboxEnd) return;
+		try {
+			if (document.fullscreenElement) document.exitFullscreen();
+			else if (lightboxVideoEl.webkitDisplayingFullscreen) lightboxVideoEl.webkitExitFullscreen();
+		} catch {}
+		const items = getNavItems();
+		const index = items.findIndex(item => item.key === currentVideoKey);
+		const limit = window.matchMedia('(max-height:430px)').matches ? 4 : 6;
+		lightboxEndGrid.replaceChildren();
+		endItems = [];
+		for (let step = 0, at = index < 0 ? 0 : index + 1; step < items.length && endItems.length < limit; step++, at++) {
+			const item = items[at % items.length];
+			if (item.key === currentVideoKey) continue;
+			const li = document.createElement('li');
+			const tile = document.createElement('button');
+			tile.type = 'button';
+			tile.className = 'lightbox__end-tile';
+			tile.dataset.endIndex = String(endItems.length);
+			if (item.poster) {
+				const img = document.createElement('img');
+				img.alt = '';
+				img.decoding = 'async';
+				img.src = item.poster;
+				tile.append(img);
+			}
+			const play = document.createElement('span');
+			play.className = 'lightbox__end-play';
+			play.setAttribute('aria-hidden', 'true');
+			const caption = document.createElement('span');
+			caption.className = 'lightbox__end-caption';
+			caption.textContent = item.title;
+			tile.append(play, caption);
+			li.append(tile);
+			lightboxEndGrid.append(li);
+			endItems.push(item);
+		}
+		lightboxEnd.classList.toggle('is-empty', !endItems.length);
+		lightboxEnd.hidden = false;
+		lightboxEndAgain.focus({ preventScroll: true });
+	}
+
 	function updateVideoNav() {
-		const items = getVideoItems();
+		const items = getNavItems();
 		const show = !!currentVideoKey && items.length > 1;
 		[lightboxPrev, lightboxNext].forEach(btn => {
 			if (!btn) return;
@@ -285,11 +388,10 @@
 	}
 
 	function openAdjacentVideo(direction) {
-		const items = getVideoItems();
+		const items = getNavItems();
 		if (!currentVideoKey || items.length < 2) return;
 		const index = items.findIndex(item => item.key === currentVideoKey);
-		if (index < 0) return;
-		const next = items[(index + direction + items.length) % items.length];
+		const next = index < 0 ? items[direction > 0 ? 0 : items.length - 1] : items[(index + direction + items.length) % items.length];
 		openVideo(next.key, next.title, next.poster);
 	}
 
@@ -297,6 +399,8 @@
 		if (!lightbox || !allowedVideoForLocale(key)) return;
 		currentPhotos = [];
 		buildVideoUI();
+		hideEnd();
+		playlistReady();
 		if (!lightbox.classList.contains('is-open')) originalOverflow = document.body.style.overflow;
 		currentVideoKey = key;
 		currentVideoTitle = title || copy.video;
@@ -380,6 +484,7 @@
 			lightboxVideoEl.load();
 		}
 		lightbox.classList.remove('is-video-loading');
+		hideEnd();
 		if (lightboxPicker) lightboxPicker.style.display = '';
 		if (lightboxPrev) lightboxPrev.style.display = 'none';
 		if (lightboxNext) lightboxNext.style.display = 'none';

@@ -5714,7 +5714,7 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 
 .about-hero__title {
 	font-family: var(--ff-display);
-	font-size: clamp(32px, 5.4vw, 64px);
+	font-size: clamp(44px, 8.4vw, 104px);
 	font-weight: 600;
 	line-height: 1.08;
 	letter-spacing: -0.015em;
