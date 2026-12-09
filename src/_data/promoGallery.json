@@ -337,6 +337,12 @@
           "poster": "assets/video/posters/teddy-live-lcband.jpg"
         },
         {
+          "slug": "teddy-live-soho-cut6",
+          "title": "Тедди · Soho Rooms",
+          "titleEn": "Teddy · Live at Soho Rooms",
+          "poster": "assets/video/posters/live-soho.jpg"
+        },
+        {
           "slug": "teddy-macarena",
           "title": "ИНТЕРАКТИВ - Teddy · Macarena",
           "titleEn": "Teddy · Macarena",

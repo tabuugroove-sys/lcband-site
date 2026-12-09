@@ -861,8 +861,11 @@ h1, h2, h3, p { margin: 0; }
 	margin-top: 48px;
 }
 
-/* «Скачать промо» на главной: список из четырёх вариантов (ролик и пакет, Full HD и 4K) всплывает над кнопкой. */
+/* «Скачать промо» на главной: список из четырёх вариантов (ролик и пакет, Full HD и 4K) раскрывается под кнопкой. */
 .hero__cta { position: relative; }
+.hero:has(.hero-download[open]) { overflow: visible; z-index: 3; }
+.hero:has(.hero-download[open]) .hero__stage { overflow: hidden; }
+.hero-download { position: relative; }
 .hero-download__button {
 	cursor: pointer;
 	list-style: none;
@@ -875,17 +878,16 @@ h1, h2, h3, p { margin: 0; }
 	height: 7px;
 	border-right: 1.5px solid currentColor;
 	border-bottom: 1.5px solid currentColor;
-	transform: translateY(-2px) rotate(-135deg);
+	transform: translateY(-1px) rotate(45deg);
 	transition: transform 0.2s ease;
 }
-.hero-download:not([open]) .hero-download__button::after { transform: translateY(-1px) rotate(45deg); }
+.hero-download[open] .hero-download__button::after { transform: translateY(-2px) rotate(-135deg); }
 .hero-download:not([open]) .hero-download__menu { display: none; }
 .hero-download__button:hover { background: rgba(255,255,255,0.08); }
 .hero-download__menu {
 	position: absolute;
-	left: 50%;
-	bottom: calc(100% + 12px);
-	transform: translateX(-50%);
+	inset-inline-end: 0;
+	top: calc(100% + 12px);
 	z-index: 5;
 	width: min(92vw, 380px);
 	margin: 0;
@@ -898,6 +900,16 @@ h1, h2, h3, p { margin: 0; }
 	box-shadow: 0 18px 50px rgba(0,0,0,0.45);
 	-webkit-backdrop-filter: blur(18px);
 	backdrop-filter: blur(18px);
+}
+.hero-download__menu::before {
+	content: "";
+	position: absolute;
+	inset: -12px 0 auto;
+	height: 12px;
+}
+@media (max-width: 734px) {
+	.hero-download { position: static; }
+	.hero-download__menu { inset-inline-end: auto; left: 50%; transform: translateX(-50%); }
 }
 .hero-download__menu a {
 	display: flex;
@@ -6845,6 +6857,23 @@ a.pk-film__link:hover .pk-film__play { transform: translate(-50%, -50%) scale(1.
 /* pk:end */
 
 /* Two-line headings: only the second line carries the stage accent. */
-.stage-gradient-text{display:inline-block;color:#732aae}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){.stage-gradient-text{background:linear-gradient(105deg,#b166bb,#9239ce 60%,#6523ac);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
-@media(forced-colors:active){.stage-gradient-text{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
+.section--dark, .section--black {
+	--heading-accent-color: #d697ec;
+	--heading-accent-gradient: linear-gradient(105deg, #e0a1e9, #cc90ee 60%, #bc9aff);
+}
+.stage-gradient-text, :is(.section__title, .page-hero__title) > .muted {
+	display: inline-block;
+	color: var(--heading-accent-color, #732aae);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	.stage-gradient-text, :is(.section__title, .page-hero__title) > .muted {
+		background-image: var(--heading-accent-gradient, linear-gradient(105deg, #b166bb, #9239ce 60%, #6523ac));
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+}
+@media (forced-colors: active) {
+	.stage-gradient-text, :is(.section__title, .page-hero__title) > .muted { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}

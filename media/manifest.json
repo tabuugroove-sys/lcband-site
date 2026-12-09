@@ -1388,6 +1388,16 @@
       "sha256": "e0cd3e3a63ead652c76809a3b42b06d4cc15bdd68bdbe2241d108a6e9e795c15"
     },
     {
+      "path": "assets/video/mp4/teddy-live-soho-cut6-1080.mp4",
+      "bytes": 54515653,
+      "sha256": "15b778c241b6900644a843385469e32f0aa6668afdb2c45b6e3dee4cdbb2a746"
+    },
+    {
+      "path": "assets/video/mp4/teddy-live-soho-cut6-720.mp4",
+      "bytes": 24139400,
+      "sha256": "5aa547903e81790f03854c2d3b6f8f234a6f44bb51a1cb1fd1f3e4024ade60c7"
+    },
+    {
       "path": "assets/video/mp4/teddy-macarena-085b34e08dc4-1080.mp4",
       "bytes": 15604153,
       "sha256": "085b34e08dc4da7514e43c07fcd78786aacaea2af3bace3f1314807c2878fef4"
