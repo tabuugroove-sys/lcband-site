@@ -322,6 +322,13 @@
           "caption": "Teddy · с Luxury Cover Band"
         }
       ],
+      "enVideos": [
+        {
+          "slug": "teddy-live-lcband-en-49s",
+          "titleEn": "Teddy · Live with Luxury Cover Band",
+          "poster": "assets/video/posters/teddy-live-lcband-solo-20261203.jpg"
+        }
+      ],
       "videos": [
         {
           "slug": "teddy-live-lcband",

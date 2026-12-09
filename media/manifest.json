@@ -1368,6 +1368,16 @@
       "sha256": "e0cd3e3a63ead652c76809a3b42b06d4cc15bdd68bdbe2241d108a6e9e795c15"
     },
     {
+      "path": "assets/video/mp4/teddy-live-lcband-en-49s-1080.mp4",
+      "bytes": 63115602,
+      "sha256": "e94062efb0fbc03f798a1e0f20c36be351aabf12ce77e99e3712423af80642d4"
+    },
+    {
+      "path": "assets/video/mp4/teddy-live-lcband-en-49s-720.mp4",
+      "bytes": 31818838,
+      "sha256": "785e621e136c80c450443febe06fb4858fc2dfb894bd920e077fb9291f81a7cb"
+    },
+    {
       "path": "assets/video/mp4/teddy-live-lcband-ff8c47eb2f54-1080.mp4",
       "bytes": 123107731,
       "sha256": "ff8c47eb2f54490db2dfa88946d25a309f0d2208c84f0481e5b9f755d8589cfd"

@@ -1,6 +1,7 @@
 {% set media = promoGallery.vocalists[vocalist.slug] %}
 {% set isEn = htmlLang == 'en' %}
-{% set mediaVideos = (media.videos | internationalVideos) if isEn else media.videos %}
+{% set videos = media.enVideos.concat(media.videos) if isEn and media.enVideos else media.videos %}
+{% set mediaVideos = (videos | internationalVideos) if isEn else videos %}
 {% if vocalist.slug == 'irina' %}
 <section class="section" id="videos"><div class="container reveal">
   <p class="section__eyebrow">{{ vocalist.name }}</p>
