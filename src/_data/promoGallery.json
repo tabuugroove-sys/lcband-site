@@ -177,6 +177,16 @@
       "original": "assets/promo/lcband/7b1a03b5e6f51f1770ba9f34.jpg",
       "lineup": true,
       "ratio": 1.456
+    },
+    {
+      "slug": "black-sequin-stage-costumes-cover-band-vocalists",
+      "title": "Чёрный · пайетки",
+      "titleEn": "Black Glitter",
+      "priority": false,
+      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png",
+      "cropY": 33,
+      "hoverY": 100,
+      "ratio": 0.668
     }
   ],
   "vocalists": {
