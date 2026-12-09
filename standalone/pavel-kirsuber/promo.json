@@ -1,0 +1,44 @@
+[
+  {
+    "name": "photos/pavel-portrait.webp",
+    "path": "pavel-kirsuber/media/pavel-hero.webp",
+    "bytes": 205848,
+    "crc32": "c6e07ed4"
+  },
+  {
+    "name": "photos/pavel-acoustic.webp",
+    "path": "pavel-kirsuber/media/pavel-acoustic.webp",
+    "bytes": 119248,
+    "crc32": "9d4eef34"
+  },
+  {
+    "name": "photos/pavel-electric.webp",
+    "path": "pavel-kirsuber/media/pavel-electric.webp",
+    "bytes": 132384,
+    "crc32": "cc25b728"
+  },
+  {
+    "name": "videos/vmeste.mp4",
+    "path": "assets/video/mp4/pavel-kirsuber-vmeste.mp4",
+    "bytes": 6046784,
+    "crc32": "bec644a2"
+  },
+  {
+    "name": "videos/u-kostra.mp4",
+    "path": "assets/video/mp4/pavel-kirsuber-u-kostra.mp4",
+    "bytes": 9835541,
+    "crc32": "82eb59ab"
+  },
+  {
+    "name": "videos/akustika.mp4",
+    "path": "assets/video/mp4/pavel-kirsuber-akustika.mp4",
+    "bytes": 3760648,
+    "crc32": "34ea2a0d"
+  },
+  {
+    "name": "videos/scena.mp4",
+    "path": "assets/video/mp4/pavel-kirsuber-scena.mp4",
+    "bytes": 5022710,
+    "crc32": "ab989b96"
+  }
+]
