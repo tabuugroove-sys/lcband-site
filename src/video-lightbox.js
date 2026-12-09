@@ -32,6 +32,8 @@
 	let currentVideoKey = null;
 	let currentVideoTitle = '';
 	let currentVideoPoster = '';
+	let currentPhotos = [];
+	let photoIndex = 0;
 	let currentVideoRail = null; // carousel the open video belongs to — arrows stay within it
 	let currentQuality = '1080';
 	let stallCount = 0;
@@ -83,12 +85,12 @@
 
 		lightboxPrev.addEventListener('click', (e) => {
 			e.stopPropagation();
-			openAdjacentVideo(-1);
+			openAdjacentMedia(-1);
 		});
 
 		lightboxNext.addEventListener('click', (e) => {
 			e.stopPropagation();
-			openAdjacentVideo(1);
+			openAdjacentMedia(1);
 		});
 
 		const advanceBeforeEnd = () => {
@@ -278,6 +280,7 @@
 		[lightboxPrev, lightboxNext].forEach(btn => {
 			if (!btn) return;
 			btn.style.display = show ? 'flex' : 'none';
+			btn.setAttribute('aria-label', btn === lightboxPrev ? copy.previousVideo : copy.nextVideo);
 		});
 	}
 
@@ -292,6 +295,7 @@
 
 	function openVideo(key, title, poster) {
 		if (!lightbox || !allowedVideoForLocale(key)) return;
+		currentPhotos = [];
 		buildVideoUI();
 		if (!lightbox.classList.contains('is-open')) originalOverflow = document.body.style.overflow;
 		currentVideoKey = key;
@@ -328,18 +332,38 @@
 	}
 
 	function openImage(src, alt) {
-		originalOverflow = document.body.style.overflow;
 		if (!lightbox || !lightboxImg) return;
+		const opening = !lightbox.classList.contains('is-open');
+		if (opening) originalOverflow = document.body.style.overflow;
+		const showNavigation = currentPhotos.length > 1;
+		if (showNavigation) buildVideoUI();
 		if (lightboxVideoEl) lightboxVideoEl.style.display = 'none';
 		if (lightboxPicker) lightboxPicker.style.display = 'none';
-		if (lightboxPrev) lightboxPrev.style.display = 'none';
-		if (lightboxNext) lightboxNext.style.display = 'none';
+		const lang = document.documentElement.lang.slice(0, 2);
+		const photoLabels = lang === 'ru' ? ['Предыдущее фото', 'Следующее фото']
+			: lang === 'pt' ? ['Foto anterior', 'Próxima foto'] : ['Previous photo', 'Next photo'];
+		[lightboxPrev, lightboxNext].forEach((button, i) => {
+			if (!button) return;
+			button.style.display = showNavigation ? 'flex' : 'none';
+			if (showNavigation) button.setAttribute('aria-label', photoLabels[i]);
+		});
 		lightboxImg.style.display = '';
 		lightboxImg.src = src;
 		lightboxImg.alt = alt || '';
 		lightbox.classList.add('is-open');
 		lightbox.setAttribute('aria-hidden', 'false');
 		document.body.style.overflow = 'hidden';
+		if (opening) lightboxClose?.focus();
+	}
+
+	function openAdjacentMedia(step) {
+		if (currentPhotos.length > 1) {
+			photoIndex = (photoIndex + step + currentPhotos.length) % currentPhotos.length;
+			const target = currentPhotos[photoIndex];
+			openImage(target.href, target.querySelector('img')?.alt);
+		} else {
+			openAdjacentVideo(step);
+		}
 	}
 
 	function closeLightbox() {
@@ -363,15 +387,26 @@
 		currentVideoTitle = '';
 		currentVideoPoster = '';
 		currentVideoRail = null;
+		currentPhotos = [];
 		stallCount = 0;
 	}
 
-	document.querySelectorAll('[data-lightbox]').forEach(a => {
-		a.addEventListener('click', (e) => {
-			e.preventDefault();
-			const img = a.querySelector('img');
-			openImage(a.getAttribute('href'), img?.alt || '');
-		});
+	document.addEventListener('click', e => {
+		const a = e.target.closest('a[data-lightbox]');
+		if (!a || !lightbox || !lightboxImg || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		const gallery = a.closest('[data-photo-loop], .ig-grid, .artist-gallery, ul');
+		const seen = new Set();
+		currentPhotos = gallery ? [...gallery.querySelectorAll('a[data-lightbox]')].filter(link => {
+			if (link.closest('[data-loop-clone], [hidden]') || seen.has(link.href)) return false;
+			seen.add(link.href);
+			return true;
+		}) : [];
+		const found = currentPhotos.findIndex(link => link.href === a.href);
+		photoIndex = found < 0 ? 0 : found;
+		opener = currentPhotos[found] || a;
+		currentVideoKey = null;
+		openImage(a.href, a.querySelector('img')?.alt);
 	});
 
 	document.querySelectorAll('[data-video-carousel]').forEach(track => {
@@ -405,9 +440,10 @@
 	document.addEventListener('keydown', (e) => {
 		if (document.querySelector('.video-share-dialog[open]')) return;
 		if (e.key === 'Escape') closeLightbox();
-		if (!lightbox?.classList.contains('is-open') || !currentVideoKey) return;
-		if (e.key === 'ArrowLeft') openAdjacentVideo(-1);
-		if (e.key === 'ArrowRight') openAdjacentVideo(1);
+		if (!lightbox?.classList.contains('is-open') || (!currentVideoKey && currentPhotos.length < 2)) return;
+		if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+		e.preventDefault();
+		openAdjacentMedia(e.key === 'ArrowLeft' ? -1 : 1);
 	});
 
 	window.LCBPlayer = { showToast, videoUrl, videoQualityExists, allowedVideoForLocale };

@@ -104,13 +104,6 @@
           "title": "LAZ · Фрагмент выступления · 0:23"
         },
         {
-          "src": "assets/video/posters/promo-lets-get-it-started-720.webp",
-          "r": 1.778,
-          "video": "laz-video-03",
-          "title": "LAZ · Let's Get It Started",
-          "src2x": "assets/video/posters/promo-lets-get-it-started-1080.webp"
-        },
-        {
           "src": "assets/jazz-irina/irina-jazz-taking-a-chance-cover-20261129.webp",
           "r": 1.778,
           "video": "irina-jazz-taking-a-chance",
@@ -122,12 +115,6 @@
           "video": "teddy-egor-kreed",
           "title": "Тедди ft. Егор Крид",
           "src2x": "assets/video/posters/teddy-egor-kreed-live-20261203-1080.webp"
-        },
-        {
-          "src": "assets/video/posters/river-teddy-macarena-vendor-720.webp",
-          "r": 1.778,
-          "video": "teddy-macarena-vendor",
-          "title": "Тедди - MACARENA"
         },
         {
           "src": "assets/video/posters/thematic-retro-boyar-720.webp",
@@ -228,11 +215,11 @@
           "title": "Welcome и лаунж"
         },
         {
-          "src": "assets/video/posters/teddy-jzhet-live-20261203-720.webp",
+          "src": "assets/video/posters/teddy-jzhet-stage-20261209-720.webp",
           "r": 1.333,
           "video": "teddy-jzhet",
           "title": "Тедди жжет",
-          "src2x": "assets/video/posters/teddy-jzhet-live-20261203-1080.webp"
+          "src2x": "assets/video/posters/teddy-jzhet-stage-20261209-1080.webp"
         },
         {
           "src": "assets/video/posters/thematic-french-720.webp",

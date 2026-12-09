@@ -103,7 +103,7 @@ export default function (eleventyConfig) {
 		content = content.replace(/assets\/photos\/(?:concert-light\.jpg|wall\/photos--concert-light-(?:300|520)\.webp)(?:\?v=[a-z0-9]+)?/g, (url) => `${url.split('?')[0]}?v=20261030filming`);
 		content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-share.css?v=2"><script src="${pathPrefix}locale.js?v=2" defer></script><script src="${pathPrefix}video-quality.js?v=4" defer></script></head>`);
 		if (content.includes('id="lightbox"') || /\/main\.js(?:\?|"|')/.test(content)) {
-			content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-lightbox.css?v=1"><script src="${pathPrefix}video-lightbox.js?v=2" defer></script></head>`);
+			content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-lightbox.css?v=1"><script src="${pathPrefix}video-lightbox.js?v=3" defer></script></head>`);
 		}
 		if (this.page.url === '/embed/') return content.replace('</head>', `<script src="${pathPrefix}promo-media.js?v=20261030perfect" defer></script></head>`);
 		return content.replace(/live-icon-(720|1080)\.mp4(?!\?)/g, 'live-icon-$1.mp4?v=20261002cut6')

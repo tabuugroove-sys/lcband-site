@@ -6,7 +6,7 @@
 			<button class="program-video-carousel__btn" type="button" aria-controls="teddy-photos-track" aria-label="{{ 'Next photo' if isEn else 'Следующее фото' }}" data-step="1">›</button>
 		</div>
 	</div>
-	<ul class="teddy-gallery__track" id="teddy-photos-track" tabindex="0" aria-labelledby="teddy-photos-title">
+	<ul class="teddy-gallery__track" id="teddy-photos-track" data-photo-loop tabindex="0" aria-labelledby="teddy-photos-title">
 		{% for photo in media.photos %}
 		<li><a href="{{ ('/' + photo.original) | url }}" data-lightbox aria-label="{{ ('Open photo ' if isEn else 'Открыть фото ') + loop.index + (' of ' if isEn else ' из ') + loop.length }}">
 			<img src="{{ ('/' + photo.preview) | url }}" alt="{{ (photo.captionEn or 'Teddy with Luxury Cover Band') if isEn else photo.caption }}" loading="lazy" decoding="async">
@@ -18,14 +18,14 @@
 (() => {
 	const track = document.getElementById('teddy-photos-track');
 	const controls = track.closest('section').querySelector('.teddy-gallery__controls');
-	const slides = Array.from(track.children);
-	if (slides.length < 2) return;
+	if (track.children.length < 2) return;
 	controls.hidden = false;
 	function offset(slide) {
 		const box = slide.getBoundingClientRect(), frame = track.getBoundingClientRect();
 		return box.left + box.width / 2 - frame.left - frame.width / 2;
 	}
 	function move(step) {
+		const slides = Array.from(track.children);
 		const current = slides.reduce((near, slide) => Math.abs(offset(slide)) < Math.abs(offset(near)) ? slide : near);
 		const target = slides[(slides.indexOf(current) + step + slides.length) % slides.length];
 		track.scrollBy({left: offset(target), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});

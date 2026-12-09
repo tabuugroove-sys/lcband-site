@@ -1840,7 +1840,10 @@ void main(){
 			const clone = item.cloneNode(true);
 			clone.dataset.loopClone = '1';
 			clone.setAttribute('aria-hidden', 'true');
-			clone.querySelectorAll('a, button').forEach(control => control.setAttribute('tabindex', '-1'));
+			if (clone.matches('a, button, [tabindex]')) clone.tabIndex = -1;
+			clone.removeAttribute('id');
+			clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+			clone.querySelectorAll('a, button, [tabindex]').forEach(control => control.tabIndex = -1);
 			clones.push(clone);
 			return clone;
 		};
@@ -1895,7 +1898,7 @@ void main(){
 		};
 	}
 
-	document.querySelectorAll('.video-rail__track').forEach(track => initInfiniteRail(track));
+	document.querySelectorAll('.video-rail__track, .teddy-gallery__track, .format-video-shelf[data-video-carousel]').forEach(track => initInfiniteRail(track));
 
 	// ---------- Desktop mouse: drag-to-scroll on video rails ----------
 	// A mouse-only desktop user hovering the rail has no scrollbar/arrows to
