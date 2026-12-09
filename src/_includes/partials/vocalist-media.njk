@@ -48,11 +48,30 @@
 </section>
 {% endif %}
 {% endif %}
+{#- Архив страницы вокалиста: только видео и фото, показанные на этой странице
+    (tools/lib/vocalist-packages.mjs). Общий промопакет группы сюда не подставляется. -#}
+{% set artistPackage = vocalistPromoPackages.bySlug[vocalist.slug][('international' if isEn else 'ru')] %}
 {% if media.photos.length or mediaVideos.length %}
 <section class="section section--light">
 	<div class="container container--narrow reveal">
 		{% if mediaVideos.length %}<p class="section__lead">{% if isEn %}Individual videos on this page can be downloaded in the player.{% else %}Отдельные видео с этой страницы можно скачать в плеере.{% endif %}</p>{% endif %}
-		{% include "partials/promo-downloads.njk" %}
+		{% if artistPackage %}
+		<link rel="stylesheet" href="{{ '/promo-downloads.css?v=1' | url }}">
+		{% set artistBase = ('/promo-package.php' | url) + '?artist=' + vocalist.slug + ('&amp;lang=en' if isEn else '') %}
+		{% set artistUnit = 'MB' if isEn else 'МБ' %}
+		{% set artistLabel = ('Download ' + vocalist.name + ' archive') if isEn else ('Скачать архив страницы — ' + vocalist.name) %}
+		<div class="promo-downloads" role="group" aria-label="{{ artistLabel }}">
+			<p class="section__lead">{% if isEn %}The archive holds only what is on this page: {% if artistPackage.videoCount %}{{ artistPackage.videoCount }} {{ 'video' if artistPackage.videoCount == 1 else 'videos' }}{% if artistPackage.photoCount %} and {% endif %}{% endif %}{% if artistPackage.photoCount %}{{ artistPackage.photoCount }} {{ 'photo' if artistPackage.photoCount == 1 else 'photos' }}{% endif %}.{% else %}В архиве только материалы с этой страницы: {% if artistPackage.videoCount %}{{ artistPackage.videoCount }} видео{% if artistPackage.photoCount %} и {% endif %}{% endif %}{% if artistPackage.photoCount %}{{ artistPackage.photoCount }} фото{% endif %}.{% endif %}</p>
+			<div class="cta-row">
+				{% if artistPackage.videoCount %}
+				<a class="btn btn--blue" href="{{ artistBase | safe }}" aria-label="{{ artistLabel }} — Full HD"><bdi>{{ 'Download Full HD' if isEn else 'Скачать Full HD' }} · {{ (artistPackage.bytes / 1000000) | round(0) }} {{ artistUnit }}</bdi> ↓</a>
+				<a class="btn btn--dark" href="{{ artistBase | safe }}&amp;quality=720" aria-label="{{ artistLabel }} — HD 720p"><bdi>{{ 'Download HD 720p' if isEn else 'Скачать HD 720p' }} · {{ (artistPackage.variants['720'].bytes / 1000000) | round(0) }} {{ artistUnit }}</bdi> ↓</a>
+				{% else %}
+				<a class="btn btn--blue" href="{{ artistBase | safe }}" aria-label="{{ artistLabel }}"><bdi>{{ 'Download photos' if isEn else 'Скачать фото' }} · {{ (artistPackage.bytes / 1000000) | round(0) }} {{ artistUnit }}</bdi> ↓</a>
+				{% endif %}
+			</div>
+		</div>
+		{% endif %}
 	</div>
 </section>
 {% endif %}

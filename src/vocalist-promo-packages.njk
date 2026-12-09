@@ -1,0 +1,10 @@
+---
+pagination:
+  data: vocalistPromoPackages.list
+  size: 1
+  alias: artistPackage
+permalink: "/{{ artistPackage.file }}"
+eleventyExcludeFromCollections: true
+layout: false
+---
+{{ artistPackage.catalogue | dump | safe }}

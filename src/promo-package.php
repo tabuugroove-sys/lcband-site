@@ -17,7 +17,17 @@ $errors = [
 ];
 $errorCopy = $errors[$language] ?? $errors['en'];
 try {
-    $catalogueName = $language === 'ru' ? '/promo-package.json' : '/promo-package-international.json';
+    // ?artist=<slug>: the archive of one vocalist's page (only the videos and photos shown there).
+    $artist = $_GET['artist'] ?? null;
+    if ($artist !== null && (!is_string($artist) || !preg_match('/\A[a-z0-9]{1,32}\z/', $artist))) {
+        throw new InvalidArgumentException('Unknown artist');
+    }
+    if ($artist !== null) {
+        $catalogueName = '/promo-package-artist-' . $artist . ($language === 'ru' ? '' : '-international') . '.json';
+        if (!is_file(__DIR__ . $catalogueName)) throw new InvalidArgumentException('Unknown artist');
+    } else {
+        $catalogueName = $language === 'ru' ? '/promo-package.json' : '/promo-package-international.json';
+    }
     $raw = file_get_contents(__DIR__ . $catalogueName);
     $catalogue = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
     $selected = lcb_zip_select($catalogue, $_GET['quality'] ?? null);

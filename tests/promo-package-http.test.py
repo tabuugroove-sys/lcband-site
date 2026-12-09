@@ -113,6 +113,27 @@ with tempfile.TemporaryDirectory(prefix="lcb-promo-http-") as directory:
                 status, head_headers, head_body = request(origin, query, method="HEAD")
                 assert status == 200 and not head_body and int(head_headers["Content-Length"]) == len(body)
                 assert request(origin, query, headers={"Range": "bytes=-22"})[2] == body[-22:]
+        # ?artist=<slug>: one vocalist's page archive, with its own Russian and international catalogue.
+        artist_payloads = {"ru": b"vocalist clip, Russian page", "en": b"vocalist clip, international page"}
+        for audience, payload in artist_payloads.items():
+            relative = f"assets/video/mp4/artist-{audience}.mp4"
+            (public / relative).write_bytes(payload)
+            suffix = "" if audience == "ru" else "-international"
+            (public / f"promo-package-artist-teddy{suffix}.json").write_text(json.dumps({
+                "archiveName": "LCBAND-promo-Teddy-1080p.zip", "timestamp": 1791979200,
+                "files": [{"name": "Videos/01-clip-1080p.mp4", "path": relative, "bytes": len(payload), "crc32": f"{zlib.crc32(payload):08x}"}],
+                "variants": {"720": {"archiveName": "LCBAND-promo-Teddy-720p.zip", "files": [{"name": "Videos/01-clip-720p.mp4", "path": relative, "bytes": len(payload), "crc32": f"{zlib.crc32(payload):08x}"}]}},
+            }))
+        for query, audience, name in [("?artist=teddy", "ru", "Videos/01-clip-1080p.mp4"), ("?artist=teddy&lang=en", "en", "Videos/01-clip-1080p.mp4"), ("?artist=teddy&lang=en&quality=720", "en", "Videos/01-clip-720p.mp4")]:
+            status, headers, body = request(origin, query)
+            assert status == 200 and "LCBAND-promo-Teddy-" in headers["Content-Disposition"], query
+            assert headers["ETag"] not in etags, "Vocalist request reused the band catalogue"
+            with zipfile.ZipFile(io.BytesIO(body)) as archive:
+                assert archive.testzip() is None
+                assert archive.namelist() == [name]
+                assert archive.read(name) == artist_payloads[audience]
+        for query in ["?artist=nobody", "?artist=../promo-package", "?artist[]=teddy", "?artist=", "?artist=Teddy"]:
+            assert request(origin, query)[0] == 400, query
         # Missing or unsafe international files must not silently fall back to Russian.
         international_file.unlink()
         assert request(origin, "?lang=en")[0] == 503

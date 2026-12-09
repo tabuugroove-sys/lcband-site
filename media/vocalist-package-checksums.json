@@ -1,0 +1,59 @@
+{
+ "_comment": "Checksums of vocalist-page files that media/lcband-promo-package.json does not list. Written by tools/vocalist-package-checksums.mjs from the production files.",
+ "files": [
+  {
+   "path": "assets/video/mp4/laz-live-05-7c00c40971e6-720.mp4",
+   "bytes": 4928725,
+   "sha256": "7c00c40971e6707fc5fc6adaa2af69f6e5a1c450cee2a51c2bd4266ad7a4ba94",
+   "crc32": "1289dc1c"
+  },
+  {
+   "path": "assets/video/mp4/laz-live-06-b45b19336ca8-720.mp4",
+   "bytes": 4763549,
+   "sha256": "b45b19336ca8f6c13fee2bbe79f6b6bf0767354ff835cb17a32cc6ae4f37f9c4",
+   "crc32": "6c44e575"
+  },
+  {
+   "path": "assets/video/mp4/laz-live-07-05ac48dc87e7-720.mp4",
+   "bytes": 8899289,
+   "sha256": "05ac48dc87e74d83c36c02016c53a317569d36bc44030bf094cc5f0bef9c511b",
+   "crc32": "bc921642"
+  },
+  {
+   "path": "assets/video/mp4/teddy-egor-kreed-cd3d17707a24-720.mp4",
+   "bytes": 2922463,
+   "sha256": "cd3d17707a24422985f0a6913195235c0187dfb69b2b429ce3e4b0d71b9dd065",
+   "crc32": "b935d514"
+  },
+  {
+   "path": "assets/video/mp4/teddy-jzhet-b9672528ed35-720.mp4",
+   "bytes": 5455290,
+   "sha256": "b9672528ed3599fba447d7b2fb3533505f3bc51b51a958bcf83291ce533b519b",
+   "crc32": "f0dd6ba7"
+  },
+  {
+   "path": "assets/video/mp4/teddy-live-lcband-en-49s-1080.mp4",
+   "bytes": 63115602,
+   "sha256": "e94062efb0fbc03f798a1e0f20c36be351aabf12ce77e99e3712423af80642d4",
+   "crc32": "f098c5df"
+  },
+  {
+   "path": "assets/video/mp4/teddy-live-lcband-en-49s-720.mp4",
+   "bytes": 31818838,
+   "sha256": "785e621e136c80c450443febe06fb4858fc2dfb894bd920e077fb9291f81a7cb",
+   "crc32": "d2fb6743"
+  },
+  {
+   "path": "assets/video/mp4/teddy-live-soho-cut6-1080.mp4",
+   "bytes": 54515653,
+   "sha256": "15b778c241b6900644a843385469e32f0aa6668afdb2c45b6e3dee4cdbb2a746",
+   "crc32": "dd2e2b0d"
+  },
+  {
+   "path": "assets/video/mp4/teddy-live-soho-cut6-720.mp4",
+   "bytes": 24139400,
+   "sha256": "5aa547903e81790f03854c2d3b6f8f234a6f44bb51a1cb1fd1f3e4024ade60c7",
+   "crc32": "8d3d62bb"
+  }
+ ]
+}
