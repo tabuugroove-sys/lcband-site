@@ -16,7 +16,7 @@ test.describe('Leo Sax — structure and booking', () => {
 		await expect(page.locator('.leo > section').nth(3)).toHaveClass(/leo-repertoire/);
 		await expect(page.locator('.leo > section').nth(4)).toHaveAttribute('id', 'booking');
 		await expect(page.locator('#booking .book__cta a')).toHaveCount(2);
-		await expect(page.locator('#booking .btn--primary')).toHaveAttribute('href', 'https://t.me/Luxurycover_ru');
+		await expect(page.locator('#booking .btn--primary')).toHaveAttribute('href', 'https://t.me/LuxuryBand_ru');
 		await expect(page.locator('#booking .btn--primary')).toHaveText('Написать в Телеграм');
 		await expect(page.locator('#booking .btn--ghost-dark')).toHaveAttribute('href', '/sax/');
 		await expect(page.locator('header .nav__cta')).toHaveAttribute('href', 'tel:+79167111444');

@@ -116,7 +116,7 @@ test('Russian booking uses the header phone and Russian messenger contacts', asy
   // cb0863d replaced the header Telegram action with the owner's phone number.
   await expect(page.locator('header .nav__cta')).toHaveAttribute('href','tel:+79167111444');
   await expect(page.locator('header .nav__cta')).toHaveText('+7 916 711 14 44');
-  await expect(page.locator('#book .btn--primary')).toHaveAttribute('href','https://t.me/Luxurycover_ru');
+  await expect(page.locator('#book .btn--primary')).toHaveAttribute('href','https://t.me/LuxuryBand_ru');
   await expect(page.locator('#book .btn--whatsapp')).toHaveAttribute('href','https://wa.me/79167111444');
   await expect(page.locator('a[href^="https://wa.me/971502776169"]')).toHaveCount(0);
 });

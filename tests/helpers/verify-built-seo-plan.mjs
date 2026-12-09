@@ -22,7 +22,7 @@ assert.match(read('/repertoire/'), /<iframe[^>]+\/assets\/repertoire\/\?view=emb
 assert.match(read('/en/repertoire/'), /<iframe[^>]+\/en\/repertoire\/catalog\/\?view=embedded/, 'English overview must embed the English catalogue');
 assert.match(read('/formats/'), /href="\/promo\/erhu\/"/, 'Erhu must be reachable from a relevant section');
 const erhu = read('/promo/erhu/');
-assert.ok(erhu.indexOf('https://t.me/Luxurycover_ru') < erhu.indexOf('id="gallery"'), 'Erhu booking contact must appear before the media gallery');
+assert.ok(erhu.indexOf('https://t.me/LuxuryBand_ru') < erhu.indexOf('id="gallery"'), 'Erhu booking contact must appear before the media gallery');
 
 const sitemap = fs.readFileSync(path.join(builtRoot, 'sitemap.xml'), 'utf8');
 const videoSitemap = fs.readFileSync(path.join(builtRoot, 'video-sitemap.xml'), 'utf8');
