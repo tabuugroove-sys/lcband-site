@@ -138,7 +138,7 @@
     "en": "Darya",
     "role": "Вокал",
     "roleEn": "Vocals",
-    "color": "#273650",
+    "color": "#695043",
     "cover": "/assets/vocalists/residents/darya/stage.jpg",
     "heroCover": "/assets/vocalists/residents/darya/hero-live.jpg",
     "about": "Дарья поёт и преподаёт вокал. На сцене у неё есть два разных звучания: лаунж с элементами джаза и авторские песни проекта RUNNA.",
@@ -159,7 +159,7 @@
     ],
     "frame": {
       "scale": 1,
-      "y": 35
+      "y": 0
     }
   },
   {
