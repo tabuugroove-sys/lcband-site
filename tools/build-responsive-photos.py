@@ -15,6 +15,9 @@ sources.update(f"/assets/photos/{name}.jpg" for name in (
     "concert-big", "concert-10k", "concert-event", "concert-light",
     "concert-teddi", "sax", "vocalists", "hero-studio",
 ))
+# Lead vocalist portraits: listing cards, profile heroes and landing pages.
+vocalists = json.loads((ROOT / "src/_data/vocalists.json").read_text())
+sources.update("/" + item["photo"] for item in vocalists if item.get("photo", "").endswith(".jpg"))
 aliases = {
     "/assets/costumes/shimmer.jpg": "/assets/photos/concert-light.jpg",
     "/assets/costumes/dark-green-group.jpg": "/assets/photos/concert-light.jpg",

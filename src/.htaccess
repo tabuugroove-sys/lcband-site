@@ -10,6 +10,12 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+# 0) Пометка версионированных стилей и скриптов (/styles.css?v=…, /main.js?v=…): им ниже
+#    (п. 5а) ставится долгий кэш. Адрес меняется вместе с версией, поэтому устареть в
+#    браузере такой файл не может. Правило ничего не переписывает и не останавливает обработку.
+RewriteCond %{QUERY_STRING} (^|&)v=
+RewriteRule \.(css|js)$ - [E=LCB_VERSIONED:1]
+
 # Previously published resident profile; deployments do not delete old HTML.
 RewriteRule ^(?:en/)?residents/kseniya(?:/index\.html|/?)$ - [G,L,NC]
 
@@ -177,6 +183,12 @@ RewriteRule ^(([^/]+/)*)index\.html$ https://luxuryband.ru/%1 [L,R=301,NE]
 	<FilesMatch "\.(avif|webp|mp4|webm)$">
 		Header set Cache-Control "public, max-age=604800"
 	</FilesMatch>
+</IfModule>
+
+# 5а) Версионированные CSS/JS (см. п. 0) браузер хранит 30 дней и не перепроверяет при
+#     каждом открытии страницы. Файлы без ?v= этот заголовок не получают.
+<IfModule mod_headers.c>
+	Header set Cache-Control "public, max-age=2592000" env=LCB_VERSIONED
 </IfModule>
 
 # 6) HSTS: браузер запоминает, что сайт открывается только по https, и больше не делает

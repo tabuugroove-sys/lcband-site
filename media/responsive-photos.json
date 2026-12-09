@@ -749,5 +749,93 @@
         "bytes": 84138
       }
     ]
+  },
+  "/assets/vocalists/irina.jpg": {
+    "sourceSha256": "395ba066750a982b5324ee6540e03b0a90cbfcdc03b683db325a0d2cbc35876a",
+    "width": 1000,
+    "height": 1500,
+    "variants": [
+      {
+        "url": "/assets/photos/responsive/vocalists--irina-395ba066750a-480.webp",
+        "width": 480,
+        "bytes": 23132
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--irina-395ba066750a-800.webp",
+        "width": 800,
+        "bytes": 54390
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--irina-395ba066750a-1000.webp",
+        "width": 1000,
+        "bytes": 84456
+      }
+    ]
+  },
+  "/assets/vocalists/laz.jpg": {
+    "sourceSha256": "4ddd6b6681827abfdd122e08b140b52b137ebdaa2a1a23ba349edc88a531b300",
+    "width": 1067,
+    "height": 1600,
+    "variants": [
+      {
+        "url": "/assets/photos/responsive/vocalists--laz-4ddd6b668182-480.webp",
+        "width": 480,
+        "bytes": 45450
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--laz-4ddd6b668182-800.webp",
+        "width": 800,
+        "bytes": 90192
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--laz-4ddd6b668182-1067.webp",
+        "width": 1067,
+        "bytes": 136760
+      }
+    ]
+  },
+  "/assets/vocalists/stas-2026-10.jpg": {
+    "sourceSha256": "1369c25a8fe5be04f5c747c01f8d568d0cdb77547f74f1566300e54ab8317926",
+    "width": 1000,
+    "height": 1500,
+    "variants": [
+      {
+        "url": "/assets/photos/responsive/vocalists--stas-2026-10-1369c25a8fe5-480.webp",
+        "width": 480,
+        "bytes": 10074
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--stas-2026-10-1369c25a8fe5-800.webp",
+        "width": 800,
+        "bytes": 20774
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--stas-2026-10-1369c25a8fe5-1000.webp",
+        "width": 1000,
+        "bytes": 30838
+      }
+    ]
+  },
+  "/assets/vocalists/teddy.jpg": {
+    "sourceSha256": "928df64fdd23d0c587764767c854ac6bb9a5f0c5740525d04ee508893cb63851",
+    "width": 885,
+    "height": 1500,
+    "variants": [
+      {
+        "url": "/assets/photos/responsive/vocalists--teddy-928df64fdd23-480.webp",
+        "width": 480,
+        "bytes": 35388
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--teddy-928df64fdd23-800.webp",
+        "width": 800,
+        "bytes": 70554
+      },
+      {
+        "url": "/assets/photos/responsive/vocalists--teddy-928df64fdd23-885.webp",
+        "width": 885,
+        "bytes": 80856
+      }
+    ]
   }
 }
