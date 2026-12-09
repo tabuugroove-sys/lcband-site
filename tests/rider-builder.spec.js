@@ -10,6 +10,8 @@ for (const [path, technical, hospitality] of [
     await expect(page.locator('main .rider')).toHaveCount(0);
     await expect(builder.locator('#paper h2')).toHaveText(technical);
     await expect(builder.locator('#roles .role')).toHaveCount(12);
+    await expect(builder.locator('#roles .role label > svg[aria-hidden="true"]')).toHaveCount(12);
+    await expect(builder.locator('#roles img')).toHaveCount(0);
     await builder.locator('[data-preset="duet"]').click();
     for (const role of ['accordion', 'horns']) {
       await builder.locator(`[data-role="${role}"] input`).check();
