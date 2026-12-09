@@ -2304,6 +2304,72 @@ a.stat--link:hover { opacity: 0.7; }
 	.ig-tile__caption { opacity: 1; transform: none; }
 }
 
+/* Short (duo/trio) tiles are cropped to the square without side bars. On hover
+   the frame grows downward over the tile below until the whole photo shows
+   (shoes included); the heads stay where they are. Touch screens cannot hover,
+   so there the crop rests between heads and shoes. */
+.ig-tile--crop img {
+	scale: var(--zoom, 1);
+	transform-origin: 50% 0;
+	object-position: 50% calc((var(--crop-y, 12%) + var(--hover-y, var(--crop-y, 12%))) / 2);
+}
+@media (hover: hover) and (min-width: 735px) {
+	.ig-tile--crop { overflow: visible; }
+	.ig-tile--crop .ig-tile__link {
+		position: absolute;
+		top: 0; left: 0; right: 0; bottom: 0;
+		width: auto; height: auto;
+		overflow: hidden;
+		transition: bottom 1s cubic-bezier(.22, .8, .2, 1), box-shadow 1s ease;
+	}
+	.ig-tile--crop img { object-position: 50% 0; }
+	.ig-tile--crop:hover { z-index: 5; }
+	.ig-tile--crop:hover img { transform: none; }
+	.ig-tile--crop:hover .ig-tile__link {
+		bottom: calc((1 - 1 / var(--photo-ratio, 1)) * 100%);
+		box-shadow: 0 24px 60px rgba(0, 0, 0, .38);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ig-tile--crop .ig-tile__link { transition: none; }
+}
+
+/* Full-band photos (wide) float out on hover and show the whole frame, like the
+   tiles on vremena-goda.ru; duo/trio portraits keep their square. The tile in
+   the grid never moves: only its frame (the link) grows over the neighbours,
+   anchored to the left, right or centre depending on the column.
+   --tile-ratio is the photo's width / height (data: promoGallery.costumes[].ratio). */
+@media (hover: hover) and (min-width: 735px) {
+	.ig-tile--lineup { overflow: visible; }
+	.ig-tile--lineup .ig-tile__link {
+		position: absolute;
+		top: 0; bottom: 0;
+		left: 0; right: 0;
+		width: auto; height: auto;
+		overflow: hidden;
+		transition:
+			left 1s cubic-bezier(.22, .8, .2, 1),
+			right 1s cubic-bezier(.22, .8, .2, 1),
+			box-shadow 1s ease;
+	}
+	.ig-tile--lineup:hover { z-index: 5; }
+	.ig-tile--lineup:hover .ig-tile__link { box-shadow: 0 24px 60px rgba(0, 0, 0, .38); }
+	.ig-tile--lineup:hover img { transform: none; }
+	.ig-tile--lineup.ig-tile--full-frame img { object-fit: cover; }
+	/* middle column: grow both ways */
+	.ig-tile--lineup:hover .ig-tile__link {
+		left: calc((1 - var(--tile-ratio)) * 50%);
+		right: calc((1 - var(--tile-ratio)) * 50%);
+	}
+	/* left column: grow to the right */
+	.ig-tile--lineup:nth-child(3n + 1):hover .ig-tile__link { left: 0; right: calc((1 - var(--tile-ratio)) * 100%); }
+	/* right column: grow to the left */
+	.ig-tile--lineup:nth-child(3n):hover .ig-tile__link { right: 0; left: calc((1 - var(--tile-ratio)) * 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ig-tile--lineup .ig-tile__link { transition: none; }
+}
+
 .stat__num {
 	font-family: var(--ff-display);
 	font-size: clamp(44px, 6.4vw, 80px);

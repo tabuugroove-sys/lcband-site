@@ -18,25 +18,31 @@
   ],
   "costumes": [
     {
-      "slug": "vocalists-red-feature",
-      "title": "Красные · вокалисты",
-      "titleEn": "Red Stage Look",
-      "priority": true,
-      "original": "assets/promo/lcband/9125c393aaf2e5e2c3a5bb4c.jpeg"
-    },
-    {
       "slug": "gold",
       "title": "Золото",
       "titleEn": "Gold",
       "priority": false,
-      "original": "assets/promo/lcband/8aecf8fad62ae75daee3c83d.jpg"
+      "original": "assets/promo/lcband/8aecf8fad62ae75daee3c83d.jpg",
+      "lineup": true,
+      "ratio": 1.232
+    },
+    {
+      "slug": "vocalists-red-feature",
+      "title": "Красные · вокалисты",
+      "titleEn": "Red Stage Look",
+      "priority": true,
+      "original": "assets/promo/lcband/9125c393aaf2e5e2c3a5bb4c.jpeg",
+      "cropY": 70,
+      "ratio": 0.707
     },
     {
       "slug": "white",
       "title": "Белый",
       "titleEn": "White",
       "priority": false,
-      "original": "assets/promo/lcband/949797844031470d1ccc550c.jpg"
+      "original": "assets/promo/lcband/949797844031470d1ccc550c.jpg",
+      "lineup": true,
+      "ratio": 1.232
     },
     {
       "slug": "wedding-trio-no-stands",
@@ -44,7 +50,9 @@
       "titleEn": "Beige Glitter",
       "priority": false,
       "original": "assets/costumes/wedding-trio-no-stands.jpg",
-      "fullFrame": true
+      "cropY": 47,
+      "hoverY": 100,
+      "ratio": 0.831
     },
     {
       "slug": "black-white",
@@ -52,7 +60,9 @@
       "titleEn": "Black & White",
       "priority": false,
       "original": "assets/promo/lcband/b748fb627e5d9eb6f4eb9e18.jpg",
-      "fullFrame": true
+      "fullFrame": true,
+      "lineup": true,
+      "ratio": 1.418
     },
     {
       "slug": "gold-studio",
@@ -60,7 +70,8 @@
       "titleEn": "Gold Studio",
       "priority": false,
       "original": "assets/promo/lcband/0e57670466ece55034f10e57.jpeg",
-      "fullFrame": true
+      "cropY": 57,
+      "ratio": 0.842
     },
     {
       "slug": "shimmer",
@@ -68,7 +79,19 @@
       "titleEn": "Light show",
       "priority": false,
       "original": "assets/promo/lcband/d36bfa38cad78a5506842cfc.png",
-      "fullFrame": true
+      "fullFrame": true,
+      "lineup": true,
+      "ratio": 1.232
+    },
+    {
+      "slug": "red-group",
+      "title": "Бордовый",
+      "titleEn": "Burgundy",
+      "priority": false,
+      "original": "assets/promo/lcband/6ceecae4dff0083f7002e947.jpeg",
+      "cropY": 62,
+      "ratio": 0.887,
+      "zoom": 1.12
     },
     {
       "slug": "blue",
@@ -76,70 +99,85 @@
       "titleEn": "Blue",
       "priority": false,
       "original": "assets/promo/lcband/f6b8714a84fa4801931a3e98.jpg",
-      "fullFrame": true
-    },
-    {
-      "slug": "red",
-      "title": "Красный · группа",
-      "titleEn": "Red",
-      "priority": false,
-      "original": "assets/promo/lcband/066a5c79f05580ad133fdc9a.jpg"
-    },
-    {
-      "slug": "red-group",
-      "title": "Красный · дуэт",
-      "titleEn": "Red · Duo",
-      "priority": false,
-      "original": "assets/promo/lcband/6ceecae4dff0083f7002e947.jpeg"
-    },
-    {
-      "slug": "all-black",
-      "title": "All Black",
-      "titleEn": "All Black",
-      "priority": false,
-      "original": "assets/promo/lcband/ce78d8367f67c1bc15c026d0.jpeg"
+      "fullFrame": true,
+      "lineup": true,
+      "ratio": 1.323
     },
     {
       "slug": "black-silver",
       "title": "Чёрно-серебряный",
       "titleEn": "Black & Silver",
       "priority": false,
-      "original": "assets/promo/lcband/c1b5441ccebc3212786a96e5.jpeg"
+      "original": "assets/promo/lcband/c1b5441ccebc3212786a96e5.jpeg",
+      "cropY": 44,
+      "hoverY": 100,
+      "ratio": 0.818
+    },
+    {
+      "slug": "red",
+      "title": "Красный · группа",
+      "titleEn": "Red",
+      "priority": false,
+      "original": "assets/promo/lcband/066a5c79f05580ad133fdc9a.jpg",
+      "lineup": true,
+      "ratio": 1.386
     },
     {
       "slug": "black-red",
       "title": "Чёрно-красный",
       "titleEn": "Black & Red",
       "priority": false,
-      "original": "assets/promo/lcband/cbc4440637789650e147cd6d.png"
+      "original": "assets/promo/lcband/cbc4440637789650e147cd6d.png",
+      "cropY": 28,
+      "hoverY": 100,
+      "ratio": 0.75
     },
     {
-      "slug": "pink",
-      "title": "PINK",
-      "titleEn": "Pink",
+      "slug": "all-black",
+      "title": "All Black",
+      "titleEn": "All Black",
       "priority": false,
-      "original": "assets/promo/lcband/43f59db6cda9248f0dba7d26.jpeg"
+      "original": "assets/promo/lcband/ce78d8367f67c1bc15c026d0.jpeg",
+      "lineup": true,
+      "ratio": 1.134
     },
     {
       "slug": "dark-green",
       "title": "Тёмно-зелёный",
       "titleEn": "Dark Green",
       "priority": false,
-      "original": "assets/promo/lcband/30d51a0059b8c188802fd349.jpeg"
+      "original": "assets/promo/lcband/30d51a0059b8c188802fd349.jpeg",
+      "cropY": 39,
+      "hoverY": 100,
+      "ratio": 0.769
     },
     {
-      "slug": "flowers",
-      "title": "Цветы",
-      "titleEn": "Flowers",
+      "slug": "pink",
+      "title": "PINK",
+      "titleEn": "Pink",
       "priority": false,
-      "original": "assets/promo/lcband/7b1a03b5e6f51f1770ba9f34.jpg"
+      "original": "assets/promo/lcband/43f59db6cda9248f0dba7d26.jpeg",
+      "lineup": true,
+      "ratio": 1.134
     },
     {
       "slug": "black-sequin-stage-costumes-cover-band-vocalists",
       "title": "Чёрный · пайетки",
       "titleEn": "Black Glitter",
       "priority": false,
-      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png"
+      "original": "assets/promo/lcband/343ab4f7d2f4d04359dce261.png",
+      "cropY": 33,
+      "hoverY": 100,
+      "ratio": 0.668
+    },
+    {
+      "slug": "flowers",
+      "title": "Цветы",
+      "titleEn": "Flowers",
+      "priority": false,
+      "original": "assets/promo/lcband/7b1a03b5e6f51f1770ba9f34.jpg",
+      "lineup": true,
+      "ratio": 1.456
     }
   ],
   "vocalists": {
