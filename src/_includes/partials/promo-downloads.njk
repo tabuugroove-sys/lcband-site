@@ -5,12 +5,13 @@
 {% set downloadPackage = promoPackage if downloadLanguage == 'ru' else internationalPromoPackage %}
 {% set downloadBase = '/promo-package.php' | url %}
 {% set downloadLangQuery = ('lang=' + downloadLanguage) if downloadLanguage != 'ru' else '' %}
+{% set originalLabel = "Download 4K" if promoFullOnly else downloadCopy.original %}
 <div class="promo-downloads" role="group" aria-label="{{ downloadCopy.label }}">
-  <p class="section__lead">{{ downloadCopy.description }}</p>
+  <p class="section__lead">{{ 'Both packages include international performance videos, eight band photos and the English technical rider.' if promoFullOnly else downloadCopy.description }}</p>
   <div class="cta-row">
-    <a class="btn btn--dark" href="/assets/docs/luxury-band-preview-live.zip" download><bdi>{{ downloadCopy.lite }}</bdi> ↓</a>
-    <a class="btn btn--blue" href="{{ downloadBase }}{% if downloadLangQuery %}?{{ downloadLangQuery }}{% endif %}" aria-label="{{ downloadCopy.label }} — {{ downloadCopy.original }}"><bdi>{{ downloadCopy.original }} · {{ (downloadPackage.bytes / 1000000000) | round(2) }} {{ downloadCopy.unit }}</bdi> ↓</a>
-    <a class="btn btn--blue" href="{{ downloadBase }}?quality=1080{% if downloadLangQuery %}&amp;{{ downloadLangQuery }}{% endif %}" aria-label="{{ downloadCopy.label }} — {{ downloadCopy.fullHd }}"><bdi>{{ downloadCopy.fullHd }} · {{ (downloadPackage.variants['1080'].bytes / 1000000000) | round(2) }} {{ downloadCopy.unit }}</bdi> ↓</a>
+    {% if not promoFullOnly %}<a class="btn btn--dark" href="/assets/docs/luxury-band-preview-live.zip" download><bdi>{{ downloadCopy.lite }}</bdi> ↓</a>{% endif %}
+    <a class="btn btn--blue" href="{{ downloadBase }}{% if downloadLangQuery %}?{{ downloadLangQuery }}{% endif %}" aria-label="{{ downloadCopy.label }} — {{ originalLabel }}"><bdi>{{ originalLabel }} · {% if promoFullOnly %}{{ ((downloadPackage.bytes / 10000000) | round(0)) * 10 }} MB{% else %}{{ (downloadPackage.bytes / 1000000000) | round(2) }} {{ downloadCopy.unit }}{% endif %}</bdi> ↓</a>
+    <a class="btn btn--blue" href="{{ downloadBase }}?quality=1080{% if downloadLangQuery %}&amp;{{ downloadLangQuery }}{% endif %}" aria-label="{{ downloadCopy.label }} — {{ downloadCopy.fullHd }}"><bdi>{{ downloadCopy.fullHd }} · {% if promoFullOnly %}{{ ((downloadPackage.variants['1080'].bytes / 10000000) | round(0)) * 10 }} MB{% else %}{{ (downloadPackage.variants['1080'].bytes / 1000000000) | round(2) }} {{ downloadCopy.unit }}{% endif %}</bdi> ↓</a>
   </div>
   <p class="muted">{{ downloadCopy.qualityNote }}{% if downloadCopy.languageNote %} {{ downloadCopy.languageNote }}{% endif %}</p>
 </div>
