@@ -55,7 +55,7 @@ eleventyComputed:
 			<span>{{ event.title }}</span>
 		</p>
 		<p class="page-hero__eyebrow">{{ event.eyebrow }}</p>
-		<h1 class="page-hero__title">{{ event.headline }}</h1>
+		<h1 class="page-hero__title">{% if event.slug == 'wedding' %}A cover band<br><span class="stage-gradient-text">for your wedding.</span>{% else %}{{ event.headline }}{% endif %}</h1>
 		<p class="page-hero__lead">{{ event.lead }}</p>
 	</div>
 </section>
