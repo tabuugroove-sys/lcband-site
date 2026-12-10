@@ -1665,11 +1665,6 @@ p.muted { color: #6E6E73; }
 
 .section__lead--light { color: #A1A1A6; }
 
-.home-event-intro {
-	padding-block: clamp(24px, 4vw, 48px);
-}
-.home-event-intro .section__lead { margin-block: 0; }
-
 /* ========================================================================
    Stats row — Apple's gradient text + tight numeric rhythm
    ======================================================================== */
