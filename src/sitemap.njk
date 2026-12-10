@@ -78,9 +78,9 @@ eleventyExcludeFromCollections: true
 	<url><loc>{{ site.url }}/en/blog/</loc><priority>0.6</priority></url>
 	<url><loc>{{ site.url }}/blog/</loc><priority>0.6</priority></url>
 	{% for post in collections.posts %}
-	<url><loc>{{ site.url }}{{ post.url }}</loc><priority>0.6</priority></url>
+	<url><loc>{{ site.url }}{{ post.url }}</loc>{% if post.data.updated or post.data.date %}<lastmod>{{ (post.data.updated or post.data.date) | date }}</lastmod>{% endif %}<priority>0.6</priority></url>
 	{% endfor %}
 	{% for post in collections.enPosts %}
-	<url><loc>{{ site.url }}{{ post.url }}</loc><priority>0.6</priority></url>
+	<url><loc>{{ site.url }}{{ post.url }}</loc>{% if post.data.updated or post.data.date %}<lastmod>{{ (post.data.updated or post.data.date) | date }}</lastmod>{% endif %}<priority>0.6</priority></url>
 	{% endfor %}
 </urlset>
