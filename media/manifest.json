@@ -1636,6 +1636,11 @@
       "path": "assets/video/mp4/yuriy-vocals-with-band-720.mp4",
       "bytes": 3805999,
       "sha256": "71416bf972339dbc53d2b89f2491af9af60fe4a68654410defb1fa0d721c51bc"
+    },
+    {
+      "path": "assets/vocalists/residents/yuriy-promo-20261211.zip",
+      "bytes": 26867046,
+      "sha256": "ca87fb973068094ddbe29150962fcf9b1cca5440e06bb2396c142fc465624c16"
     }
   ]
 }
