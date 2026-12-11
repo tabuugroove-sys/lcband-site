@@ -1613,6 +1613,11 @@
       "sha256": "3d74f48f091845592e131746f2a40ab472f0b15ef6d8217749cd5e73637e63f8"
     },
     {
+      "path": "assets/video/mp4/yuriy-electric-solo-720.mp4",
+      "bytes": 14046544,
+      "sha256": "53a7d01a35da7ab132cab74a6b75316c3a2d47ec9343eec1c5f26f759d253b74"
+    },
+    {
       "path": "assets/video/mp4/yuriy-instrumental-720.mp4",
       "bytes": 22065495,
       "sha256": "4f6255bbb8af28275a70c550aa7252f8611d276e52f719c47c07fd6d491461cf"
@@ -1621,6 +1626,16 @@
       "path": "assets/video/mp4/yuriy-live-stage-720.mp4",
       "bytes": 29366009,
       "sha256": "46242be2d006b870d8ec7f3a50017d10c5d2793937be8f01beb461223bcdf322"
+    },
+    {
+      "path": "assets/video/mp4/yuriy-sold-out-live-720.mp4",
+      "bytes": 17180741,
+      "sha256": "5758e9b2df5928c22b1b177dd56296591a92c1347b446fb47dbb563f5b44b505"
+    },
+    {
+      "path": "assets/video/mp4/yuriy-vocals-with-band-720.mp4",
+      "bytes": 3805999,
+      "sha256": "71416bf972339dbc53d2b89f2491af9af60fe4a68654410defb1fa0d721c51bc"
     }
   ]
 }
