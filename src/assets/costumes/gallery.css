@@ -87,6 +87,13 @@
 	cursor: pointer;
 }
 .costume-gallery__check:has(input:checked) { background: #fff9e9; }
+.costume-gallery .ig-tile__caption {
+	font-family: var(--ff-text);
+	font-weight: 500;
+	font-size: clamp(13px, 1.1vw, 16px);
+	line-height: 1.3;
+	letter-spacing: 0;
+}
 .costume-gallery .ig-tile:focus-within .ig-tile__caption { opacity: 1; transform: none; }
 html:has(.costume-viewer[open]) { overflow: hidden; }
 .costume-viewer {
