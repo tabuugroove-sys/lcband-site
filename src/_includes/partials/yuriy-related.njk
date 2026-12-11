@@ -1,8 +1,8 @@
 {% set related = [
-  {href:'/pavel-kirsuber/', photo:'/pavel-kirsuber/media/pavel-acoustic.webp', name:'Павел', label:'Песни под гитару', text:'Гости выбирают песни и подпевают.'},
-  {href:'/piano/karaoke/', photo:'/assets/vocalists/residents/covers-20261204/raim.webp', name:'RAIM', label:'Караоке под рояль', text:'Гости поют, RAIM аккомпанирует.'},
-  {href:'/piano/karaoke-sergey/', photo:'/assets/vocalists/residents/photos-live/sergey.webp', name:'Сергей', label:'Караоке под рояль', text:'Ваши любимые песни под живое пианино.'},
-  {href:'/', photo:'/assets/photos/concert-big.jpg', name:'Luxury Cover Band', label:'Кавер-группа', text:'Живой концерт и танцевальная программа.'}
+  {href:'/pavel-kirsuber/', photo:'/pavel-kirsuber/media/pavel-acoustic.webp', name:'Павел', label:'Песни под гитару'},
+  {href:'/piano/karaoke/', photo:'/assets/vocalists/residents/covers-20261204/raim.webp', name:'RAIM', label:'Караоке под рояль'},
+  {href:'/piano/karaoke-sergey/', photo:'/assets/vocalists/residents/photos-live/sergey.webp', name:'Сергей', label:'Караоке под рояль'},
+  {href:'/', photo:'/assets/photos/concert-big.jpg', name:'Luxury Cover Band', label:'Кавер-группа'}
 ] %}
 <section class="measure yuriy-related" aria-labelledby="related-title">
   <p class="section-label">06 / Похожие форматы</p>
@@ -11,7 +11,7 @@
     {% for item in related %}
     <li><a class="yuriy-related__card" href="{{ item.href | url }}">
       <img src="{{ item.photo | url }}" alt="" loading="lazy" decoding="async">
-      <div class="yuriy-related__body"><p class="yuriy-related__label">{{ item.label }}</p><h3>{{ item.name }}</h3><p>{{ item.text }}</p><span class="yuriy-related__arrow" aria-hidden="true">&#8599;</span></div>
+      <div class="yuriy-related__body"><p class="yuriy-related__label">{{ item.label }}</p><h3>{{ item.name }}</h3></div>
     </a></li>
     {% endfor %}
   </ul>
