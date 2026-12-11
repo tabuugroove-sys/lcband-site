@@ -219,12 +219,64 @@
   "teddy": {
     "groups": [
       {
-        "label": "Латинская программа",
-        "en": "Latin set",
+        "label": "Русскоязычные",
+        "ruOnly": true,
         "songs": [
-          "Los del Río · Macarena",
-          "Enrique Iglesias · Bailando",
-          "Luis Fonsi · Despacito"
+          "Ленинград · WWW",
+          "Ленинград · Рыба моей мечты",
+          "Артур Пирожков · Зацепила",
+          "Бродяга",
+          "Дима Билан · Держи",
+          "Дима Билан · Молния",
+          "До свидания, мама",
+          "Кружит",
+          "Леонид Агутин · Ай-яй-яй",
+          "Любимка",
+          "Макс Барских · Туманы",
+          "Jah Khalib · Лейла",
+          "Мот & Бьянка · Абсолютно всё",
+          "Самая-самая",
+          "Браво · Я то, что надо (версия из «Стиляг»)"
+        ]
+      },
+      {
+        "label": "Англоязычные и танцевальные",
+        "en": "English-language and dance songs",
+        "songs": [
+          "Kool & The Gang · Let’s Go Dancin’",
+          "Get Lucky",
+          "Hafanana",
+          "Happy",
+          "I Will Survive",
+          "Kiss Me (версия не указана)",
+          "Lenny Kravitz · I Belong to You",
+          "Little Big · Uno",
+          "Rise Up (с Даней)",
+          "Sean Paul feat. Dua Lipa · No Lie",
+          "September",
+          "Stevie Wonder · Superstition",
+          "This Love",
+          "Wiggle"
+        ]
+      },
+      {
+        "label": "Латино",
+        "en": "Latin songs",
+        "songs": [
+          "Enrique Iglesias · Bailando (kizomba)",
+          "Bésame",
+          "Don Omar feat. Lucenzo · Danza Kuduro",
+          "Échame la culpa",
+          "Enrique Iglesias · Súbeme la radio",
+          "Guantanamera",
+          "J Balvin & Willy William · Mi Gente",
+          "La Mañana",
+          "Luis Fonsi feat. Daddy Yankee · Despacito",
+          "Michel Teló · Ai Se Eu Te Pego («Nosa»)",
+          "Perhaps",
+          "Ricky Martin · La Mordidita",
+          "Nicky Jam & J Balvin · X (Equis)",
+          "Los del Río · Macarena"
         ]
       }
     ]
