@@ -38,6 +38,9 @@ eleventyExcludeFromCollections: true
 			<video:title>{{ video.title }} — {{ program.title }}</video:title>
 			<video:description>{{ program.lead }}</video:description>
 			<video:content_loc>{{ site.url }}/assets/video/mp4/{{ video.slug }}-720.mp4</video:content_loc>
+			{% if videoSitemapDurations[video.slug] %}
+			<video:duration>{{ videoSitemapDurations[video.slug] }}</video:duration>
+			{% endif %}
 			<video:family_friendly>yes</video:family_friendly>
 			<video:requires_subscription>no</video:requires_subscription>
 		</video:video>
@@ -69,6 +72,9 @@ eleventyExcludeFromCollections: true
 			<video:title>{{ event.title }} — видео {{ site.name }}</video:title>
 			<video:description>{{ event.lead }}</video:description>
 			<video:content_loc>{{ site.url }}/assets/video/mp4/{{ event.featuredVideo }}-720.mp4</video:content_loc>
+			{% if videoSitemapDurations[event.featuredVideo] %}
+			<video:duration>{{ videoSitemapDurations[event.featuredVideo] }}</video:duration>
+			{% endif %}
 			<video:family_friendly>yes</video:family_friendly>
 			<video:requires_subscription>no</video:requires_subscription>
 		</video:video>
