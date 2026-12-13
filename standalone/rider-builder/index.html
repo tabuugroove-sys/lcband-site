@@ -836,10 +836,41 @@ function technical(lineup) {
   ].join('');
 }
 
+function guestCount(total) {
+  const unit = plural.select(total) === 'one' ? t.onePerson : t.people;
+  return total + ' ' + unit;
+}
+
+// LCB 2026 7pc 3+4 specifies only five of the seven meal choices.
+// Use the small-lineup riders for documented vehicle and menu counts.
+const hospitalityPlans = {
+  4: { cars: 3, meat: 2, fish: 2, energy: 4 },
+  5: { cars: 3, meat: 2, fish: 3, energy: 4 },
+  6: { cars: 4, meat: 3, fish: 3, energy: 5 },
+  7: { cars: 5, meat: 2, fish: 3, energy: 5 }
+};
+
 function hospitality(total) {
+  const plan = hospitalityPlans[total];
+  const meals = [withCount(t.mealNote,total)];
+  if (plan) {
+    const remaining = total - plan.meat - plan.fish;
+    meals.push(t.menuSplit.replace('{meat}',plan.meat).replace('{fish}',plan.fish)
+      + (remaining ? withCount(t.menuRemaining,remaining) : ''));
+  } else {
+    meals.push(t.menuChoice);
+  }
+  meals.push(t.serving);
   const provisions = [
-    section(t.dressing,paragraph(t.dressingNote.replace('{people}',countPeople(total)))),
-    section(t.catering,list([t.water,withCount(t.mealNote,total)])),
+    section(t.dressing,paragraph(t.dressingNote.replace('{capacity}',total + 2))),
+    section(t.catering,list([
+      withCount(t.water,total * 2),
+      t.drinks + (plan ? withCount(t.energy,plan.energy) : t.energyByAgreement),
+      withCount(t.coffee,total * 2),
+      t.snacks
+    ])),
+    section(t.hotMeals,list(meals)),
+    section(t.parking,paragraph(plan ? withCount(t.parkingNote,plan.cars) : t.parkingByAgreement)),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
@@ -857,7 +888,7 @@ function draw() {
   ui.print.disabled=!total || downloadingPdf;
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(t.approval)}</span></header><h2>${title}</h2>`+
-    (total ? `<p class="lineup">${esc([name,countPeople(total),lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
+    (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
       (isTech?technical(lineup):hospitality(total))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
   const fits = fitPositionsToStage();
