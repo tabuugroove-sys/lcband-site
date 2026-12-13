@@ -89,13 +89,13 @@
     "seoDescription": "A birthday concert built around the guest of honor: their favorite era, artists and songs. Friends can sing with the band. Surprise gift sets of 3–5 songs.",
     "eyebrow": "Birthday / Anniversary",
     "headline": "A cover band for birthday parties.",
-    "lead": "A birthday concert built around the guest of honor: their favorite era, artists and songs.",
+    "lead": "Luxury Cover Band plays birthdays and anniversaries in Dubai. Build your live set around the guest of honor’s favorite songs, from the music they grew up with to what’s on their playlist now.",
     "image": "birthday-surprise-live-band.jpg",
     "trustLine": "From an intimate family celebration to a large stage: a surprise set of favorite songs, guests performing with the band and a program built around the person.",
     "cta": "Request a birthday program",
     "keywords": "birthday cover band, anniversary live music, surprise birthday concert",
     "blocks": [
-      {"title":"Surprise Gift","text":"A short surprise set of 3–5 songs is a separate birthday-gift format. We agree the songs, lineup and preparation beforehand; it does not include a full-evening programme.","image":"birthday-surprise-live-band.jpg","imageAlt":"Luxury Cover Band surprise performance at a birthday"},
+      {"title":"A Surprise Birthday Set in Dubai","text":"A short surprise set of 3–5 songs is a separate birthday-gift format. We agree the songs, lineup and preparation beforehand; it does not include a full-evening programme.","image":"birthday-surprise-live-band.jpg","imageAlt":"Luxury Cover Band surprise performance at a birthday"},
       {"title":"Guests on Stage","text":"A home-band format: friends of the guest of honor can come on stage and sing with the band.","image":"birthday-guests-on-stage-live-band.jpg","imageAlt":"Birthday guests singing with Luxury Cover Band"},
       {"title":"Retro Set","text":"A program for the guest of honor's era: the 70s, 80s, 90s or 2000s.","image":"birthday-retro-block-live-band.jpg","imageAlt":"Retro birthday set by Luxury Cover Band"}
     ],
@@ -140,14 +140,14 @@
     "title": "TV & Film Shoots",
     "eyebrow": "TV · Film",
     "headline": "TV projects, shoots and live broadcasts.",
-    "lead": "A cover band for TV and film: comfortable on camera, responsive to floor direction and timing, and ready for live broadcasts.",
+    "lead": "Luxury Cover Band is available for TV and film shoots in Dubai. We take direction on set, work to broadcast timings and can perform live on air.",
     "image": "events-tv-broadcast-20261028.webp",
     "trustLine": "Watch our studio performance and explore our experience with television productions. For a new project, we agree the music, recording format, rehearsals and production requirements.",
     "cta": "Discuss a filming project",
     "keywords": "cover band for TV, live broadcast band, band for film shoot",
     "blocks": [
       {"title":"Music-Video Format","text":"Our music videos Amore No, Cold Heart and Loca Loca show the band performing on camera.","image":"promo-eca8ceb0bfe6.jpg"},
-      {"title":"Live Broadcast","text":"Experience with live television and broadcast timing, including Dance Monkey Broadcast.","image":"events-tv-broadcast-20261028.webp"},
+      {"title":"Live Music for TV Broadcasts","text":"Experience with live television and broadcast timing, including Dance Monkey Broadcast.","image":"events-tv-broadcast-20261028.webp"},
       {"title":"Themed Shows","text":"We prepare programs for the production concept: retro, Latin, 60s style and the 90s.","image":"themes.jpg"}
     ],
     "featuredVideo": "promo-cold-heart"
@@ -157,14 +157,14 @@
     "title": "International Tours",
     "eyebrow": "Abroad / Tour",
     "headline": "International tours. Dubai. Europe.",
-    "lead": "A cover band for international tours: English-language riders, seasonal residencies and contract experience in Dubai.",
+    "lead": "Luxury Cover Band plays international tours in Europe and seasonal residencies in Dubai. We can play several cities or return for a series of shows at one venue. We provide a technical rider in English.",
     "image": "concert-big.jpg",
     "trustLine": "We have performed in 40 countries — venue residencies, private events and tours.",
     "cta": "Discuss an international contract",
     "keywords": "international cover band tour, cover band Dubai, touring live band",
     "blocks": [
       {"title":"Residency Contracts","text":"Performances at one venue on an agreed schedule. We discuss dates, sets, rest days, accommodation and transport as part of the contract.","image":"concert-big.jpg","imageAlt":"Luxury Cover Band international residency contract"},
-      {"title":"Tour Contracts","text":"We agree the route and dates together with travel, venue technical requirements and soundcheck time.","image":"concert-big.jpg"},
+      {"title":"Live Band for Multi-City Tours","text":"We agree the route and dates together with travel, venue technical requirements and soundcheck time.","image":"concert-big.jpg"},
       {"title":"Private Jet / Yacht","text":"A compact 2–4-person lineup for a private event. We check venue access, performance space, power and instrument transport in advance.","image":"concert-event.jpg","imageAlt":"Luxury Cover Band compact lineup at a private international event"}
     ],
     "featuredVideo": "promo-lets-get-it-started"
