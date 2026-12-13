@@ -642,7 +642,7 @@ const contacts = [
 
 function contactFooter() {
   const icons = contacts.map(contact=>`<a class="contact-messenger" href=${JSON.stringify(contact.url)} target="_blank" rel="noopener noreferrer" aria-label="${esc(t.messageOn)} ${contact.name}" title="${contact.name}" data-color="${contact.color}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:${contact.color}">${contact.path}</svg></a>`).join('');
-  return `<p class="contact"><span>${esc(t.contactTitle)}</span><a href="tel:${t.phone}">${t.displayPhone}</a>${icons}</p>`;
+  return `<p class="contact"><span>${esc(tab === 'tech' ? t.contactTitle : t.hospitalityContact)}</span><a href="tel:${t.phone}">${t.displayPhone}</a>${icons}</p>`;
 }
 
 function addRoutes(channels, lines, assigned) {
@@ -856,36 +856,26 @@ function guestCount(total) {
   return total + ' ' + unit;
 }
 
-// LCB 2026 7pc 3+4 specifies only five of the seven meal choices.
-// Use the small-lineup riders for documented vehicle and menu counts.
-const hospitalityPlans = {
-  4: { cars: 3, meat: 2, fish: 2, energy: 4 },
-  5: { cars: 3, meat: 2, fish: 3, energy: 4 },
-  6: { cars: 4, meat: 3, fish: 3, energy: 5 },
-  7: { cars: 5, meat: 2, fish: 3, energy: 5 }
-};
-
 function hospitality(total) {
-  const plan = hospitalityPlans[total];
-  const meals = [withCount(t.mealNote,total)];
-  if (plan) {
-    const remaining = total - plan.meat - plan.fish;
-    meals.push(t.menuSplit.replace('{meat}',plan.meat).replace('{fish}',plan.fish)
-      + (remaining ? withCount(t.menuRemaining,remaining) : ''));
-  } else {
-    meals.push(t.menuChoice);
-  }
-  meals.push(t.serving);
+  // Preserve the 4/5/6/7-person riders' parking counts: 3/3/4/5.
+  const cars = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+  const energy = total < 4 ? 3 : total < 6 ? 4 : 5;
+  const meat = total === 5 ? 2 : Math.ceil(total / 2);
+  const meals = [
+    withCount(t.mealNote,total),
+    total === 1 ? t.singleMeal : t.menuSplit.replace('{meat}',meat).replace('{fish}',total - meat),
+    t.serving
+  ];
   const provisions = [
     section(t.dressing,paragraph(t.dressingNote.replace('{capacity}',total + 2))),
     section(t.catering,list([
       withCount(t.water,total * 2),
-      t.drinks + (plan ? withCount(t.energy,plan.energy) : t.energyByAgreement),
+      t.drinks + withCount(t.energy,energy),
       withCount(t.coffee,total * 2),
       t.snacks
     ])),
     section(t.hotMeals,list(meals)),
-    section(t.parking,paragraph(plan ? withCount(t.parkingNote,plan.cars) : t.parkingByAgreement)),
+    section(t.parking,paragraph(withCount(t.parkingNote,cars))),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
@@ -902,7 +892,7 @@ function draw() {
   ui.headcount.textContent=countPeople(total);
   ui.print.disabled=!total || downloadingPdf;
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
-  ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(t.approval)}</span></header><h2>${title}</h2>`+
+  ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
       (isTech?technical(lineup):hospitality(total))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
