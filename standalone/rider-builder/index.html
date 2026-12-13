@@ -222,7 +222,12 @@
       <div class="fields">
         <label class="field">{{ rider.venueField }}<input id="venue" type="text" autocomplete="off" maxlength="120" placeholder="{{ rider.venueExample }}"></label>
         <label class="field">{{ rider.paProvider }}
-          <select id="provider"><option value="agree">{{ rider.byAgreement }}</option><option value="venue">{{ rider.venueOrRental }}</option><option value="band">{{ rider.band }}</option></select>
+          <select id="provider">
+            <option value="agree">{{ rider.byAgreement }}</option>
+            <option value="venue">{{ rider.venueOrRental }}</option>
+            <option value="venue-pa-only">{{ rider.venuePaOnly }}</option>
+            <option value="band">{{ rider.band }}</option>
+          </select>
         </label>
       </div>
       <div class="options">
@@ -779,6 +784,16 @@ function technical(lineup) {
   const playback = ui.playback.checked;
   const karaoke = ui.karaoke.checked;
   const venue = ui.provider.value;
+  if (venue === 'venue-pa-only') {
+    const notes = ui.notes.value.trim();
+    return [
+      section(t.paOnlyTitle,paragraph(t.paOnlySupply) + paragraph(t.paCoverage)),
+      section(t.paOnlyConnection,paragraph(t.paOnlySignal) +
+        list([t.paOnlyDirect,t.paOnlyProcessor,t.paOnlyDigital,t.paOnlyAnalog]) +
+        paragraph(t.paOnlyAvoid)),
+      notes ? section(t.reconNotes,`<p class="notes">${esc(notes)}</p>`) : ''
+    ].join('');
+  }
   const actor = {agree:t.paAgree,venue:t.paVenue,band:t.paBand}[venue];
   const instruments = performers.flatMap(role=>role.instruments);
   const brought = [...new Set(instruments.map(role=>role.brings).filter(Boolean))];
