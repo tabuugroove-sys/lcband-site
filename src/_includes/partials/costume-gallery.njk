@@ -1,5 +1,5 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=5' | url }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261213-share' | url }}">
 <section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}" data-site-url="{{ site.url }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
@@ -12,6 +12,12 @@
 						{{ 'Send' if costumeEnglish else 'Отправить' }}
 					</summary>
 					<div class="costume-gallery__destinations">
+						<button type="button" data-look-share hidden>{{ 'Share photos' if costumeEnglish else 'Отправить фото' }}</button>
+						<button type="button" data-look-copy>{{ 'Copy link' if costumeEnglish else 'Скопировать ссылку' }}</button>
+						<input type="text" data-look-url readonly hidden aria-label="{{ 'Selection link' if costumeEnglish else 'Ссылка на подборку' }}">
+						<button type="button" data-look-save>{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}</button>
+						<p data-look-feedback role="status"></p>
+						<p class="costume-gallery__via">{{ 'Send a link' if costumeEnglish else 'Отправить ссылку' }}</p>
 						<a href="{{ site.whatsapp if costumeEnglish else site.whatsappRu }}" data-costume-channel target="_blank" rel="noopener">WhatsApp</a>
 						<a href="{{ site.telegramIntl if costumeEnglish else site.telegram }}" data-costume-channel target="_blank" rel="noopener">Telegram</a>
 					</div>
@@ -50,4 +56,4 @@
 		</div>
 	</dialog>
 </section>
-<script defer src="{{ '/assets/costumes/gallery.js?v=1' | url }}"></script>
+<script defer src="{{ '/assets/costumes/gallery.js?v=20261213-share' | url }}"></script>

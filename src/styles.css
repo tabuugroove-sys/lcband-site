@@ -4162,6 +4162,9 @@ a.evidence-link { text-decoration: underline; text-underline-offset: .16em; }
 	.page-hero__photo { width: 100%; max-width: 520px; justify-self: center; }
 }
 
+.vocalist-page--teddy .page-hero__photo img,
+.voc--teddy .voc__photo img { object-position: center top; }
+
 .vocalist-page--teddy { --sec-pad: clamp(44px, 5vw, 76px); }
 
 .vocalist-page--teddy .page-hero--vocalist {

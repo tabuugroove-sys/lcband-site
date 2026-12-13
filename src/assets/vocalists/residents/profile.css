@@ -44,19 +44,44 @@
 .yuriy-films__controls:not([hidden]) { display:flex; justify-content:flex-end; gap:10px; margin-top:10px; }
 .yuriy-films__controls button { width:44px; height:44px; border:1px solid #ffffff5c; border-radius:50%; color:#fff; background:#202020; font:inherit; cursor:pointer; }
 .yuriy-films__controls button:hover { border-color:#fff; }
-.yuriy-related { margin-block:clamp(48px,7vw,100px); }
-.yuriy-related h2 { font-size:clamp(36px,5vw,72px); line-height:1.02; letter-spacing:-.035em; margin:16px 0 28px; }
-.yuriy-related__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,18px); margin:0; padding:0; list-style:none; }
-.yuriy-related__grid > li { min-width:0; }
-.yuriy-related__card { position:relative; isolation:isolate; display:block; box-sizing:border-box; width:100%; aspect-ratio:1 / 1; overflow:hidden; border-radius:9px; background:#191919; color:white; text-decoration:none; }
-.yuriy-related__card img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 32%; }
-.yuriy-related__card::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.65) 19%,transparent 62%); }
-.yuriy-related__body { position:absolute; z-index:1; inset:auto 0 0; padding:clamp(9px,1.1vw,17px); }
-.yuriy-related__body h3 { margin:3px 0 0; font-size:clamp(16px,1.7vw,25px); line-height:1.05; letter-spacing:-.025em; }
-.yuriy-related__body .yuriy-related__label { margin:0; color:#fff; font-size:clamp(10px,.85vw,12px); line-height:1.2; font-weight:600; }
-.yuriy-related__card:hover h3 { text-decoration:underline; text-underline-offset:.14em; }
-.yuriy-related__card:focus-visible { outline:3px solid white; outline-offset:3px; }
-@media(max-width:900px) { .yuriy-related__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:780px) {
   .yuriy-films__strip > li { flex-basis:min(76vw,345px); }
+}
+
+/* Keep the booking action and the complete section menu visible together. */
+@media (max-width: 750px) {
+  .artist-live header.masthead {
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-rows:48px 42px;
+    height:auto;
+    gap:0;
+    padding:0 clamp(12px,4vw,22px);
+  }
+  .artist-live header.masthead .mast-book { grid-area:1 / 2; }
+  .artist-live header.masthead nav {
+    grid-area:2 / 1 / 3 / -1;
+    display:flex;
+    justify-content:space-between;
+    gap:4px;
+    width:100%;
+    height:100%;
+    border-top:1px solid #ffffff29;
+    overflow:visible;
+  }
+  .artist-live header.masthead nav a {
+    display:flex;
+    align-items:center;
+    width:auto;
+    min-height:40px;
+    padding:0;
+    border:0;
+    font-size:clamp(11px,3vw,13px);
+    letter-spacing:.04em;
+  }
+}
+@media (min-width:751px) and (max-width:960px) {
+  .artist-live header.masthead { padding-inline:20px; gap:14px; }
+  .artist-live header.masthead nav { gap:16px; }
+  .artist-live header.masthead nav a { width:auto; padding:0; border:none; }
 }

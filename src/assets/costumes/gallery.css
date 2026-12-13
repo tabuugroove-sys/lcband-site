@@ -47,14 +47,25 @@
 .costume-gallery__destinations {
 	position: absolute;
 	inset: calc(100% + 8px) 0 auto auto;
-	width: 156px;
-	padding: 4px;
+	width: min(274px, calc(100vw - 32px));
+	max-height: calc(100dvh - 146px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	padding: 6px;
 	background: #fff;
 	border: 1px solid #e5e0d8;
 	border-radius: 14px;
 	box-shadow: 0 10px 30px rgb(31 26 16 / 14%);
 }
-.costume-gallery__destinations a {
+.costume-gallery__destinations > :not(a) { grid-column: 1 / -1; }
+.costume-gallery__destinations :is(a, button) {
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	font: inherit;
+	text-align: left;
 	display: flex;
 	align-items: center;
 	min-height: 44px;
@@ -65,11 +76,25 @@
 	font-size: .9rem;
 	font-weight: 600;
 }
-.costume-gallery__destinations a:hover { background: #f3eee5; }
+.costume-gallery__destinations :is(a, button):is(:hover, :focus-visible) { background: #f3eee5; }
+.costume-gallery__destinations button:disabled { color: #716e68; cursor: wait; }
+.costume-gallery__destinations button::after {
+	content: attr(data-format);
+	margin-left: auto;
+	font-size: .72rem;
+	color: #685e50;
+}
+.costume-gallery__destinations p { margin: 0; padding: 6px 12px; color: #5d574f; font-size: .8rem; line-height: 1.35; }
+.costume-gallery__destinations p:empty { display: none; }
+.costume-gallery__destinations .costume-gallery__via { border-top: 1px solid #e5e0d8; padding-top: 10px; }
+.costume-gallery__destinations input { min-width: 0; margin: 0 10px; padding: 6px; font-size: 16px; }
+.costume-gallery__destinations a { justify-content: center; }
+.costume-gallery__destinations a:first-of-type { color: #08743b; }
+.costume-gallery__destinations a:last-of-type { color: #006ca8; }
 .costume-gallery__check {
 	position: absolute;
 	z-index: 8;
-	top: 6px;
+	bottom: 6px;
 	right: 6px;
 	display: grid;
 	place-items: center;
@@ -87,7 +112,10 @@
 	cursor: pointer;
 }
 .costume-gallery__check:has(input:checked) { background: #fff9e9; }
+.costume-gallery .ig-tile__caption::before { right: -56px; }
 .costume-gallery .ig-tile__caption {
+	right: 56px;
+	overflow-wrap: anywhere;
 	font-family: var(--ff-text);
 	font-weight: 500;
 	font-size: clamp(13px, 1.1vw, 16px);
@@ -169,25 +197,36 @@ html:has(.costume-viewer[open]) { overflow: hidden; }
 
 /* Measurements are fractions of the source height, converted to tile-width
    units in the template. The original photo remains behind the click target. */
+.costume-gallery .ig-tile--lineup img {
+	object-fit: cover;
+	object-position: var(--look-x, 50%) 50%;
+}
+.costume-gallery [data-look="black-sequins-live-group"] { --look-x: 35%; }
+.costume-gallery [data-look="blue"] { --look-x: 42%; }
+.costume-gallery .ig-tile--measured .ig-tile__link { overflow: hidden; }
+.costume-gallery .ig-tile--measured {
+	--portrait-head-gap: clamp(7px, 4.5%, 16px);
+	--portrait-shoe-gap: 1px;
+}
+.costume-gallery .ig-tile--measured:is([data-look="black-silver"], [data-look="wedding-trio-no-stands"], [data-look="black-red"]) {
+	--portrait-head-gap: clamp(7px, 4.5%, 15px);
+	--portrait-shoe-gap: 2px;
+}
+.costume-gallery .ig-tile--measured .ig-tile__link img {
+	position: absolute;
+	inset: 0 auto auto 50%;
+	width: calc(100% * var(--portrait-scale));
+	max-width: none;
+	height: auto;
+	margin-top: min(0px, calc(var(--portrait-head-gap) - var(--portrait-head) * 100%));
+	transform: translateX(-50%);
+	scale: none;
+	transition: none;
+}
 @media (hover: hover) and (min-width: 735px) {
-	.costume-gallery .ig-tile--measured {
-		--portrait-head-gap: 16px;
-		--portrait-shoe-gap: 1px;
-	}
+	.costume-gallery .ig-tile--measured { --portrait-head-gap: 16px; }
 	.costume-gallery .ig-tile--measured:is([data-look="black-silver"], [data-look="wedding-trio-no-stands"], [data-look="black-red"]) {
 		--portrait-head-gap: 15px;
-		--portrait-shoe-gap: 2px;
-	}
-	.costume-gallery .ig-tile--measured .ig-tile__link img {
-		position: absolute;
-		inset: 0 auto auto 50%;
-		width: calc(100% * var(--portrait-scale));
-		max-width: none;
-		height: auto;
-		margin-top: calc(var(--portrait-head-gap) - var(--portrait-head) * 100%);
-		transform: translateX(-50%);
-		scale: none;
-		transition: none;
 	}
 	.costume-gallery .ig-tile--measured:hover .ig-tile__link {
 		bottom: min(0px, calc((1 - var(--portrait-span)) * 100% - var(--portrait-head-gap) - var(--portrait-shoe-gap)));

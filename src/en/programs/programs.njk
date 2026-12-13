@@ -157,6 +157,7 @@ eleventyComputed:
 	</div>
 </section>
 
+{% if program.slug == 'jazz' or program.slug == 'jazz-irina' %}{% include "partials/artist-suggestions.njk" %}{% endif %}
 <section class="section section--book">
 	<div class="container container--narrow reveal">
 		<p class="section__eyebrow">Booking</p>

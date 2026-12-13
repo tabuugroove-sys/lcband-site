@@ -106,30 +106,7 @@ eleventyComputed:
 </section>
 {% endif %}
 
-<section class="section section--elev">
-	<div class="container container--narrow reveal">
-		<p class="section__eyebrow">Остальные вокалисты</p>
-		<h2 class="section__title">Вокалисты Luxury Cover Band.</h2>
-		<p class="section__lead">Комбинируем в дуэтах, трио и квартетах под задачу ивента.</p>
-	</div>
-	<div class="container reveal">
-		<ul class="vocalists">
-			{% for v in vocalists %}
-				{% if v.slug != vocalist.slug %}
-				<li class="voc voc--{{ v.slug }}">
-					<a class="voc__link" href="{{ ('/vocalists/' + v.slug + '/') | url }}">
-						<div class="voc__photo"><img src="{{ ('/' + v.photo) | url }}" alt="{{ v.name }} — вокалист Luxury Cover Band" loading="lazy"></div>
-						<h3 class="voc__name">{{ v.name }}</h3>
-						<p class="voc__role">{{ v.role }}</p>
-						<p class="voc__bio">{{ v.tagline }}</p>
-						<span class="voc__more">Подробнее ›</span>
-					</a>
-				</li>
-				{% endif %}
-			{% endfor %}
-		</ul>
-	</div>
-</section>
+{% include "partials/artist-suggestions.njk" %}
 
 <section class="section section--book">
 	<div class="container container--narrow reveal">
