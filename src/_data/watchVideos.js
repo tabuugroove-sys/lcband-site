@@ -1,6 +1,23 @@
 import { readFileSync } from 'node:fs';
 
 const media = JSON.parse(readFileSync(new URL('../../media/lcband-promo-package.json', import.meta.url), 'utf8')).videos;
+const locaLoca = {
+  slug: 'loca-loca', mediaSlug: 'promo-loca-loca', published: '2026-11-29T16:46:39Z',
+  poster: 'assets/video/posters/promo-loca-loca.jpg',
+  ru: {
+    title: 'Loca Loca — LAZ и Luxury Cover Band',
+    description: 'Loca Loca в исполнении вокалиста LAZ и Luxury Cover Band. Короткий фрагмент танцевальной программы, около 30 секунд.',
+    context: 'В этом промофрагменте звучит Loca Loca. На странице LAZ есть другие записи и информация о вокалисте.',
+    relatedUrl: '/vocalists/laz/', relatedLabel: 'LAZ: другие выступления',
+  },
+  en: {
+    title: 'Loca Loca — LAZ and Luxury Cover Band',
+    description: 'A 30-second promo clip of Loca Loca featuring vocalist LAZ and Luxury Cover Band.',
+    context: 'This short clip features Loca Loca. Find more recordings and information on the LAZ vocalist page.',
+    relatedUrl: '/en/vocalists/laz/', relatedLabel: 'Watch more performances by LAZ',
+  },
+};
+
 const performances = [
   {
     slug: 'laz-coco-jambo', mediaSlug: 'interact-laz-coco-jambo', published: '2026-08-28T21:21:56Z',
@@ -49,6 +66,8 @@ const performances = [
   },
 ];
 
+performances.push(locaLoca);
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
@@ -66,7 +85,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
