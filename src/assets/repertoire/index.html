@@ -96,7 +96,7 @@ footer a { white-space:nowrap; }
 <a href="#retro">Ретро</a>
 <a href="#rock">Рок</a>
 <a href="#slow">Медленные</a>
-<a href="#spanish">Испанские</a>
+<a href="#spanish">Испанский / португальский</a>
 <a href="#italian">Итальянские</a>
 <a href="#french">Французские</a>
 <a href="#jazz">Джаз и лаундж</a>
@@ -456,11 +456,11 @@ footer a { white-space:nowrap; }
   </ol>
 </section>
 <section class="song-section" id="spanish" aria-labelledby="spanish-title">
-  <div class="section-heading"><h2 id="spanish-title">Испанские</h2><p>Для составов с Тедди.</p></div>
+  <div class="section-heading"><h2 id="spanish-title">Испанский и португальский</h2><p>Для составов с Тедди.</p></div>
   <ol start="309">
     <li value="309"><span class="number" aria-hidden="true">309</span><span class="song">Natalia Oreiro — Cambio Dolor</span></li>
     <li value="310"><span class="number" aria-hidden="true">310</span><span class="song">Luis Fonsi — Despacito</span></li>
-    <li value="311"><span class="number" aria-hidden="true">311</span><span class="song">Michel Telo — Nosa Nosa</span></li>
+    <li value="311"><span class="number" aria-hidden="true">311</span><span class="song">Michel Teló — Ai Se Eu Te Pego (Nossa, Nossa)</span></li>
     <li value="312"><span class="number" aria-hidden="true">312</span><span class="song">Cesaria Evora — Besame Mucho</span></li>
     <li value="313"><span class="number" aria-hidden="true">313</span><span class="song">Enririque Iglesias — Bailando</span></li>
     <li value="314"><span class="number" aria-hidden="true">314</span><span class="song">Ricky Martin — La mordidita Gipsy</span></li>
@@ -611,7 +611,7 @@ footer a { white-space:nowrap; }
   const sections = [...document.querySelectorAll('.song-section')];
   const status = document.querySelector('.results');
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/ё/g, 'е').replace(/голлюцинации/g, 'галлюцинации').replace(/^\s*the weekend\b/, 'the weeknd').replace(/\btons and i\b/g, 'tones and i').replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
-  const entries = sections.map(section => ({section, title:normalize(section.querySelector('h2').textContent), items:[...section.querySelectorAll('li')].map(item => ({item, text:normalize(item.querySelector('.song').textContent)}))}));
+  const entries = sections.map(section => ({section, title:normalize(section.querySelector('h2').textContent), items:[...section.querySelectorAll('li')].map(item => ({item, text:normalize(item.querySelector('.song').textContent + (item.value === 311 ? ' Nosa Nosa' : ''))}))}));
   search.addEventListener('input', () => {
     const query = normalize(search.value);
     let count = 0;
