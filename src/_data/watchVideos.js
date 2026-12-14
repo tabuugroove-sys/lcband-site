@@ -33,6 +33,22 @@ const performances = [
     },
   },
   {
+    slug: 'amore-no', mediaSlug: 'promo-amore-no', published: '2026-11-29T11:28:57Z',
+    poster: 'assets/video/posters/promo-amore-no.jpg',
+    ru: {
+      title: 'Amore No — итальянская программа Luxury Cover Band',
+      description: 'Amore No в исполнении Luxury Cover Band. Фрагмент из итальянской программы длительностью чуть больше минуты.',
+      context: 'Этот фрагмент показывает, как звучит Amore No в нашей итальянской программе. Другие записи и варианты программы есть на странице итальянского репертуара.',
+      relatedUrl: '/programs/italian/', relatedLabel: 'Итальянская программа и другие видео',
+    },
+    en: {
+      title: 'Amore No — Italian programme by Luxury Cover Band',
+      description: 'Watch Luxury Cover Band perform Amore No. This clip from the Italian programme runs just over a minute.',
+      context: 'This clip features Amore No from our Italian programme. Find more recordings and programme options on the Italian music page.',
+      relatedUrl: '/en/programs/italian/', relatedLabel: 'Italian programme and more videos',
+    },
+  },
+  {
     slug: 'perfect', mediaSlug: 'live-perfect', published: '2026-10-30T07:28:28Z',
     ru: {
       title: 'Perfect — живое исполнение Luxury Cover Band',
@@ -66,7 +82,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
