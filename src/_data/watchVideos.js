@@ -49,6 +49,26 @@ const performances = [
   },
 ];
 
+
+performances.push({
+  slug: 'lets-get-it-started',
+  mediaSlug: 'promo-lets-get-it-started',
+  published: '2026-11-29T15:12:25Z',
+  poster: 'assets/video/posters/promo-lets-get-it-started.jpg',
+  ru: {
+    title: 'Let’s Get It Started — LAZ и Luxury Cover Band',
+    description: '30-секундный фрагмент Let’s Get It Started с вокалистом LAZ и Luxury Cover Band.',
+    context: 'В этом ролике LAZ исполняет Let’s Get It Started. На странице вокалиста можно посмотреть другие записи с его участием.',
+    relatedUrl: '/vocalists/laz/', relatedLabel: 'Другие записи с LAZ',
+  },
+  en: {
+    title: 'Let’s Get It Started — LAZ and Luxury Cover Band',
+    description: 'A short clip of Let’s Get It Started featuring vocalist LAZ and Luxury Cover Band.',
+    context: 'Watch LAZ perform Let’s Get It Started, then visit his vocalist profile for more footage.',
+    relatedUrl: '/en/vocalists/laz/', relatedLabel: 'More performances featuring LAZ',
+  },
+});
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
@@ -66,7 +86,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
