@@ -34,6 +34,7 @@ const performances = [
   },
   {
     slug: 'perfect', mediaSlug: 'live-perfect', published: '2026-10-30T07:28:28Z',
+    poster: 'assets/video/posters/live-perfect-wedding-20261029.jpg',
     ru: {
       title: 'Perfect — живое исполнение Luxury Cover Band',
       description: 'Живая версия Perfect в исполнении Luxury Cover Band: запись около 1 минуты 37 секунд. Послушайте песню и обсудите музыку для первого танца.',
@@ -66,7 +67,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
