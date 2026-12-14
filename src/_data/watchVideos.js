@@ -3,6 +3,22 @@ import { readFileSync } from 'node:fs';
 const media = JSON.parse(readFileSync(new URL('../../media/lcband-promo-package.json', import.meta.url), 'utf8')).videos;
 const performances = [
   {
+    slug: 'shallow', mediaSlug: 'interact-wedding-shallow', published: '2026-11-29T11:14:04Z',
+    poster: 'assets/video/posters/interact-wedding-shallow.jpg',
+    ru: {
+      title: 'Shallow — первый свадебный танец с Luxury Cover Band',
+      description: 'Посмотрите, как звучит Shallow в исполнении Luxury Cover Band для первого свадебного танца. Фрагмент записи длительностью около минуты.',
+      context: 'Это свадебный фрагмент Shallow. На странице свадебной программы собраны другие записи и варианты выступления. Если вы уже выбрали песню для первого танца, обсудим её исполнение заранее.',
+      relatedUrl: '/events/wedding/', relatedLabel: 'Музыка для свадьбы и первого танца',
+    },
+    en: {
+      title: 'Shallow — first dance with Luxury Cover Band',
+      description: 'Watch Luxury Cover Band perform Shallow for a wedding first dance. The clip runs for about one minute.',
+      context: 'This wedding clip features Shallow. Our wedding page has more videos and programme options. If you already have a first-dance song in mind, we can discuss how to perform it.',
+      relatedUrl: '/en/events/wedding/', relatedLabel: 'Wedding and first-dance music',
+    },
+  },
+  {
     slug: 'laz-coco-jambo', mediaSlug: 'interact-laz-coco-jambo', published: '2026-08-28T21:21:56Z',
     ru: {
       title: 'LAZ — Coco Jambo',
@@ -66,7 +82,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
