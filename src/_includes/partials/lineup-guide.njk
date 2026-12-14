@@ -1,0 +1,42 @@
+{# A compact comparison on the lineup page only. The headcount includes doublers. #}
+{% set enGuide = htmlLang == 'en' %}
+{% if enGuide %}
+  {% set lineups = [
+    [4, "Small stage", "One singer, a keyboardist who doubles on sax, a guitarist and a drummer."],
+    [5, "Party with a dance floor", "Two singers with guitar, bass and drums."],
+    [6, "Three voices", "Two lead singers and a singing bassist, plus keys and sax played by one musician, guitar and drums."],
+    [7, "Full concert", "Three dedicated singers, a keyboardist who doubles on sax, a guitarist, a bassist and a drummer."]
+  ] %}
+{% else %}
+  {% set lineups = [
+    [4, "Небольшая сцена", "Вокалист, музыкант на клавишах и саксофоне, гитарист и барабанщик."],
+    [5, "Вечеринка с танцами", "Два вокалиста, гитарист, басист и барабанщик."],
+    [6, "Три голоса", "Два вокалиста, гитарист, басист, барабанщик и музыкант на клавишах и саксофоне. Третью вокальную партию исполняет басист."],
+    [7, "Большой концерт", "Три вокалиста, гитарист, басист, барабанщик и музыкант на клавишах и саксофоне."]
+  ] %}
+{% endif %}
+<section class="section section--light" id="lineups" aria-labelledby="lineup-question">
+  <div class="container container--narrow">
+    <details class="faq__item">
+      <summary class="faq__q" id="lineup-question">
+        <span class="faq__q-row">
+          <span class="faq__q-text">{{ 'Compare lineups: 4 to 7 performers' if enGuide else 'Сравнить составы: от 4 до 7 артистов' }}</span>
+          <svg class="faq__chevron" viewBox="0 0 20 11" width="20" height="11" aria-hidden="true" focusable="false"><path d="M1.5 1.5 10 9.5l8.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding:12px 0 24px">
+        {% for row in lineups %}
+        <article style="min-width:0;padding:clamp(18px,3vw,28px);background:var(--c-elev,#f5f5f7);border-radius:18px">
+          <p class="section__eyebrow">{{ row[0] }} {{ 'performers' if enGuide else ('артиста' if row[0] == 4 else 'артистов') }}</p>
+          <h3 class="format__title" style="margin:8px 0">{{ row[1] }}</h3>
+          <p class="format__text">{{ row[2] }}</p>
+          {% if row[0] == 6 and not enGuide %}
+          <a class="format__more" href="{{ '/assets/riders/rider-6pc-main.pdf' | url }}">Райдер с поющим басистом (PDF) ↓</a>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      <p style="padding-bottom:22px"><a class="evidence-link" href="{{ ('/en/riders/' if enGuide else '/riders/') | url }}">{{ 'Build a rider for your lineup' if enGuide else 'Собрать райдер для своего состава' }} →</a></p>
+    </details>
+  </div>
+</section>
