@@ -1,0 +1,46 @@
+.artist-picks { box-sizing:border-box; width:min(1120px,90%); margin:clamp(48px,7vw,100px) auto; color:#1d1d1f; font-family:var(--ff-text,-apple-system,BlinkMacSystemFont,sans-serif); }
+.artist-picks--dark { color:#fff; font-family:inherit; }
+:is(.leo-sax-page, .sx) .artist-picks { color:#fff; }
+:is(.leo-sax-page, .sx) .artist-picks #related-title em { color:#c39aff; }
+.jazz-irina-page .artist-picks { color:#1d1d1f; }
+.artist-picks #related-title { margin:16px 0 28px; font-weight:700; font-family:inherit; font-size:clamp(32px,4vw,56px); line-height:1.08; letter-spacing:-.035em; color:inherit; text-wrap:balance; }
+.artist-picks #related-title em { font-style:normal; color:#853acb; }
+.artist-picks--dark #related-title { font-size:clamp(36px,5vw,72px); }
+.artist-picks--dark #related-title em { color:#e91c27; }
+.artist-picks .yuriy-related__body h3 { font-family:inherit; color:white; font-weight:700; text-transform:none; }
+.artist-picks .yuriy-related__card img { max-width:none; max-height:none; }
+.yuriy-related__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,18px); margin:0; padding:0; list-style:none; }
+.yuriy-related__grid > li { min-width:0; }
+.yuriy-related__card { position:relative; isolation:isolate; display:block; box-sizing:border-box; width:100%; aspect-ratio:1 / 1; overflow:hidden; border-radius:9px; background:#191919; color:#fff; text-decoration:none; }
+.yuriy-related__card img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 32%; }
+.yuriy-related__card::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.65) 19%,transparent 62%); }
+.yuriy-related__body { position:absolute; z-index:1; inset:auto 0 0; padding:clamp(9px,1.1vw,17px); }
+.yuriy-related__body h3 { margin:3px 0 0; font-size:clamp(16px,1.7vw,25px); line-height:1.05; letter-spacing:-.025em; }
+.yuriy-related__body .yuriy-related__label { margin:0; color:#fff; font-size:clamp(10px,.85vw,12px); line-height:1.2; font-weight:600; }
+.yuriy-related__card:hover h3 { text-decoration:underline; text-underline-offset:.14em; }
+.yuriy-related__card:focus-visible { outline:3px solid #e5212b; outline-offset:3px; }
+@media(max-width:900px) { .yuriy-related__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.artist-picks .artist-picks__trio { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:540px) { .artist-picks .artist-picks__trio { display:flex; overflow-x:auto; gap:12px; scroll-snap-type:x mandatory; }
+  .artist-picks .artist-picks__trio > li { flex:0 0 55%; scroll-snap-align:start; } }
+.artist-picks__window { overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; overflow-anchor:none; }
+.artist-picks__window::-webkit-scrollbar { display:none; }
+.artist-picks__window .yuriy-related__grid { display:flex; gap:16px; }
+.artist-picks__window li { flex:0 0 calc((100% - 48px)/4); }
+.artist-picks__window a:focus-visible { outline-offset:-4px; }
+.artist-picks__controls:not([hidden]) { display:flex; justify-content:flex-end; gap:10px; margin:18px 0 0; }
+.artist-picks__controls button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#e8e8ed; color:#1d1d1f; font:600 19px/1 sans-serif; cursor:pointer; }
+.artist-picks__controls button:hover { background:#d7d7df; }
+@media(max-width:900px) { .artist-picks__window li { flex-basis:calc((100% - 32px)/3); } }
+@media(max-width:620px) { .artist-picks__window li { flex-basis:calc((100% - 16px)/2); } }
+
+.artist-picks .yuriy-related__card img[src*="/vocalists/teddy.jpg"] { object-position:50% 0; }
+.artist-picks .yuriy-related__card img[src*="/vocalists/irina.jpg"],
+.artist-picks .yuriy-related__card img[src*="/vocalists/stas-"],
+.artist-picks .yuriy-related__card img[src*="/vocalists/laz.jpg"] { object-position:50% 10%; }
+.artist-picks .yuriy-related__card img[src*="/hero-mobile-"],
+.artist-picks .yuriy-related__card img[src*="-hero-mobile-"] { object-position:50% 15%; }
+.artist-picks .yuriy-related__body, .artist-picks .yuriy-related__body p { text-align:left; }
+.artist-picks .yuriy-related__grid > li { margin:0; padding:0; list-style:none; }
+.artist-picks__controls[hidden] { display:none; }

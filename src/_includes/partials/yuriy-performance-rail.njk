@@ -1,0 +1,19 @@
+<section class="films yuriy-films" id="video" aria-labelledby="video-title" data-resident-reel>
+  <header class="measure"><p class="section-label">03 / Видео</p><h2 id="video-title">Живое<br><em>выступление.</em></h2></header>
+  <div class="yuriy-films__window video-rail" id="yuriy-video-track" tabindex="0" aria-label="Выступления Юрия" data-r-window>
+    <ul class="yuriy-films__strip">
+      {% for clip in artist.tracks %}
+      <li><a class="yuriy-film" href="{{ clip.src | url }}" data-player-src data-title="{{ clip.title }}" aria-label="Смотреть: {{ clip.title }}">
+        <span class="yuriy-film__image"><img src="{{ clip.poster | url }}" alt="" loading="lazy" decoding="async"><span class="yuriy-film__play" aria-hidden="true">&#9654;</span></span>
+        <span class="yuriy-film__title">{{ clip.title }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="res-live__buttons yuriy-films__controls measure" hidden>
+    <button type="button" data-r-prev aria-controls="yuriy-video-track" aria-label="Предыдущее видео">&#8592;</button>
+    <button type="button" data-r-pause aria-controls="yuriy-video-track" data-pause="Остановить прокрутку" data-resume="Возобновить прокрутку"></button>
+    <button type="button" data-r-next aria-controls="yuriy-video-track" aria-label="Следующее видео">&#8594;</button>
+  </div>
+</section>
+<script defer src="{{ '/assets/vocalists/residents/carousel.js?v=20261208-loop' | url }}"></script>

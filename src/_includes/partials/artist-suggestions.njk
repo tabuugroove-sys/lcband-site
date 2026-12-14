@@ -1,0 +1,28 @@
+{% set picks = artistSuggestions[page.url] %}
+{% if picks and picks.items.length %}
+{% if not picksInHead %}
+<link rel="stylesheet" href="{{ '/assets/vocalists/residents/suggestions.css?v=20261213' | url }}">
+{% endif %}
+<section class="artist-picks{% if picks.dark %} artist-picks--dark{% endif %}{% if picks.rail %} artist-picks--rail{% endif %}" aria-labelledby="related-title"{% if picks.rail %} data-resident-reel{% endif %}>
+  {% if page.url == '/residents/yuriy/' %}<p class="section-label">06 / Похожие форматы</p>{% endif %}
+  <h2 id="related-title">{{ picks.title[0] }} <em>{{ picks.title[1] }}</em></h2>
+  {% if picks.rail %}<div class="artist-picks__window" id="related-window" data-r-window tabindex="0" aria-labelledby="related-title">{% endif %}
+  <ul class="yuriy-related__grid{% if picks.items.length == 3 %} artist-picks__trio{% endif %}">
+    {% for item in picks.items %}
+    <li><a class="yuriy-related__card" href="{{ item.href | url }}">
+      <img src="{{ item.photo | url }}" alt="" loading="lazy" decoding="async">
+      <div class="yuriy-related__body"><p class="yuriy-related__label">{{ item.label }}</p><h3>{{ item.name }}</h3></div>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% if picks.rail %}
+  </div>
+  <div class="res-live__buttons artist-picks__controls" hidden>
+    <button type="button" data-r-prev aria-controls="related-window" aria-label="{{ 'Previous' if picks.english else 'Назад' }}">&#8592;</button>
+    <button type="button" data-r-pause aria-controls="related-window" data-pause="{{ 'Pause' if picks.english else 'Остановить прокрутку' }}" data-resume="{{ 'Resume' if picks.english else 'Продолжить прокрутку' }}"></button>
+    <button type="button" data-r-next aria-controls="related-window" aria-label="{{ 'Next' if picks.english else 'Далее' }}">&#8594;</button>
+  </div>
+  <script defer src="{{ '/assets/vocalists/residents/carousel.js?v=20261208-loop' | url }}"></script>
+  {% endif %}
+</section>
+{% endif %}

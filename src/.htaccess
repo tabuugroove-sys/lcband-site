@@ -33,6 +33,9 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
+# The original Chinese-style erhu page is the only public artist profile.
+RewriteRule ^(?:en/)?residents/anna(?:/index\.html|/?)$ https://luxuryband.ru/promo/erhu/ [L,R=301,NE]
+
 # Sprinthost accepts direct PHP requests but forbids internal rewrites to this PHP handler.
 # Send a normal HTTPS redirect; forward only the supported language on short links.
 RewriteCond %{QUERY_STRING} (?:^|&)lang=(en|ar|pt-BR)(?:&|$)

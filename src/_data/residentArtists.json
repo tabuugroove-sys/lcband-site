@@ -84,6 +84,30 @@
         "title": "Гитара и вокал на площадке",
         "titleEn": "Yuriy Live Stage",
         "poster": "/assets/video/posters/share/yuriy-live-stage.jpg"
+      },
+      {
+        "key": "12p3bld",
+        "slug": "yuriy-electric-solo",
+        "src": "/assets/video/mp4/yuriy-electric-solo-720.mp4",
+        "title": "Соло на электрогитаре",
+        "titleEn": "Electric guitar solo",
+        "poster": "/assets/video/posters/share/yuriy-electric-solo.jpg"
+      },
+      {
+        "key": "z9ap8v",
+        "slug": "yuriy-vocals-with-band",
+        "src": "/assets/video/mp4/yuriy-vocals-with-band-720.mp4",
+        "title": "Гитара и вокал с группой",
+        "titleEn": "Guitar and vocals with a live band",
+        "poster": "/assets/video/posters/share/yuriy-vocals-with-band.jpg"
+      },
+      {
+        "key": "196v6l8",
+        "slug": "yuriy-sold-out-live",
+        "src": "/assets/video/mp4/yuriy-sold-out-live-720.mp4",
+        "title": "На сцене с Sold Out Cover Band",
+        "titleEn": "Live with Sold Out Cover Band",
+        "poster": "/assets/video/posters/share/yuriy-sold-out-live.jpg"
       }
     ],
     "captionInk": "#35291f",

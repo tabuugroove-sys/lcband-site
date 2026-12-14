@@ -222,7 +222,12 @@
       <div class="fields">
         <label class="field">{{ rider.venueField }}<input id="venue" type="text" autocomplete="off" maxlength="120" placeholder="{{ rider.venueExample }}"></label>
         <label class="field">{{ rider.paProvider }}
-          <select id="provider"><option value="agree">{{ rider.byAgreement }}</option><option value="venue">{{ rider.venueOrRental }}</option><option value="band">{{ rider.band }}</option></select>
+          <select id="provider">
+            <option value="agree">{{ rider.byAgreement }}</option>
+            <option value="venue">{{ rider.venueOrRental }}</option>
+            <option value="venue-pa-only">{{ rider.venuePaOnly }}</option>
+            <option value="band">{{ rider.band }}</option>
+          </select>
         </label>
       </div>
       <div class="options">
@@ -637,7 +642,7 @@ const contacts = [
 
 function contactFooter() {
   const icons = contacts.map(contact=>`<a class="contact-messenger" href=${JSON.stringify(contact.url)} target="_blank" rel="noopener noreferrer" aria-label="${esc(t.messageOn)} ${contact.name}" title="${contact.name}" data-color="${contact.color}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:${contact.color}">${contact.path}</svg></a>`).join('');
-  return `<p class="contact"><span>${esc(t.contactTitle)}</span><a href="tel:${t.phone}">${t.displayPhone}</a>${icons}</p>`;
+  return `<p class="contact"><span>${esc(tab === 'tech' ? t.contactTitle : t.hospitalityContact)}</span><a href="tel:${t.phone}">${t.displayPhone}</a>${icons}</p>`;
 }
 
 function addRoutes(channels, lines, assigned) {
@@ -779,6 +784,16 @@ function technical(lineup) {
   const playback = ui.playback.checked;
   const karaoke = ui.karaoke.checked;
   const venue = ui.provider.value;
+  if (venue === 'venue-pa-only') {
+    const notes = ui.notes.value.trim();
+    return [
+      section(t.paOnlyTitle,paragraph(t.paOnlySupply) + paragraph(t.paCoverage)),
+      section(t.paOnlyConnection,paragraph(t.paOnlySignal) +
+        list([t.paOnlyDirect,t.paOnlyProcessor,t.paOnlyDigital,t.paOnlyAnalog]) +
+        paragraph(t.paOnlyAvoid)),
+      notes ? section(t.reconNotes,`<p class="notes">${esc(notes)}</p>`) : ''
+    ].join('');
+  }
   const actor = {agree:t.paAgree,venue:t.paVenue,band:t.paBand}[venue];
   const instruments = performers.flatMap(role=>role.instruments);
   const brought = [...new Set(instruments.map(role=>role.brings).filter(Boolean))];
@@ -836,10 +851,31 @@ function technical(lineup) {
   ].join('');
 }
 
+function guestCount(total) {
+  const unit = plural.select(total) === 'one' ? t.onePerson : t.people;
+  return total + ' ' + unit;
+}
+
 function hospitality(total) {
+  // Preserve the 4/5/6/7-person riders' parking counts: 3/3/4/5.
+  const cars = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+  const energy = total < 4 ? 3 : total < 6 ? 4 : 5;
+  const meat = total === 5 ? 2 : Math.ceil(total / 2);
+  const meals = [
+    withCount(t.mealNote,total),
+    total === 1 ? t.singleMeal : t.menuSplit.replace('{meat}',meat).replace('{fish}',total - meat),
+    t.serving
+  ];
   const provisions = [
-    section(t.dressing,paragraph(t.dressingNote.replace('{people}',countPeople(total)))),
-    section(t.catering,list([t.water,withCount(t.mealNote,total)])),
+    section(t.dressing,paragraph(t.dressingNote.replace('{capacity}',total + 2))),
+    section(t.catering,list([
+      withCount(t.water,total * 2),
+      t.drinks + withCount(t.energy,energy),
+      withCount(t.coffee,total * 2),
+      t.snacks
+    ])),
+    section(t.hotMeals,list(meals)),
+    section(t.parking,paragraph(withCount(t.parkingNote,cars))),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
@@ -856,8 +892,8 @@ function draw() {
   ui.headcount.textContent=countPeople(total);
   ui.print.disabled=!total || downloadingPdf;
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
-  ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(t.approval)}</span></header><h2>${title}</h2>`+
-    (total ? `<p class="lineup">${esc([name,countPeople(total),lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
+  ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
+    (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
       (isTech?technical(lineup):hospitality(total))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
   const fits = fitPositionsToStage();
