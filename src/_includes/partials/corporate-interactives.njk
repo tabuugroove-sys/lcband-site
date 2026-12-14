@@ -1,6 +1,31 @@
 {% set english = htmlLang == 'en' %}
 {% set items = (corporateInteractives.en | internationalVideos) if english else corporateInteractives.ru %}
 {% set p = {title: 'Audience participation' if english else 'Интерактивы'} %}
+<style>
+	/* The root scroll padding already accounts for the fixed navigation. */
+	#interactives:target {
+		scroll-margin-top: 0;
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
+		min-height: calc(100vh - var(--nav-h));
+		min-height: calc(100svh - var(--nav-h));
+		padding-block: 16px;
+	}
+	#interactives:target > .container { width: 100%; }
+	#interactives:target .section__title { margin-bottom: 0; }
+	@media (min-width: 735px) {
+		/* Reserve space for the two-line title, rail gap and outer gutters. */
+		#interactives:target .video-rail--big {
+			--interactive-width: min(70vw, 1100px, max(360px, (100svh - var(--nav-h) - 190px) * 16 / 9));
+		}
+		#interactives:target .vtile--big { width: var(--interactive-width); }
+		#interactives:target .video-rail__track {
+			padding-inline: calc((100vw - var(--interactive-width)) / 2);
+		}
+	}
+</style>
 <section class="section section--elev program-video-carousel" id="interactives" aria-labelledby="interactives-title">
 	<div class="container container--narrow reveal">
 		<h2 class="section__title" id="interactives-title">{{ 'Want to get guests involved?' if english else 'Хотели интерактивов?' }}<br><span class="stage-gradient-text">{{ 'We have you covered.' if english else 'Их есть у меня !' }}</span></h2>
