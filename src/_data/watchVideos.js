@@ -49,6 +49,25 @@ const performances = [
   },
 ];
 
+performances.push({
+  slug: 'vintage-jazz',
+  mediaSlug: 'live-jazz-vintage',
+  published: '2026-08-28T21:21:57Z',
+  poster: 'assets/video/posters/live-jazz-vintage.jpg',
+  ru: {
+    title: 'Винтажный джаз — Luxury Cover Band',
+    description: 'Двухминутный фрагмент джазовой программы Luxury Cover Band в винтажном стиле.',
+    context: 'Запись знакомит с джазовым звучанием группы. На главной странице собраны другие видео и примеры программ.',
+    relatedUrl: '/#videos', relatedLabel: 'Другие видео Luxury Cover Band',
+  },
+  en: {
+    title: 'Vintage Jazz — Luxury Cover Band',
+    description: 'A two-minute clip of Luxury Cover Band’s vintage jazz programme.',
+    context: 'Listen to the band’s jazz sound in this clip. The home page has more performance videos and programme examples.',
+    relatedUrl: '/en/#videos', relatedLabel: 'More Luxury Cover Band videos',
+  },
+});
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
@@ -66,7 +85,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance[lang].poster ?? performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
