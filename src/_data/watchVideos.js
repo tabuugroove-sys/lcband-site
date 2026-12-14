@@ -49,6 +49,26 @@ const performances = [
   },
 ];
 
+performances.push({
+  slug: 'teddy-latina-promo',
+  mediaSlug: 'teddy-latina-promo',
+  published: '2026-08-28T21:21:59Z',
+  ru: {
+    title: 'Тедди — латиноамериканская программа Luxury Cover Band',
+    description: 'Минутное промовидео вокалиста Тедди из латиноамериканской программы Luxury Cover Band.',
+    context: 'В ролике показаны фрагменты программы с Тедди. На странице программ можно посмотреть другие видео этого направления.',
+    relatedUrl: '/programs/#program-latin', relatedLabel: 'Латиноамериканская программа',
+    poster: 'assets/video/posters/teddy-latina-promo-ru-4x3.jpg',
+  },
+  en: {
+    title: 'Teddy — Latin programme by Luxury Cover Band',
+    description: 'A one-minute promo featuring vocalist Teddy in Luxury Cover Band’s Latin programme.',
+    context: 'The video shows excerpts from the programme featuring Teddy. The programme page has more Latin clips.',
+    relatedUrl: '/en/programs/#program-latin', relatedLabel: 'Latin programme',
+    poster: 'assets/video/posters/teddy-latina-promo-en-4x3.jpg',
+  },
+});
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
@@ -66,7 +86,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance[lang].poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
