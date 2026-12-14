@@ -36,7 +36,7 @@ eleventyComputed:
 		{
 			"@type": "BreadcrumbList",
 			"itemListElement": [
-				{ "@type": "ListItem", "position": 1, "name": "{{ site.shortName }}", "item": "{{ site.url }}/" },
+				{ "@type": "ListItem", "position": 1, "name": "{{ site.name }}", "item": "{{ site.url }}/" },
 				{ "@type": "ListItem", "position": 2, "name": "События", "item": "{{ site.url }}/events/" },
 				{ "@type": "ListItem", "position": 3, "name": {{ event.title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
 			]
@@ -84,7 +84,7 @@ eleventyComputed:
 <section class="page-hero">
 	<div class="container container--narrow">
 		<p class="page-hero__breadcrumb">
-			<a href="{{ '/' | url }}">{{ site.shortName }}</a> <span>·</span>
+			<a href="{{ '/' | url }}">{{ site.name }}</a> <span>·</span>
 			<a href="{{ '/events/' | url }}">События</a> <span>·</span>
 			<span>{{ event.title }}</span>
 		</p>
