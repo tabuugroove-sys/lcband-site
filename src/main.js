@@ -9,6 +9,16 @@
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const saveData = Boolean(navigator.connection?.saveData);
 	const backgroundVideo = document.querySelector('[data-background-video]');
+	const fullHdScreen = window.matchMedia('(min-width: 1280px)');
+	// pause() alone leaves the HTTP range request running. Release the source
+	// and let the existing visibility/permission controllers reattach it.
+	function releaseVideo(video) {
+		video.pause();
+		video.removeAttribute('src');
+		video.preload = 'none';
+		video.load();
+		video.classList.remove('is-ready');
+	}
 	// Decorative media has a separate lifecycle from the user's full video player.
 	const backgroundController = (() => {
 		if (!backgroundVideo) return null;
@@ -49,16 +59,11 @@
 			renderToggle();
 			if (!shouldPlay()) {
 				pause();
-				// A changed accessibility/data preference also stops further buffering.
-				if (!allowed() && backgroundVideo.getAttribute('src')) {
-					backgroundVideo.removeAttribute('src');
-					backgroundVideo.load();
-					backgroundVideo.classList.remove('is-ready');
-				}
+				if ((!allowed() || playerOpen()) && backgroundVideo.getAttribute('src')) releaseVideo(backgroundVideo);
 				return;
 			}
-			// Full-screen 1920 cut on large and retina screens, 1280 elsewhere, portrait cut on phones.
-			const largeScreen = window.innerWidth * (window.devicePixelRatio || 1) > 1600;
+			// Keep the portrait cut on phones; pixel density alone does not make a large screen.
+			const largeScreen = fullHdScreen.matches;
 			const selectedSource = mobileMedia.matches ? backgroundVideo.dataset.srcMobile
 				: (largeScreen && backgroundVideo.dataset.srcDesktopHd) || backgroundVideo.dataset.srcDesktop;
 			if (backgroundVideo.getAttribute('src') !== selectedSource) {
@@ -107,6 +112,8 @@
 			visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.1;
 			update();
 		}, { threshold: [0, 0.1] }).observe(host);
+		document.addEventListener('lcb:foreground-play', update);
+		fullHdScreen.addEventListener('change', update);
 		document.addEventListener('visibilitychange', update);
 		window.addEventListener('pagehide', () => { pageActive = false; update(); });
 		window.addEventListener('pageshow', () => { pageActive = true; update(); });
@@ -128,15 +135,8 @@
 	})();
 
 	// ---------- Home: four silent reels (2×2) ----------
-	// Never autoplay under reduced motion, Save-Data or 2g. On 3g, load on reveal instead of ahead.
-	// Phones get square cuts, wider
-	// screens 2:1 cuts. «Основная фотка первая загрузилась — сразу пусть загружаются первые
-	// два, чтобы успели, пока он вниз листает», «особенно первое видео» (Mikhail 30.10): once
-	// the first screen's picture is in, the first video loads ahead (paused) on its own, the
-	// second as soon as the first can play, then the third and the fourth the same way — so
-	// the bottom of the page already has something to play when the visitor gets there.
-	// A tile plays from its scroll point on (the reveal below), and only near the screen.
-	// One button pauses and resumes them.
+	// Only prepare tiles as their section approaches. Above the fold the
+	// poster and the selected performance get the connection to themselves.
 	(() => {
 		const host = document.querySelector('[data-reel]');
 		const grid = host?.querySelector('[data-reel-grid]');
@@ -145,8 +145,8 @@
 		if (!grid || !toggle || !videos.length || !('IntersectionObserver' in window)) return;
 		const squareMedia = window.matchMedia('(max-width: 599px)');
 		let visible = false;
-		let early = false;
-		let ready = false;
+		let near = false;
+		let approaching = window.scrollY > 0;
 		let pageActive = true;
 		let userPaused = false;
 		let started = videos.map(() => true);
@@ -154,16 +154,17 @@
 			&& !/2g/.test(navigator.connection?.effectiveType || '');
 		const playerOpen = () => document.body.classList.contains('hero-video-open')
 			|| document.getElementById('lightbox')?.classList.contains('is-open');
-		const shouldPlay = () => ready && visible && pageActive && !document.hidden
+		const shouldPlay = () => visible && pageActive && !document.hidden
 			&& allowed() && !userPaused && !playerOpen();
 		const renderToggle = () => {
 			const label = userPaused ? toggle.dataset.labelResume : toggle.dataset.labelPause;
 			toggle.setAttribute('aria-label', label);
 			toggle.classList.toggle('is-paused', userPaused);
-			toggle.hidden = !ready || !allowed() || Boolean(playerOpen());
+			toggle.hidden = !allowed() || Boolean(playerOpen());
 		};
 		const sourceFor = video => (squareMedia.matches ? video.dataset.srcSquare : video.dataset.srcWide);
-		const ahead = i => early && pageActive && allowed() && navigator.connection?.effectiveType !== '3g'
+		const ahead = i => near && (approaching || visible) && (i < 2 || visible) && pageActive && !document.hidden && !playerOpen() && !userPaused
+			&& allowed() && navigator.connection?.effectiveType !== '3g'
 			&& (i === 0 || videos[i - 1].readyState >= 3);
 		const wanted = i => started[i] && shouldPlay();
 		const attach = video => {
@@ -181,12 +182,7 @@
 				if (!wanted(i)) {
 					video.pause();
 					if (ahead(i)) attach(video);
-					// A changed accessibility/data preference also stops further buffering.
-					if (!allowed() && video.getAttribute('src')) {
-						video.removeAttribute('src');
-						video.load();
-						video.classList.remove('is-ready');
-					}
+					if ((!allowed() || playerOpen() || !near && !visible) && video.getAttribute('src')) releaseVideo(video);
 					return;
 				}
 				attach(video);
@@ -210,16 +206,13 @@
 		new IntersectionObserver(entries => {
 			visible = entries[0].isIntersecting;
 			update();
-		}, { rootMargin: '0px 0px 160px 0px' }).observe(grid);
-		const begin = () => { if (early) return; early = true; ready = true; update(); };
-		const firstPicture = document.querySelector('.hero img[fetchpriority="high"], .hero img');
-		if (!firstPicture || firstPicture.complete) begin();
-		else {
-			firstPicture.addEventListener('load', begin, { once: true });
-			firstPicture.addEventListener('error', begin, { once: true });
-		}
-		// Whatever the first screen does, a visitor who reaches the grid gets it at once.
-		new IntersectionObserver(entries => { if (entries[0].isIntersecting) begin(); }, { rootMargin: '0px 0px 600px 0px' }).observe(grid);
+		}, { threshold: 0 }).observe(grid);
+		new IntersectionObserver(entries => {
+			near = entries[0].isIntersecting;
+			update();
+		}, { rootMargin: '640px 0px' }).observe(grid);
+		window.addEventListener('scroll', () => { approaching = true; update(); }, { once: true, passive: true });
+		document.addEventListener('lcb:foreground-play', update);
 		document.addEventListener('visibilitychange', update);
 		window.addEventListener('pagehide', () => { pageActive = false; update(); });
 		window.addEventListener('pageshow', () => { pageActive = true; update(); });
@@ -230,13 +223,7 @@
 		modalObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 		const lightboxHost = document.getElementById('lightbox');
 		if (lightboxHost) modalObserver.observe(lightboxHost, { attributes: true, attributeFilter: ['class'] });
-		const afterLoad = () => {
-			const start = () => { ready = true; update(); };
-			if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
-			else window.setTimeout(start, 800);
-		};
-		if (document.readyState === 'complete') afterLoad();
-		else window.addEventListener('load', afterLoad, { once: true });
+		update();
 	})();
 
 	// ---------- Home reels: each tile comes in at its own scroll point (Mikhail 30.10) ----------
@@ -869,23 +856,33 @@ void main(){
 			// вне секции на паузе всё
 			const firstTop = roomTops[0] - y;
 			const lastBottom = roomTops[rooms.length - 1] - y + rooms[rooms.length - 1].offsetHeight;
-			if (document.hidden || firstTop >= vh || lastBottom <= 0) { current = -1; appearing = -1; }
-			const playKey = current + ':' + appearing;
-			if (playKey !== activeIndex) {
-				activeIndex = playKey;
-				videos.forEach((v, i) => {
-					if (!v) return;
-					if (i === current || i === appearing) {
-						const source = v.querySelector('source[data-src]');
-						if (source && !source.getAttribute('src')) {
-							source.src = source.dataset.src;
-							v.load();
-						}
-						v.play().catch(() => {});
+			const blocked = document.hidden || document.getElementById('lightbox')?.classList.contains('is-open') ||
+				document.body.classList.contains('hero-video-open') || navigator.connection?.saveData;
+			const onScreen = !blocked && firstTop < vh && lastBottom > 0;
+			const close = !blocked && firstTop < vh + 650 && lastBottom > -350;
+			if (!onScreen) { current = -1; appearing = -1; }
+			const next = !close ? -1 : onScreen ? current + 1 : firstTop >= vh ? 0 : videos.length - 1;
+			const playKey = [current, appearing, next].join(':');
+			if (playKey === activeIndex) return;
+			activeIndex = playKey;
+			videos.forEach((video, i) => {
+				if (!video) return;
+				const source = video.querySelector('source[data-src]');
+				const playing = i === current || i === appearing;
+				if (!playing) video.pause();
+				if (!source) return;
+				if (playing || i === next) {
+					if (!source.hasAttribute('src')) {
+						video.preload = 'auto';
+						source.src = source.dataset.src;
+						video.load();
 					}
-					else if (v.pause) { v.pause(); }
-				});
-			}
+					if (playing && video.paused) video.play().catch(() => {});
+				} else if (source.hasAttribute('src')) {
+					source.removeAttribute('src');
+					video.load();
+				}
+			});
 		};
 
 		const onScroll = () => {
@@ -907,43 +904,11 @@ void main(){
 			measure(); render();
 		};
 
-		// «Они должны сразу двигаться, как на сайт заходишь» (Михаил 18.11): короткие петли
-		// качаются заранее, по одной сверху вниз — следующая, когда предыдущая может играть, —
-		// сразу за фоном первого экрана. К моменту прокрутки ролик уже готов.
-		const preloadNext = index => {
-			const video = videos[index];
-			if (!video || !storyRooms.classList.contains('is-enhanced')) return;
-			const next = () => preloadNext(index + 1);
-			const source = video.querySelector('source[data-src]');
-			if (source && !source.getAttribute('src')) {
-				source.src = source.dataset.src;
-				video.preload = 'auto';
-				video.load();
-			} else video.preload = 'auto';
-			if (video.readyState >= 3) next();
-			else {
-				video.addEventListener('canplay', next, { once: true });
-				video.addEventListener('error', next, { once: true });
-			}
-		};
-		let preloadStarted = false;
-		const startPreload = () => { if (!preloadStarted) { preloadStarted = true; preloadNext(0); } };
-		// Фон первого экрана качается первым: петли не делят с ним канал, пока он не докачан
-		// целиком (или 12 с, если сеть совсем медленная).
-		const heroBuffered = () => {
-			const b = backgroundVideo.buffered;
-			return b.length > 0 && backgroundVideo.duration > 0 && b.end(b.length - 1) >= backgroundVideo.duration - 0.25;
-		};
-		if (!backgroundVideo || !backgroundVideo.getAttribute('src') || heroBuffered()) startPreload();
-		else {
-			const onProgress = () => {
-				if (!heroBuffered()) return;
-				backgroundVideo.removeEventListener('progress', onProgress);
-				startPreload();
-			};
-			backgroundVideo.addEventListener('progress', onProgress);
-			window.setTimeout(startPreload, 12000);
-		}
+		// The foreground player has priority over both visible and upcoming loops.
+		const modal = document.getElementById('lightbox');
+		if (modal) new MutationObserver(render).observe(modal, { attributes: true, attributeFilter: ['class'] });
+		document.addEventListener('lcb:foreground-play', render);
+		navigator.connection?.addEventListener?.('change', onResize);
 
 		measure();
 		render();
@@ -1052,7 +1017,13 @@ void main(){
 		const heroStage = hero.querySelector('.hero__stage');
 		const heroPlay = hero.querySelector('[data-hero-play]');
 		const heroClose = hero.querySelector('[data-hero-close]');
-		const heroVideo = hero.querySelector('[data-hero-video]');
+		let heroVideo = hero.querySelector('[data-hero-video]');
+		const qualityMenu = hero.querySelector('[data-hero-quality]');
+		const autoButton = document.createElement('button');
+		autoButton.type = 'button';
+		autoButton.dataset.heroQ = 'auto';
+		autoButton.textContent = copy.auto;
+		qualityMenu?.prepend(autoButton);
 		const heroQualityBtns = hero.querySelectorAll('[data-hero-q]');
 		const heroToggle = hero.querySelector('[data-hero-toggle]');
 		const heroProgress = hero.querySelector('[data-hero-progress]');
@@ -1068,7 +1039,12 @@ void main(){
 		const coarseHeroPointer = window.matchMedia('(pointer: coarse)');
 		const heroLang = (document.documentElement.lang || 'ru').toLowerCase();
 		const heroCopy = copy;
-		let heroQuality = (coarseHeroPointer.matches || window.matchMedia('(max-width: 734px)').matches) ? '720' : '1080';
+		let heroQuality = '720';
+		let automatic = true;
+		let triedHD = false;
+		let stopWarmup = null;
+		let stallTimeout = 0;
+		let requestedAt = 0;
 		let heroQualityKey = '';
 		let currentHeroVideoKey = '';
 		let heroSourceAttemptId = 0;
@@ -1307,42 +1283,64 @@ void main(){
 		function requestHeroPlayback(attempt) {
 			const playPromise = heroVideo?.play();
 			if (!playPromise || typeof playPromise.catch !== 'function') return;
-			playPromise.catch(() => {
-				if (attempt !== heroSourceAttemptId || !heroVideo) return;
+			playPromise.catch(error => {
+				if (attempt !== heroSourceAttemptId || !heroVideo || error.name === 'AbortError') return;
+				if (error.name !== 'NotAllowedError') { setHeroLoading(false); return; }
 				heroVideo.muted = true;
 				heroVideo.play().then(() => {
-					showToast(heroCopy.loadingMuted);
+					if (attempt === heroSourceAttemptId) showToast(heroCopy.loadingMuted);
 				}).catch(() => {
+					if (attempt !== heroSourceAttemptId) return;
 					setHeroLoading(false);
 					showToast(heroCopy.playFailed);
 				});
 			});
 		}
 
+		function cancelUpgrade() {
+			stopWarmup?.();
+			stopWarmup = null;
+		}
+
+		const { prefersHD, canWarmHD, warmHD } = window.LCBPlayer;
+		function prepareHD() {
+			if (!automatic || triedHD || heroQuality !== '720' || !currentHeroVideoKey ||
+				!canWarmHD(heroVideo, requestedAt)) return;
+			triedHD = true;
+			stopWarmup = warmHD(heroVideo, videoUrl(currentHeroVideoKey, '1080'), hd => {
+				stopWarmup = null;
+				hd.dataset.heroVideo = '';
+				heroSourceAttemptId++;
+				heroVideo = hd;
+				heroQuality = '1080';
+				bindHeroVideo(hd);
+				syncQualityButtons();
+			});
+		}
+
 		function loadHeroSource(key, quality, restoreTime = 0, autoplay = true) {
 			if (!heroVideo) return;
+			cancelUpgrade();
+			clearTimeout(stallTimeout);
 			heroPlaybackRequested = autoplay;
 			const attempt = ++heroSourceAttemptId;
 			const source = videoUrl(key, quality);
-			const sourceIsReady = heroVideo.getAttribute('src') === source;
 			setHeroLoading(true);
 			heroVideo.pause();
 			heroVideo.preload = 'auto';
-			if (restoreTime > 0) {
-				const restorePlaybackTime = () => {
-					if (attempt !== heroSourceAttemptId || !Number.isFinite(heroVideo.duration)) return;
-					heroVideo.currentTime = Math.min(restoreTime, Math.max(heroVideo.duration - 0.2, 0));
-				};
-				if (heroVideo.readyState >= 1) restorePlaybackTime();
-				else heroVideo.addEventListener('loadedmetadata', restorePlaybackTime, { once: true });
-			}
-			if (!sourceIsReady) {
-				if (heroVideo.getAttribute('src')) {
-					heroVideo.removeAttribute('src');
-					heroVideo.load();
-				}
+			requestedAt = performance.now();
+			const restore = () => {
+				if (attempt !== heroSourceAttemptId || !Number.isFinite(heroVideo.duration)) return;
+				heroVideo.currentTime = Math.min(restoreTime, Math.max(heroVideo.duration - 0.2, 0));
+			};
+			if (heroVideo.getAttribute('src') !== source || heroVideo.error) {
+				// Only seek once metadata for the new file is available.
+				if (restoreTime > 0) heroVideo.addEventListener('loadedmetadata', restore, { once: true });
 				heroVideo.src = source;
 				heroVideo.load();
+			} else {
+				restore();
+				setHeroLoading(false);
 			}
 			if (autoplay) requestHeroPlayback(attempt);
 		}
@@ -1438,16 +1436,17 @@ void main(){
 			if (clip) setActive(clip.costume);
 			currentHeroVideoKey = key;
 			heroQualityKey = key;
-			const slow = navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''));
-			if (slow && heroQuality === '1080') heroQuality = '720';
+			triedHD = false;
+			if (automatic) heroQuality = window.LCBPromoVideoSources?.[key]?.has720 === false ? '1080' : '720';
 			syncQualityButtons();
-			updateHeroQualityAvailability(key);
 			stopAuto();
 			hideHeroRecommendations();
 			hero.classList.add('is-playing');
 			document.body.classList.add('hero-video-open');
+			document.dispatchEvent(new Event('lcb:foreground-play'));
 			heroVideo.muted = false;
 			loadHeroSource(key, heroQuality, 0, true);
+			updateHeroQualityAvailability(key);
 			requestHeroFullscreen();
 		}
 
@@ -1456,7 +1455,13 @@ void main(){
 		}
 
 		function syncQualityButtons() {
-			heroQualityBtns.forEach(b => b.classList.toggle('is-active', b.dataset.heroQ === heroQuality));
+			autoButton.textContent = automatic ? heroCopy.auto + ' · ' + heroQuality + 'p' : heroCopy.auto;
+			heroQualityBtns.forEach(b => {
+				const selected = b.dataset.heroQ === (automatic ? 'auto' : heroQuality);
+				b.classList.toggle('is-active', selected);
+				b.setAttribute('aria-pressed', String(selected));
+				if (b.dataset.heroQ === '720') b.hidden = window.LCBPromoVideoSources?.[currentHeroVideoKey]?.has720 === false;
+			});
 		}
 
 		function updateHeroQualityAvailability(key) {
@@ -1468,6 +1473,19 @@ void main(){
 				btn4k.hidden = !exists;
 				if (!exists && heroQuality === '2160') changeQuality('1080');
 			});
+		}
+
+		function chooseQuality(q) {
+			cancelUpgrade();
+			clearTimeout(stallTimeout);
+			automatic = q === 'auto';
+			triedHD = false;
+			if (automatic) {
+				if (heroQuality === '2160' || !prefersHD()) {
+					changeQuality(window.LCBPromoVideoSources?.[currentHeroVideoKey]?.has720 === false ? '1080' : '720');
+				}
+			} else changeQuality(q);
+			syncQualityButtons();
 		}
 
 		function changeQuality(q, resumeAfterError = false) {
@@ -1483,6 +1501,9 @@ void main(){
 
 		function stopHeroVideo() {
 			if (!heroVideo) return;
+			cancelUpgrade();
+			clearTimeout(stallTimeout);
+			automatic = true;
 			heroPlaybackRequested = false;
 			hideHeroRecommendations();
 			exitHeroFullscreen();
@@ -1724,7 +1745,15 @@ void main(){
 		heroClose?.addEventListener('click', stopHeroVideo);
 		heroPrev?.addEventListener('click', () => playAdjacentHeroPromo(-1));
 		heroNext?.addEventListener('click', () => playAdjacentHeroPromo(1));
-		heroVideo?.addEventListener('ended', playNextHeroPromo);
+		fullHdScreen.addEventListener('change', () => {
+			if (!automatic || !currentHeroVideoKey) return;
+			if (fullHdScreen.matches) triedHD = false;
+			else {
+				cancelUpgrade();
+				if (window.LCBPromoVideoSources?.[currentHeroVideoKey]?.has720 !== false) changeQuality('720');
+			}
+		});
+		document.addEventListener('visibilitychange', () => { if (document.hidden) cancelUpgrade(); });
 		heroRecommendationButtons.forEach(button => {
 			button.addEventListener('click', () => {
 				const key = button.dataset.heroVideoKey;
@@ -1745,50 +1774,74 @@ void main(){
 		window.addEventListener('resize', syncHeroFullscreenAfterRotate);
 		if (screen.orientation?.addEventListener) screen.orientation.addEventListener('change', syncHeroFullscreenAfterRotate);
 		heroQualityBtns.forEach(b => {
-			b.addEventListener('click', () => changeQuality(b.dataset.heroQ));
+			b.addEventListener('click', () => chooseQuality(b.dataset.heroQ));
 		});
+		syncQualityButtons();
 
 		heroToggle?.addEventListener('click', togglePlayPause);
-		heroVideo?.addEventListener('click', () => {
-			if (heroVideo.muted) {
-				heroVideo.muted = false;
-				return;
-			}
-			togglePlayPause();
-		});
-		heroVideo?.addEventListener('loadstart', () => {
-			if (hero.classList.contains('is-playing')) setHeroLoading(true);
-		});
-		['loadeddata', 'canplay', 'playing'].forEach(eventName => {
-			heroVideo?.addEventListener(eventName, () => setHeroLoading(false));
-		});
-		heroVideo?.addEventListener('error', () => {
-			if (!hero.classList.contains('is-playing') || !currentHeroVideoKey) return;
-			if (heroQuality === '2160') {
-				showToast(heroCopy.qualityFallback1080);
-				changeQuality('1080', heroPlaybackRequested);
-			} else if (heroQuality === '1080') {
-				showToast(heroCopy.qualityFallback720);
-				changeQuality('720', heroPlaybackRequested);
-			} else {
-				setHeroLoading(false);
-				showToast(heroCopy.videoUnavailable);
-			}
-		});
-		heroVideo?.addEventListener('play',  () => {
-			heroToggle?.classList.remove('is-paused');
-			heroToggle?.setAttribute('aria-label', heroCopy.pause);
-		});
-		heroVideo?.addEventListener('pause', () => {
-			heroToggle?.classList.add('is-paused');
-			heroToggle?.setAttribute('aria-label', heroCopy.resume);
-		});
-		heroVideo?.addEventListener('timeupdate', () => {
-			if (!heroVideo.duration) return;
-			const pct = (heroVideo.currentTime / heroVideo.duration) * 100;
-			if (heroProgressFilled) heroProgressFilled.style.width = pct + '%';
-			if (heroTime) heroTime.textContent = `${fmtTime(heroVideo.currentTime)} / ${fmtTime(heroVideo.duration)}`;
-		});
+		function bindHeroVideo(video) {
+			const listen = (type, callback) => video.addEventListener(type, () => {
+				if (video === heroVideo) callback();
+			});
+			listen('ended', playNextHeroPromo);
+			listen('seeking', cancelUpgrade);
+			listen('waiting', () => {
+				cancelUpgrade();
+				if (!automatic || heroQuality !== '1080' || video.seeking || video.paused ||
+					window.LCBPromoVideoSources?.[currentHeroVideoKey]?.has720 === false) return;
+				clearTimeout(stallTimeout);
+				stallTimeout = setTimeout(() => {
+					if (video !== heroVideo || !automatic || video.paused || video.seeking || video.readyState >= 3) return;
+					triedHD = true;
+					changeQuality('720', true);
+				}, 1400);
+			});
+			listen('click', () => {
+				if (heroVideo.muted) {
+					heroVideo.muted = false;
+					return;
+				}
+				togglePlayPause();
+			});
+			listen('loadstart', () => {
+				if (hero.classList.contains('is-playing')) setHeroLoading(true);
+			});
+			['loadeddata', 'canplay', 'playing'].forEach(eventName => {
+				listen(eventName, () => { clearTimeout(stallTimeout); setHeroLoading(false); });
+			});
+			listen('error', () => {
+				if (!hero.classList.contains('is-playing') || !currentHeroVideoKey) return;
+				if (heroQuality === '2160') {
+					showToast(heroCopy.qualityFallback1080);
+					changeQuality('1080', heroPlaybackRequested);
+				} else if (heroQuality === '1080' && window.LCBPromoVideoSources?.[currentHeroVideoKey]?.has720 !== false) {
+					triedHD = true;
+					showToast(heroCopy.qualityFallback720);
+					changeQuality('720', heroPlaybackRequested);
+				} else {
+					setHeroLoading(false);
+					showToast(heroCopy.videoUnavailable);
+				}
+			});
+			listen('play',  () => {
+				heroToggle?.classList.remove('is-paused');
+				heroToggle?.setAttribute('aria-label', heroCopy.pause);
+			});
+			listen('pause', () => {
+				cancelUpgrade();
+				clearTimeout(stallTimeout);
+				heroToggle?.classList.add('is-paused');
+				heroToggle?.setAttribute('aria-label', heroCopy.resume);
+			});
+			listen('timeupdate', () => {
+				if (!heroVideo.duration) return;
+				prepareHD();
+				const pct = (heroVideo.currentTime / heroVideo.duration) * 100;
+				if (heroProgressFilled) heroProgressFilled.style.width = pct + '%';
+				if (heroTime) heroTime.textContent = `${fmtTime(heroVideo.currentTime)} / ${fmtTime(heroVideo.duration)}`;
+			});
+		}
+		if (heroVideo) bindHeroVideo(heroVideo);
 		heroProgress?.addEventListener('click', (e) => {
 			if (!heroVideo?.duration) return;
 			const rect = heroProgress.getBoundingClientRect();

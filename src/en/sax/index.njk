@@ -46,7 +46,7 @@ permalink: /en/sax/
 <div class="sx">
 
 	<section class="sx-hero">
-		<video class="sx-hero__media" src="{{ site.url }}/assets/video/mp4/sax-hero.mp4?v=3" muted loop playsinline preload="auto" poster="{{ '/assets/photos/sax-night.jpg' | url }}"></video>
+		<video class="sx-hero__media" data-src="{{ site.url }}/assets/video/mp4/sax-hero.mp4?v=3" muted loop playsinline preload="none" poster="{{ '/assets/photos/sax-night.jpg' | url }}"></video>
 		<div class="sx-hero__scrim"></div>
 		<div class="sx-hero__content">
 			<div class="sx-eyebrow sx-eyebrow--accent">Live saxophone</div>
@@ -331,23 +331,33 @@ permalink: /en/sax/
 (function () {
 	var v = document.querySelector('.sx-hero__media');
 	if (!v || !('IntersectionObserver' in window)) return;
-	var scrolledAway = false;   // the hero has left the viewport
-	var started = false;        // the video has already been started
-	var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-	// Keep the poster still on initial load. Start only after the user scrolls
-	// past the hero and returns to it.
-	var io = new IntersectionObserver(function (entries) {
-		entries.forEach(function (e) {
-			if (!e.isIntersecting) {
-				scrolledAway = true;
-			} else if (scrolledAway) {
-				started = true;
-				play();
-			} else if (started) {
-				play();
-			}
-		});
-	}, { threshold: 0.35 });
-	io.observe(v);
+	// Keep the still first frame until the first scroll. Buffer the return
+	// shot on approach, never in competition with a requested performance.
+	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	const box = document.getElementById('lightbox');
+	let near = true, visible = true, left = false, scrolled = scrollY > 0;
+	function update() {
+		if (!near || !scrolled || document.hidden || motion.matches ||
+			navigator.connection?.saveData || box?.classList.contains('is-open')) {
+			v.pause();
+			if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); }
+			return;
+		}
+		if (!v.hasAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+		if (visible && left) v.play().catch(() => {});
+		else v.pause();
+	}
+	new IntersectionObserver(([e]) => {
+		visible = e.isIntersecting && e.intersectionRatio >= .35;
+		if (!e.isIntersecting) left = true;
+		update();
+	}, {threshold:[0,.35]}).observe(v);
+	new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); },
+		{rootMargin:'560px 0px'}).observe(v);
+	if (box) new MutationObserver(update).observe(box,{attributes:true,attributeFilter:['class']});
+	window.addEventListener('scroll', () => { scrolled = true; update(); }, {once:true, passive:true});
+	document.addEventListener('visibilitychange', update);
+	document.addEventListener('lcb:foreground-play', update);
+	motion.addEventListener('change', update);
 })();
 </script>

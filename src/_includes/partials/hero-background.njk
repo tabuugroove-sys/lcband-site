@@ -26,7 +26,7 @@
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (nav && nav.connectEnd - nav.connectStart > 350) v.removeAttribute('data-src-desktop-hd');
     var mobile = matchMedia('(max-width: 734px) and (orientation: portrait)').matches;
-    var large = innerWidth * (devicePixelRatio || 1) > 1600;
+    var large = matchMedia('(min-width: 1280px)').matches;
     v.muted = true;
     v.defaultMuted = true;
     v.preload = 'auto';

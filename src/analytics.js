@@ -3,6 +3,20 @@
   // These events measure site interactions. A contact click is not a conversation
   // or booking; those outcomes must come from the CRM with a verified match.
   const counter = 110040914;
+  // Standalone profiles do not use the site's base layout and its inline counter.
+  if (document.currentScript?.hasAttribute('data-init-metrika') &&
+      !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !window.ym) {
+    const ym = window.ym = function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    ym(counter, 'init', {
+      ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer',
+      referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
+    document.head.appendChild(tag);
+  }
   const sent = new WeakMap();
   const touchKey = 'lcband.direct.touch.v1';
   const touchLifetime = 30 * 60 * 1000;

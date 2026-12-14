@@ -21,6 +21,11 @@ eleventyComputed:
 <link rel="stylesheet" href="/aleksey-osichev-live/site.css"><link rel="stylesheet" href="/assets/vocalists/residents/profile.css?v=20261213-nav">
 {% set picksInHead = true %}
 <link rel="stylesheet" href="{{ '/assets/vocalists/residents/suggestions.css?v=20261213' | url }}">
+{% if artist.id in hiddenResidentIds %}
+<meta name="robots" content="noindex,follow">
+{% elif artist.id == 'yuriy' or artist.id == 'karina' %}
+<script src="/analytics.js?v=5" data-init-metrika defer></script>
+{% endif %}
 </head><body class="artist-live">
 <a class="skip" href="#main">{{ 'Skip to content' if en else 'К содержанию' }}</a>
 <header class="masthead"><a class="brand" href="{{ ('/en/' if en else '/') | url }}" aria-label="{{ 'Luxury Cover Band: home' if en else 'Luxury Cover Band: на главную' }}"><span>Luxury</span><span>Cover Band</span></a>

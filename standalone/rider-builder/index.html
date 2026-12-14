@@ -784,17 +784,12 @@ function technical(lineup) {
   const playback = ui.playback.checked;
   const karaoke = ui.karaoke.checked;
   const venue = ui.provider.value;
-  if (venue === 'venue-pa-only') {
-    const notes = ui.notes.value.trim();
-    return [
-      section(t.paOnlyTitle,paragraph(t.paOnlySupply) + paragraph(t.paCoverage)),
-      section(t.paOnlyConnection,paragraph(t.paOnlySignal) +
-        list([t.paOnlyDirect,t.paOnlyProcessor,t.paOnlyDigital,t.paOnlyAnalog]) +
-        paragraph(t.paOnlyAvoid)),
-      notes ? section(t.reconNotes,`<p class="notes">${esc(notes)}</p>`) : ''
-    ].join('');
-  }
-  const actor = {agree:t.paAgree,venue:t.paVenue,band:t.paBand}[venue];
+  const actor = {
+    agree: t.paAgree,
+    venue: t.paVenue,
+    band: t.paBand,
+    'venue-pa-only': t.paOnlySupply
+  }[venue];
   const instruments = performers.flatMap(role=>role.instruments);
   const brought = [...new Set(instruments.map(role=>role.brings).filter(Boolean))];
   const di = instruments.reduce((sum,role)=>sum+(role.di||0),playback?2:0);
@@ -841,6 +836,10 @@ function technical(lineup) {
     renderStage(lineup,inputAssignment,outputAssignment,{karaoke,playback}),
     equipment.group,
     section(t.sound,paragraph(basics.join(' '))),
+    venue === 'venue-pa-only' ? section(t.paOnlyConnection,
+      paragraph(t.paOnlySignal) +
+      list([t.paOnlyDirect,t.paOnlyProcessor,t.paOnlyDigital,t.paOnlyAnalog]) +
+      paragraph(t.paOnlyAvoid)) : '',
     equipment.rental,
     inputs.length ? section(t.inputs,table(['IN',t.source,t.connection],inputs)) : '',
     aux.length ? section(karaoke?t.outputsBuses:t.monitorOuts,table(['AUX',t.mix,t.connection],aux)) : '',

@@ -35,8 +35,11 @@ eleventyExcludeFromCollections: true
 	{% for v in vocalists %}
 	<url><loc>{{ site.url }}/vocalists/{{ v.slug }}/</loc><priority>0.7</priority></url>
 	{% endfor %}
+	<url><loc>{{ site.url }}/pavel-kirsuber/</loc><priority>0.5</priority></url>
 	{% for artist in residentProfiles %}
+	{% if not (artist.id in hiddenResidentIds) %}
 	<url><loc>{{ site.url }}{{ artist.url }}</loc><priority>0.5</priority></url>
+	{% endif %}
 	{% endfor %}
 	{% for f in formats %}
 	{% if not f.targetUrl %}<url><loc>{{ site.url }}/formats/{{ f.slug }}/</loc><priority>0.7</priority></url>{% endif %}

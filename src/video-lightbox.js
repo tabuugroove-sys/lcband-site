@@ -41,18 +41,102 @@
 	let currentPhotos = [];
 	let photoIndex = 0;
 	let currentVideoRail = null; // carousel the open video belongs to — arrows stay within it
-	let currentQuality = '1080';
-	let stallCount = 0;
-	let stallTimer = null;
+	let currentQuality = '720';
 	let playAttemptId = 0;
+	let automatic = true;
+	let playedHD = false;
+	let loadedAt = 0;
+	let stopWarmup = null;
+	let stallTimer = 0;
 
-	function networkSuggestsLow() {
+	const fullHd = matchMedia('(min-width: 1280px)');
+	const has720 = key => window.LCBPromoVideoSources?.[key]?.has720 !== false;
+	function prefersHD() {
 		const c = navigator.connection;
-		if (!c) return false;
-		if (c.saveData) return true;
-		if (c.effectiveType && /2g|3g/.test(c.effectiveType)) return true;
-		if (typeof c.downlink === 'number' && c.downlink < 2) return true;
-		return false;
+		return fullHd.matches && !c?.saveData && !/2g|3g/.test(c?.effectiveType || '')
+			&& !(c?.downlink > 0 && c.downlink < 4);
+	}
+
+	function bufferedAhead(video, time) {
+		for (let i = 0; i < video.buffered.length; i++) {
+			if (video.buffered.start(i) <= time && video.buffered.end(i) > time) {
+				return video.buffered.end(i) - time;
+			}
+		}
+		return 0;
+	}
+
+	function canSwitch(video) {
+		return prefersHD() && !document.hidden && !video.paused && !video.seeking && !video.ended &&
+			!video.webkitDisplayingFullscreen && document.fullscreenElement !== video &&
+			document.pictureInPictureElement !== video;
+	}
+
+	function canWarmHD(video, start) {
+		if (!canSwitch(video) || video.currentTime < 1.5 || video.duration - video.currentTime < 10) return false;
+		// Buffer growth is available even where Network Information is not.
+		const ahead = bufferedAhead(video, video.currentTime);
+		return ahead >= 8 && ahead >= 2.5 * (performance.now() - start) / 1000;
+	}
+
+	// Shared by the inline hero and the gallery. These are separate MP4s:
+	// play the new one muted off-screen, and only switch when the frames agree.
+	function warmHD(low, source, accept) {
+		if (low.getAttribute('src') === source || !window.LCBVideoQuality.supports(source)) return null;
+		const hd = document.createElement('video');
+		const listener = new AbortController();
+		const options = { signal: listener.signal };
+		const timer = setTimeout(cancel, 6000);
+		let switching = false;
+		hd.className = low.className;
+		hd.playsInline = true;
+		hd.preload = 'auto';
+		hd.muted = true;
+		function detach() {
+			clearTimeout(timer);
+			listener.abort();
+		}
+		function cancel() {
+			if (listener.signal.aborted) return;
+			detach();
+			hd.pause();
+			hd.removeAttribute('src');
+			hd.load();
+		}
+		function handoff() {
+			if (switching || listener.signal.aborted) return;
+			if (!canSwitch(low) || bufferedAhead(low, low.currentTime) < 3) return cancel();
+			if (hd.readyState < 2 || bufferedAhead(hd, low.currentTime) < 3) return;
+			switching = true;
+			hd.currentTime = low.currentTime;
+			hd.playbackRate = low.playbackRate;
+			hd.play().then(() => {
+				if (listener.signal.aborted) return;
+				if (!canSwitch(low) || !low.isConnected || Math.abs(hd.currentTime - low.currentTime) > 0.2) return cancel();
+				hd.volume = low.volume;
+				hd.muted = low.muted;
+				if (hd.paused) return cancel();
+				detach();
+				accept(hd);
+				low.replaceWith(hd);
+				low.pause();
+				low.removeAttribute('src');
+				low.load();
+			}).catch(cancel);
+		}
+		for (const event of ['pause', 'waiting', 'seeking', 'emptied']) low.addEventListener(event, cancel, options);
+		document.addEventListener('visibilitychange', cancel, options);
+		hd.addEventListener('error', cancel, options);
+		hd.addEventListener('loadedmetadata', () => { hd.currentTime = low.currentTime; }, options);
+		for (const event of ['canplay', 'progress', 'seeked']) hd.addEventListener(event, handoff, options);
+		hd.src = source;
+		return cancel;
+	}
+
+	function stopAdaptation() {
+		clearTimeout(stallTimer);
+		stopWarmup?.();
+		stopWarmup = null;
 	}
 
 	function buildVideoUI() {
@@ -62,7 +146,7 @@
 		lightboxVideoEl.className = 'lightbox__video';
 		lightboxVideoEl.setAttribute('playsinline', '');
 		lightboxVideoEl.setAttribute('controls', '');
-		lightboxVideoEl.setAttribute('preload', 'metadata');
+		lightboxVideoEl.preload = 'auto';
 		lightbox.appendChild(lightboxVideoEl);
 
 		lightboxPicker = document.createElement('div');
@@ -122,66 +206,79 @@
 			openAdjacentMedia(1);
 		});
 
-		lightboxVideoEl.addEventListener('ended', () => {
-			if (!currentVideoKey || !lightbox.classList.contains('is-open')) return;
-			playlistReady().then(() => { if (lightboxVideoEl.ended && currentVideoKey) showEnd(); });
-		});
-		lightboxVideoEl.addEventListener('playing', hideEnd);
-
-		lightboxPicker.addEventListener('click', (e) => {
-			const btn = e.target.closest('button');
-			if (!btn) return;
-			const q = btn.dataset.q;
-			lightboxPicker.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
-			if (q === 'auto') {
-				currentQuality = known720OnlyVideoKeys.has(currentVideoKey) || networkSuggestsLow() ? '720' : '1080';
-				stallCount = 0;
-			} else {
-				currentQuality = q;
-				stallCount = -999; // lock manual choice, no auto-downgrade
-			}
+		bindGalleryVideo(lightboxVideoEl);
+		lightboxPicker.addEventListener('click', event => {
+			const btn = event.target.closest('button');
+			if (!btn || !currentVideoKey) return;
+			stopAdaptation();
+			automatic = btn.dataset.q === 'auto';
+			playedHD = false;
+			setPickerQuality(btn.dataset.q);
+			const q = automatic ? (has720(currentVideoKey) ? '720' : '1080') : btn.dataset.q;
+			if (q === currentQuality) return;
+			currentQuality = q;
 			swapQuality();
 		});
+	}
 
-		// Stall detection → auto-downgrade
-		lightboxVideoEl.addEventListener('waiting', () => {
-			lightbox?.classList.add('is-video-loading');
-			if (stallCount < 0) return; // manual mode
-			stallCount += 1;
-			if (stallTimer) clearTimeout(stallTimer);
-			stallTimer = setTimeout(() => { stallCount = 0; }, 30000);
-			if (stallCount >= 2 && (currentQuality === '1080' || currentQuality === '2160')) {
-				currentQuality = '720';
-				const btn720 = lightboxPicker.querySelector('[data-q="720"]');
-				lightboxPicker.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn720));
-				showToast(copy.slow720);
-				swapQuality();
-			}
+	function bindGalleryVideo(video) {
+		const on = (name, action) => video.addEventListener(name, () => {
+			if (video === lightboxVideoEl && currentVideoKey) action();
 		});
-
-		['canplay', 'playing', 'loadeddata'].forEach(eventName => {
-			lightboxVideoEl.addEventListener(eventName, () => {
-				lightbox?.classList.remove('is-video-loading');
+		on('ended', () => {
+			if (!lightbox.classList.contains('is-open')) return;
+			playlistReady().then(() => { if (video === lightboxVideoEl && video.ended && currentVideoKey) showEnd(); });
+		});
+		on('playing', hideEnd);
+		on('pause', stopAdaptation);
+		on('seeking', stopAdaptation);
+		on('timeupdate', () => {
+			if (!automatic || playedHD || currentQuality !== '720' || isDirect(currentVideoKey) ||
+				known720OnlyVideoKeys.has(currentVideoKey) || !canWarmHD(video, loadedAt)) return;
+			playedHD = true;
+			stopWarmup = warmHD(video, videoUrl(currentVideoKey, '1080'), hd => {
+				stopWarmup = null;
+				playAttemptId++;
+				hd.controls = true;
+				hd.style.display = 'block';
+				hd.setAttribute('aria-label', currentVideoTitle);
+				lightboxVideoEl = hd;
+				currentQuality = '1080';
+				bindGalleryVideo(hd);
 			});
 		});
-
-		lightboxVideoEl.addEventListener('loadstart', () => {
-			lightbox?.classList.add('is-video-loading');
+		on('waiting', () => {
+			lightbox.classList.add('is-video-loading');
+			stopAdaptation();
+			if (!automatic || currentQuality !== '1080' || !has720(currentVideoKey) || video.seeking) return;
+			stallTimer = setTimeout(() => {
+				if (!automatic || video !== lightboxVideoEl || video.paused || video.seeking || video.readyState >= 3) return;
+				currentQuality = '720';
+				playedHD = true;
+				showToast(copy.slow720);
+				swapQuality();
+			}, 1400);
 		});
-
-		lightboxVideoEl.addEventListener('error', () => {
+		for (const name of ['canplay', 'playing', 'loadeddata']) on(name, () => {
+			clearTimeout(stallTimer);
+			lightbox.classList.remove('is-video-loading');
+		});
+		on('loadstart', () => lightbox.classList.add('is-video-loading'));
+		on('error', () => {
 			if (currentQuality === '2160') {
 				currentQuality = '1080';
 				showToast(copy.fallback1080);
-				swapQuality();
-			} else if (currentQuality === '1080') {
+			} else if (currentQuality === '1080' && has720(currentVideoKey)) {
 				currentQuality = '720';
+				playedHD = true;
 				showToast(copy.fallback720);
-				swapQuality();
 			} else {
-				lightbox?.classList.remove('is-video-loading');
+				lightbox.classList.remove('is-video-loading');
 				showToast(copy.uploading);
+				return;
 			}
+			setPickerQuality(automatic ? 'auto' : currentQuality);
+			swapQuality(true);
 		});
 	}
 
@@ -256,10 +353,12 @@
 		});
 	}
 
-	function swapQuality() {
+	function swapQuality(retry = false) {
 		if (!currentVideoKey || !lightboxVideoEl) return;
+		stopAdaptation();
+		loadedAt = performance.now();
 		const pos = lightboxVideoEl.currentTime || 0;
-		const wasPaused = lightboxVideoEl.paused;
+		const wasPaused = !retry && lightboxVideoEl.paused;
 		const attempt = ++playAttemptId;
 		lightbox?.classList.add('is-video-loading');
 		lightboxVideoEl.pause();
@@ -400,32 +499,33 @@
 		currentPhotos = [];
 		buildVideoUI();
 		hideEnd();
-		playlistReady();
+		stopAdaptation();
 		if (!lightbox.classList.contains('is-open')) originalOverflow = document.body.style.overflow;
 		currentVideoKey = key;
 		currentVideoTitle = title || copy.video;
 		currentVideoPoster = poster || '';
-		stallCount = 0;
-		currentQuality = '720';
+		automatic = true;
+		playedHD = false;
+		currentQuality = has720(key) ? '720' : '1080';
 		const attempt = ++playAttemptId;
 
 		// Reset picker to Auto
 		lightboxPicker.style.display = '';
 		setPickerQuality('auto');
 		if (isDirect(key)) lightboxPicker.style.display = 'none';
-		else updatePickerAvailability(key);
+		// Defer optional quality probes until the requested source starts.
 
 		if (lightboxImg) lightboxImg.style.display = 'none';
 		updateVideoNav();
 		lightboxVideoEl.style.display = 'block';
 		lightboxVideoEl.setAttribute('aria-label', currentVideoTitle);
 		lightboxVideoEl.poster = currentVideoPoster;
+		lightbox.classList.add('is-open');
+		document.dispatchEvent(new Event('lcb:foreground-play'));
 		lightboxVideoEl.pause();
-		lightboxVideoEl.removeAttribute('src');
-		lightboxVideoEl.load();
+		loadedAt = performance.now();
 		lightboxVideoEl.src = videoUrl(key, currentQuality);
 		lightboxVideoEl.load();
-		lightbox.classList.add('is-open');
 		if (!lightbox.contains(document.activeElement)) lightboxClose?.focus({preventScroll:true});
 		lightbox.classList.add('is-video-loading');
 		lightbox.setAttribute('aria-hidden', 'false');
@@ -433,6 +533,8 @@
 		lightboxVideoEl.play().catch(() => {
 			if (attempt === playAttemptId) lightbox.classList.remove('is-video-loading');
 		});
+		if (!isDirect(key)) updatePickerAvailability(key);
+		if (getVideoItems().length < 2) playlistReady();
 	}
 
 	function openImage(src, alt) {
@@ -472,6 +574,8 @@
 
 	function closeLightbox() {
 		if (!lightbox?.classList.contains('is-open')) return;
+		stopAdaptation();
+		playAttemptId++;
 		lightbox.classList.remove('is-open');
 		lightbox.setAttribute('aria-hidden', 'true');
 		document.body.style.overflow = originalOverflow;
@@ -493,7 +597,6 @@
 		currentVideoPoster = '';
 		currentVideoRail = null;
 		currentPhotos = [];
-		stallCount = 0;
 	}
 
 	document.addEventListener('click', e => {
@@ -551,5 +654,5 @@
 		openAdjacentMedia(e.key === 'ArrowLeft' ? -1 : 1);
 	});
 
-	window.LCBPlayer = { showToast, videoUrl, videoQualityExists, allowedVideoForLocale };
+	window.LCBPlayer = { showToast, videoUrl, videoQualityExists, allowedVideoForLocale, prefersHD, canWarmHD, warmHD };
 })();

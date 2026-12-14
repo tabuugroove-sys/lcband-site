@@ -84,7 +84,7 @@ export default function (eleventyConfig) {
 	// Mikhail 30.10: a poster chosen for a video stands on every page (src/_data/videoPosters.json).
 	const videoPosters = JSON.parse(fs.readFileSync("src/_data/videoPosters.json", "utf8"));
 	eleventyConfig.addTransform("videoPosters", function (content) {
-		if (!(this.page.outputPath || "").endsWith(".html")) return content;
+		if (!(this.page.outputPath || "").endsWith(".html") && this.page.url !== "/video-sitemap.xml") return content;
 		const url = this.page.url || "";
 		const language = url.startsWith("/en/") ? videoPosters.en : /^\/(ae|br)\//.test(url) ? {} : videoPosters.ru;
 		const posters = { ...videoPosters.all, ...language };
@@ -92,18 +92,21 @@ export default function (eleventyConfig) {
 			(posters[name] ? `assets/video/posters/${posters[name]}${size}.${extension}` : match));
 	});
 	eleventyConfig.addTransform("videoSharing", function (content) {
-		if (!this.page.outputPath?.endsWith('.html')) return content;
+		const videoMap = this.page.url === '/video-sitemap.xml';
+		if (!this.page.outputPath?.endsWith('.html') && !videoMap) return content;
 		// Native players and existing embeds use the same revision as the ZIP.
 		content = content.replace(/assets\/video\/mp4\/([a-z0-9-]+)-(480|720|1080|2160)\.mp4(?:\?v=[a-z0-9]+)?/g, (url, slug, quality) => {
 			const video = promoCatalogue?.videos?.[slug];
 			return video ? `assets/video/mp4/${video.family}-${quality}.mp4` : url;
 		});
+		// XML needs the same media revisions as VideoObject, not HTML assets or scripts.
+		if (videoMap) return content;
 		content = content.replace(/assets\/photos\/wall\/costumes--[a-z0-9-]+-(300|520)\.webp(?!\?)/g, '$&?v=20261014canon');
 		// Refresh only the old concert photo and its responsive wall crops.
 		content = content.replace(/assets\/photos\/(?:concert-light\.jpg|wall\/photos--concert-light-(?:300|520)\.webp)(?:\?v=[a-z0-9]+)?/g, (url) => `${url.split('?')[0]}?v=20261030filming`);
 		content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-share.css?v=2"><script src="${pathPrefix}locale.js?v=2" defer></script><script src="${pathPrefix}video-quality.js?v=4" defer></script></head>`);
 		if (content.includes('id="lightbox"') || /\/main\.js(?:\?|"|')/.test(content)) {
-			content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-lightbox.css?v=3"><script src="${pathPrefix}video-lightbox.js?v=4" defer></script></head>`);
+			content = content.replace('</head>', `<link rel="stylesheet" href="${pathPrefix}video-lightbox.css?v=3"><script src="${pathPrefix}video-lightbox.js?v=20261214" defer></script></head>`);
 		}
 		if (this.page.url === '/embed/') return content.replace('</head>', `<script src="${pathPrefix}promo-media.js?v=20261030perfect" defer></script></head>`);
 		return content.replace(/live-icon-(720|1080)\.mp4(?!\?)/g, 'live-icon-$1.mp4?v=20261002cut6')

@@ -16,14 +16,15 @@
 	<meta property="og:locale" content="{{ ogLocale or 'ru_RU' }}">
 	<meta property="og:title" content="{{ title or site.name }}">
 	<meta property="og:description" content="{{ description or (site.tagline if not htmlLang or htmlLang == 'ru' else localeCopy.description) }}">
-	<meta property="og:image" content="{{ site.url }}/{{ ogImage or site.defaultOgImage }}">
+	{% set previewImage = ogImage or socialPreviews[page.url] or site.defaultOgImage %}
+	<meta property="og:image" content="{{ site.url }}/{{ previewImage }}">
 	<meta property="og:site_name" content="{{ site.brandName }}">
 	<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="{{ title or site.name }}">
 	<meta name="twitter:description" content="{{ description or (site.tagline if not htmlLang or htmlLang == 'ru' else localeCopy.description) }}">
-	<meta name="twitter:image" content="{{ site.url }}/{{ ogImage or site.defaultOgImage }}">
+	<meta name="twitter:image" content="{{ site.url }}/{{ previewImage }}">
 
 	{# Only real, reciprocal translations; each page retains its own canonical. #}
 	{% for alternate in translations[page.url] %}
@@ -179,13 +180,13 @@
 
 	{% if showMainNav %}
 	<script src="{{ '/promo-media.js?v=20261030heromasters' | url }}" defer></script>
-	<script src="{{ '/main.js?v=20261209medialoop' | url }}" defer></script>
+	<script src="{{ '/main.js?v=20261213adaptive' | url }}" defer></script>
 	{% endif %}
 	{% if pageScript %}
 	<script src="{{ pageScript | url }}" defer></script>
 	{% elif not barePage and not showMainNav %}
 	<script src="{{ '/promo-media.js?v=20261030heromasters' | url }}" defer></script>
-	<script src="{{ '/main.js?v=20261209medialoop' | url }}" defer></script>
+	<script src="{{ '/main.js?v=20261213adaptive' | url }}" defer></script>
 	{% endif %}
 </body>
 </html>

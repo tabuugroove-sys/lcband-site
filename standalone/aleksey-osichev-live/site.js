@@ -56,6 +56,54 @@ reduceMotion.addEventListener('change', syncTeaser);
 mobilePortrait.addEventListener('change', syncTeaser);
 document.addEventListener('visibilitychange', syncTeaser);
 
+// The two links are also the player's playlist. Only the moving edge is
+// mirrored, and only for the duration of a transition.
+const liveTrack = document.getElementById('live-list');
+const liveCuts = Array.from(liveTrack.children);
+const liveCounter = document.getElementById('cut-counter');
+let moving = false;
+function shiftCut(step) {
+  if (moving || liveCuts.length < 2) return;
+  const first = liveTrack.firstElementChild;
+  const last = liveTrack.lastElementChild;
+  const stride = first.nextElementSibling.offsetLeft - first.offsetLeft;
+  const forward = step > 0;
+  const finish = () => {
+    if (forward) liveTrack.append(first);
+    else liveTrack.prepend(last);
+    const format = n => String(n).padStart(2, '0');
+    liveCounter.textContent = format(liveCuts.indexOf(liveTrack.firstElementChild) + 1) + ' / ' + format(liveCuts.length);
+    moving = false;
+  };
+  if (reduceMotion.matches || !liveTrack.animate) { finish(); return; }
+  moving = true;
+  const edge = (forward ? first : last).cloneNode(true);
+  edge.removeAttribute('href');
+  edge.removeAttribute('data-player-src');
+  edge.setAttribute('aria-hidden', 'true');
+  edge.inert = true;
+  if (forward) liveTrack.append(edge);
+  else liveTrack.prepend(edge);
+  const offsets = forward ? [0, -stride] : [-stride, 0];
+  const slide = liveTrack.animate(offsets.map(x => ({transform:'translateX(' + x + 'px)'})),
+    {duration:320, easing:'cubic-bezier(.2,.7,.2,1)'});
+  slide.onfinish = slide.oncancel = () => { edge.remove(); finish(); };
+}
+document.querySelectorAll('.cut-nav [data-step]').forEach(button => {
+  button.addEventListener('click', () => shiftCut(Number(button.dataset.step)));
+});
+let startCut;
+liveTrack.addEventListener('touchstart', event => {
+  startCut = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+liveTrack.addEventListener('touchend', event => {
+  if (!startCut) return;
+  const point = event.changedTouches[0];
+  const dx = point.clientX - startCut.clientX;
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(point.clientY - startCut.clientY)) shiftCut(dx < 0 ? 1 : -1);
+  startCut = null;
+}, {passive:true});
+
 const photos = [...document.querySelectorAll('[data-photo] img')];
 let photoIndex = 0;
 function displayPhoto(index) {

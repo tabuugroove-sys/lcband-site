@@ -382,3 +382,60 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
 
 .masthead .brand--home { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 44px; white-space: nowrap; text-transform: none; letter-spacing: -.035em; font-size: clamp(15px, 1.4vw, 20px); font-weight: 650; line-height: 1; }
 .masthead .brand--home img { width: clamp(28px, 3vw, 34px); height: auto; flex: none; }
+
+/* Portrait live cuts, matched to the artist's 03 / video section. */
+.stage-cuts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,56%); gap:clamp(20px,5vw,76px); align-items:center; border-top:1px solid var(--line); padding:clamp(32px,5vw,72px) 0; }
+.stage-cuts h2 { line-height:.92; font-size:clamp(52px,7.5vw,102px); letter-spacing:-.05em; }
+.cut-nav { display:flex; align-items:center; gap:16px; margin-top:40px; }
+.cut-nav button { width:46px; height:46px; border:1px solid #666; border-radius:50%; font-size:22px; }
+.cut-nav button:hover, .cut-nav button:focus-visible { background:var(--red); border-color:var(--red); }
+.cut-nav span,.cut-index { font-variant-numeric:tabular-nums; font-weight:650; letter-spacing:.1em; font-size:13px; }
+.stage-window { overflow:hidden; touch-action:pan-y pinch-zoom; }
+.stage-track { display:flex; gap:16px; }
+.stage-cut { flex:0 0 calc((100% - 16px)/2); position:relative; aspect-ratio:9/16; background:#111; min-width:0; overflow:hidden; }
+.stage-cut:focus-visible { outline-offset:-4px; }
+.stage-cut img { width:100%; height:100%; object-fit:cover; }
+.stage-cut::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 60%,#000c); }
+.cut-index { display:flex; justify-content:space-between; align-items:center; position:absolute; inset:auto 18px 18px; z-index:1; text-transform:uppercase; }
+.cut-index time { letter-spacing:0; font-weight:450; }
+.cut-play { position:absolute; display:grid; place-items:center; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:60px; height:60px; border-radius:50%; background:#fffffff2; }
+.cut-play::before { content:""; margin-left:4px; border-block:9px solid transparent; border-left:14px solid #151515; }
+.stage-cut:hover .cut-play { background:var(--red); }
+.stage-cut:hover .cut-play::before { border-left-color:white; }
+.portrait-collection { max-width:1000px; margin:12px auto 0; display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); padding-inline:20px; }
+.portrait-collection .shot { aspect-ratio:4/5; }
+.portrait-collection img { object-position:50% 24%; }
+.song-links { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:26px 0; }
+.song-links .text-link { margin:0; }
+.rep-pdf { display:inline-flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 18px; background:var(--red); font-size:16px; font-weight:700; }
+.rep-pdf span { white-space:nowrap; font-size:13px; }
+.rep-pdf:hover { background:#bf1119; }
+.songbooks { margin-top:clamp(24px,4vw,52px); border-bottom:1px solid var(--line); }
+.songbook { border-top:1px solid var(--line); }
+.songbook summary { display:flex; align-items:center; gap:14px; padding:22px 2px; cursor:pointer; list-style:none; font-size:clamp(21px,3vw,32px); font-weight:700; }
+.songbook summary::-webkit-details-marker { display:none; }
+.songbook summary span { font-size:14px; color:#bbb; }
+.songbook summary::after { content:"+"; color:var(--red); margin-left:auto; font-size:34px; line-height:1; }
+.songbook[open] summary::after { content:"−"; }
+.songbook ol { margin:0 0 30px; padding:0; list-style:none; columns:2; column-gap:48px; }
+.songbook li { break-inside:avoid; padding:12px 0; border-top:1px solid #202020; }
+.songbook li b,.songbook li span { display:block; line-height:1.35; }
+.songbook li b { font-size:18px; font-weight:600; }
+.songbook li span { color:#bdbdbd; margin-top:2px; font-size:15px; }
+@media (max-width:760px) {
+  .stage-cuts { grid-template-columns:minmax(0,1fr); }
+  .stage-caption { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:18px; }
+  .stage-cuts h2 { margin:0; font-size:clamp(42px,10vw,62px); }
+  .cut-nav { gap:9px; margin:0; }
+  .cut-nav button { width:42px; height:42px; }
+  .portrait-collection { padding-inline:14px; gap:5px; margin-top:5px; }
+  .songbook ol { columns:1; }
+}
+@media (max-width:540px) {
+  .stage-cut { flex-basis:min(79%, 35svh); }
+  .stage-track { gap:10px; }
+  .cut-index { inset:auto 12px 14px; }
+  .cut-play { width:48px; height:48px; }
+  .songbook summary { gap:8px; }
+  .rep-pdf { font-size:15px; }
+}

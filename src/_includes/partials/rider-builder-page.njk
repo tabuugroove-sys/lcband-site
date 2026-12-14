@@ -6,6 +6,12 @@
   .rider-builder-page iframe { display: block; width: 100%; height: 100vh; border: 0; background: #101717; }
   @media (max-width:1190px) { .rider-builder-intro { padding-inline: 22px; } }
   @media (max-width:760px) { .rider-builder-intro { padding: 26px 16px 20px; } }
+  .rider-guide { max-width: 1450px; margin: auto; padding: 36px clamp(16px, 4vw, 48px) 64px; box-sizing: border-box; }
+  .rider-guide h2 { font: 400 clamp(32px, 4vw, 58px)/1.08 "Instrument Serif", Georgia, serif; letter-spacing: -.035em; margin: 0 0 28px; }
+  .rider-guide__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; }
+  .rider-guide article { border-top: 1px solid #425752; padding-top: 18px; }
+  .rider-guide h3 { color: #ffb28c; margin: 0; font-size: 19px; }
+  .rider-guide p { color: #c2d1cd; font-size: 16px; line-height: 1.55; margin: 10px 0 0; }
 </style>
 <section class="rider-builder-page" aria-labelledby="rider-builder-title">
   <header class="rider-builder-intro">
@@ -13,6 +19,47 @@
     <p>{{ builderIntro }}</p>
   </header>
   <iframe data-rider-builder src="{{ builderPath | url }}" title="{{ builderHeading }}"></iframe>
+  <section class="rider-guide" aria-labelledby="rider-guide-title">
+    {% if htmlLang == 'en' %}
+    <h2 id="rider-guide-title">What to send to your venue</h2>
+    <div class="rider-guide__columns">
+      <article>
+        <h3>Choose the lineup</h3>
+        <p>Start with the lineup you booked. For a duo, select the two performers. For a full band, check the number of singers and instrumentalists. A musician who doubles on keys and sax counts as one person.</p>
+        <p>Include playback or guest karaoke if you plan to use them. The stage plot and input list will reflect your choices.</p>
+      </article>
+      <article>
+        <h3>Technical rider for the sound engineer</h3>
+        <p>Specify who supplies the PA. If Luxury Cover Band brings the backline and mixing desk, the venue provides the sound system for the room. A separate input on the PA or system processor lets the band connect independently of the event sound desk.</p>
+        <p>Download the technical PDF and send it to the engineer before the soundcheck so they can plan the connections and stage layout.</p>
+      </article>
+      <article>
+        <h3>Hospitality rider for the organiser</h3>
+        <p>Switch to Hospitality and download a separate PDF. Use the headcount to plan dressing room space, water and meals. Check where the musicians can unload their instruments and where they can park.</p>
+        <p>If the lineup changes, update the selection and send both teams the revised PDFs.</p>
+      </article>
+    </div>
+    {% else %}
+    <h2 id="rider-guide-title">Что передать площадке до выступления</h2>
+    <div class="rider-guide__columns">
+      <article>
+        <h3>Выберите состав группы</h3>
+        <p>Для дуэта отметьте двоих исполнителей. Для полного состава проверьте число вокалистов и инструменталистов. Если один музыкант играет и на клавишах, и на саксофоне, выберите «Клавиши / саксофон»: в райдер попадёт один человек.</p>
+        <p>Отметьте плейбэк или караоке, если они входят в программу. От этого зависят схема сцены и список входов.</p>
+      </article>
+      <article>
+        <h3>Технический райдер для звукорежиссёра</h3>
+        <p>Укажите, кто предоставляет звук в зале. Если Luxury Cover Band привозит свой бэклайн и пульт, от площадки нужна акустическая система. Для независимого подключения группы предпочтителен отдельный вход A/B на акустике или свободный вход системного процессора.</p>
+        <p>Скачайте PDF на вкладке «Технический» и передайте его звукорежиссёру до саундчека. Он сможет заранее подготовить сцену и коммутацию.</p>
+      </article>
+      <article>
+        <h3>Бытовой райдер для организатора</h3>
+        <p>Перейдите на вкладку «Бытовой» и скачайте второй PDF. Для подготовки гримёрной, воды и питания важна численность команды, а не перечень инструментов. Заранее уточните, где можно разгрузить оборудование и припарковать машины.</p>
+        <p>Если состав изменился, обновите его в конструкторе и отправьте обеим командам новые версии документов.</p>
+      </article>
+    </div>
+    {% endif %}
+  </section>
 </section>
 <script>
   (() => {

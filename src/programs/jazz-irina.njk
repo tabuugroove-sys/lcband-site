@@ -56,3 +56,21 @@ pageScript: /assets/jazz-irina/page.js?v=7
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Джаз с Ириной — Luxury Cover Band","serviceType":"Джазовая программа с женским вокалом","url":"{{ site.url }}{{ page.url }}","image":"{{ site.url }}/assets/jazz-irina/portrait-wide.jpg","provider":{"@type":"MusicGroup","name":"Luxury Cover Band","url":"{{ site.url }}"},"areaServed":"Москва и Подмосковье"}
 </script>
+{% for program in programs %}
+{% if program.slug == 'jazz-irina' %}
+{% for video in program.videos %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ (video.title + " — " + program.title) | dump | safe }},
+  "description": {{ program.lead | dump | safe }},
+  "thumbnailUrl": "{{ site.url }}/{{ video.poster }}",
+  "contentUrl": "{{ site.url }}/assets/video/mp4/{{ video.slug }}-720.mp4",
+  "duration": "PT{{ videoSitemapDurations[video.slug] }}S",
+  "uploadDate": "2026-06-18"
+}
+</script>
+{% endfor %}
+{% endif %}
+{% endfor %}
