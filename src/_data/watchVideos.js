@@ -47,6 +47,22 @@ const performances = [
       relatedUrl: '/en/events/wedding/', relatedLabel: 'Wedding and first-dance music',
     },
   },
+  {
+    slug: 'cold-heart', mediaSlug: 'promo-cold-heart', published: '2026-11-29T12:22:02Z',
+    poster: 'assets/video/posters/promo-cold-heart.jpg',
+    ru: {
+      title: 'Cold Heart — Luxury Cover Band',
+      description: 'Минутное промовидео Luxury Cover Band с песней Cold Heart.',
+      context: 'Этот минутный фрагмент можно послушать при выборе музыки для вечеринки. На странице репертуара есть другие песни; сет-лист на ваше событие согласуем отдельно.',
+      relatedUrl: '/repertoire/', relatedLabel: 'Репертуар Luxury Cover Band',
+    },
+    en: {
+      title: 'Cold Heart — Luxury Cover Band',
+      description: 'A one-minute Luxury Cover Band promo clip featuring Cold Heart.',
+      context: 'Listen to this one-minute clip while choosing music for your party. Browse the repertoire for other songs, and we can agree on a set list for your event.',
+      relatedUrl: '/en/repertoire/', relatedLabel: 'Browse the Luxury Cover Band repertoire',
+    },
+  },
 ];
 
 // The media manifest supplies duration, dimensions and stable content URLs.
@@ -66,7 +82,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
