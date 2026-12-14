@@ -18,6 +18,24 @@ const performances = [
     },
   },
   {
+    slug: 'danza-kuduro', mediaSlug: 'promo-danza-cuduro', published: '2026-08-28T21:21:58Z',
+    poster: 'assets/video/posters/promo-danza-cuduro-2026.jpg',
+    // This published performance is not in the downloadable promo package.
+    asset: { family: 'promo-danza-cuduro', has720: true, duration: 16.533, width: 1280, height: 720 },
+    ru: {
+      title: 'Danza Kuduro — живое исполнение Luxury Cover Band',
+      description: 'Фрагмент живого исполнения Danza Kuduro группой Luxury Cover Band. Послушайте запись и посмотрите другие номера танцевальной программы.',
+      context: 'Danza Kuduro в живом исполнении, короткий фрагмент на 17 секунд. Другие концертные записи собраны на главной. Программу и состав для вашего танцпола согласуем отдельно.',
+      relatedUrl: '/#videos', relatedLabel: 'Другие видео Luxury Cover Band',
+    },
+    en: {
+      title: 'Danza Kuduro — live by Luxury Cover Band',
+      description: 'A short clip of Luxury Cover Band performing Danza Kuduro live. Watch the performance and explore more live videos from the band.',
+      context: 'This 17-second clip features a live performance of Danza Kuduro. Find more concert videos on our homepage. We agree the dance programme and lineup for your event separately.',
+      relatedUrl: '/en/#videos', relatedLabel: 'More Luxury Cover Band videos',
+    },
+  },
+  {
     slug: 'volare-baskov', mediaSlug: 'live-baskov-lcb', published: '2026-06-15T22:48:59Z',
     ru: {
       title: 'Volare — Николай Басков и Luxury Cover Band',
@@ -54,7 +72,7 @@ const performances = [
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
 // do not substitute event or build dates.
 export default performances.flatMap(performance => {
-  const asset = media[performance.mediaSlug];
+  const asset = performance.asset ?? media[performance.mediaSlug];
   if (!asset?.family || !asset.duration || !asset.has720) throw new Error(`Missing watch video metadata: ${performance.mediaSlug}`);
   if (!performance.published) throw new Error(`Missing watch video publication date: ${performance.slug}`);
   const seconds = Math.round(asset.duration);
@@ -66,7 +84,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
