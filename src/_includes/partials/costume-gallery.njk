@@ -1,6 +1,6 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261215-files' | url }}">
-<section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261215-files-copy' | url }}">
+<section class="section section--flush costume-gallery" data-costume-gallery data-site-url="{{ site.url }}" data-lang="{{ 'en' if costumeEnglish else 'ru' }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
 			<p class="costume-gallery__status" data-costume-status aria-live="polite">{{ 'Tick the looks you like' if costumeEnglish else 'Отметьте понравившиеся костюмы' }}</p>
@@ -8,6 +8,10 @@
 				<button type="button" class="costume-gallery__clear" data-costume-clear aria-label="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}" title="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
 					<span>{{ 'Clear' if costumeEnglish else 'Сбросить' }}</span>
+				</button>
+				<button type="button" class="costume-gallery__copy" data-look-copy aria-label="{{ 'Copy link' if costumeEnglish else 'Скопировать ссылку' }}" title="{{ 'Copy link' if costumeEnglish else 'Скопировать ссылку' }}">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+					<span>{{ 'Copy link' if costumeEnglish else 'Скопировать ссылку' }}</span>
 				</button>
 				<button type="button" class="costume-gallery__save" data-look-save disabled aria-label="{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}" title="{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
@@ -20,6 +24,8 @@
 			</div>
 		</div>
 		<p class="costume-gallery__feedback" data-look-feedback role="status"></p>
+		<p class="costume-gallery__feedback" data-copy-feedback role="status"></p>
+		<textarea class="costume-gallery__copy-text" data-copy-text readonly hidden rows="3" aria-label="{{ 'Selected looks and link' if costumeEnglish else 'Названия костюмов и ссылка' }}"></textarea>
 	</div>
 	<ul class="ig-grid">
 		{% for c in promoGallery.costumes %}
@@ -52,4 +58,4 @@
 		</div>
 	</dialog>
 </section>
-<script defer src="{{ '/assets/costumes/gallery.js?v=20261215-files' | url }}"></script>
+<script defer src="{{ '/assets/costumes/gallery.js?v=20261215-files-copy' | url }}"></script>

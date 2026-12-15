@@ -56,6 +56,10 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const share = get('[data-look-share]');
 	const shareLabel = share.querySelector('span');
 	const shareText = shareLabel.textContent;
+	const copy = get('[data-look-copy]');
+	const copyFeedback = get('[data-copy-feedback]');
+	const copyText = get('[data-copy-text]');
+	let copyTimer;
 	const save = get('[data-look-save]');
 	const feedback = get('[data-look-feedback]');
 	const fileSharing = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
@@ -95,6 +99,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 
 	function showDownloadOnly(only) {
 		share.hidden = only;
+		save.hidden = !only;
 		save.classList.toggle('is-primary', only);
 	}
 
@@ -106,6 +111,10 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 				downloads.delete(look);
 			}
 		}
+		clearTimeout(copyTimer);
+		copyFeedback.textContent = '';
+		copyText.hidden = true;
+		copyText.value = '';
 		const count = selection.length;
 		actions.hidden = !count;
 		status.textContent = count ? (en ? 'Selected: ' : 'Выбрано: ') + count : instruction;
@@ -153,6 +162,29 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		}
 	}
 
+	copy.addEventListener('click', async () => {
+		const current = selection;
+		if (!current.length) return;
+		const url = new URL(location.pathname, gallery.dataset.siteUrl || location.origin);
+		url.hash = 'looks=' + current.map(look => look.id).join(',');
+		const text = [...current.map(look => look.photo.dataset.title), url.href].join('\n');
+		clearTimeout(copyTimer);
+		copyText.hidden = true;
+		try {
+			await navigator.clipboard.writeText(text);
+			if (selection !== current) return;
+			copyFeedback.textContent = en ? 'Names and link copied' : 'Названия и ссылка скопированы';
+			copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 2500);
+		} catch {
+			if (selection !== current) return;
+			copyFeedback.textContent = en ? 'Copy the selected text' : 'Скопируйте выделенный текст';
+			copyText.value = text;
+			copyText.hidden = false;
+			copyText.focus({ preventScroll: true });
+			copyText.select();
+		}
+	});
+
 	share.addEventListener('click', async () => {
 		if (failed) return updateSelection();
 		if (!prepared || share.disabled) return;
@@ -163,6 +195,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 			// Files only: never attach a URL, preset chat or message.
 			await navigator.share({ files: prepared });
 		} catch (error) {
+			if (selection === current) save.hidden = false;
 			if (selection === current && error.name !== 'AbortError') {
 				feedback.textContent = en
 					? 'Could not open sharing. Try fewer photos or download them.'
