@@ -34,14 +34,68 @@
 	cursor: pointer;
 	white-space: nowrap;
 }
-.costume-gallery__actions .costume-gallery__send,
-.costume-gallery__actions .costume-gallery__save.is-primary {
+.costume-gallery__picker { position: relative; }
+.costume-gallery__send::-webkit-details-marker { display: none; }
+.costume-gallery__actions .costume-gallery__send {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 44px;
+	list-style: none;
+	border-radius: 999px;
+	cursor: pointer;
+	white-space: nowrap;
 	background: #201e1a;
 	color: white;
 	padding-inline: 12px;
 	font-size: .88rem;
 	font-weight: 600;
 }
+.costume-gallery__panel {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	width: min(320px, calc(100vw - 32px));
+	max-height: calc(100vh - 150px);
+	max-height: calc(100dvh - 150px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 8px;
+	color: #201e1a;
+	background: #fff;
+	border: 1px solid #e5e0d8;
+	border-radius: 16px;
+	box-shadow: 0 12px 38px rgb(31 26 16 / 15%);
+}
+.costume-gallery__panel p {
+	margin: 0;
+	padding: 8px 10px;
+	font-size: .82rem;
+	line-height: 1.4;
+	color: #625b52;
+}
+.costume-gallery__panel p:empty { display: none; }
+.costume-gallery__panel button, .costume-gallery__panel a {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 44px;
+	width: 100%;
+	padding: 6px 10px;
+	border-radius: 9px;
+	color: #201e1a;
+	font-size: .9rem;
+	font-weight: 600;
+	white-space: normal;
+	text-align: left;
+}
+.costume-gallery__panel a { color: #00609d; }
+.costume-gallery__panel :is(button:not(:disabled), a):is(:hover, :focus-visible) { background: #f5f3ee; }
+.costume-gallery__services button::after { content: "\\2197"; color: #766e62; }
+.costume-gallery__files { border-top: 1px solid #e5e0d8; margin-top: 5px; padding-top: 4px; }
+.costume-gallery__files button { color: #5d574f; font-size: .82rem; font-weight: 500; }
+.costume-gallery__files [data-look-save]::after { content: attr(data-format); font-size: .72rem; }
 .costume-gallery__actions button:disabled { opacity: .65; cursor: wait; }
 .costume-gallery__clear svg { display: none; }
 .costume-gallery__feedback {
@@ -73,8 +127,7 @@
 	.costume-gallery__actions button { min-width: 44px; }
 	.costume-gallery__clear svg { display: block; }
 	.costume-gallery__copy span,
-	.costume-gallery__clear span,
-	.costume-gallery__save:not(.is-primary) span { display: none; }
+	.costume-gallery__clear span { display: none; }
 	.costume-gallery__status { min-width: 0; font-size: .8rem; }
 }
 @media (max-width: 400px) {

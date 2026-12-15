@@ -42,6 +42,57 @@ async function costumeArchive(files) {
 	return new Blob([...parts, ...directory, end], { type: 'application/zip' });
 }
 
+// A single clipboard image works even where the OS only keeps one item.
+// Render locally on demand, without cropping the costumes or uploading files.
+async function costumeClipboardImage(files, titles) {
+	const single = files.length === 1;
+	const cols = files.length <= 3 ? files.length : Math.ceil(Math.sqrt(files.length));
+	const rows = Math.ceil(files.length / cols);
+	const cell = Math.min(920, Math.floor(2400 / Math.max(cols, rows)));
+	const gap = 16;
+	const caption = Math.round(cell * .1);
+	const canvas = document.createElement('canvas');
+	canvas.width = cell * cols;
+	canvas.height = cell * rows;
+	const ctx = canvas.getContext('2d');
+	if (!ctx) throw new Error('No canvas');
+	ctx.fillStyle = '#faf9f6';
+	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	for (const [i, file] of files.entries()) {
+		const url = URL.createObjectURL(file);
+		try {
+			const img = new Image();
+			img.src = url;
+			await img.decode();
+			if (single) {
+				const scale = Math.min(1, 3072 / Math.max(img.naturalWidth, img.naturalHeight));
+				canvas.width = Math.round(img.naturalWidth * scale);
+				canvas.height = Math.round(img.naturalHeight * scale);
+				ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+				break;
+			}
+			const row = Math.floor(i / cols);
+			const inRow = Math.min(cols, files.length - row * cols);
+			const x = (i % cols + (cols - inRow) / 2) * cell;
+			const y = row * cell;
+			const height = cell - gap - caption;
+			const scale = Math.min((cell - gap * 2) / img.naturalWidth, height / img.naturalHeight);
+			const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+			ctx.drawImage(img, x + (cell - w) / 2, y + gap + (height - h) / 2, w, h);
+			ctx.fillStyle = '#201e1a';
+			ctx.font = '600 ' + Math.round(cell * .039) + 'px -apple-system, sans-serif';
+			ctx.textAlign = 'center';
+			ctx.textBaseline = 'middle';
+			ctx.fillText(titles[i], x + cell / 2, y + cell - caption / 2, cell - gap * 2);
+		} finally {
+			URL.revokeObjectURL(url);
+		}
+	}
+	return new Promise((resolve, reject) => {
+		canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('No image')), 'image/png');
+	});
+}
+
 document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const get = selector => gallery.querySelector(selector);
 	const looks = Array.from(gallery.querySelectorAll('[data-look]'), tile => ({
@@ -53,6 +104,13 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const toolbar = get('[data-costume-toolbar]');
 	const actions = get('[data-costume-actions]');
 	const status = get('[data-costume-status]');
+	const menu = get('[data-send-menu]');
+	const hint = get('[data-send-hint]');
+	const result = get('[data-send-result]');
+	const openService = get('[data-send-open]');
+	const destinations = Array.from(gallery.querySelectorAll('[data-destination]'));
+	const canCopyImage = typeof navigator.clipboard?.write === 'function' &&
+		typeof ClipboardItem !== 'undefined' && (!ClipboardItem.supports || ClipboardItem.supports('image/png'));
 	const share = get('[data-look-share]');
 	const shareLabel = share.querySelector('span');
 	const shareText = shareLabel.textContent;
@@ -97,11 +155,59 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		return file;
 	}
 
-	function showDownloadOnly(only) {
-		share.hidden = only;
-		save.hidden = !only;
-		save.classList.toggle('is-primary', only);
+	function enableServices(enabled) {
+		for (const button of destinations) button.disabled = !enabled;
 	}
+
+	function showService(button) {
+		openService.href = button.dataset.destination;
+		openService.textContent = (en ? 'Open ' : 'Открыть: ') + button.textContent;
+		openService.hidden = false;
+	}
+
+	for (const button of destinations) {
+		button.addEventListener('click', async () => {
+			if (!prepared || button.disabled) return;
+			if (!canCopyImage) {
+				showService(button);
+				openService.click();
+				return;
+			}
+			const current = selection;
+			enableServices(false);
+			openService.hidden = true;
+			result.textContent = en ? 'Copying image…' : 'Копируем изображение…';
+			try {
+				// Pass a promise so the clipboard write starts inside the click (Safari).
+				const image = costumeClipboardImage(prepared, current.map(look => look.photo.dataset.title));
+				await navigator.clipboard.write([new ClipboardItem({ 'image/png': image })]);
+				if (current !== selection || !menu.open) return;
+				result.textContent = en
+					? 'Image copied. Paste it in the chat or email. If nothing opened, use the button below.'
+					: 'Изображение скопировано. Вставьте его в чат или письмо. Если ничего не открылось, нажмите ниже.';
+				showService(button);
+				openService.click();
+			} catch {
+				if (current !== selection) return;
+				result.textContent = en
+					? 'Image not copied. Download the photos and attach them manually.'
+					: 'Изображение не скопировано. Скачайте фото и прикрепите их вручную.';
+				showService(button);
+			} finally {
+				if (current === selection) enableServices(true);
+			}
+		});
+	}
+	document.addEventListener('click', event => {
+		if (menu.open && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener('keydown', event => {
+		if (menu.open && event.key === 'Escape') {
+			event.preventDefault();
+			menu.open = false;
+			menu.querySelector('summary').focus();
+		}
+	});
 
 	function updateSelection() {
 		selection = looks.filter(look => look.check.checked);
@@ -123,39 +229,51 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		prepared = null;
 		failed = false;
 		share.disabled = save.disabled = true;
-		showDownloadOnly(!fileSharing);
+		share.hidden = true;
+		save.hidden = false;
+		save.dataset.format = count === 1 ? 'JPG' : 'ZIP';
+		if (!count) menu.open = false;
+		enableServices(false);
+		result.textContent = '';
+		openService.hidden = true;
+		hint.textContent = en ? 'Preparing photos…' : 'Готовим фото…';
 		if (count) preparePhotos(selection);
 	}
 
 	async function preparePhotos(current) {
 		const loading = en ? 'Preparing photos…' : 'Готовим фото…';
 		shareLabel.textContent = loading;
-		if (!fileSharing) feedback.textContent = loading;
+		hint.textContent = loading;
 		try {
 			const files = await Promise.all(current.map(photoFile));
 			if (selection !== current) return;
 			prepared = files;
 			let supported = false;
 			try { supported = fileSharing && navigator.canShare({ files }); } catch {}
-			showDownloadOnly(!supported);
+			share.hidden = !supported;
 			shareLabel.textContent = shareText;
 			share.disabled = !supported;
 			save.disabled = false;
-			if (supported) {
-				feedback.textContent = '';
+			enableServices(true);
+			if (!canCopyImage) {
+				hint.textContent = en
+					? 'Your browser cannot copy images. Download the photos first, then open a service and attach them.'
+					: 'Браузер не копирует изображения. Скачайте фото, затем откройте сервис и прикрепите файлы.';
 			} else if (files.length === 1) {
-				feedback.textContent = en
-					? 'Direct sharing is unavailable. Download the photo and attach it in your chat.'
-					: 'Прямая отправка недоступна. Скачайте фото и прикрепите его в чате.';
+				hint.textContent = en
+					? 'Choose a service to copy the photo and open it. Paste in your chat or email (⌘V or Ctrl+V).'
+					: 'Выберите сервис. Фото скопируется, а сервис откроется. Вставьте фото в чат или письмо (⌘V или Ctrl+V).';
 			} else {
-				feedback.textContent = en
-					? 'Cannot share this selection directly. Try fewer photos or download the ZIP, extract it and attach the photos in your chat.'
-					: 'Нельзя отправить всю подборку напрямую. Выберите меньше фото или скачайте ZIP, распакуйте и прикрепите фотографии в чате.';
+				hint.textContent = en
+					? 'Choose a service to copy one image with all selected looks and names. Paste it with ⌘V or Ctrl+V. For separate files, use the options below.'
+					: 'При выборе сервиса все фото с названиями скопируются одной картинкой. Вставьте её в чат или письмо (⌘V или Ctrl+V). Отдельные файлы доступны ниже.';
 			}
 		} catch {
 			if (selection !== current) return;
 			failed = true;
-			showDownloadOnly(false);
+			share.hidden = false;
+			save.hidden = true;
+			hint.textContent = en ? 'Could not load all photos.' : 'Не удалось загрузить все фото.';
 			shareLabel.textContent = en ? 'Retry' : 'Повторить';
 			share.disabled = false;
 			feedback.textContent = en ? 'Could not load all photos.' : 'Не удалось загрузить все фото.';
@@ -194,8 +312,9 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		try {
 			// Files only: never attach a URL, preset chat or message.
 			await navigator.share({ files: prepared });
+			if (selection === current) menu.open = false;
 		} catch (error) {
-			if (selection === current) save.hidden = false;
+			if (selection === current) result.textContent = "";
 			if (selection === current && error.name !== 'AbortError') {
 				feedback.textContent = en
 					? 'Could not open sharing. Try fewer photos or download them.'
@@ -248,6 +367,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 			event.preventDefault();
 			opener = photo;
+			menu.open = false;
 			showPhoto(i);
 			if (!viewer.open) viewer.showModal();
 		});
