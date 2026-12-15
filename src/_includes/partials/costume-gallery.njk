@@ -1,29 +1,25 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261213-share' | url }}">
-<section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}" data-site-url="{{ site.url }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261215-files' | url }}">
+<section class="section section--flush costume-gallery" data-costume-gallery data-lang="{{ 'en' if costumeEnglish else 'ru' }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
 			<p class="costume-gallery__status" data-costume-status aria-live="polite">{{ 'Tick the looks you like' if costumeEnglish else 'Отметьте понравившиеся костюмы' }}</p>
 			<div class="costume-gallery__actions" data-costume-actions hidden>
-				<button type="button" class="costume-gallery__clear" data-costume-clear>{{ 'Clear' if costumeEnglish else 'Сбросить' }}</button>
-				<details class="costume-gallery__send" data-costume-menu>
-					<summary>
-						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-						{{ 'Send' if costumeEnglish else 'Отправить' }}
-					</summary>
-					<div class="costume-gallery__destinations">
-						<button type="button" data-look-share hidden>{{ 'Share photos' if costumeEnglish else 'Отправить фото' }}</button>
-						<button type="button" data-look-copy>{{ 'Copy link' if costumeEnglish else 'Скопировать ссылку' }}</button>
-						<input type="text" data-look-url readonly hidden aria-label="{{ 'Selection link' if costumeEnglish else 'Ссылка на подборку' }}">
-						<button type="button" data-look-save>{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}</button>
-						<p data-look-feedback role="status"></p>
-						<p class="costume-gallery__via">{{ 'Send a link' if costumeEnglish else 'Отправить ссылку' }}</p>
-						<a href="{{ site.whatsapp if costumeEnglish else site.whatsappRu }}" data-costume-channel target="_blank" rel="noopener">WhatsApp</a>
-						<a href="{{ site.telegramIntl if costumeEnglish else site.telegram }}" data-costume-channel target="_blank" rel="noopener">Telegram</a>
-					</div>
-				</details>
+				<button type="button" class="costume-gallery__clear" data-costume-clear aria-label="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}" title="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+					<span>{{ 'Clear' if costumeEnglish else 'Сбросить' }}</span>
+				</button>
+				<button type="button" class="costume-gallery__save" data-look-save disabled aria-label="{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}" title="{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+					<span>{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}</span>
+				</button>
+				<button type="button" class="costume-gallery__send" data-look-share disabled>
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					<span>{{ 'Share photos' if costumeEnglish else 'Отправить фото' }}</span>
+				</button>
 			</div>
 		</div>
+		<p class="costume-gallery__feedback" data-look-feedback role="status"></p>
 	</div>
 	<ul class="ig-grid">
 		{% for c in promoGallery.costumes %}
@@ -56,4 +52,4 @@
 		</div>
 	</dialog>
 </section>
-<script defer src="{{ '/assets/costumes/gallery.js?v=20261213-share' | url }}"></script>
+<script defer src="{{ '/assets/costumes/gallery.js?v=20261215-files' | url }}"></script>

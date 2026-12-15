@@ -53,18 +53,16 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const toolbar = get('[data-costume-toolbar]');
 	const actions = get('[data-costume-actions]');
 	const status = get('[data-costume-status]');
-	const menu = get('[data-costume-menu]');
 	const share = get('[data-look-share]');
-	const copy = get('[data-look-copy]');
+	const shareLabel = share.querySelector('span');
+	const shareText = shareLabel.textContent;
 	const save = get('[data-look-save]');
 	const feedback = get('[data-look-feedback]');
-	const urlField = get('[data-look-url]');
 	const fileSharing = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+	const downloads = new Map();
 	let selection = [];
 	let prepared;
-	let pending;
-	const channels = Array.from(gallery.querySelectorAll('[data-costume-channel]'),
-		link => ({ link, base: link.href }));
+	let failed = false;
 	const viewer = get('[data-costume-viewer]');
 	const large = get('[data-costume-large]');
 	const title = get('[data-costume-title]');
@@ -75,117 +73,126 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	let index = 0;
 	let opener;
 
-	function updateSelection() {
-		const selected = looks.filter(look => look.check.checked);
-		pending?.abort();
-		pending = null;
-		prepared = null;
-		selection = selected;
-		urlField.hidden = true;
-		urlField.value = '';
-		feedback.textContent = '';
-		share.hidden = !fileSharing;
-		share.disabled = true;
-		save.disabled = true;
-		save.dataset.format = selected.length > 1 ? 'ZIP' : 'JPG';
-		actions.hidden = selected.length === 0;
-		status.textContent = selected.length ? (en ? 'Selected: ' : 'Выбрано: ') + selected.length : instruction;
-		viewerCheck.checked = looks[index]?.check.checked ?? false;
-		if (!selected.length) {
-			menu.open = false;
-			channels.forEach(({ link, base }) => { link.href = base; });
-			return;
-		}
-		const selectionUrl = new URL(location.pathname, gallery.dataset.siteUrl);
-		selectionUrl.hash = 'looks=' + selected.map(look => look.id).join(',');
-		urlField.value = selectionUrl.href;
-		if (menu.open) preparePhotos();
-		const intro = en ? 'Hello! I would like to discuss these stage looks:' : 'Здравствуйте! Хочу обсудить эти сценические образы:';
-		const message = [intro, ...selected.map((look, i) => (i + 1) + '. ' + look.photo.dataset.title),
-			'', selectionUrl.href].join('\n');
-		channels.forEach(({ link, base }) => {
-			const target = new URL(base);
-			target.searchParams.set('text', message);
-			link.href = target.href;
-		});
-	}
-
-	// Load before the share click: iOS requires the actual share call to
-	// happen inside a user gesture, not after network requests.
-	async function preparePhotos() {
-		if (prepared || pending || !selection.length) return;
-		const current = selection;
+	// Start each selected JPEG once. Adding a second look should not restart
+	// the first download or consume the user gesture needed by navigator.share.
+	function photoFile(look) {
+		if (downloads.has(look)) return downloads.get(look).file;
 		const controller = new AbortController();
-		pending = controller;
-		feedback.textContent = en ? 'Preparing photos…' : 'Готовим фото…';
-		try {
-			const files = await Promise.all(current.map(async ({ id, photo }) => {
-				const response = await fetch(photo.href, { signal: controller.signal });
+		const file = fetch(look.photo.href, { signal: controller.signal })
+			.then(async response => {
 				if (!response.ok) throw new Error('Photo unavailable');
 				const blob = await response.blob();
 				if (!blob.size || !blob.type.startsWith('image/')) throw new Error('Invalid photo');
-				return new File([blob], id + '.jpg', { type: 'image/jpeg' });
-			}));
+				return new File([blob], look.id + '.jpg', { type: 'image/jpeg' });
+			})
+			.catch(error => {
+				if (downloads.get(look)?.controller === controller) downloads.delete(look);
+				throw error;
+			});
+		downloads.set(look, { controller, file });
+		return file;
+	}
+
+	function showDownloadOnly(only) {
+		share.hidden = only;
+		save.classList.toggle('is-primary', only);
+	}
+
+	function updateSelection() {
+		selection = looks.filter(look => look.check.checked);
+		for (const [look, entry] of downloads) {
+			if (!look.check.checked) {
+				entry.controller.abort();
+				downloads.delete(look);
+			}
+		}
+		const count = selection.length;
+		actions.hidden = !count;
+		status.textContent = count ? (en ? 'Selected: ' : 'Выбрано: ') + count : instruction;
+		viewerCheck.checked = looks[index]?.check.checked ?? false;
+		feedback.textContent = '';
+		prepared = null;
+		failed = false;
+		share.disabled = save.disabled = true;
+		showDownloadOnly(!fileSharing);
+		if (count) preparePhotos(selection);
+	}
+
+	async function preparePhotos(current) {
+		const loading = en ? 'Preparing photos…' : 'Готовим фото…';
+		shareLabel.textContent = loading;
+		if (!fileSharing) feedback.textContent = loading;
+		try {
+			const files = await Promise.all(current.map(photoFile));
 			if (selection !== current) return;
-			const download = files.length === 1 ? files[0] : await costumeArchive(files);
-			if (selection !== current) return;
-			prepared = { files, download };
-			save.disabled = false;
+			prepared = files;
 			let supported = false;
 			try { supported = fileSharing && navigator.canShare({ files }); } catch {}
-			share.hidden = !supported;
+			showDownloadOnly(!supported);
+			shareLabel.textContent = shareText;
 			share.disabled = !supported;
-			feedback.textContent = supported ? '' : (en ? 'To attach photos, download them first.' : 'Чтобы прикрепить фото к сообщению, сначала скачайте их.');
+			save.disabled = false;
+			if (supported) {
+				feedback.textContent = '';
+			} else if (files.length === 1) {
+				feedback.textContent = en
+					? 'Direct sharing is unavailable. Download the photo and attach it in your chat.'
+					: 'Прямая отправка недоступна. Скачайте фото и прикрепите его в чате.';
+			} else {
+				feedback.textContent = en
+					? 'Cannot share this selection directly. Try fewer photos or download the ZIP, extract it and attach the photos in your chat.'
+					: 'Нельзя отправить всю подборку напрямую. Выберите меньше фото или скачайте ZIP, распакуйте и прикрепите фотографии в чате.';
+			}
 		} catch {
 			if (selection !== current) return;
-			controller.abort();
-			share.hidden = true;
-			save.disabled = false;
-			feedback.textContent = en ? 'Could not load photos. Tap Download to retry.' : 'Не удалось загрузить фото. Нажмите «Скачать фото» ещё раз.';
-		} finally {
-			if (pending === controller) pending = null;
+			failed = true;
+			showDownloadOnly(false);
+			shareLabel.textContent = en ? 'Retry' : 'Повторить';
+			share.disabled = false;
+			feedback.textContent = en ? 'Could not load all photos.' : 'Не удалось загрузить все фото.';
 		}
 	}
 
-	menu.addEventListener('toggle', () => {
-		if (menu.open) preparePhotos();
-	});
 	share.addEventListener('click', async () => {
-		if (!prepared) return;
+		if (failed) return updateSelection();
+		if (!prepared || share.disabled) return;
 		const current = selection;
+		share.disabled = true;
+		feedback.textContent = '';
 		try {
-			await navigator.share({ files: prepared.files });
-			if (selection === current) menu.open = false;
+			// Files only: never attach a URL, preset chat or message.
+			await navigator.share({ files: prepared });
 		} catch (error) {
 			if (selection === current && error.name !== 'AbortError') {
-				feedback.textContent = en ? 'Try fewer photos or download them.' : 'Выберите меньше фото или скачайте их.';
+				feedback.textContent = en
+					? 'Could not open sharing. Try fewer photos or download them.'
+					: 'Не удалось открыть меню отправки. Выберите меньше фото или скачайте их.';
 			}
+		} finally {
+			if (selection === current) share.disabled = false;
 		}
 	});
-	copy.addEventListener('click', async () => {
-		const current = selection;
-		try {
-			await navigator.clipboard.writeText(urlField.value);
-			if (current === selection) feedback.textContent = en ? 'Link copied' : 'Ссылка скопирована';
-		} catch {
-			if (current !== selection) return;
-			urlField.hidden = false;
-			urlField.focus();
-			urlField.select();
-			feedback.textContent = en ? 'Copy the selected link' : 'Скопируйте выделенную ссылку';
-		}
-	});
+
 	save.addEventListener('click', async () => {
+		if (!prepared || save.disabled) return;
 		const current = selection;
-		if (!prepared) await preparePhotos();
-		if (!prepared || current !== selection) return;
-		const link = document.createElement('a');
-		link.href = URL.createObjectURL(prepared.download);
-		link.download = prepared.files.length === 1 ? prepared.files[0].name : 'Luxury-Cover-Band-costumes.zip';
-		menu.append(link);
-		link.click();
-		link.remove();
-		setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+		const files = prepared;
+		save.disabled = true;
+		try {
+			const download = files.length === 1 ? files[0] : await costumeArchive(files);
+			if (current !== selection) return;
+			const link = document.createElement('a');
+			link.href = URL.createObjectURL(download);
+			link.download = files.length === 1 ? files[0].name : 'Luxury-Cover-Band-costumes.zip';
+			actions.append(link);
+			link.click();
+			link.remove();
+			setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+		} catch {
+			if (selection === current) feedback.textContent = en ? 'Could not download photos.' : 'Не удалось скачать фото.';
+		} finally {
+			if (selection === current) save.disabled = false;
+		}
 	});
 
 	function showPhoto(i) {
@@ -208,7 +215,6 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 			event.preventDefault();
 			opener = photo;
-			menu.open = false;
 			showPhoto(i);
 			if (!viewer.open) viewer.showModal();
 		});
@@ -238,18 +244,6 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		looks.forEach(({ check }) => { check.checked = false; });
 		updateSelection();
 		looks[0]?.check.focus({ preventScroll: true });
-	});
-	document.addEventListener('click', event => {
-		if (menu.open && !menu.contains(event.target)) menu.open = false;
-	});
-	menu.addEventListener('keydown', event => {
-		if (menu.open && event.key === 'Escape') {
-			menu.open = false;
-			menu.querySelector('summary').focus();
-		}
-	});
-	channels.forEach(({ link }) => {
-		link.addEventListener('click', () => { menu.open = false; });
 	});
 	toolbar.hidden = false;
 	updateSelection();
