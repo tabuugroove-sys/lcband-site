@@ -90,13 +90,21 @@
 	white-space: normal;
 	text-align: left;
 }
-.costume-gallery__panel a { color: #00609d; }
+.costume-gallery__panel a { text-decoration: none; }
 .costume-gallery__panel :is(button:not(:disabled), a):is(:hover, :focus-visible) { background: #f5f3ee; }
-.costume-gallery__services button::after { content: "\\2197"; color: #766e62; }
+.costume-gallery__services a::after { content: "\\2197"; color: #766e62; }
 .costume-gallery__files { border-top: 1px solid #e5e0d8; margin-top: 5px; padding-top: 4px; }
 .costume-gallery__files button { color: #5d574f; font-size: .82rem; font-weight: 500; }
 .costume-gallery__files [data-look-save]::after { content: attr(data-format); font-size: .72rem; }
 .costume-gallery__actions button:disabled { opacity: .65; cursor: wait; }
+.costume-gallery__actions .costume-gallery__copy {
+	background: #fff;
+	border: 1px solid #d8d3ca;
+	padding-inline: 13px;
+	color: #201e1a;
+	font-weight: 600;
+}
+.costume-gallery__actions .costume-gallery__copy:is(:hover, :focus-visible) { background: #f1ede5; }
 .costume-gallery__clear svg { display: none; }
 .costume-gallery__feedback {
 	width: min(100%, 1120px);
@@ -126,13 +134,24 @@
 	.costume-gallery__actions { gap: 2px; }
 	.costume-gallery__actions button { min-width: 44px; }
 	.costume-gallery__clear svg { display: block; }
-	.costume-gallery__copy span,
 	.costume-gallery__clear span { display: none; }
 	.costume-gallery__status { min-width: 0; font-size: .8rem; }
 }
-@media (max-width: 400px) {
-	.costume-gallery__send svg { display: none; }
+@media (max-width: 480px) {
+	.costume-gallery__send svg, .costume-gallery__copy svg { display: none; }
+	.costume-gallery__actions .costume-gallery__copy,
 	.costume-gallery__actions .costume-gallery__send { padding-inline: 8px; font-size: .8rem; }
+}
+@media (max-width: 380px) {
+	.costume-gallery__toolbar-inner { padding-inline: 6px; gap: 2px; }
+	.costume-gallery__actions .costume-gallery__copy,
+	.costume-gallery__actions .costume-gallery__send { padding-inline: 6px; font-size: .75rem; }
+	.costume-gallery__toolbar-inner:has([data-costume-actions]:not([hidden])) .costume-gallery__status {
+		flex-shrink: 1;
+		font-size: .75rem;
+		line-height: 1.2;
+	}
+	.costume-gallery__actions { flex-shrink: 0; }
 }
 .costume-gallery__check {
 	position: absolute;
