@@ -1,0 +1,22 @@
+<section class="films yuriy-films artist-costumes" id="gallery" aria-labelledby="costumes-title" data-resident-reel>
+  <header class="measure">
+    <p class="section-label">04 / Фото</p>
+    <h2 id="costumes-title">Сценические<br><em>костюмы.</em></h2>
+  </header>
+  <div class="yuriy-films__window" id="costumes-track" data-r-window tabindex="0" role="region" aria-labelledby="costumes-title">
+    <ul class="yuriy-films__strip artist-costumes__strip">
+      {% for look in artist.costumes %}
+      <li style="--look-ratio: {{ (look.width / look.height) | round(5) }}">
+        <a href="{{ look.src | url }}" data-lightbox>
+          <img src="{{ look.preview | url }}" width="{{ look.width }}" height="{{ look.height }}" alt="{{ look.alt }}" loading="lazy" decoding="async">
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="res-live__buttons yuriy-films__controls measure" hidden>
+    <button type="button" data-r-prev aria-controls="costumes-track" aria-label="Предыдущее фото">&#8592;</button>
+    <button type="button" data-r-pause aria-controls="costumes-track" data-pause="Остановить прокрутку фото" data-resume="Возобновить прокрутку фото"></button>
+    <button type="button" data-r-next aria-controls="costumes-track" aria-label="Следующее фото">&#8594;</button>
+  </div>
+</section>

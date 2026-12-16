@@ -85,3 +85,21 @@
   .artist-live header.masthead nav { gap:16px; }
   .artist-live header.masthead nav a { width:auto; padding:0; border:none; }
 }
+
+.artist-costumes { scroll-margin-top: 96px; }
+.artist-costumes__strip {
+  --look-height: min(70vh, 120vw, 720px);
+  --look-height: min(70svh, 120vw, 720px);
+  align-items: center;
+}
+.artist-costumes__strip > li {
+  flex: 0 0 min(90vw, calc(var(--look-height) * var(--look-ratio)));
+}
+.artist-costumes__strip a { display: block; border-radius: 8px; cursor: zoom-in; }
+.artist-costumes__strip a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.artist-costumes__strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}

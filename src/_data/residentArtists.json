@@ -215,6 +215,50 @@
   },
   {
     "id": "alisa",
+    "costumes": [
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/ivory.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/ivory-card.webp",
+        "width": 1116,
+        "height": 1752,
+        "alt": "Алиса в белом корсетном платье"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/gold.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/gold.webp",
+        "width": 630,
+        "height": 906,
+        "alt": "Алиса в золотом платье на сцене"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/black.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/black-card.webp",
+        "width": 864,
+        "height": 1366,
+        "alt": "Алиса в чёрном платье с пайетками у микрофона"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/red.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/red-card.webp",
+        "width": 1096,
+        "height": 1858,
+        "alt": "Алиса в красном комбинезоне на выступлении"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/duet.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/duet-card.webp",
+        "width": 5520,
+        "height": 3680,
+        "alt": "Алиса в чёрном вечернем платье поёт в дуэте"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/jacket.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/jacket-card.webp",
+        "width": 910,
+        "height": 2110,
+        "alt": "Алиса в чёрном жакете с пайетками"
+      }
+    ],
     "name": "Алиса",
     "en": "Alisa",
     "role": "Вокал",
