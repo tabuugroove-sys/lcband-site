@@ -236,6 +236,7 @@
       {
         "key": "htgqt4",
         "slug": "resident-alisa-live-first-18",
+        "railOrder": 1,
         "src": "/assets/video/mp4/resident-alisa-live-first-18.mp4",
         "title": "Начало выступления",
         "titleEn": "Opening of the performance",
@@ -276,6 +277,7 @@
       {
         "key": "1wd0giw",
         "slug": "resident-alisa-live-retro",
+        "railOrder": -1,
         "src": "/assets/video/mp4/resident-alisa-live-retro.mp4",
         "title": "Алиса · У винтажного микрофона",
         "titleEn": "Alisa at the vintage microphone",
