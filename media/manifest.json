@@ -1213,6 +1213,31 @@
       "sha256": "310fb124cc99182c27f6418788f160775e7d0929b88abffa8d83fba6a3d9afe1"
     },
     {
+      "path": "assets/video/mp4/resident-alisa-live-lights.mp4",
+      "bytes": 5667610,
+      "sha256": "de158c811a87d9d8d03a2e3a94cef06fb7bf45d5aa77e4ab34400fe6229b7cca"
+    },
+    {
+      "path": "assets/video/mp4/resident-alisa-live-memo.mp4",
+      "bytes": 2298619,
+      "sha256": "56c82b5d2c52ba9d22ea67754c3d55e925e185d1ba5483864e7c52105482d0db"
+    },
+    {
+      "path": "assets/video/mp4/resident-alisa-live-red.mp4",
+      "bytes": 22035629,
+      "sha256": "d0d75d95dc9ca0ce51ffe6475a4c86f7738a6212a3173c675b83f86c4613a665"
+    },
+    {
+      "path": "assets/video/mp4/resident-alisa-live-retro.mp4",
+      "bytes": 4969392,
+      "sha256": "71604df839884ec1b50465a36b380c5e84d67ca5bab2920e0192e4881d67bae0"
+    },
+    {
+      "path": "assets/video/mp4/resident-alisa-live-show.mp4",
+      "bytes": 15060941,
+      "sha256": "bc956723eaf56a7b22388d735cec26f7785e450c97da90cb7ac64bf19a654bf7"
+    },
+    {
       "path": "assets/video/mp4/resident-alisa-live.mp4",
       "bytes": 14490936,
       "sha256": "0e52b4e9237231404b2d92599de5e1e04b42ee14632225e26b05ec11a2cf5cd5"

@@ -240,6 +240,46 @@
         "title": "Начало выступления",
         "titleEn": "Opening of the performance",
         "poster": "/assets/video/posters/share/resident-alisa-live-first-18.jpg"
+      },
+      {
+        "key": "78xvfm",
+        "slug": "resident-alisa-live-memo",
+        "src": "/assets/video/mp4/resident-alisa-live-memo.mp4",
+        "title": "Алиса · MEMO",
+        "titleEn": "Alisa at MEMO",
+        "poster": "/assets/video/posters/share/resident-alisa-live-memo.jpg"
+      },
+      {
+        "key": "3m55r5",
+        "slug": "resident-alisa-live-show",
+        "src": "/assets/video/mp4/resident-alisa-live-show.mp4",
+        "title": "Алиса · Выступление с танцорами",
+        "titleEn": "Alisa with dancers",
+        "poster": "/assets/video/posters/share/resident-alisa-live-show.jpg"
+      },
+      {
+        "key": "byv56l",
+        "slug": "resident-alisa-live-lights",
+        "src": "/assets/video/mp4/resident-alisa-live-lights.mp4",
+        "title": "Алиса · В свете прожекторов",
+        "titleEn": "Alisa in the spotlight",
+        "poster": "/assets/video/posters/share/resident-alisa-live-lights.jpg"
+      },
+      {
+        "key": "1q0vq8f",
+        "slug": "resident-alisa-live-red",
+        "src": "/assets/video/mp4/resident-alisa-live-red.mp4",
+        "title": "Алиса · На сцене в красном свете",
+        "titleEn": "Alisa on stage in red light",
+        "poster": "/assets/video/posters/share/resident-alisa-live-red.jpg"
+      },
+      {
+        "key": "1wd0giw",
+        "slug": "resident-alisa-live-retro",
+        "src": "/assets/video/mp4/resident-alisa-live-retro.mp4",
+        "title": "Алиса · У винтажного микрофона",
+        "titleEn": "Alisa at the vintage microphone",
+        "poster": "/assets/video/posters/share/resident-alisa-live-retro.jpg"
       }
     ],
     "cardCover": "/assets/vocalists/residents/covers-20261204/alisa.webp",
