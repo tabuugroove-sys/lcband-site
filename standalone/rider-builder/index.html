@@ -169,12 +169,15 @@
 .stage-item--editable{position:relative}
 .stage-device-remove{position:absolute;top:0;right:0;z-index:1;display:grid;place-items:center;width:18px;height:18px;padding:0;border:1px solid #adc1b6;border-radius:50%;background:#fff;color:#8a342d;font-size:.82rem;font-weight:700;line-height:1;cursor:pointer}
 .stage-device-remove:hover,.stage-device-remove:focus-visible{outline:2px solid #8a342d;outline-offset:1px;background:#fff4ef}
+.paper :is([data-equipment-band],[data-equipment-rental]){border-top:1px solid var(--paper-line);padding-top:12px}
 .gear-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.gear-heading h3{margin:0}
-.gear-mode{border:1px solid #a5b8ae;background:#fff;color:#26453b;border-radius:5px;font-size:.72rem;font-weight:700;padding:4px 7px;white-space:nowrap}
+.gear-mode{border:1px solid #a5b8ae;background:#fff;color:#26453b;border-radius:5px;font-size:.75rem;font-weight:700;padding:7px 11px;white-space:nowrap}
 .gear-mode[aria-pressed="true"]{background:#d9e9df;border-color:#668c79}.gear-mode:focus-visible,.gear-choice input:focus-visible{outline:2px solid #08665f;outline-offset:2px}
-.paper .gear-list--editing{list-style:none;padding-left:0}.gear-choice{display:flex;align-items:flex-start;gap:7px;cursor:pointer;padding:3px 0}
-.gear-choice input{margin:2px 0 0;accent-color:#08665f;flex:none;width:15px;height:15px}
-.paper .gear-note{font-size:.74rem;color:#486256;margin:0 0 5px}
+.paper .gear-list--editing{list-style:none;padding-left:0}.gear-choice{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:6px 0}
+.gear-choice input{margin:1px 0 0;accent-color:#08665f;flex:none;width:17px;height:17px;cursor:pointer}
+.paper .gear-note{font-size:.8rem;color:#37584a;margin:4px 0 7px}
+.stage-supplier{font-size:.62rem;line-height:1.2;color:#435a52;margin-top:2px}
+@media(pointer:coarse){.gear-choice{padding:10px 0}.gear-mode{min-height:40px}}
 .paper .contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.paper .contact a:focus-visible{outline-color:#08665f}.contact-messenger{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid #c8dbd3}.contact-messenger:hover{background:#e4eee8}.contact-messenger svg{width:17px;height:17px}
 @media(pointer:coarse){.stage-tools button{width:32px;height:32px}}
 @media(pointer:coarse){.stage-device-remove{width:22px;height:22px}}
@@ -444,16 +447,16 @@ const roleArt = {
 const roles = {
   vocalF: { label:t.vocalF, gear:['vocalMic', 'vocalStand'], inputs:[[1,t.vocalF,t.wirelessHandheld]] },
   vocalM: { label:t.vocalM, gear:['vocalMic', 'vocalStand'], inputs:[[1,t.vocalM,t.wirelessHandheld]] },
-  drums: { label:t.drums, gear:['drumKit', 'cymbals', 'drumStands', 'drumMat', 'drumShield', 'drumMics', 'stagebox', 'drumMixer'], inputs:[[1,t.kick,'e 901 / Beta 91'],[2,t.snare,'2 × e 904 / e 908 / SM57'],[1,t.hiHat,'C451 / SM81 / e 914'],[3,t.toms,t.tomMics],[2,t.overheads,'2 × SM81 / C451 / e 914']] },
-  sax: { label:t.sax, brings:t.bringSax, gear:['saxRadio', 'saxStand'], inputs:[[1,t.sax,t.receiverOut]] },
-  keys: { label:t.keys, brings:t.bringKeys, gear:['keysStand', 'keysCables'], inputs:[[2,t.keysLR,t.keysPatch]], di:2 },
+  drums: { label:t.drums, personal:['drumPhones'], gear:['drumKit', 'cymbals', 'drumStands', 'drumMat', 'drumShield', 'drumMics', 'stagebox', 'drumMixer'], inputs:[[1,t.kick,'e 901 / Beta 91'],[2,t.snare,'2 × e 904 / e 908 / SM57'],[1,t.hiHat,'C451 / SM81 / e 914'],[3,t.toms,t.tomMics],[2,t.overheads,'2 × SM81 / C451 / e 914']] },
+  sax: { label:t.sax, personal:['bringSax'], gear:['saxRadio', 'saxStand'], inputs:[[1,t.sax,t.receiverOut]] },
+  keys: { label:t.keys, personal:['bringKeys'], gear:['keysStand', 'keysCables'], inputs:[[2,t.keysLR,t.keysPatch]], di:2 },
   multi: { label:t.multi, parts:['keys','sax'] },
-  guitar: { label:t.guitar, brings:t.bringGuitar, gear:['guitarProcessor', 'guitarStand'], inputs:[[2,t.guitarLR,t.guitarPatch]], di:2 },
-  bass: { label:t.bass, brings:t.bringBass, gear:['bassProcessor', 'bassStand', 'bassAmp'], inputs:[[1,t.bass,t.bassPatch]], di:1 },
+  guitar: { label:t.guitar, personal:['bringGuitar','guitarProcessor'], gear:['guitarStand','guitarCables'], inputs:[[2,t.guitarLR,t.guitarPatch]], di:2 },
+  bass: { label:t.bass, personal:['bringBass'], gear:['bassProcessor', 'bassStand', 'bassAmp'], inputs:[[1,t.bass,t.bassPatch]], di:1 },
   piano: { label:t.piano, acoustic:true, gear:['piano'] },
-  upright: { label:t.upright, acoustic:true, brings:t.bringUpright, gear:['uprightAmp'] },
-  accordion: { label:t.accordion, brings:t.bringAccordion, gear:['accordionMics'], inputs:[[2,t.accordionLR,t.accordionPatch]] },
-  horns: { label:t.horns, memberLabel:t.horn, hint:t.hornHint, brings:t.bringHorns, gear:['hornMic'], inputs:[[1,t.horn,t.hornPatch]] }
+  upright: { label:t.upright, acoustic:true, personal:['bringUpright'], gear:['uprightAmp'] },
+  accordion: { label:t.accordion, personal:['bringAccordion'], gear:['accordionMics'], inputs:[[2,t.accordionLR,t.accordionPatch]] },
+  horns: { label:t.horns, memberLabel:t.horn, hint:t.hornHint, personal:['bringHorns'], gear:['hornMic'], inputs:[[1,t.horn,t.hornPatch]] }
 };
 
 const backline = {
@@ -471,7 +474,7 @@ const backline = {
   saxStand:t.saxStand,
   keysStand:t.keysStand,
   keysCables:t.keysCables,
-  guitarProcessor:t.guitarProcessor,
+  guitarCables:t.guitarCables,
   guitarStand:t.guitarStand,
   bassProcessor:t.bassProcessor,
   bassStand:t.bassStand,
@@ -551,25 +554,29 @@ function saveStageLayout(layout) {
   saveLocalPresets(stageKey,stageLayouts);
 }
 
-function bandEquipment() {
-  const assigned = gearAssignments.get(stageSignature());
-  return new Set(Array.isArray(assigned)?assigned:[]);
+function supplyOverrides() {
+  const saved = gearAssignments.get(stageSignature());
+  // Previously only checked rental items were saved. Preserve them alongside the new defaults.
+  return Array.isArray(saved) ? Object.fromEntries(saved.map(id=>[id,true])) : saved || {};
 }
 
-function equipmentList(items,takenByBand) {
+function equipmentList(items,takenByBand,editing) {
   if (!items.length) return '';
-  return `<ul class="gear-list${gearMode?' gear-list--editing':''}">${items.map(item=>{
+  return `<ul class="gear-list${editing?' gear-list--editing':''}">${items.map(item=>{
     const label = `${item.count>1?`${item.count} × `:''}${item.name}`;
-    return `<li>${gearMode?`<label class="gear-choice"><input type="checkbox" data-supply="${item.id}" aria-label="${esc(t.groupSupplies)} ${esc(label)}"${takenByBand?' checked':''}><span>${esc(label)}</span></label>`:esc(label)}</li>`;
+    return `<li>${editing?`<label class="gear-choice"><input type="checkbox" data-supply="${item.id}" aria-label="${esc(t.groupSupplies)} ${esc(label)}"${takenByBand?' checked':''}><span>${esc(label)}</span></label>`:esc(label)}</li>`;
   }).join('')}</ul>`;
 }
 
-function buildEquipment(instruments, {di,wireless,karaoke,playback,brought}) {
+function buildEquipment(instruments, {di,wireless,karaoke,playback,paOnly}) {
   const items = new Map();
-  const add = (id,name,count=1)=>{
-    items.set(id,{id,name,count:(items.get(id)?.count||0)+count});
+  const overrides = supplyOverrides();
+  const add = (id,name,count=1,personal=false)=>{
+    const band = paOnly || (overrides[id] ?? personal);
+    items.set(id,{id,name,band,count:(items.get(id)?.count||0)+count});
   };
   for (const role of instruments) {
+    for (const id of role.personal || []) add(id,t[id],1,true);
     for (const id of role.gear) {
       if(id!=='stagebox'||!items.has(id)) add(id,backline[id]);
     }
@@ -577,6 +584,7 @@ function buildEquipment(instruments, {di,wireless,karaoke,playback,brought}) {
   if (wireless) add('wireless',t.iemKit,wireless);
   if (di) add('di',t.diBox,di);
   if (playback) {
+    add('bandPlayback',t.bandPlayback,1,true);
     add('tabletStand',t.tabletStand);
     add('tabletWire',t.tabletWire);
   }
@@ -586,19 +594,20 @@ function buildEquipment(instruments, {di,wireless,karaoke,playback,brought}) {
     add('guestWedge',t.guestWedge,3);
     add('sidefill',t.sidefill,2);
   }
-  const assigned = bandEquipment();
-  const rental = [...items.values()].filter(item=>!assigned.has(item.id));
-  const band = [...items.values()].filter(item=>assigned.has(item.id));
-  const instrumentsText = brought.length ? paragraph(t.groupBrings+brought.join(', ')+'.') : '';
-  const summary = instrumentsText+equipmentList(band,true);
-  const gear = `<section data-equipment-rental>
-    <div class="gear-heading"><h3>${esc(t.gearTitle)}</h3><button type="button" class="gear-mode" data-gear-mode aria-pressed="${gearMode}">PRO</button></div>
-    ${gearMode?`<p class="gear-note">${esc(t.gearHelp)}</p>`:''}
-    ${playback?paragraph(t.bandPlayback):''}
-    ${equipmentList(rental,false) || paragraph(t.bandAllGear)}
-    ${karaoke?paragraph(t.hostDjCheck):''}
+  const band = [...items.values()].filter(item=>item.band);
+  const rental = [...items.values()].filter(item=>!item.band);
+  const editing = gearMode && !paOnly;
+  const toggle = paOnly ? '' : `<button type="button" class="gear-mode" data-gear-mode aria-pressed="${editing}">PRO · ${esc(editing?t.done:t.editGear)}</button>`;
+  const group = `<section data-equipment-band>
+    <div class="gear-heading"><h3>${esc(t.broughtTitle)}</h3>${toggle}</div>
+    ${editing?`<p class="gear-note">${esc(t.gearHelp)}</p>`:''}
+    ${equipmentList(band,true,editing) || paragraph(t.noBandGear)}
   </section>`;
-  return {group:summary?`<section data-equipment-band><h3>${esc(t.broughtTitle)}</h3>${summary}</section>`:'',rental:gear};
+  const venue = paOnly ? '' : `<section data-equipment-rental>
+    <h3>${esc(t.gearTitle)}</h3>
+    ${equipmentList(rental,false,editing) || paragraph(t.bandAllGear)}
+  </section>`;
+  return {sections:group+venue, byBand:id=>items.get(id)?.band};
 }
 
 function readLineup() {
@@ -683,7 +692,7 @@ function stageRouting(owner, inputs, outputs) {
   return [route('IN',inputs.get(owner)),route('AUX',outputs.get(owner))].filter(Boolean).join(' / ');
 }
 
-function renderStage(lineup, inputs, outputs, {karaoke, playback}) {
+function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
   const layout = savedStageLayout();
   const accessory = {
     drums:[['mixer',t.mixer]], keys:[['di','2 DI']], sax:[['radio',t.radio]],
@@ -742,10 +751,14 @@ function renderStage(lineup, inputs, outputs, {karaoke, playback}) {
     const parts = roleArt[id].map(part=>drawDevice(part,id==='drums'?'drums':'main'));
     const details = (accessory[id] || []).map(([part,label])=>drawDevice(part,'small',label));
     if (id!=='drums' && outputs.has(owner)) details.push(drawDevice('iem','small','IEM'));
+    const supplier = id==='guitar' && !layout[`${member.stageId}:device:processor`]?.hidden
+      ? (byBand('guitarProcessor') ? t.processorBand : t.processorRental)
+      : (id==='sax' || id==='multi') && !layout[`${member.stageId}:device:radio`]?.hidden
+        ? (byBand('saxRadio') ? t.radioBand : t.radioRental) : '';
     const hasDeviceZoom = Object.entries(layout).some(([key,entry])=>key.startsWith(`${member.stageId}:device:`) && !entry.hidden && stageScale(entry)!==1);
     return `<div class="stage-position" data-stage-role="${id}">
       ${movable(member.stageId,name,`<div class="stage-equipment">${parts.concat(details).join('')}</div>
-      <strong>${esc(name)}</strong>${routing?`<div class="stage-routing">${routing}</div>`:''}`,hasDeviceZoom?'has-device-zoom':'')}
+      <strong>${esc(name)}</strong>${supplier?`<div class="stage-supplier">${esc(supplier)}</div>`:''}${routing?`<div class="stage-routing">${routing}</div>`:''}`,hasDeviceZoom?'has-device-zoom':'')}
     </div>`;
   };
   const stagebox = rhythm.some(member=>member.id==='drums') ? `<div class="stage-corner">${movable('stagebox',t.stagebox,stageArt('stagebox','small',t.stagebox),'stage-movable--stagebox')}</div>` : '';
@@ -791,7 +804,6 @@ function technical(lineup) {
     'venue-pa-only': t.paOnlySupply
   }[venue];
   const instruments = performers.flatMap(role=>role.instruments);
-  const brought = [...new Set(instruments.map(role=>role.brings).filter(Boolean))];
   const di = instruments.reduce((sum,role)=>sum+(role.di||0),playback?2:0);
   const drummers = lineup.filter(role=>role.id==='drums');
   const wireless = acousticOnly ? 0 : lineup.length-drummers.length;
@@ -822,30 +834,28 @@ function technical(lineup) {
     monitorLines.push([1,t.guestMonitors,t.guestMonitorPatch,'wedges'],[1,t.sidefills,t.sidefillPatch,'sidefills']);
   }
   addRoutes(aux,monitorLines,outputAssignment);
-  const equipment = buildEquipment(instruments,{di,wireless,karaoke,playback,brought});
+  const equipment = buildEquipment(instruments,{di,wireless,karaoke,playback,paOnly:venue==='venue-pa-only'});
   const minimumInputs = karaoke ? Math.max(32,total) : total ? Math.max(8,Math.ceil(total/8)*8) : 0;
   const monitorText = wireless ? withCount(t.iemCount,wireless) : acousticOnly ? t.acousticMonitor : '';
   const basics = [actor, t.paCoverage];
   if (minimumInputs) basics.push(withCount(t.minInputs,minimumInputs)+(karaoke?withCount(t.auxBuses,Math.max(12,aux.length)):aux.length?withCount(t.monitorBuses,aux.length):'')+'.');
   if (drummers.length) basics.push(t.drummerNote);
   if (monitorText) basics.push(monitorText);
+  if (karaoke) basics.push(t.hostDjCheck);
   const metrics = [total ? withCount(t.inputsUsed,total) : '',aux.length ? `AUX ${aux.length}` : '',di ? `DI ${di}` : ''].filter(Boolean);
   const notes = ui.notes.value.trim();
   return [
     metrics.length ? `<div class="metrics">${metrics.map(x=>`<span>${esc(x)}</span>`).join('')}</div>` : '',
-    renderStage(lineup,inputAssignment,outputAssignment,{karaoke,playback}),
-    equipment.group,
+    renderStage(lineup,inputAssignment,outputAssignment,{karaoke,playback,byBand:equipment.byBand}),
+    equipment.sections,
     section(t.sound,paragraph(basics.join(' '))),
     venue === 'venue-pa-only' ? section(t.paOnlyConnection,
       paragraph(t.paOnlySignal) +
       list([t.paOnlyDirect,t.paOnlyProcessor,t.paOnlyDigital,t.paOnlyAnalog]) +
       paragraph(t.paOnlyAvoid)) : '',
-    equipment.rental,
     inputs.length ? section(t.inputs,table(['IN',t.source,t.connection],inputs)) : '',
     aux.length ? section(karaoke?t.outputsBuses:t.monitorOuts,table(['AUX',t.mix,t.connection],aux)) : '',
-    section(t.prep,paragraph(acousticOnly
-      ? t.acousticPrep
-      : t.bandPrep)),
+    section(t.prep,paragraph(acousticOnly ? t.acousticPrep : t.bandPrep+(counts.guitar?' '+t.guitarPower:''))),
     notes ? section(t.reconNotes,`<p class="notes">${esc(notes)}</p>`) : ''
   ].join('');
 }
@@ -1156,12 +1166,7 @@ ui.paper.addEventListener('change',event=>{
   const input = event.target.closest('[data-supply]');
   if (!input) return;
   const id = input.dataset.supply;
-  const assigned = bandEquipment();
-  if(input.checked) assigned.add(id);
-  else assigned.delete(id);
-  const signature = stageSignature();
-  if(assigned.size) gearAssignments.set(signature,[...assigned]);
-  else gearAssignments.delete(signature);
+  gearAssignments.set(stageSignature(),{...supplyOverrides(),[id]:input.checked});
   saveLocalPresets(gearKey,gearAssignments);
   draw();
   ui.paper.querySelector(`[data-supply="${id}"]`)?.focus({preventScroll:true});
@@ -1391,7 +1396,7 @@ async function drawStageForDownload(plan) {
     ctx.drawImage(bitmap,-width/2,-height/2,width,height);
     ctx.restore();
   }
-  const labels = plan.querySelectorAll('.stage-rear,.stage-view,.stage-position strong,.stage-routing,.stage-item small,.stage-sidefill span,.stage-guest span,.stage-wedges span');
+  const labels = plan.querySelectorAll('.stage-rear,.stage-view,.stage-position strong,.stage-supplier,.stage-routing,.stage-item small,.stage-sidefill span,.stage-guest span,.stage-wedges span');
   const range = document.createRange();
   for (const label of labels) {
     if (!show(label)) continue;
@@ -1551,7 +1556,8 @@ async function makeRiderPdf(paper,stage) {
         return [{text:block.innerText,indent:0,leading:13.6,space:4}];
       }
       if (block.tagName==='UL') {
-        return [...block.children].map(li=>({text:`• ${li.textContent}`,indent:7,leading:12.7,space:2}));
+        const gear = block.classList.contains('gear-list');
+        return [...block.children].map(li=>({text:`• ${li.textContent}`,indent:7,leading:gear?12.4:12.7,space:gear?0:2,gear}));
       }
       if (block.tagName==='TABLE') return [{table:measureTable(block)}];
       return [];
@@ -1595,6 +1601,11 @@ async function makeRiderPdf(paper,stage) {
       continue;
     }
     for (const item of content) {
+      // Keep the supplier visible even when a long equipment list spans pages.
+      if (item.gear && y-lines(item.text,regular,10,use-item.indent).length*item.leading<foot) {
+        nextPage();
+        para(title,{font:bold,size:12,leading:16,space:4});
+      }
       if (item.table) drawTable(item.table);
       else para(item.text,{indent:item.indent,leading:item.leading,space:item.space});
     }
