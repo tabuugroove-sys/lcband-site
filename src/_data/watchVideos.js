@@ -49,6 +49,26 @@ const performances = [
   },
 ];
 
+
+performances.push({
+  slug: 'je-veux',
+  mediaSlug: 'thematic-french',
+  published: '2026-10-15T00:38:19Z',
+  poster: 'assets/video/posters/thematic-french.jpg',
+  ru: {
+    title: 'Je veux — французская программа Luxury Cover Band',
+    description: 'Фрагмент Je veux из французской программы Luxury Cover Band. Продолжительность записи — около 53 секунд.',
+    context: 'Je veux входит во французскую программу группы. Другие фрагменты и примеры песен собраны на странице программ.',
+    relatedUrl: '/programs/#program-french', relatedLabel: 'Французская программа',
+  },
+  en: {
+    title: 'Je veux — Luxury Cover Band’s French programme',
+    description: 'A 53-second clip of Je veux from Luxury Cover Band’s French programme.',
+    context: 'Je veux is part of the band’s French programme. Visit the programme page for more recordings and examples from the repertoire.',
+    relatedUrl: '/en/programs/#program-french', relatedLabel: 'The French programme',
+  },
+});
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
@@ -66,7 +86,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
