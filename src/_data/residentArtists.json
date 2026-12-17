@@ -250,6 +250,13 @@
         "width": 3500,
         "height": 2333,
         "alt": "Алиса в красном платье на сцене с Luxury Cover Band"
+      },
+      {
+        "src": "/assets/vocalists/residents/alisa-costumes/silver-feathers.webp",
+        "preview": "/assets/vocalists/residents/alisa-costumes/silver-feathers-card.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Алиса в серебристом платье с микрофоном на фоне белых перьев"
       }
     ],
     "name": "Алиса",
@@ -258,8 +265,9 @@
     "roleEn": "Vocals",
     "color": "#963c20",
     "cover": "/assets/vocalists/residents/photos-live/alisa.webp",
-    "about": "В репертуаре Алисы есть «Улетаю» А-Студио и «Босая» группы 2Маши. Начните с видеозаписи, чтобы услышать её голос.",
-    "aboutEn": "Alisa’s repertoire includes A-Studio’s Uletayu and Bosaya by 2Mashi. Listen to her voice in the performance below.",
+    "fullName": "ВрАбие Алиса",
+    "about": "ВрАбие Алиса — участница ТВ-шоу «Музыкальная интуиция». Выступала в шоу-проектах разных форматов, среди которых Memo, Fantomas Show, Modus и Birds. Автор и исполнитель собственной музыки.",
+    "aboutEn": "Alisa Vrabie took part in the TV show Musical Intuition. Her live show credits include Memo, Fantomas Show, Modus and Birds. She writes and performs her own music.",
     "photos": [],
     "tracks": [
       {
