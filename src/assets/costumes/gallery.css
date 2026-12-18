@@ -2,6 +2,7 @@
 .costume-gallery__toolbar {
 	position: sticky;
 	top: 56px;
+	scroll-margin-top: 56px;
 	z-index: 12;
 	background: #faf9f6;
 	border-block: 1px solid #e5e0d8;
@@ -17,8 +18,13 @@
 	gap: 8px;
 }
 .costume-gallery__status { margin: 0; font-size: .88rem; font-weight: 600; color: #292622; }
-.costume-gallery__actions { display: flex; align-items: center; gap: clamp(5px, 2vw, 16px); }
-.costume-gallery__actions button {
+.costume-gallery__info, .costume-gallery__actions, .costume-gallery__share {
+	display: flex;
+	align-items: center;
+}
+.costume-gallery__info, .costume-gallery__actions { gap: clamp(6px, 1.2vw, 14px); }
+.costume-gallery__all { font-size: .82rem; color: #534f47; text-decoration: underline; text-underline-offset: 3px; }
+.costume-gallery__clear, .costume-gallery__actions button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -52,6 +58,15 @@
 	font-size: .88rem;
 	font-weight: 600;
 }
+.costume-gallery__share button[data-share-photos] { border-radius: 999px 0 0 999px; }
+.costume-gallery__share button[data-share-photos]:not([hidden]) + details > summary {
+	border-radius: 0 999px 999px 0;
+	border-left: 1px solid #ffffff52;
+	min-width: 40px;
+	padding: 0 8px;
+}
+.costume-gallery__picker[open] > summary svg { transform: rotate(180deg); }
+.costume-gallery__share .costume-gallery__send:is(:hover, :focus-visible) { background: #403d37; }
 .costume-gallery__panel {
 	position: absolute;
 	top: calc(100% + 8px);
@@ -92,14 +107,7 @@
 }
 .costume-gallery__panel a { text-decoration: none; }
 .costume-gallery__panel :is(button:not(:disabled), a):is(:hover, :focus-visible) { background: #f5f3ee; }
-.costume-gallery__panel button[data-destination="telegram"] {
-	justify-content: center;
-	color: #fff;
-	background: #126b9b;
-}
-.costume-gallery__panel button[data-destination="telegram"]:not(:disabled):is(:hover, :focus-visible) {
-	background: #09557e;
-}
+.costume-gallery__panel button[data-look-copy] { color: #12628b; }
 .costume-gallery__panel button[data-share-phone] {
 	color: #12628b;
 	font-size: .82rem;
@@ -118,18 +126,15 @@
 	image-rendering: pixelated;
 }
 .costume-gallery__services a::after { content: "\\2197"; color: #766e62; }
-.costume-gallery__files { border-top: 1px solid #e5e0d8; margin-top: 5px; padding-top: 4px; }
-.costume-gallery__files button { color: #5d574f; font-size: .82rem; font-weight: 500; }
-.costume-gallery__files [data-look-save]::after { content: attr(data-format); font-size: .72rem; }
 .costume-gallery__actions button:disabled { opacity: .65; cursor: wait; }
-.costume-gallery__actions .costume-gallery__copy {
+.costume-gallery__actions :is(.costume-gallery__copy, .costume-gallery__download) {
 	background: #fff;
 	border: 1px solid #d8d3ca;
 	padding-inline: 13px;
 	color: #201e1a;
 	font-weight: 600;
 }
-.costume-gallery__actions .costume-gallery__copy:is(:hover, :focus-visible) { background: #f1ede5; }
+.costume-gallery__actions :is(.costume-gallery__copy, .costume-gallery__download):is(:hover, :focus-visible) { background: #f1ede5; }
 .costume-gallery__clear svg { display: none; }
 .costume-gallery__feedback {
 	width: min(100%, 1120px);
@@ -153,31 +158,49 @@
 	font-size: 16px;
 	resize: vertical;
 }
-.costume-gallery__actions { flex-wrap: wrap; justify-content: flex-end; }
-.costume-gallery__toolbar-inner:has([data-costume-actions]:not([hidden])) .costume-gallery__status { flex-shrink: 0; }
-@media (max-width: 610px) {
-	.costume-gallery__actions { gap: 2px; }
-	.costume-gallery__actions button { min-width: 44px; }
+@media (max-width: 820px) {
 	.costume-gallery__clear svg { display: block; }
 	.costume-gallery__clear span { display: none; }
-	.costume-gallery__status { min-width: 0; font-size: .8rem; }
-}
-@media (max-width: 480px) {
-	.costume-gallery__send svg, .costume-gallery__copy svg { display: none; }
-	.costume-gallery__actions .costume-gallery__copy,
-	.costume-gallery__actions .costume-gallery__send { padding-inline: 8px; font-size: .8rem; }
-}
-@media (max-width: 380px) {
-	.costume-gallery__toolbar-inner { padding-inline: 6px; gap: 2px; }
-	.costume-gallery__actions .costume-gallery__copy,
-	.costume-gallery__actions .costume-gallery__send { padding-inline: 6px; font-size: .75rem; }
-	.costume-gallery__toolbar-inner:has([data-costume-actions]:not([hidden])) .costume-gallery__status {
-		flex-shrink: 1;
-		font-size: .75rem;
-		line-height: 1.2;
+	.costume-gallery__actions > button svg, .costume-gallery__share > button svg { display: none; }
+	.costume-gallery__actions :is(.costume-gallery__copy, .costume-gallery__download, button.costume-gallery__send) {
+		padding-inline: 10px;
+		font-size: .8rem;
 	}
-	.costume-gallery__actions { flex-shrink: 0; }
 }
+@media (max-width: 650px) {
+	.costume-gallery__toolbar-inner { flex-direction: column; justify-content: center; gap: 4px; padding: 6px 10px; }
+	.costume-gallery__info, .costume-gallery__actions { width: 100%; justify-content: space-between; }
+	.costume-gallery__status { font-size: .8rem; }
+	.costume-gallery__info .costume-gallery__clear { min-height: 30px; gap: 4px; padding: 0; }
+	.costume-gallery__clear span { display: inline; }
+	.costume-gallery__actions > button { flex: 1; }
+	.costume-gallery__actions .costume-gallery__send { font-size: .8rem; }
+	.costume-gallery__panel { max-height: calc(100dvh - 164px); }
+}
+@media (max-width: 395px) {
+	.costume-gallery__toolbar-inner { padding-inline: 6px; }
+	.costume-gallery__actions { gap: 4px; }
+	.costume-gallery__actions :is(.costume-gallery__copy, .costume-gallery__download, button.costume-gallery__send) {
+		padding-inline: 6px;
+		font-size: .75rem;
+	}
+}
+.costume-gallery[data-shared="1"] .ig-grid {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 540px;
+	margin-inline: auto;
+}
+.costume-gallery[data-shared="2"] .ig-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: 1080px;
+	margin-inline: auto;
+}
+.costume-gallery[data-shared] .ig-tile .ig-tile__caption {
+	right: 0;
+	opacity: 1;
+	transform: none;
+}
+.costume-gallery[data-shared] .ig-tile .ig-tile__caption::before { right: 0; }
 .costume-gallery__check {
 	position: absolute;
 	z-index: 8;

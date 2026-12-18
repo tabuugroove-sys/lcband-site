@@ -1,47 +1,57 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261218-telegram-files' | url }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261218-share-selection' | url }}">
 <section class="section section--flush costume-gallery" data-costume-gallery data-site-url="{{ site.url }}" data-lang="{{ 'en' if costumeEnglish else 'ru' }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
-			<p class="costume-gallery__status" data-costume-status aria-live="polite">{{ 'Tick the looks you like' if costumeEnglish else 'Отметьте понравившиеся костюмы' }}</p>
-			<div class="costume-gallery__actions" data-costume-actions hidden>
-				<button type="button" class="costume-gallery__clear" data-costume-clear aria-label="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}" title="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}">
+			<div class="costume-gallery__info">
+				<p class="costume-gallery__status" data-costume-status aria-live="polite">{{ 'Tick the looks you like' if costumeEnglish else 'Отметьте понравившиеся костюмы' }}</p>
+				<button type="button" class="costume-gallery__clear" data-costume-clear hidden aria-label="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}" title="{{ 'Clear selection' if costumeEnglish else 'Сбросить выбор' }}">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
 					<span>{{ 'Clear' if costumeEnglish else 'Сбросить' }}</span>
 				</button>
+				<a class="costume-gallery__all" data-all-looks href="{{ page.url | url }}" hidden>{{ 'All costumes' if costumeEnglish else 'Все костюмы' }}</a>
+			</div>
+			<div class="costume-gallery__actions" data-costume-actions hidden>
 				<button type="button" class="costume-gallery__copy" data-copy-photo>
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
 					<span>{{ 'Copy photos' if costumeEnglish else 'Копировать фото' }}</span>
 				</button>
-				<details class="costume-gallery__picker" data-send-menu>
-					<summary class="costume-gallery__send">
+				<button type="button" class="costume-gallery__download" data-look-save>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+					{{ 'Download' if costumeEnglish else 'Скачать' }}
+				</button>
+				<div class="costume-gallery__share">
+					<button type="button" class="costume-gallery__send" data-share-photos>
 						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-						{{ 'Send' if costumeEnglish else 'Отправить' }}
-					</summary>
-					<div class="costume-gallery__panel">
-						<button type="button" data-destination="telegram" aria-describedby="costume-telegram-hint">
-							{{ 'Photos to Telegram' if costumeEnglish else 'Фото в Telegram' }}
-						</button>
-						<p id="costume-telegram-hint" role="status"></p>
-						<button type="button" data-share-phone aria-expanded="false" aria-controls="costume-phone" hidden>
-							{{ 'Telegram missing? Use a phone' if costumeEnglish else 'Нет Telegram в меню? С телефона' }}
-						</button>
-						<div id="costume-phone" hidden>
-							<p role="status">{{ 'Scan with your phone camera. Your selection will be ready.' if costumeEnglish else 'Наведите камеру телефона на QR-код. Костюмы уже будут выбраны.' }}</p>
-							<canvas role="img" aria-label="{{ 'QR code for your selection' if costumeEnglish else 'QR-код выбранных костюмов' }}" hidden></canvas>
+						<span>{{ 'Send' if costumeEnglish else 'Отправить' }}</span>
+					</button>
+					<details class="costume-gallery__picker" data-send-menu>
+						<summary class="costume-gallery__send" aria-label="{{ 'Copy link and more options' if costumeEnglish else 'Копировать ссылку и другие действия' }}">
+							<span data-share-fallback hidden>{{ 'Send' if costumeEnglish else 'Отправить' }}</span>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+						</summary>
+						<div class="costume-gallery__panel">
+							<button type="button" data-look-copy>
+								{{ 'Copy link' if costumeEnglish else 'Копировать ссылку' }}
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6M11 6l2-2a5 5 0 0 1 7 7l-2 2M6 11l-2 2a5 5 0 0 0 7 7l2-2"/></svg>
+							</button>
+							<p id="costume-send-hint">{{ 'Send photo numbers, descriptions and a link' if costumeEnglish else 'Отправить номера, описания фото и ссылку' }}</p>
+							<div class="costume-gallery__services" role="group" aria-labelledby="costume-send-hint">
+								<a data-destination="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+								<a data-destination="gmail" target="_blank" rel="noopener noreferrer">Gmail</a>
+								<a data-destination="mail">{{ 'Mail app' if costumeEnglish else 'Почтовая программа' }}</a>
+							</div>
+							<p data-phone-hint hidden>{{ 'This browser cannot share files. Copy the photos or open your selection on a phone.' if costumeEnglish else 'Браузер не передаёт файлы. Скопируйте фото или откройте подборку на телефоне.' }}</p>
+							<button type="button" data-share-phone aria-expanded="false" aria-controls="costume-phone">
+								{{ 'Open on a phone (QR)' if costumeEnglish else 'Открыть на телефоне (QR)' }}
+							</button>
+							<div id="costume-phone" hidden>
+								<p role="status">{{ 'Scan to open just these photos on your phone.' if costumeEnglish else 'Наведите камеру телефона на QR-код, чтобы открыть подборку.' }}</p>
+								<canvas role="img" aria-label="{{ 'QR code for your selection' if costumeEnglish else 'QR-код выбранных костюмов' }}" hidden></canvas>
+							</div>
 						</div>
-						<p id="costume-send-hint">{{ 'Send names and a link' if costumeEnglish else 'Отправить названия и ссылку' }}</p>
-						<div class="costume-gallery__services" role="group" aria-labelledby="costume-send-hint">
-							<a data-destination="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-							<a data-destination="gmail" target="_blank" rel="noopener noreferrer">Gmail</a>
-							<a data-destination="mail">{{ 'Mail app' if costumeEnglish else 'Почтовая программа' }}</a>
-						</div>
-						<div class="costume-gallery__files">
-							<button type="button" data-look-copy>{{ 'Copy link' if costumeEnglish else 'Копировать ссылку' }}</button>
-							<button type="button" data-look-save>{{ 'Download photos' if costumeEnglish else 'Скачать фото' }}</button>
-						</div>
-					</div>
-				</details>
+					</details>
+				</div>
 			</div>
 		</div>
 		<p class="costume-gallery__feedback" data-copy-feedback role="status"></p>
@@ -50,14 +60,15 @@
 	<ul class="ig-grid">
 		{% for c in promoGallery.costumes %}
 		{% set lookName = c.titleEn if costumeEnglish else c.title %}
+		{% set lookLabel = ('#' if costumeEnglish else '№ ') ~ loop.index ~ ': ' ~ lookName %}
 		{% set photo = ('/assets/costumes/' + c.slug + '.jpg') | url %}
 		<li data-look="{{ c.slug }}" class="ig-tile{% if c.fullFrame %} ig-tile--full-frame{% endif %}{% if c.lineup %} ig-tile--lineup{% endif %}{% if c.cropY %} ig-tile--crop{% if c.portraitShoes %} ig-tile--measured{% endif %}{% endif %}"{% if c.lineup %} style="--tile-ratio: {{ c.ratio }}"{% elif c.cropY %} style="--crop-y: {{ c.cropY }}%{% if c.hoverY %}; --hover-y: {{ c.hoverY }}%{% endif %}; --photo-ratio: {{ (c.ratio / (c.zoom or 1)) | round(3) }}{% if c.zoom %}; --zoom: {{ c.zoom }}{% endif %}{% if c.portraitShoes %}; --portrait-scale: {{ c.portraitScale or 1 }}; --portrait-head: {{ (c.portraitHead * (c.portraitScale or 1) / c.ratio) | round(4) }}; --portrait-span: {{ ((c.portraitShoes - c.portraitHead) * (c.portraitScale or 1) / c.ratio) | round(4) }}{% endif %}"{% endif %}>
-			<a class="ig-tile__link" href="{{ photo }}" data-costume-photo data-title="{{ lookName }}">
+			<a class="ig-tile__link" href="{{ photo }}" data-costume-photo data-title="{{ lookLabel }}">
 				<img data-photo-layout="costume"{% if c.fullFrame and not c.lineup %} sizes="(max-width: 734px) 50vw, 33.34vw"{% endif %} src="{{ photo }}" alt="{{ (lookName + ' — Luxury Cover Band stage look') if costumeEnglish else (c.alt or (lookName + ' — образ Luxury Cover Band')) }}" loading="{{ 'eager' if c.priority else 'lazy' }}"{% if c.priority %} fetchpriority="high"{% endif %}>
-				<span class="ig-tile__caption">{{ lookName }}</span>
+				<span class="ig-tile__caption">{{ lookLabel }}</span>
 			</a>
 			<label class="costume-gallery__check" hidden>
-				<input type="checkbox" data-costume-check aria-label="{{ ('Select: ' if costumeEnglish else 'Выбрать: ') + lookName }}">
+				<input type="checkbox" data-costume-check aria-label="{{ ('Select: ' if costumeEnglish else 'Выбрать: ') + lookLabel }}">
 			</label>
 		</li>
 		{% endfor %}
@@ -78,4 +89,4 @@
 		</div>
 	</dialog>
 </section>
-<script defer src="{{ '/assets/costumes/gallery.js?v=20261218-telegram-files' | url }}"></script>
+<script defer src="{{ '/assets/costumes/gallery.js?v=20261218-share-selection' | url }}"></script>
