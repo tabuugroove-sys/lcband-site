@@ -1,5 +1,5 @@
 {% set costumeEnglish = htmlLang == 'en' %}
-<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261216-copy-photo' | url }}">
+<link rel="stylesheet" href="{{ '/assets/costumes/gallery.css?v=20261218-telegram-files' | url }}">
 <section class="section section--flush costume-gallery" data-costume-gallery data-site-url="{{ site.url }}" data-lang="{{ 'en' if costumeEnglish else 'ru' }}">
 	<div class="costume-gallery__toolbar" data-costume-toolbar hidden>
 		<div class="costume-gallery__toolbar-inner">
@@ -19,9 +19,19 @@
 						{{ 'Send' if costumeEnglish else 'Отправить' }}
 					</summary>
 					<div class="costume-gallery__panel">
-						<p id="costume-send-hint">{{ 'Send the names and a link to the selected photos' if costumeEnglish else 'Отправить названия и ссылку на выбранные фото' }}</p>
+						<button type="button" data-destination="telegram" aria-describedby="costume-telegram-hint">
+							{{ 'Photos to Telegram' if costumeEnglish else 'Фото в Telegram' }}
+						</button>
+						<p id="costume-telegram-hint" role="status"></p>
+						<button type="button" data-share-phone aria-expanded="false" aria-controls="costume-phone" hidden>
+							{{ 'Telegram missing? Use a phone' if costumeEnglish else 'Нет Telegram в меню? С телефона' }}
+						</button>
+						<div id="costume-phone" hidden>
+							<p role="status">{{ 'Scan with your phone camera. Your selection will be ready.' if costumeEnglish else 'Наведите камеру телефона на QR-код. Костюмы уже будут выбраны.' }}</p>
+							<canvas role="img" aria-label="{{ 'QR code for your selection' if costumeEnglish else 'QR-код выбранных костюмов' }}" hidden></canvas>
+						</div>
+						<p id="costume-send-hint">{{ 'Send names and a link' if costumeEnglish else 'Отправить названия и ссылку' }}</p>
 						<div class="costume-gallery__services" role="group" aria-labelledby="costume-send-hint">
-							<a data-destination="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
 							<a data-destination="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 							<a data-destination="gmail" target="_blank" rel="noopener noreferrer">Gmail</a>
 							<a data-destination="mail">{{ 'Mail app' if costumeEnglish else 'Почтовая программа' }}</a>
@@ -68,4 +78,4 @@
 		</div>
 	</dialog>
 </section>
-<script defer src="{{ '/assets/costumes/gallery.js?v=20261216-copy-photo' | url }}"></script>
+<script defer src="{{ '/assets/costumes/gallery.js?v=20261218-telegram-files' | url }}"></script>

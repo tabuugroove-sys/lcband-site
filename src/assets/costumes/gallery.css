@@ -92,6 +92,31 @@
 }
 .costume-gallery__panel a { text-decoration: none; }
 .costume-gallery__panel :is(button:not(:disabled), a):is(:hover, :focus-visible) { background: #f5f3ee; }
+.costume-gallery__panel button[data-destination="telegram"] {
+	justify-content: center;
+	color: #fff;
+	background: #126b9b;
+}
+.costume-gallery__panel button[data-destination="telegram"]:not(:disabled):is(:hover, :focus-visible) {
+	background: #09557e;
+}
+.costume-gallery__panel button[data-share-phone] {
+	color: #12628b;
+	font-size: .82rem;
+	font-weight: 500;
+	text-align: left;
+}
+.costume-gallery__panel #costume-send-hint {
+	border-top: 1px solid #e5e0d8;
+	margin-top: 5px;
+}
+#costume-phone canvas {
+	display: block;
+	margin: 0 auto 8px;
+	max-width: 100%;
+	height: auto;
+	image-rendering: pixelated;
+}
 .costume-gallery__services a::after { content: "\\2197"; color: #766e62; }
 .costume-gallery__files { border-top: 1px solid #e5e0d8; margin-top: 5px; padding-top: 4px; }
 .costume-gallery__files button { color: #5d574f; font-size: .82rem; font-weight: 500; }
