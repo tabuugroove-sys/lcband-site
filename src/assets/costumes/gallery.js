@@ -119,12 +119,23 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const title = get('[data-costume-title]');
 	const position = get('[data-costume-position]');
 	const viewerCheck = get('[data-costume-viewer-check]');
-	const sharedLooks = new Set((new URLSearchParams(location.hash.slice(1)).get('looks') || '').split(','));
+	const params = new URLSearchParams(location.hash.slice(1));
+	const sharedLooks = new Set((params.get('looks') || '').split(','));
+	const telegram = get('[data-destination="telegram"]');
+	const telegramLabel = telegram.textContent.trim();
+	const hint = get('#costume-telegram-hint');
+	const phone = get('[data-share-phone]');
+	const phonePanel = get('#costume-phone');
+	const phoneHint = phonePanel.querySelector('p');
+	const scanHint = phoneHint.textContent;
+	const canvas = phonePanel.querySelector('canvas');
+	let shareFiles = [];
+	let phoneOnly = false;
 	const instruction = status.textContent.trim();
 	let index = 0;
 	let opener;
 
-	// Copy and download share one request per selected original. Links need no files.
+	// Copy, download and file sharing reuse the same selected originals.
 	function photoFile(look) {
 		if (downloads.has(look)) return downloads.get(look).file;
 		const controller = new AbortController();
@@ -150,15 +161,18 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		if (temporary) feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 4000);
 	}
 
-	function setDestinations() {
+	function selectionURL() {
 		const url = new URL(location.pathname, gallery.dataset.siteUrl || location.origin);
 		url.hash = 'looks=' + selection.map(look => look.id).join(',');
+		return url;
+	}
+
+	function setDestinations() {
+		const url = selectionURL();
 		const names = selection.map(look => look.photo.dataset.title).join('\n');
 		message = names + '\n' + url.href;
 		const subject = encodeURIComponent(en ? 'Luxury Cover Band: costumes' : 'Luxury Cover Band: костюмы');
 		const body = encodeURIComponent(message);
-		get('[data-destination="telegram"]').href = 'https://t.me/share/url?url=' +
-			encodeURIComponent(url.href) + '&text=' + encodeURIComponent(names);
 		get('[data-destination="whatsapp"]').href = 'https://wa.me/?text=' + body;
 		get('[data-destination="gmail"]').href = 'https://mail.google.com/mail/?view=cm&fs=1&su=' + subject + '&body=' + body;
 		get('[data-destination="mail"]').href = 'mailto:?subject=' + subject +
@@ -170,7 +184,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		menu.querySelector('summary').focus({ preventScroll: true });
 	}
 
-	menu.querySelectorAll('[data-destination]').forEach(link => {
+	menu.querySelectorAll('a[data-destination]').forEach(link => {
 		link.addEventListener('click', closeMenu);
 	});
 	document.addEventListener('click', event => {
@@ -181,6 +195,116 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 			event.preventDefault();
 			menu.open = false;
 			menu.querySelector('summary').focus();
+		}
+	});
+
+	// Only the OS can present Telegram as a file target. Never substitute a text share.
+	function offerPhone() {
+		phoneOnly = true;
+		telegram.disabled = false;
+		telegram.textContent = en ? 'Photos to Telegram via phone' : 'Фото в Telegram с телефона';
+		hint.textContent = en
+			? 'This browser cannot share files. Open your selection on a phone or use Copy photos and paste in Telegram.'
+			: 'Браузер не передаёт файлы. Откройте подборку на телефоне или нажмите «Копировать фото» и вставьте в чат.';
+	}
+
+	async function preparePhotos() {
+		const current = selection;
+		shareFiles = [];
+		phoneOnly = false;
+		phone.hidden = true;
+		phonePanel.hidden = true;
+		phone.setAttribute('aria-expanded', 'false');
+		telegram.removeAttribute('aria-expanded');
+		if (!current.length) return;
+		if (!navigator.share || !navigator.canShare) return offerPhone();
+
+		telegram.disabled = true;
+		telegram.textContent = telegramLabel;
+		hint.textContent = en ? 'Preparing photos…' : 'Готовим фото…';
+		let files;
+		try {
+			files = await Promise.all(current.map(photoFile));
+		} catch {
+			if (current !== selection) return;
+			telegram.disabled = false;
+			telegram.textContent = en ? 'Retry loading photos for Telegram' : 'Загрузить фото для Telegram ещё раз';
+			hint.textContent = en ? 'Some photos could not be loaded.' : 'Не все фотографии загрузились.';
+			return;
+		}
+		if (current !== selection) return;
+		telegram.disabled = false;
+		try {
+			if (!navigator.canShare({ files })) {
+				if (files.length > 1 && navigator.canShare({ files: [files[0]] })) {
+					telegram.disabled = true;
+					hint.textContent = en ? 'Too many photos. Select fewer at a time.' : 'Для отправки выберите меньше фото за раз.';
+					phone.hidden = false;
+					return;
+				}
+				return offerPhone();
+			}
+		} catch {
+			return offerPhone();
+		}
+		shareFiles = files;
+		phone.hidden = false;
+		hint.textContent = en
+			? 'Select Telegram in the share menu, then choose a chat.'
+			: 'В меню устройства выберите Telegram, затем нужный чат.';
+	}
+
+	// Generate the handoff locally, only when requested. No photo URLs go to a QR service.
+	async function togglePhone() {
+		const current = selection;
+		phonePanel.hidden = !phonePanel.hidden;
+		const trigger = phoneOnly ? telegram : phone;
+		trigger.setAttribute('aria-expanded', String(!phonePanel.hidden));
+		if (phonePanel.hidden) return;
+		canvas.hidden = true;
+		phoneHint.textContent = en ? 'Preparing QR code…' : 'Готовим QR-код…';
+		try {
+			const { encode } = await import('./uqr-0.1.2.js');
+			if (current !== selection || phonePanel.hidden) return;
+			const url = selectionURL();
+			url.hash += '&share=photos';
+			const { data } = encode(url.href, { border: 4 });
+			const step = Math.max(3, Math.floor(220 / data.length));
+			canvas.width = canvas.height = data.length * step;
+			const ctx = canvas.getContext('2d');
+			ctx.fillStyle = '#fff';
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			ctx.fillStyle = '#000';
+			data.forEach((row, y) => row.forEach((dark, x) => {
+				if (dark) ctx.fillRect(x * step, y * step, step, step);
+			}));
+			canvas.hidden = false;
+			phoneHint.textContent = scanHint;
+		} catch {
+			if (current === selection) phoneHint.textContent = en
+				? 'Could not create the QR code. Close and reopen to retry.'
+				: 'QR-код не загрузился. Закройте и откройте его ещё раз.';
+		}
+	}
+
+	phone.addEventListener('click', togglePhone);
+	telegram.addEventListener('click', async () => {
+		const current = selection;
+		if (telegram.disabled || !current.length) return;
+		if (phoneOnly) return togglePhone();
+		if (!shareFiles.length) return preparePhotos();
+		telegram.disabled = true;
+		try {
+			// Call synchronously in the trusted click, before transient activation expires.
+			await navigator.share({ files: shareFiles });
+			if (current === selection) closeMenu();
+		} catch (error) {
+			if (current !== selection) return;
+			hint.textContent = error.name === 'AbortError'
+				? (en ? 'Selection kept. Choose Telegram to try again.' : 'Выбор сохранён. Можно снова выбрать Telegram.')
+				: (en ? 'Could not share files. Try again or use a phone.' : 'Не удалось передать фото. Попробуйте ещё раз или откройте на телефоне.');
+		} finally {
+			if (current === selection) telegram.disabled = false;
 		}
 	});
 
@@ -202,6 +326,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		save.dataset.format = count === 1 ? 'JPG' : 'ZIP';
 		menu.open = false;
 		if (count) setDestinations();
+		preparePhotos();
 	}
 
 	copyPhoto.addEventListener('click', async () => {
@@ -335,4 +460,8 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	});
 	toolbar.hidden = false;
 	updateSelection();
+	if (selection.length && params.get('share') === 'photos') {
+		menu.open = true;
+		toolbar.scrollIntoView({ block: 'start' });
+	}
 });
