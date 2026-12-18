@@ -95,7 +95,8 @@ async function costumeClipboardImage(files, titles) {
 
 document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const get = selector => gallery.querySelector(selector);
-	const looks = Array.from(gallery.querySelectorAll('[data-look]'), tile => ({
+	const catalog = Array.from(gallery.querySelectorAll('[data-look]'), tile => ({
+		tile,
 		id: tile.dataset.look,
 		photo: tile.querySelector('[data-costume-photo]'),
 		check: tile.querySelector('[data-costume-check]')
@@ -119,18 +120,23 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	const title = get('[data-costume-title]');
 	const position = get('[data-costume-position]');
 	const viewerCheck = get('[data-costume-viewer-check]');
-	const params = new URLSearchParams(location.hash.slice(1));
-	const sharedLooks = new Set((params.get('looks') || '').split(','));
-	const telegram = get('[data-destination="telegram"]');
-	const telegramLabel = telegram.textContent.trim();
-	const hint = get('#costume-telegram-hint');
+	const clear = get('[data-costume-clear]');
+	const allLooks = get('[data-all-looks]');
+	const send = get('[data-share-photos]');
+	const sendText = send.querySelector('span');
+	const sendLabel = sendText.textContent;
+	const summary = menu.querySelector('summary');
+	const optionsLabel = summary.getAttribute('aria-label');
+	const fallback = get('[data-share-fallback]');
+	const phoneHintOnly = get('[data-phone-hint]');
+	let looks = catalog;
+	let shared = false;
 	const phone = get('[data-share-phone]');
 	const phonePanel = get('#costume-phone');
 	const phoneHint = phonePanel.querySelector('p');
 	const scanHint = phoneHint.textContent;
 	const canvas = phonePanel.querySelector('canvas');
 	let shareFiles = [];
-	let phoneOnly = false;
 	const instruction = status.textContent.trim();
 	let index = 0;
 	let opener;
@@ -169,8 +175,8 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 
 	function setDestinations() {
 		const url = selectionURL();
-		const names = selection.map(look => look.photo.dataset.title).join('\n');
-		message = names + '\n' + url.href;
+		const names = selection.map(look => (en ? 'Photo ' : 'Фото ') + look.photo.dataset.title);
+		message = names.join('\n') + '\n\n' + url.href;
 		const subject = encodeURIComponent(en ? 'Luxury Cover Band: costumes' : 'Luxury Cover Band: костюмы');
 		const body = encodeURIComponent(message);
 		get('[data-destination="whatsapp"]').href = 'https://wa.me/?text=' + body;
@@ -198,77 +204,66 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		}
 	});
 
-	// Only the OS can present Telegram as a file target. Never substitute a text share.
-	function offerPhone() {
-		phoneOnly = true;
-		telegram.disabled = false;
-		telegram.textContent = en ? 'Photos to Telegram via phone' : 'Фото в Telegram с телефона';
-		hint.textContent = en
-			? 'This browser cannot share files. Open your selection on a phone or use Copy photos and paste in Telegram.'
-			: 'Браузер не передаёт файлы. Откройте подборку на телефоне или нажмите «Копировать фото» и вставьте в чат.';
+	// Keep the primary action a direct file share. The arrow has a separate link menu.
+	function useFileSharing(available) {
+		send.hidden = !available;
+		fallback.hidden = available;
+		phoneHintOnly.hidden = available;
+		summary.title = available ? optionsLabel : sendLabel;
+		summary.setAttribute('aria-label', summary.title);
 	}
 
 	async function preparePhotos() {
 		const current = selection;
 		shareFiles = [];
-		phoneOnly = false;
-		phone.hidden = true;
 		phonePanel.hidden = true;
 		phone.setAttribute('aria-expanded', 'false');
-		telegram.removeAttribute('aria-expanded');
 		if (!current.length) return;
-		if (!navigator.share || !navigator.canShare) return offerPhone();
+		if (!navigator.share || !navigator.canShare) return useFileSharing(false);
 
-		telegram.disabled = true;
-		telegram.textContent = telegramLabel;
-		hint.textContent = en ? 'Preparing photos…' : 'Готовим фото…';
+		useFileSharing(true);
+		send.disabled = true;
+		sendText.textContent = en ? 'Loading…' : 'Готовим…';
 		let files;
 		try {
 			files = await Promise.all(current.map(photoFile));
 		} catch {
 			if (current !== selection) return;
-			telegram.disabled = false;
-			telegram.textContent = en ? 'Retry loading photos for Telegram' : 'Загрузить фото для Telegram ещё раз';
-			hint.textContent = en ? 'Some photos could not be loaded.' : 'Не все фотографии загрузились.';
+			send.disabled = false;
+			sendText.textContent = en ? 'Retry' : 'Повторить';
+			notify(en ? 'Some photos could not be loaded.' : 'Не все фото загрузились. Нажмите «Повторить».');
 			return;
 		}
 		if (current !== selection) return;
-		telegram.disabled = false;
+		sendText.textContent = sendLabel;
 		try {
 			if (!navigator.canShare({ files })) {
 				if (files.length > 1 && navigator.canShare({ files: [files[0]] })) {
-					telegram.disabled = true;
-					hint.textContent = en ? 'Too many photos. Select fewer at a time.' : 'Для отправки выберите меньше фото за раз.';
-					phone.hidden = false;
+					notify(en ? 'Too many photos to send at once. Copy the link or download the photos.'
+						: 'Слишком много фото для одной отправки. Скопируйте ссылку или скачайте фото.');
 					return;
 				}
-				return offerPhone();
+				return useFileSharing(false);
 			}
 		} catch {
-			return offerPhone();
+			return useFileSharing(false);
 		}
 		shareFiles = files;
-		phone.hidden = false;
-		hint.textContent = en
-			? 'Select Telegram in the share menu, then choose a chat.'
-			: 'В меню устройства выберите Telegram, затем нужный чат.';
+		send.disabled = false;
 	}
 
 	// Generate the handoff locally, only when requested. No photo URLs go to a QR service.
 	async function togglePhone() {
 		const current = selection;
 		phonePanel.hidden = !phonePanel.hidden;
-		const trigger = phoneOnly ? telegram : phone;
-		trigger.setAttribute('aria-expanded', String(!phonePanel.hidden));
+		phone.setAttribute('aria-expanded', String(!phonePanel.hidden));
 		if (phonePanel.hidden) return;
 		canvas.hidden = true;
 		phoneHint.textContent = en ? 'Preparing QR code…' : 'Готовим QR-код…';
 		try {
 			const { encode } = await import('./uqr-0.1.2.js');
 			if (current !== selection || phonePanel.hidden) return;
-			const url = selectionURL();
-			url.hash += '&share=photos';
-			const { data } = encode(url.href, { border: 4 });
+			const { data } = encode(selectionURL().href, { border: 4 });
 			const step = Math.max(3, Math.floor(220 / data.length));
 			canvas.width = canvas.height = data.length * step;
 			const ctx = canvas.getContext('2d');
@@ -288,30 +283,30 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	}
 
 	phone.addEventListener('click', togglePhone);
-	telegram.addEventListener('click', async () => {
+	send.addEventListener('click', async () => {
 		const current = selection;
-		if (telegram.disabled || !current.length) return;
-		if (phoneOnly) return togglePhone();
+		if (send.disabled || send.hidden || !current.length) return;
+		menu.open = false;
+		notify('');
 		if (!shareFiles.length) return preparePhotos();
-		telegram.disabled = true;
+		send.disabled = true;
 		try {
-			// Call synchronously in the trusted click, before transient activation expires.
+			// Files must already be ready when the user taps Send, especially in Safari.
 			await navigator.share({ files: shareFiles });
-			if (current === selection) closeMenu();
 		} catch (error) {
-			if (current !== selection) return;
-			hint.textContent = error.name === 'AbortError'
-				? (en ? 'Selection kept. Choose Telegram to try again.' : 'Выбор сохранён. Можно снова выбрать Telegram.')
-				: (en ? 'Could not share files. Try again or use a phone.' : 'Не удалось передать фото. Попробуйте ещё раз или откройте на телефоне.');
+			if (current === selection && error.name !== 'AbortError') {
+				notify(en ? 'Unable to share photos. Try again or copy the link using the arrow.'
+					: 'Не удалось отправить фото. Попробуйте ещё раз или скопируйте ссылку через стрелку.');
+			}
 		} finally {
-			if (current === selection) telegram.disabled = false;
+			if (current === selection) send.disabled = false;
 		}
 	});
 
 	function updateSelection() {
-		selection = looks.filter(look => look.check.checked);
+		selection = shared ? looks.slice() : looks.filter(look => look.check.checked);
 		for (const [look, entry] of downloads) {
-			if (!look.check.checked) {
+			if (!selection.includes(look)) {
 				entry.controller.abort();
 				downloads.delete(look);
 			}
@@ -320,10 +315,18 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		copyText.value = '';
 		const count = selection.length;
 		actions.hidden = !count;
-		status.textContent = count ? (en ? 'Selected: ' : 'Выбрано: ') + count : instruction;
+		clear.hidden = shared || !count;
+		allLooks.hidden = !shared;
+		if (shared) {
+			status.textContent = count ? (en ? 'Shared photos: ' : 'Фото в подборке: ') + count
+				: (en ? 'Photos unavailable' : 'Фото из подборки недоступны');
+		} else {
+			status.textContent = count ? (en ? 'Selected: ' : 'Выбрано: ') + count : instruction;
+		}
 		viewerCheck.checked = looks[index]?.check.checked ?? false;
 		copyPhoto.disabled = save.disabled = false;
-		save.dataset.format = count === 1 ? 'JPG' : 'ZIP';
+		save.title = count === 1 ? (en ? 'Download photo (JPG)' : 'Скачать фото (JPG)')
+			: (en ? 'Download photos (ZIP)' : 'Скачать фото (ZIP)');
 		menu.open = false;
 		if (count) setDestinations();
 		preparePhotos();
@@ -334,8 +337,8 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		if (!current.length || copyPhoto.disabled) return;
 		if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined' ||
 			(ClipboardItem.supports && !ClipboardItem.supports('image/png'))) {
-			notify(en ? 'This browser cannot copy photos. Choose Send > Download photos.'
-				: 'Браузер не поддерживает копирование фото. Выберите «Отправить» → «Скачать фото».');
+			notify(en ? 'This browser cannot copy photos. Choose Download.'
+				: 'Браузер не поддерживает копирование фото. Выберите «Скачать».');
 			return;
 		}
 		copyPhoto.disabled = true;
@@ -357,8 +360,8 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 				notify(en ? 'Photos copied as one image. Paste it into a chat or email.' : 'Фото скопированы одной картинкой. Вставьте её в чат или письмо.', true);
 			}
 		} catch {
-			if (current === selection) notify(en ? 'Could not copy photos. Try again or choose Send > Download photos.'
-				: 'Не удалось скопировать фото. Повторите или выберите «Отправить» → «Скачать фото».');
+			if (current === selection) notify(en ? 'Could not copy photos. Try again or choose Download.'
+				: 'Не удалось скопировать фото. Повторите или выберите «Скачать».');
 		} finally {
 			if (current === selection) copyPhoto.disabled = false;
 		}
@@ -371,7 +374,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		notify('');
 		try {
 			await navigator.clipboard.writeText(message);
-			if (current === selection) notify(en ? 'Names and link copied' : 'Названия и ссылка скопированы', true);
+			if (current === selection) notify(en ? 'Photo numbers, descriptions and link copied' : 'Номера, описания фото и ссылка скопированы', true);
 		} catch {
 			if (selection !== current) return;
 			notify(en ? 'Copy the selected text' : 'Скопируйте выделенный текст');
@@ -385,7 +388,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	save.addEventListener('click', async () => {
 		const current = selection;
 		if (!current.length || save.disabled) return;
-		closeMenu();
+		menu.open = false;
 		save.disabled = true;
 		notify(en ? 'Preparing download…' : 'Готовим файл…');
 		try {
@@ -417,9 +420,8 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		viewerCheck.checked = check.checked;
 	}
 
-	looks.forEach(({ id, photo, check }, i) => {
-		if (sharedLooks.has(id)) check.checked = true;
-		check.closest('label').hidden = false;
+	catalog.forEach(look => {
+		const { photo, check } = look;
 		check.addEventListener('change', updateSelection);
 		if (typeof viewer.showModal !== 'function') return;
 		photo.setAttribute('aria-haspopup', 'dialog');
@@ -428,7 +430,7 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 			event.preventDefault();
 			opener = photo;
 			menu.open = false;
-			showPhoto(i);
+			showPhoto(looks.indexOf(look));
 			if (!viewer.open) viewer.showModal();
 		});
 	});
@@ -453,15 +455,32 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 		updateSelection();
 	});
 
-	get('[data-costume-clear]').addEventListener('click', () => {
+	clear.addEventListener('click', () => {
 		looks.forEach(({ check }) => { check.checked = false; });
 		updateSelection();
 		looks[0]?.check.focus({ preventScroll: true });
 	});
-	toolbar.hidden = false;
-	updateSelection();
-	if (selection.length && params.get('share') === 'photos') {
-		menu.open = true;
-		toolbar.scrollIntoView({ block: 'start' });
+	// A shared selection is a gallery, not a pre-checked copy of the catalog.
+	// Keep caption numbers from the catalog, but navigate only the visible photos.
+	function displayGallery() {
+		const params = new URLSearchParams(location.hash.slice(1));
+		const ids = new Set((params.get('looks') || '').split(',').filter(Boolean));
+		shared = ids.size > 0;
+		if (viewer.open) viewer.close();
+		index = 0;
+		looks = shared ? catalog.filter(look => ids.has(look.id)) : catalog;
+		if (shared) gallery.dataset.shared = String(looks.length);
+		else delete gallery.dataset.shared;
+		for (const { id, tile, check } of catalog) {
+			tile.hidden = shared && !ids.has(id);
+			check.closest('label').hidden = shared;
+		}
+		viewerCheck.closest('label').hidden = shared;
+		get('[data-costume-prev]').hidden = get('[data-costume-next]').hidden = looks.length < 2;
+		toolbar.hidden = false;
+		updateSelection();
+		if (shared) toolbar.scrollIntoView({ block: 'start', behavior: 'instant' });
 	}
+	window.addEventListener('hashchange', displayGallery);
+	displayGallery();
 });
