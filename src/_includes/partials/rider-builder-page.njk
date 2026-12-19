@@ -18,7 +18,7 @@
     <h1 id="rider-builder-title">{{ builderHeading }}</h1>
     <p>{{ builderIntro }}</p>
   </header>
-  <iframe data-rider-builder src="{{ builderPath | url }}" title="{{ builderHeading }}"></iframe>
+  <iframe data-rider-builder allow="web-share" src="{{ builderPath | url }}" title="{{ builderHeading }}"></iframe>
   <section class="rider-guide" aria-labelledby="rider-guide-title">
     {% if htmlLang == 'en' %}
     <h2 id="rider-guide-title">What to send to your venue</h2>
