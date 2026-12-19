@@ -498,7 +498,7 @@ const roleArt = {
 const roles = {
   vocalF: { label:t.vocalF, gear:['vocalMic', 'vocalStand'], inputs:[[1,t.vocalF,t.wirelessHandheld]] },
   vocalM: { label:t.vocalM, gear:['vocalMic', 'vocalStand'], inputs:[[1,t.vocalM,t.wirelessHandheld]] },
-  drums: { label:t.drums, personal:['drumPhones'], gear:['drumKit', 'cymbals', 'drumStands', 'drumMat', 'drumShield', 'drumMics', 'stagebox', 'drumMixer'], inputs:[[1,t.kick,'e 901 / Beta 91'],[2,t.snare,'2 × e 904 / e 908 / SM57'],[1,t.hiHat,'C451 / SM81 / e 914'],[3,t.toms,t.tomMics],[2,t.overheads,'2 × SM81 / C451 / e 914']] },
+  drums: { label:t.drums, personal:['drumPhones'], gear:['drumKit', 'cymbals', 'drumStands', 'drumMat', 'drumShield', 'drumMics', 'stagebox', 'drumMixer'], inputs:[[1,t.kick,t.kickMic],[2,t.snare,t.snareMics],[1,t.hiHat,t.hiHatMic],[3,t.toms,t.tomMics],[2,t.overheads,t.overheadMics]] },
   sax: { label:t.sax, personal:['bringSax'], gear:['saxRadio', 'saxStand'], inputs:[[1,t.sax,t.receiverOut]] },
   keys: { label:t.keys, personal:['bringKeys'], gear:['keysStand', 'keysCables'], inputs:[[2,t.keysLR,t.keysPatch]], di:2 },
   multi: { label:t.multi, parts:['keys','sax'] },
