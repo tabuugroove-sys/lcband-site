@@ -210,6 +210,19 @@
 @media print{
  :root{color-scheme:light}body{background:white;color:#111}.screen{padding:0;max-width:none}.mast,.hero,.controls,.toolbar{display:none}.layout{display:block}.paper{box-shadow:none;border-radius:0;background:white;color:#111;padding:0;min-height:0;overflow:visible}.paper h2{font-size:32pt}.paper-brand span:last-child{display:none}.paper p,.paper td,.paper th,.paper li{font-size:10pt}.paper h3{break-after:avoid}.paper tr{break-inside:avoid}.paper thead{display:table-header-group}.paper .contact{break-inside:avoid}.paper .metrics{display:none}.stage-section[data-compact],.stage-row,.stage-guest,.stage-wedges{break-inside:avoid}.stage-plan{print-color-adjust:exact}
 }
+
+.rider-text-tools:not([hidden]){display:flex;flex:1 0 100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.rider-text-tools .hint{margin:0;flex:1 1 200px}
+.rider-text-tools .pill{font-size:.74rem;padding:6px 10px}
+.paper [data-rider-text][contenteditable]{white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;min-height:1em;caret-color:#095c49}
+.paper li[data-text-empty]:not(:focus){display:none}
+.paper tr:has(td):not(:has(td:not([data-text-empty]))):not(:focus-within){display:none}
+@media screen{
+ .paper [data-rider-text][contenteditable]:focus{outline:2px solid #24745e;outline-offset:2px;background:#fff}
+}
+@media screen and (hover:hover){
+ .paper [data-rider-text][contenteditable]:hover:not(:focus){background-color:#e9eee5}
+}
 </style>
 </head>
 <body>
@@ -312,6 +325,10 @@
           </label>
         </div>
       </details>
+      <div id="textTools" class="rider-text-tools" hidden>
+        <p class="hint">{{ rider.riderTextHint }}</p>
+        <button type="button" id="resetText" class="pill" disabled>{{ rider.resetRiderText }}</button>
+      </div>
       <p class="hint" id="pdf-status" role="status" hidden></p>
     </div>
     <article class="paper" id="paper" role="tabpanel" aria-labelledby="tab-tech"></article>
@@ -625,7 +642,7 @@ function equipmentList(items,takenByBand,editing) {
   if (!items.length) return '';
   return `<ul class="gear-list${editing?' gear-list--editing':''}">${items.map(item=>{
     const label = `${item.count>1?`${item.count} × `:''}${item.name}`;
-    return `<li>${editing?`<label class="gear-choice"><input type="checkbox" data-supply="${item.id}" aria-label="${esc(t.groupSupplies)} ${esc(label)}"${takenByBand?' checked':''}><span>${esc(label)}</span></label>`:esc(label)}</li>`;
+    return `<li data-gear-id="${esc(item.id)}">${editing?`<label class="gear-choice"><input type="checkbox" data-supply="${item.id}" aria-label="${esc(t.groupSupplies)} ${esc(label)}"${takenByBand?' checked':''}><span>${esc(label)}</span></label>`:esc(label)}</li>`;
   }).join('')}</ul>`;
 }
 
@@ -1009,6 +1026,92 @@ function hospitality(total, cars) {
   return provisions.join('');
 }
 
+// Edits belong to this document only. Match the original generated text as
+// well as its location so a changed quantity cannot inherit a stale edit.
+const textEdits = {tech:new Map(),hospitality:new Map()};
+const textFields = [];
+const textTools = document.getElementById('textTools');
+const resetText = document.getElementById('resetText');
+
+function enableRiderText(hasLineup) {
+  textFields.length = 0;
+  textTools.hidden = !hasLineup;
+  if (!hasLineup) return;
+  const edits = textEdits[tab];
+  resetText.disabled = !edits.size;
+  const occurrences = new Map();
+  function bind(node,scope,editable=true) {
+    const original = node.textContent;
+    const source = JSON.stringify([scope,original]);
+    const n = occurrences.get(source) || 0;
+    occurrences.set(source,n+1);
+    const key = source + ':' + n;
+    const value = edits.get(key) ?? original;
+    node.dataset.riderText = String(textFields.length);
+    textFields.push({key,original,value});
+    if (original !== value) node.textContent = value;
+    if (!editable) return;
+    node.toggleAttribute('data-text-empty',!value.trim());
+    node.setAttribute('contenteditable','plaintext-only');
+    if (node.contentEditable !== 'plaintext-only') {
+      node.contentEditable = 'true';
+      node.addEventListener('paste',event=>{
+        event.preventDefault();
+        document.execCommand('insertText',false,event.clipboardData.getData('text/plain'));
+      });
+      node.addEventListener('drop',event=>event.preventDefault());
+    }
+  }
+  bind(ui.paper.querySelector('h2'),'title');
+  bind(ui.paper.querySelector('.lineup'),'lineup');
+  for (const section of ui.paper.querySelectorAll(':scope > section')) {
+    const heading = section.querySelector('h3');
+    const name = heading.textContent;
+    bind(heading,[name,'heading']);
+    if (section.classList.contains('stage-section')) continue;
+    for (const node of section.querySelectorAll('p:not(.gear-note),li')) {
+      // PRO equipment checkboxes keep their own click and keyboard behavior.
+      const label = node.querySelector('.gear-choice span');
+      const scope = node.dataset.gearId ? ['gear',node.dataset.gearId] : [name,node.tagName];
+      bind(label || node,scope,!label);
+    }
+    for (const row of section.querySelectorAll('tr')) {
+      const source = row.cells[1].textContent;
+      for (const cell of row.cells) bind(cell,[name,cell.tagName,source,cell.cellIndex]);
+    }
+  }
+}
+
+ui.paper.addEventListener('input',event=>{
+  const node = event.target.closest('[data-rider-text][contenteditable]');
+  if (!node) return;
+  const field = textFields[node.dataset.riderText];
+  const value = node.innerText.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+  field.value = value.trim() ? value : '';
+  node.toggleAttribute('data-text-empty',!field.value);
+  const edits = textEdits[tab];
+  if (field.value === field.original) edits.delete(field.key);
+  else edits.set(field.key,field.value);
+  resetText.disabled = !edits.size;
+  // Keep the active DOM and caret intact; only the export needs a refresh.
+  invalidatePdf();
+});
+
+resetText.addEventListener('click',()=>{
+  if (!window.confirm(t.confirmRiderReset)) return;
+  textEdits[tab].clear();
+  draw();
+});
+
+function riderSnapshot() {
+  const copy = ui.paper.cloneNode(true);
+  // A detached clone loses the line breaks represented by editable divs/brs.
+  for (const node of copy.querySelectorAll('[data-rider-text]')) {
+    node.textContent = textFields[node.dataset.riderText].value;
+  }
+  return copy;
+}
+
 function draw() {
   const lineup = getLineup();
   const total = lineup.length;
@@ -1028,6 +1131,7 @@ function draw() {
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
       (isTech?technical(lineup):hospitality(total,cars))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
+  enableRiderText(total>0);
   const fits = fitPositionsToStage();
   updateStageSelection();
   for(const [id, role] of Object.entries(roles)) {
@@ -1672,7 +1776,7 @@ async function makeRiderPdf(paper,stage) {
       return {cells,h:Math.max(...cells.map(v=>v.length))*12+6};
     };
     const header = measure(rows.shift(),bold);
-    const body = rows.map(row=>measure(row,regular));
+    const body = rows.filter(row=>row.some(Boolean)).map(row=>measure(row,regular));
     return {columns,header,body};
   }
 
@@ -1701,13 +1805,16 @@ async function makeRiderPdf(paper,stage) {
   function sectionContent(section) {
     return [...section.children].flatMap(block=>{
       if (block.tagName==='P' && !block.classList.contains('gear-note')) {
-        return [{text:block.innerText,indent:0,leading:13.6,space:4}];
+        return block.textContent.trim() ? [{text:block.textContent,indent:0,leading:13.6,space:4}] : [];
       }
       if (block.tagName==='UL') {
         const gear = block.classList.contains('gear-list');
-        return [...block.children].map(li=>({text:`• ${li.textContent}`,indent:7,leading:gear?12.4:12.7,space:gear?0:2,gear}));
+        return [...block.children].filter(li=>li.textContent.trim()).map(li=>({text:`• ${li.textContent}`,indent:7,leading:gear?12.4:12.7,space:gear?0:2,gear}));
       }
-      if (block.tagName==='TABLE') return [{table:measureTable(block)}];
+      if (block.tagName==='TABLE') {
+        const table = measureTable(block);
+        return table.body.length ? [{table}] : [];
+      }
       return [];
     });
   }
@@ -1735,15 +1842,17 @@ async function makeRiderPdf(paper,stage) {
   }
 
   nextPage();
-  para(heading,{font:bold,size:28,leading:34,space:5});
-  para(paper.querySelector('.lineup').textContent,{size:10,leading:14,color:muted,space:7});
+  if (heading) para(heading,{font:bold,size:28,leading:34,space:5});
+  const lineupText = paper.querySelector('.lineup').textContent;
+  if (lineupText) para(lineupText,{size:10,leading:14,color:muted,space:7});
   for (const section of paper.querySelectorAll(':scope > section')) {
     const title = section.querySelector('h3').textContent;
     const isStage = section.classList.contains('stage-section');
     const content = isStage ? [] : sectionContent(section);
+    if (!isStage && !content.length && !title) continue;
     ensure(isStage?42:sectionOpening(content));
     y-=6;
-    para(title,{font:bold,size:12,leading:16,space:4});
+    if (title) para(title,{font:bold,size:12,leading:16,space:4});
     if (isStage) {
       await stagePages(stage);
       continue;
@@ -1752,7 +1861,7 @@ async function makeRiderPdf(paper,stage) {
       // Keep the supplier visible even when a long equipment list spans pages.
       if (item.gear && y-lines(item.text,regular,10,use-item.indent).length*item.leading<foot) {
         nextPage();
-        para(title,{font:bold,size:12,leading:16,space:4});
+        if (title) para(title,{font:bold,size:12,leading:16,space:4});
       }
       if (item.table) drawTable(item.table);
       else para(item.text,{indent:item.indent,leading:item.leading,space:item.space});
@@ -1786,7 +1895,7 @@ async function createRiderFile() {
   const isTech = tab==='tech';
   const name = ui.venue.value.trim().replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').slice(0,65).trim();
   const filename = `LCB — ${isTech?t.technicalTitle:t.hospitalityTitle}${name?` — ${name}`:''}.pdf`;
-  const paper = ui.paper.cloneNode(true);
+  const paper = riderSnapshot();
   const plan = ui.paper.querySelector('.stage-plan');
   let stage = null;
   if (plan && Object.keys(savedStageLayout()).length) {
