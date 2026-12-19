@@ -25,21 +25,21 @@ permalink: /en/
 				srcset="{{ '/assets/hero/hero-bw-640.webp' | url }} 640w, {{ '/assets/hero/hero-bw-960.webp' | url }} 960w, {{ '/assets/hero/hero-bw-1280.webp' | url }} 1280w">
 			<source media="(min-width: 735px)" type="image/webp" sizes="(min-aspect-ratio: 16/9) 100vw, max(100vw, clamp(1138px, 177.78svh, 1778px))"
 				srcset="{{ '/assets/hero/hero-bw-1920.webp' | url }} 1920w, {{ '/assets/hero/hero-bw-2400.webp' | url }} 2400w">
-			<img class="hero__bg hero__bg--bw"             src="{{ '/assets/hero/hero-bw.jpg' | url }}"    alt="{{ site.name }} — black-and-white look"  loading="lazy" data-hero-img="bw">
+			<img class="hero__bg hero__bg--bw"             src="{{ '/assets/hero/hero-bw.jpg' | url }}"    alt="{{ site.name }} — black-and-white look"  loading="lazy" fetchpriority="low" decoding="async" data-hero-img="bw">
 		</picture>
 		<picture>
 			<source media="(max-width: 734px)" type="image/webp" sizes="100vw"
 				srcset="{{ '/assets/hero/hero-gold-640.webp' | url }} 640w, {{ '/assets/hero/hero-gold-960.webp' | url }} 960w, {{ '/assets/hero/hero-gold-1280.webp' | url }} 1280w">
 			<source media="(min-width: 735px)" type="image/webp" sizes="(min-aspect-ratio: 16/9) 100vw, max(100vw, clamp(1138px, 177.78svh, 1778px))"
 				srcset="{{ '/assets/hero/hero-gold-1920.webp' | url }} 1920w, {{ '/assets/hero/hero-gold-2400.webp' | url }} 2400w">
-			<img class="hero__bg hero__bg--gold"           src="{{ '/assets/hero/hero-gold.jpg' | url }}"  alt="{{ site.name }} — gold look on stage"       loading="lazy" data-hero-img="gold">
+			<img class="hero__bg hero__bg--gold"           src="{{ '/assets/hero/hero-gold.jpg' | url }}"  alt="{{ site.name }} — gold look on stage"       loading="lazy" fetchpriority="low" decoding="async" data-hero-img="gold">
 		</picture>
 		<picture>
 			<source media="(max-width: 734px)" type="image/webp" sizes="100vw"
 				srcset="{{ '/assets/hero/hero-white-640.webp' | url }} 640w, {{ '/assets/hero/hero-white-960.webp' | url }} 960w, {{ '/assets/hero/hero-white-1280.webp' | url }} 1280w">
 			<source media="(min-width: 735px)" type="image/webp" sizes="(min-aspect-ratio: 16/9) 100vw, max(100vw, clamp(1138px, 177.78svh, 1778px))"
 				srcset="{{ '/assets/hero/hero-white-1920.webp' | url }} 1920w, {{ '/assets/hero/hero-white-2400.webp' | url }} 2400w">
-			<img class="hero__bg hero__bg--white"          src="{{ '/assets/hero/hero-white.jpg' | url }}" alt="{{ site.name }} — white look on a starry backdrop"  loading="lazy" data-hero-img="white">
+			<img class="hero__bg hero__bg--white"          src="{{ '/assets/hero/hero-white.jpg' | url }}" alt="{{ site.name }} — white look on a starry backdrop"  loading="lazy" fetchpriority="low" decoding="async" data-hero-img="white">
 		</picture>
 		<video class="hero__video" data-hero-video playsinline preload="none"></video>
 	</div>
@@ -288,7 +288,7 @@ permalink: /en/
 		<ul class="video-rail__track">
 			{% for v in promos | internationalVideos %}
 			<li class="vtile vtile--big">
-				<a class="vtile__link" href="#" data-video="{{ v.slug }}">
+				<a class="vtile__link" href="{% if watchLinks.en[v.slug] %}{{ watchLinks.en[v.slug] | url }}{% else %}#{% endif %}" data-video="{{ v.slug }}">
 					<picture class="vtile__pic">
 						<source type="image/webp" sizes="(max-width: 734px) 84vw, min(70vw, 1100px)"
 							srcset="{{ ('/assets/video/posters/' + ((v.poster or v.slug) | internationalPoster(v.slug)) + '-720.webp') | url }} 720w, {{ ('/assets/video/posters/' + ((v.poster or v.slug) | internationalPoster(v.slug)) + '-1080.webp') | url }} 1080w">
@@ -309,7 +309,7 @@ permalink: /en/
 		<ul class="video-rail__track">
 			{% for v in lives | internationalVideos %}
 			<li class="vtile vtile--small">
-				<a class="vtile__link" href="#" data-video="{{ v.slug }}">
+				<a class="vtile__link" href="{% if watchLinks.en[v.slug] %}{{ watchLinks.en[v.slug] | url }}{% else %}#{% endif %}" data-video="{{ v.slug }}">
 					<picture class="vtile__pic">
 						<source type="image/webp" sizes="(max-width: 734px) 72vw, max(240px, min(28vw, 440px))"
 							srcset="{{ ('/assets/video/posters/' + ((v.poster or v.slug) | internationalPoster(v.slug)) + '-720.webp') | url }} 720w, {{ ('/assets/video/posters/' + ((v.poster or v.slug) | internationalPoster(v.slug)) + '-1080.webp') | url }} 1080w">
