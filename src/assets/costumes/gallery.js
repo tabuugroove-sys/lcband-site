@@ -168,8 +168,10 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	}
 
 	function selectionURL() {
-		const url = new URL(location.pathname, gallery.dataset.siteUrl || location.origin);
-		url.hash = 'looks=' + selection.map(look => look.id).join(',');
+		// Fragments never reach a messenger's preview crawler.
+		const url = new URL('/costumes/share.php', gallery.dataset.siteUrl || location.origin);
+		url.searchParams.set('looks', selection.map(look => look.id).join(','));
+		if (en) url.searchParams.set('lang', 'en');
 		return url;
 	}
 
@@ -463,8 +465,9 @@ document.querySelectorAll('[data-costume-gallery]').forEach(gallery => {
 	// A shared selection is a gallery, not a pre-checked copy of the catalog.
 	// Keep caption numbers from the catalog, but navigate only the visible photos.
 	function displayGallery() {
-		const params = new URLSearchParams(location.hash.slice(1));
-		const ids = new Set((params.get('looks') || '').split(',').filter(Boolean));
+		const list = new URLSearchParams(location.search).get('looks')
+			|| new URLSearchParams(location.hash.slice(1)).get('looks') || '';
+		const ids = new Set(list.split(',').filter(Boolean));
 		shared = ids.size > 0;
 		if (viewer.open) viewer.close();
 		index = 0;
