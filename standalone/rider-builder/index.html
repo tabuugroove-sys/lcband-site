@@ -21,8 +21,10 @@
 .hospitality-options{flex:1 1 100%;min-width:0;color:var(--mint);background:var(--surface);border:1px solid var(--line);border-radius:7px;font-size:.84rem}
 .hospitality-options summary{padding:12px;cursor:pointer;font-weight:650}.hospitality-options summary::marker{color:var(--accent)}.hospitality-options summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hospitality-fields{display:grid;gap:14px;padding:3px 12px 14px}.hospitality-fields .field{min-width:0}.hospitality-fields .field select{min-width:0}
-.hospitality-fields .fields{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
-.parking-count{display:flex;gap:6px}.parking-count input{min-width:0;flex:1}.parking-count button{white-space:nowrap}
+.hospitality-fields .fields{grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr))}
+.parking-count{display:flex;gap:6px}.parking-count input{min-width:0;flex:1}.parking-count button{white-space:nowrap;padding-inline:9px}.parking-count input{padding-inline:6px}.parking-count button[aria-pressed="true"]{color:#122020;background:var(--mint)}
+.pdf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}.pdf-actions #sharePdf{color:var(--mint);background:var(--surface);border-color:#72958a}.pdf-actions #sharePdf:hover:not(:disabled){background:#263b36}#pdf-status{flex-basis:100%}
+@media(max-width:540px){.pdf-actions{width:100%}.pdf-actions .print{flex:1;min-height:42px;padding-inline:6px}}
 .hospitality-fields fieldset{border:0;padding:0;margin:0;min-width:0}.hospitality-fields legend{font-weight:650;padding:0;margin-bottom:5px}
 .hospitality-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:3px 10px}
 .hospitality-items .check{margin:0;cursor:pointer;padding:5px 0;min-height:34px;line-height:1.25}.hospitality-items .check input{flex-shrink:0}
@@ -266,7 +268,10 @@
         <button type="button" class="tab" role="tab" id="tab-tech" aria-controls="paper" aria-selected="true" data-tab="tech">{{ rider.technical }}</button>
         <button type="button" class="tab" role="tab" id="tab-hospitality" aria-controls="paper" aria-selected="false" tabindex="-1" data-tab="hospitality">{{ rider.hospitality }}</button>
       </div>
-      <button class="print" type="button" id="print">{{ rider.downloadPdf }}</button>
+      <div class="pdf-actions">
+        <button class="print" type="button" id="print">{{ rider.downloadPdf }}</button>
+        <button class="print" type="button" id="sharePdf" aria-describedby="pdf-status">{{ rider.sharePdf }}</button>
+      </div>
       <div class="meal-options" id="mealOptions" role="radiogroup" aria-labelledby="meal-label" hidden>
         <span id="meal-label">{{ rider.hotMeals }}</span>
         <label class="check"><input type="radio" name="hotMeals" id="mealOnce" value="1"> {{ rider.mealOnce }}</label>
@@ -285,8 +290,9 @@
             <div class="field">
               <label for="parkingSpaces">{{ rider.parkingSpaces }}</label>
               <div class="parking-count">
-                <input id="parkingSpaces" type="number" min="0" max="99" step="1" inputmode="numeric" autocomplete="off" aria-describedby="parkingHelp">
-                <button class="pill" id="autoParking" type="button"></button>
+                <input id="parkingSpaces" type="number" min="0" max="99" value="3" placeholder="3" step="1" inputmode="numeric" autocomplete="off" aria-describedby="parkingHelp">
+                <button class="pill" id="autoParking" type="button" aria-pressed="false" aria-expanded="false" aria-controls="parkingRequired">{{ rider.autoParking }}</button>
+                <input id="parkingRequired" type="number" min="1" max="99" step="1" inputmode="numeric" autocomplete="off" aria-label="{{ rider.parkingRequired }}" aria-describedby="parkingHelp" hidden>
               </div>
               <span class="hint" id="parkingHelp">{{ rider.parkingHelp }}</span>
             </div>
@@ -319,7 +325,7 @@
 window.riderStageArt = Object.fromEntries(Object.entries({stagebox:"stagebox.jpg",drums:"drums.jpg",mixer:"mixer.jpg",di:"di.jpg",iem:"iem.jpg",amp:"amp.jpg",bass:"bass.jpg",processor:"processor.jpg",guitar:"guitar.jpg",key:"key.jpg",sax:"sax.jpg",radio:"radio.jpg",vocal:"vocal.jpg",ipad:"ipad.jpg",sidefill:"sidefill.jpg",guest:"guest.jpg",wedge:"wedge.jpg",piano:"piano.webp",upright:"upright.webp",accordion:"accordion.webp",horns:"horns.webp"}).map(([id,file])=>[id,"/assets/riders/builder/art/"+file+"?v=20261209"]));
 </script>
 <script>
-// PDF libraries and fonts (~1.5 MB) are needed only when someone downloads a rider, so they load on demand.
+// Load the PDF libraries on demand, including when a file-capable share action comes into view.
 const pdfToolFiles = ['pdf-lib.min.js','fontkit.min.js','pdf-fonts.js'];
 let pdfToolsLoading;
 function loadPdfTools() {
@@ -545,8 +551,8 @@ const presets = [
 ];
 
 const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','mealOptions','mealOnce',
-  'hospitalityOptions','roomType','parkingSpaces','autoParking','drinkChoices','snackChoices','restoreItems','hospitalityNotes',
-  'paper','print'].map(id=>[id,document.getElementById(id)]));
+  'hospitalityOptions','roomType','parkingSpaces','autoParking','parkingRequired','parkingHelp','drinkChoices','snackChoices','restoreItems','hospitalityNotes',
+  'paper','print','sharePdf'].map(id=>[id,document.getElementById(id)]));
 // Embedded builders use the real viewport height for phone landscape mode.
 const viewport = window.frameElement?.hasAttribute('data-rider-builder') ? window.parent : window;
 const stageReadOnly = viewport.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse) and (max-height:500px)');
@@ -562,6 +568,7 @@ let tab = 'tech';
 let editingStage = false;
 let gearMode = false;
 let downloadingPdf = false;
+let customParkingTotal = null;
 let draggingStage = null;
 let selectedStage = null;
 const stageLayouts = readLocalPresets(stageKey);
@@ -605,6 +612,7 @@ function saveStageLayout(layout) {
   if (Object.keys(layout).length) stageLayouts.set(signature,layout);
   else stageLayouts.delete(signature);
   saveLocalPresets(stageKey,stageLayouts);
+  invalidatePdf();
 }
 
 function supplyOverrides() {
@@ -959,16 +967,26 @@ function refreshments(total) {
   ].filter(Boolean);
 }
 
-function parkingOverride() {
-  const value = ui.parkingSpaces.valueAsNumber;
-  return Number.isFinite(value) ? Math.min(99,Math.max(0,Math.floor(value))) : null;
+function parkingValue(field, fallback) {
+  const n = field.valueAsNumber;
+  return Number.isFinite(n) ? Math.min(99,Math.max(Number(field.min),Math.floor(n))) : fallback;
 }
 
-function parkingText(required) {
-  const available = parkingOverride() ?? required;
-  if (!available) return t.noParking;
-  if (available < required) return withCount(t.partialParking,available).replace('{required}',required);
-  return withCount(t.parkingNote,available);
+function parkingSection(required) {
+  const available = parkingValue(ui.parkingSpaces,3);
+  const quantity = (count,forms) => count + ' ' + (forms[plural.select(count)] || forms.other);
+  const spaces = quantity(available,t.spaceForms);
+  if (ui.parkingRequired.hidden) {
+    return available
+      ? section(t.parking,paragraph(t.parkingNote.replace('{spaces}',spaces)))
+      : section(t.taxisTitle,paragraph(t.taxisOnly));
+  }
+  if (available >= required) {
+    return section(t.parkingOnly,paragraph(t.confirmedParking.replace('{spaces}',spaces)));
+  }
+  const taxis = quantity(required - available,t.taxiForms);
+  const text = available ? withCount(t.partialParking,available).replace('{required}',required) : t.noParking;
+  return section(available ? t.mixedParking : t.taxisTitle,paragraph(text.replace('{taxis}',taxis)));
 }
 
 function hospitality(total, cars) {
@@ -982,7 +1000,7 @@ function hospitality(total, cars) {
     section(t.dressing,paragraph((ui.roomType.value === 'shared' ? t.sharedRoomNote : t.dressingNote).replace('{capacity}',total + 2))),
     section(t.catering,list(refreshments(total))),
     section(t.hotMeals,list(meals)),
-    section(t.parking,paragraph(parkingText(cars))),
+    parkingSection(cars),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
@@ -999,12 +1017,12 @@ function draw() {
   const name = ui.venue.value.trim();
   const lineupNames = Object.entries(roles).filter(([id])=>counts[id]).map(([id,role])=>role.label+(counts[id]>1 ? ` × ${counts[id]}` : ''));
   ui.headcount.textContent=countPeople(total);
-  ui.print.disabled=!total || downloadingPdf;
   ui.mealOptions.hidden = ui.hospitalityOptions.hidden = isTech;
-  // Preserve the standard 4/5/6/7-person parking counts: 3/3/4/5.
-  const cars = total === 5 ? 3 : Math.ceil(total * 2 / 3);
-  ui.parkingSpaces.placeholder = String(cars);
-  ui.autoParking.textContent = withCount(t.autoParking,cars);
+  // The venue offer starts at three. Only the optional requirement follows the lineup.
+  const suggested = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+  const cars = customParkingTotal ?? suggested;
+  ui.parkingRequired.placeholder = String(suggested);
+  if (document.activeElement !== ui.parkingRequired) ui.parkingRequired.value = cars || '';
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
@@ -1025,6 +1043,7 @@ function draw() {
     const sameRoles = Object.keys(roles).every(id=>(counts[id]||0)===(preset.counts[id]||0));
     ui.presets.querySelector(`[data-preset="${preset.id}"]`).setAttribute('aria-pressed',String(sameRoles && ui.karaoke.checked===!!preset.karaoke && ui.playback.checked===!!preset.playback));
   }
+  invalidatePdf();
   return fits;
 }
 
@@ -1402,12 +1421,22 @@ ui.presets.addEventListener('click',event=>{
 ui.mealOptions.addEventListener('change',draw);
 ui.hospitalityOptions.addEventListener('input',draw);
 ui.parkingSpaces.addEventListener('change',()=>{
-  ui.parkingSpaces.value = parkingOverride() ?? '';
-  draw();
+  ui.parkingSpaces.value = parkingValue(ui.parkingSpaces,3);
+});
+ui.parkingRequired.addEventListener('input',()=>{
+  customParkingTotal = parkingValue(ui.parkingRequired,null);
+});
+ui.parkingRequired.addEventListener('change',()=>{
+  ui.parkingRequired.value = customParkingTotal ?? ui.parkingRequired.placeholder;
 });
 ui.autoParking.addEventListener('click',()=>{
-  ui.parkingSpaces.value = '';
+  const active = ui.parkingRequired.hidden;
+  ui.parkingRequired.hidden = !active;
+  ui.autoParking.setAttribute('aria-pressed',String(active));
+  ui.autoParking.setAttribute('aria-expanded',String(active));
+  ui.parkingHelp.textContent = active ? t.mixedParkingHelp : t.parkingHelp;
   draw();
+  if (active) ui.parkingRequired.focus({preventScroll:true});
 });
 ui.restoreItems.addEventListener('click',()=>{
   for (const input of extras.values()) input.checked = true;
@@ -1753,58 +1782,154 @@ async function makeRiderPdf(paper,stage) {
   return doc.save();
 }
 
-async function downloadRider() {
-  if (downloadingPdf || !getLineup().length) return;
-  const status = document.getElementById('pdf-status');
-  downloadingPdf = true;
-  ui.print.disabled = true;
-  ui.print.textContent = t.makingPdf;
-  status.hidden = true;
-  try {
-    const isTech = tab==='tech';
-    const paper = ui.paper.cloneNode(true);
-    const plan = ui.paper.querySelector('.stage-plan');
-    let stage = null;
-    if (plan && Object.keys(savedStageLayout()).length) {
-      stage = await drawStageForDownload(plan);
-    } else if (plan) {
-      // Keep the automatic stage plot compact on paper, including downloads from phones.
-      const printFrame = document.createElement('div');
-      printFrame.className = 'stage-pdf-render';
-      printFrame.setAttribute('aria-hidden','true');
-      const printPlan = plan.cloneNode(true);
-      printPlan.classList.remove('is-editing');
-      printPlan.querySelectorAll('.stage-tools,.stage-device-remove').forEach(control=>control.remove());
-      printFrame.append(printPlan);
-      document.body.append(printFrame);
-      try {
-        stage = await drawStageForDownload(printPlan);
-      } finally {
-        printFrame.remove();
-      }
+async function createRiderFile() {
+  const isTech = tab==='tech';
+  const name = ui.venue.value.trim().replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').slice(0,65).trim();
+  const filename = `LCB — ${isTech?t.technicalTitle:t.hospitalityTitle}${name?` — ${name}`:''}.pdf`;
+  const paper = ui.paper.cloneNode(true);
+  const plan = ui.paper.querySelector('.stage-plan');
+  let stage = null;
+  if (plan && Object.keys(savedStageLayout()).length) {
+    stage = await drawStageForDownload(plan);
+  } else if (plan) {
+    // Keep the automatic stage plot compact on paper, including downloads from phones.
+    const printFrame = document.createElement('div');
+    printFrame.className = 'stage-pdf-render';
+    printFrame.setAttribute('aria-hidden','true');
+    const printPlan = plan.cloneNode(true);
+    printPlan.classList.remove('is-editing');
+    printPlan.querySelectorAll('.stage-tools,.stage-device-remove').forEach(control=>control.remove());
+    printFrame.append(printPlan);
+    document.body.append(printFrame);
+    try {
+      stage = await drawStageForDownload(printPlan);
+    } finally {
+      printFrame.remove();
     }
-    const bytes = await makeRiderPdf(paper,stage);
-    const name = ui.venue.value.trim().replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').slice(0,65).trim();
+  }
+  const bytes = await makeRiderPdf(paper,stage);
+  return new File([bytes],filename,{type:'application/pdf'});
+}
+
+const pdfStatus = document.getElementById('pdf-status');
+const supportsPdfShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+let pdfVisible = !('IntersectionObserver' in window);
+let pdfJob = null;
+let pdfTimer;
+let sharingPdf = false;
+
+function showPdfStatus(message) {
+  pdfStatus.textContent = message;
+  pdfStatus.hidden = !message;
+}
+
+function pdfButtons() {
+  const empty = !getLineup().length;
+  const preparing = supportsPdfShare && !empty && !pdfJob?.file && !pdfJob?.failed;
+  ui.print.disabled = empty || downloadingPdf;
+  ui.print.textContent = downloadingPdf ? t.makingPdf : t.downloadPdf;
+  ui.sharePdf.disabled = empty || sharingPdf || preparing;
+  ui.sharePdf.textContent = preparing ? t.makingPdf : pdfJob?.failed ? t.retryPdf : t.sharePdf;
+}
+
+// One current snapshot for both actions. Ignore late results after an edit.
+function preparePdf() {
+  clearTimeout(pdfTimer);
+  if (pdfJob && !pdfJob.failed) return pdfJob;
+  showPdfStatus('');
+  const job = {promise:createRiderFile()};
+  pdfJob = job;
+  pdfButtons();
+  job.promise.then(file=>{
+    if (job !== pdfJob) return;
+    job.file = file;
+    pdfButtons();
+  },error=>{
+    if (job !== pdfJob) return;
+    console.error(error);
+    job.failed = true;
+    showPdfStatus(t.pdfFail);
+    pdfButtons();
+  });
+  return job;
+}
+
+function queuePdf() {
+  clearTimeout(pdfTimer);
+  if (supportsPdfShare && pdfVisible && !pdfJob && getLineup().length) {
+    pdfTimer = setTimeout(preparePdf,450);
+  }
+}
+
+function invalidatePdf() {
+  pdfJob = null;
+  showPdfStatus('');
+  pdfButtons();
+  queuePdf();
+}
+
+async function downloadRider() {
+  if (ui.print.disabled) return;
+  downloadingPdf = true;
+  showPdfStatus('');
+  pdfButtons();
+  const job = preparePdf();
+  try {
+    const file = await job.promise;
+    if (job !== pdfJob) return;
     const link = document.createElement('a');
-    const href = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    const href = URL.createObjectURL(file);
     link.href = href;
-    link.download = `LCB — ${isTech?t.technicalTitle:t.hospitalityTitle}${name?` — ${name}`:''}.pdf`;
+    link.download = file.name;
     document.body.append(link);
     link.click();
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(href),30000);
-  } catch (error) {
-    console.error(error);
-    status.textContent = t.pdfFail;
-    status.hidden = false;
+  } catch {
+    if (job === pdfJob) showPdfStatus(t.pdfFail);
   } finally {
     downloadingPdf = false;
-    ui.print.disabled = !getLineup().length;
-    ui.print.textContent = t.downloadPdf;
+    pdfButtons();
   }
 }
 
+async function shareRider() {
+  if (ui.sharePdf.disabled) return;
+  if (!supportsPdfShare) return showPdfStatus(t.shareUnavailable);
+  if (pdfJob?.failed) return preparePdf();
+  if (!pdfJob?.file) return;
+  const job = pdfJob;
+  const data = {files:[job.file]};
+  sharingPdf = true;
+  showPdfStatus('');
+  pdfButtons();
+  try {
+    if (!navigator.canShare(data)) return showPdfStatus(t.shareUnavailable);
+    // Call inside the original click; do not wait for PDF rendering or send a URL.
+    await navigator.share(data);
+  } catch (error) {
+    if (job === pdfJob && error.name !== 'AbortError') showPdfStatus(t.shareFail);
+  } finally {
+    sharingPdf = false;
+    pdfButtons();
+  }
+}
+
+if (supportsPdfShare && !pdfVisible) {
+  const pdfObserver = new IntersectionObserver(([entry])=>{
+    pdfVisible = entry.isIntersecting;
+    queuePdf();
+  },{rootMargin:'240px 0px'});
+  pdfObserver.observe(ui.sharePdf);
+}
+let pdfViewportWidth = window.innerWidth;
+window.addEventListener('resize',()=>{
+  if (window.innerWidth === pdfViewportWidth) return;
+  pdfViewportWidth = window.innerWidth;
+  if (tab === 'tech' && Object.keys(savedStageLayout()).length) invalidatePdf();
+});
 ui.print.addEventListener('click',downloadRider);
+ui.sharePdf.addEventListener('click',shareRider);
 for (const type of ['pointerenter','focus','touchstart']) ui.print.addEventListener(type,()=>loadPdfTools().catch(()=>{}),{once:true,passive:true});
 draw();
 </script>
