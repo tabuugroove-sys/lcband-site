@@ -18,6 +18,15 @@
 .meal-options:not([hidden]){display:flex;flex:1 1 100%;align-items:center;flex-wrap:wrap;column-gap:18px;padding:4px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
 .meal-options>span{color:var(--muted);font-size:.82rem}.meal-options .check{min-height:36px;margin:0;cursor:pointer;white-space:nowrap}.meal-options .check:has(:checked){color:var(--accent)}
 @media(max-width:440px){.meal-options>span{flex-basis:100%;padding-top:5px}}
+.hospitality-options{flex:1 1 100%;min-width:0;color:var(--mint);background:var(--surface);border:1px solid var(--line);border-radius:7px;font-size:.84rem}
+.hospitality-options summary{padding:12px;cursor:pointer;font-weight:650}.hospitality-options summary::marker{color:var(--accent)}.hospitality-options summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hospitality-fields{display:grid;gap:14px;padding:3px 12px 14px}.hospitality-fields .field{min-width:0}.hospitality-fields .field select{min-width:0}
+.hospitality-fields .fields{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.parking-count{display:flex;gap:6px}.parking-count input{min-width:0;flex:1}.parking-count button{white-space:nowrap}
+.hospitality-fields fieldset{border:0;padding:0;margin:0;min-width:0}.hospitality-fields legend{font-weight:650;padding:0;margin-bottom:5px}
+.hospitality-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:3px 10px}
+.hospitality-items .check{margin:0;cursor:pointer;padding:5px 0;min-height:34px;line-height:1.25}.hospitality-items .check input{flex-shrink:0}
+.hospitality-items .check:has(input:not(:checked)){color:var(--muted)}.hospitality-fields .restore-items{justify-self:start}
 .preview{min-width:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.tabs{display:flex;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:3px}.tab{border:0;background:none;color:var(--muted);font-size:.82rem;padding:8px 11px;border-radius:4px}.tab[aria-selected="true"]{color:#122020;background:#d2e5db;font-weight:700}.print{border:1px solid var(--accent);background:var(--accent);color:#332119;border-radius:6px;padding:9px 13px;font-weight:700;font-size:.82rem}.print:hover{background:#ffd2bd}
 .paper{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:5px;min-height:520px;box-shadow:0 15px 53px #060a0990;position:relative;overflow:hidden;padding:27px 32px 31px}.paper-brand{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--paper-line);padding-bottom:11px;gap:6px;color:#435a52}.paper-brand .mark{font-size:.66rem;letter-spacing:.11em;font-weight:750}.paper-brand span:last-child{font-size:.71rem}.paper h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(29px,3.5vw,54px);letter-spacing:-.055em;font-weight:400;line-height:1.04;margin-top:14px}.paper .lineup{color:#4b6357;margin-top:6px;line-height:1.5;font-size:.82rem;overflow-wrap:anywhere}.paper section{margin:17px 0 0}.paper h3{font-size:.91rem;margin:0 0 5px;font-weight:750}.paper p,.paper li,.paper td,.paper th{font-size:.82rem;line-height:1.43}.paper ul{margin:2px 0 0;padding-left:17px}.paper li+li,.paper p+p{margin-top:3px}.paper .metrics{display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--paper-line);padding:12px 0 10px}.metrics span{background:#e5ebe1;color:#284135;border-radius:4px;padding:4px 7px;font-size:.72rem}.paper table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}.paper th{background:#e4e9e0}.paper th,.paper td{padding:4px 6px;border-bottom:1px solid var(--paper-line);vertical-align:top;overflow-wrap:anywhere}.paper table th:first-child,.paper table td:first-child{width:17%;font-variant-numeric:tabular-nums}.paper .contact{border-top:1px solid var(--paper-line);color:#4b6357;margin-top:18px;padding-top:7px;font-size:.75rem}.paper .notes{white-space:pre-wrap;overflow-wrap:anywhere}.empty{margin-top:17px;color:#4b6357}
 .stage-section h3{margin-bottom:8px}.stage-plan{margin:0;background:white;color:#243944;text-align:center}.stage-rear,.stage-view{background:#eef5f3;color:#405866;font-size:.68rem;font-weight:750;letter-spacing:.08em;padding:5px 3px}.stage-core{border:1px solid #4f6974;min-width:0}.stage-deck{display:grid;grid-template-columns:minmax(0,1fr)}.stage-deck.has-sidefills{grid-template-columns:minmax(34px,10%) minmax(0,1fr) minmax(34px,10%)}.stage-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 8px;padding:8px 0}.stage-row.stage-row--rear{justify-content:flex-start}.stage-row+.stage-row{border-top:1px solid #dce7e4}.stage-position{flex:1 1 0;max-width:52%;min-width:0;padding:2px 1px 3px}.stage-position strong{display:block;font-size:.79rem;line-height:1.2}.stage-routing{font-variant-numeric:tabular-nums;color:#08665f;font-size:.65rem;font-weight:700;line-height:1.25;margin-top:3px}.stage-equipment{display:flex;justify-content:center;align-items:center;gap:6px;height:63px;margin-bottom:5px}.stage-item{display:grid;justify-items:center;align-content:center;gap:1px;min-width:0}.stage-item img{display:block;width:100%;height:100%;max-height:62px;object-fit:contain}.stage-item--main{width:49%;max-width:105px;height:63px}.stage-item--small{width:22%;max-width:42px;height:47px}.stage-item--small img{max-height:37px}.stage-item--drums{width:61%;max-width:140px;height:63px}.stage-item svg{display:block;width:100%;height:100%;max-height:57px}.stage-item small{color:#4b6470;font-size:.52rem;line-height:1.1;white-space:nowrap}.stage-sidefill{align-self:end;margin-bottom:14px;text-align:center}.stage-sidefill .stage-item,.stage-guest .stage-item,.stage-wedges .stage-item{margin:auto;width:80%;height:66px}.stage-sidefill .stage-item img{max-height:61px}.stage-sidefill span,.stage-guest span,.stage-wedges span{font-size:.66rem;line-height:1.2;display:block}.stage-mirror img{transform:scaleX(-1)}.stage-guest{display:flex;align-items:center;justify-content:center;gap:7px;border-top:1px solid #dce7e4;padding:5px 4px;margin:0 8px}.stage-guest .stage-item{width:22px;height:28px;margin:0;flex:none}.stage-guest .stage-item img{max-height:28px}.stage-wedges{padding:4px 0}.stage-wedge-set{display:flex;justify-content:center;gap:12%;margin-bottom:1px}.stage-wedges .stage-item{height:31px;width:15%;max-width:72px;margin:0}.stage-view{margin-top:2px}
@@ -263,6 +272,40 @@
         <label class="check"><input type="radio" name="hotMeals" id="mealOnce" value="1"> {{ rider.mealOnce }}</label>
         <label class="check"><input type="radio" name="hotMeals" value="2" checked> {{ rider.mealTwice }}</label>
       </div>
+      <details class="hospitality-options" id="hospitalityOptions" hidden>
+        <summary>{{ rider.editHospitality }}</summary>
+        <div class="hospitality-fields">
+          <div class="fields">
+            <label class="field">{{ rider.dressing }}
+              <select id="roomType">
+                <option value="private">{{ rider.privateRoom }}</option>
+                <option value="shared">{{ rider.sharedRoom }}</option>
+              </select>
+            </label>
+            <div class="field">
+              <label for="parkingSpaces">{{ rider.parkingSpaces }}</label>
+              <div class="parking-count">
+                <input id="parkingSpaces" type="number" min="0" max="99" step="1" inputmode="numeric" autocomplete="off" aria-describedby="parkingHelp">
+                <button class="pill" id="autoParking" type="button"></button>
+              </div>
+              <span class="hint" id="parkingHelp">{{ rider.parkingHelp }}</span>
+            </div>
+          </div>
+          <p class="hint">{{ rider.editHospitalityHelp }}</p>
+          <fieldset>
+            <legend>{{ rider.drinkChoices }}</legend>
+            <div class="hospitality-items" id="drinkChoices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ rider.snackChoices }}</legend>
+            <div class="hospitality-items" id="snackChoices"></div>
+          </fieldset>
+          <button class="pill restore-items" type="button" id="restoreItems">{{ rider.restoreItems }}</button>
+          <label class="field">{{ rider.organiserNotes }}
+            <textarea id="hospitalityNotes" maxlength="500" rows="2" autocomplete="off" placeholder="{{ rider.organiserHint }}"></textarea>
+          </label>
+        </div>
+      </details>
       <p class="hint" id="pdf-status" role="status" hidden></p>
     </div>
     <article class="paper" id="paper" role="tabpanel" aria-labelledby="tab-tech"></article>
@@ -501,7 +544,9 @@ const presets = [
   { id:'empty', name:t.emptyPreset, counts:{} }
 ];
 
-const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','mealOptions','mealOnce','paper','print'].map(id=>[id,document.getElementById(id)]));
+const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','mealOptions','mealOnce',
+  'hospitalityOptions','roomType','parkingSpaces','autoParking','drinkChoices','snackChoices','restoreItems','hospitalityNotes',
+  'paper','print'].map(id=>[id,document.getElementById(id)]));
 // Embedded builders use the real viewport height for phone landscape mode.
 const viewport = window.frameElement?.hasAttribute('data-rider-builder') ? window.parent : window;
 const stageReadOnly = viewport.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse) and (max-height:500px)');
@@ -873,10 +918,59 @@ function guestCount(total) {
   return total + ' ' + unit;
 }
 
-function hospitality(total) {
-  // Preserve the 4/5/6/7-person riders' parking counts: 3/3/4/5.
-  const cars = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+// Event-specific changes live in the controls, not in the saved lineup.
+const extras = new Map();
+function addChoices(container, items) {
+  for (const [id, text] of Object.entries(items)) {
+    const label = document.createElement('label');
+    label.className = 'check';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = true;
+    label.append(input, text.charAt(0).toUpperCase() + text.slice(1));
+    container.append(label);
+    extras.set(id,input);
+  }
+}
+addChoices(ui.drinkChoices, {...t.drinkItems,energy:'Red Bull',coffee:t.coffeeLabel});
+addChoices(ui.snackChoices, {...t.snackItems,cups:t.cupsLabel});
+
+function selectedItems(items, standard) {
+  const keys = Object.keys(items);
+  const selected = keys.filter(key=>extras.get(key).checked);
+  if (selected.length === keys.length) return standard;
+  if (!selected.length) return '';
+  const text = selected.map(key=>items[key]).join(', ');
+  return text.charAt(0).toUpperCase() + text.slice(1) + '.';
+}
+
+function refreshments(total) {
   const energy = total < 4 ? 3 : total < 6 ? 4 : 5;
+  const drinks = [selectedItems(t.drinkItems,t.drinks)];
+  const snacks = [selectedItems(t.snackItems,t.snacks)];
+  if (extras.get('energy').checked) drinks.push(withCount(t.energy,energy));
+  if (extras.get('cups').checked) snacks.push(t.cupsNote);
+  return [
+    withCount(t.water,total * 2),
+    drinks.filter(Boolean).join(' '),
+    extras.get('coffee').checked && withCount(t.coffee,total * 2),
+    snacks.filter(Boolean).join(' ')
+  ].filter(Boolean);
+}
+
+function parkingOverride() {
+  const value = ui.parkingSpaces.valueAsNumber;
+  return Number.isFinite(value) ? Math.min(99,Math.max(0,Math.floor(value))) : null;
+}
+
+function parkingText(required) {
+  const available = parkingOverride() ?? required;
+  if (!available) return t.noParking;
+  if (available < required) return withCount(t.partialParking,available).replace('{required}',required);
+  return withCount(t.parkingNote,available);
+}
+
+function hospitality(total, cars) {
   const meat = total === 5 ? 2 : Math.ceil(total / 2);
   const meals = [
     withCount(ui.mealOnce.checked ? t.oneMealNote : t.mealNote,total),
@@ -884,18 +978,15 @@ function hospitality(total) {
     t.serving
   ];
   const provisions = [
-    section(t.dressing,paragraph(t.dressingNote.replace('{capacity}',total + 2))),
-    section(t.catering,list([
-      withCount(t.water,total * 2),
-      t.drinks + withCount(t.energy,energy),
-      withCount(t.coffee,total * 2),
-      t.snacks
-    ])),
+    section(t.dressing,paragraph((ui.roomType.value === 'shared' ? t.sharedRoomNote : t.dressingNote).replace('{capacity}',total + 2))),
+    section(t.catering,list(refreshments(total))),
     section(t.hotMeals,list(meals)),
-    section(t.parking,paragraph(withCount(t.parkingNote,cars))),
+    section(t.parking,paragraph(parkingText(cars))),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
+  const notes = ui.hospitalityNotes.value.trim();
+  if (notes) provisions.push(section(t.organiserNotes,paragraph(notes)));
   return provisions.join('');
 }
 
@@ -908,11 +999,15 @@ function draw() {
   const lineupNames = Object.entries(roles).filter(([id])=>counts[id]).map(([id,role])=>role.label+(counts[id]>1 ? ` × ${counts[id]}` : ''));
   ui.headcount.textContent=countPeople(total);
   ui.print.disabled=!total || downloadingPdf;
-  ui.mealOptions.hidden = isTech;
+  ui.mealOptions.hidden = ui.hospitalityOptions.hidden = isTech;
+  // Preserve the standard 4/5/6/7-person parking counts: 3/3/4/5.
+  const cars = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+  ui.parkingSpaces.placeholder = String(cars);
+  ui.autoParking.textContent = withCount(t.autoParking,cars);
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
-      (isTech?technical(lineup):hospitality(total))+contactFooter()
+      (isTech?technical(lineup):hospitality(total,cars))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
   const fits = fitPositionsToStage();
   updateStageSelection();
@@ -1304,6 +1399,19 @@ ui.presets.addEventListener('click',event=>{
   draw();
 });
 ui.mealOptions.addEventListener('change',draw);
+ui.hospitalityOptions.addEventListener('input',draw);
+ui.parkingSpaces.addEventListener('change',()=>{
+  ui.parkingSpaces.value = parkingOverride() ?? '';
+  draw();
+});
+ui.autoParking.addEventListener('click',()=>{
+  ui.parkingSpaces.value = '';
+  draw();
+});
+ui.restoreItems.addEventListener('click',()=>{
+  for (const input of extras.values()) input.checked = true;
+  draw();
+});
 for(const input of [ui.playback,ui.karaoke]) input.addEventListener('input',saveLineup);
 for(const input of [ui.venue,ui.provider,ui.playback,ui.karaoke,ui.travel,ui.notes]) input.addEventListener('input',draw);
 
