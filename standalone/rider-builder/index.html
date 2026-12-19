@@ -15,6 +15,9 @@
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.role{position:relative;min-width:0;padding-bottom:34px;border:1px solid var(--line);background:var(--card);border-radius:9px;transition:background .18s,border-color .18s}.role.active{background:#2e302a;border-color:#bb896f}.role:not(.active){padding-bottom:0}.role label{display:grid;grid-template-rows:27px minmax(28px,auto);gap:5px;padding:12px 9px 7px;min-height:72px;cursor:pointer}.role svg{width:24px;height:24px;color:#adcbc1}.role.active svg{color:var(--accent)}.role-name{font-size:.83rem;line-height:1.2;overflow-wrap:anywhere}.tick{position:absolute;right:8px;top:8px;accent-color:#f8a981;width:15px;height:15px;margin:0;cursor:pointer}.role:has(.tick:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.qty{display:flex;align-items:center;gap:6px;position:absolute;left:8px;bottom:8px}.qty[hidden]{display:none}.qty button{background:#151c1a;border:1px solid #63594d;border-radius:4px;width:22px;height:22px;padding:0;font-size:14px;line-height:1}.qty output{min-width:13px;text-align:center;font-size:.75rem;color:var(--accent)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 11px}.field{display:grid;gap:5px;font-size:.81rem;color:var(--muted);align-content:start}.field input,.field select,.field textarea{width:100%;color:var(--mint);border:1px solid var(--line);border-radius:6px;background:#111a1a;padding:9px}.field textarea{min-height:62px;resize:vertical}.check{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:.84rem}.check input{accent-color:var(--accent);width:16px;height:16px;margin:0}.options{display:flex;flex-wrap:wrap;gap:0 15px}
 .file-form{margin-top:12px;display:grid;gap:9px}.drop{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px 8px;border:1px dashed #5d756e;border-radius:7px;position:relative;cursor:pointer;font-size:.84rem}.drop:hover,.drop:focus-within{background:#243631;border-color:var(--accent)}.drop input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}.file-row{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--muted);font-size:.76rem}.file-row[hidden]{display:none}.file-row span{min-width:0;overflow-wrap:anywhere}.file-row a,.file-row button{flex:none;color:var(--mint);border:0;background:none;padding:2px;font-size:inherit;text-decoration:underline}.hint{font-size:.76rem;color:var(--muted);line-height:1.45}
+.meal-options:not([hidden]){display:flex;flex:1 1 100%;align-items:center;flex-wrap:wrap;column-gap:18px;padding:4px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.meal-options>span{color:var(--muted);font-size:.82rem}.meal-options .check{min-height:36px;margin:0;cursor:pointer;white-space:nowrap}.meal-options .check:has(:checked){color:var(--accent)}
+@media(max-width:440px){.meal-options>span{flex-basis:100%;padding-top:5px}}
 .preview{min-width:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.tabs{display:flex;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:3px}.tab{border:0;background:none;color:var(--muted);font-size:.82rem;padding:8px 11px;border-radius:4px}.tab[aria-selected="true"]{color:#122020;background:#d2e5db;font-weight:700}.print{border:1px solid var(--accent);background:var(--accent);color:#332119;border-radius:6px;padding:9px 13px;font-weight:700;font-size:.82rem}.print:hover{background:#ffd2bd}
 .paper{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:5px;min-height:520px;box-shadow:0 15px 53px #060a0990;position:relative;overflow:hidden;padding:27px 32px 31px}.paper-brand{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--paper-line);padding-bottom:11px;gap:6px;color:#435a52}.paper-brand .mark{font-size:.66rem;letter-spacing:.11em;font-weight:750}.paper-brand span:last-child{font-size:.71rem}.paper h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(29px,3.5vw,54px);letter-spacing:-.055em;font-weight:400;line-height:1.04;margin-top:14px}.paper .lineup{color:#4b6357;margin-top:6px;line-height:1.5;font-size:.82rem;overflow-wrap:anywhere}.paper section{margin:17px 0 0}.paper h3{font-size:.91rem;margin:0 0 5px;font-weight:750}.paper p,.paper li,.paper td,.paper th{font-size:.82rem;line-height:1.43}.paper ul{margin:2px 0 0;padding-left:17px}.paper li+li,.paper p+p{margin-top:3px}.paper .metrics{display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--paper-line);padding:12px 0 10px}.metrics span{background:#e5ebe1;color:#284135;border-radius:4px;padding:4px 7px;font-size:.72rem}.paper table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}.paper th{background:#e4e9e0}.paper th,.paper td{padding:4px 6px;border-bottom:1px solid var(--paper-line);vertical-align:top;overflow-wrap:anywhere}.paper table th:first-child,.paper table td:first-child{width:17%;font-variant-numeric:tabular-nums}.paper .contact{border-top:1px solid var(--paper-line);color:#4b6357;margin-top:18px;padding-top:7px;font-size:.75rem}.paper .notes{white-space:pre-wrap;overflow-wrap:anywhere}.empty{margin-top:17px;color:#4b6357}
 .stage-section h3{margin-bottom:8px}.stage-plan{margin:0;background:white;color:#243944;text-align:center}.stage-rear,.stage-view{background:#eef5f3;color:#405866;font-size:.68rem;font-weight:750;letter-spacing:.08em;padding:5px 3px}.stage-core{border:1px solid #4f6974;min-width:0}.stage-deck{display:grid;grid-template-columns:minmax(0,1fr)}.stage-deck.has-sidefills{grid-template-columns:minmax(34px,10%) minmax(0,1fr) minmax(34px,10%)}.stage-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 8px;padding:8px 0}.stage-row.stage-row--rear{justify-content:flex-start}.stage-row+.stage-row{border-top:1px solid #dce7e4}.stage-position{flex:1 1 0;max-width:52%;min-width:0;padding:2px 1px 3px}.stage-position strong{display:block;font-size:.79rem;line-height:1.2}.stage-routing{font-variant-numeric:tabular-nums;color:#08665f;font-size:.65rem;font-weight:700;line-height:1.25;margin-top:3px}.stage-equipment{display:flex;justify-content:center;align-items:center;gap:6px;height:63px;margin-bottom:5px}.stage-item{display:grid;justify-items:center;align-content:center;gap:1px;min-width:0}.stage-item img{display:block;width:100%;height:100%;max-height:62px;object-fit:contain}.stage-item--main{width:49%;max-width:105px;height:63px}.stage-item--small{width:22%;max-width:42px;height:47px}.stage-item--small img{max-height:37px}.stage-item--drums{width:61%;max-width:140px;height:63px}.stage-item svg{display:block;width:100%;height:100%;max-height:57px}.stage-item small{color:#4b6470;font-size:.52rem;line-height:1.1;white-space:nowrap}.stage-sidefill{align-self:end;margin-bottom:14px;text-align:center}.stage-sidefill .stage-item,.stage-guest .stage-item,.stage-wedges .stage-item{margin:auto;width:80%;height:66px}.stage-sidefill .stage-item img{max-height:61px}.stage-sidefill span,.stage-guest span,.stage-wedges span{font-size:.66rem;line-height:1.2;display:block}.stage-mirror img{transform:scaleX(-1)}.stage-guest{display:flex;align-items:center;justify-content:center;gap:7px;border-top:1px solid #dce7e4;padding:5px 4px;margin:0 8px}.stage-guest .stage-item{width:22px;height:28px;margin:0;flex:none}.stage-guest .stage-item img{max-height:28px}.stage-wedges{padding:4px 0}.stage-wedge-set{display:flex;justify-content:center;gap:12%;margin-bottom:1px}.stage-wedges .stage-item{height:31px;width:15%;max-width:72px;margin:0}.stage-view{margin-top:2px}
@@ -255,6 +258,11 @@
         <button type="button" class="tab" role="tab" id="tab-hospitality" aria-controls="paper" aria-selected="false" tabindex="-1" data-tab="hospitality">{{ rider.hospitality }}</button>
       </div>
       <button class="print" type="button" id="print">{{ rider.downloadPdf }}</button>
+      <div class="meal-options" id="mealOptions" role="radiogroup" aria-labelledby="meal-label" hidden>
+        <span id="meal-label">{{ rider.hotMeals }}</span>
+        <label class="check"><input type="radio" name="hotMeals" id="mealOnce" value="1"> {{ rider.mealOnce }}</label>
+        <label class="check"><input type="radio" name="hotMeals" value="2" checked> {{ rider.mealTwice }}</label>
+      </div>
       <p class="hint" id="pdf-status" role="status" hidden></p>
     </div>
     <article class="paper" id="paper" role="tabpanel" aria-labelledby="tab-tech"></article>
@@ -493,7 +501,7 @@ const presets = [
   { id:'empty', name:t.emptyPreset, counts:{} }
 ];
 
-const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','paper','print'].map(id=>[id,document.getElementById(id)]));
+const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','mealOptions','mealOnce','paper','print'].map(id=>[id,document.getElementById(id)]));
 // Embedded builders use the real viewport height for phone landscape mode.
 const viewport = window.frameElement?.hasAttribute('data-rider-builder') ? window.parent : window;
 const stageReadOnly = viewport.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse) and (max-height:500px)');
@@ -871,7 +879,7 @@ function hospitality(total) {
   const energy = total < 4 ? 3 : total < 6 ? 4 : 5;
   const meat = total === 5 ? 2 : Math.ceil(total / 2);
   const meals = [
-    withCount(t.mealNote,total),
+    withCount(ui.mealOnce.checked ? t.oneMealNote : t.mealNote,total),
     total === 1 ? t.singleMeal : t.menuSplit.replace('{meat}',meat).replace('{fish}',total - meat),
     t.serving
   ];
@@ -900,6 +908,7 @@ function draw() {
   const lineupNames = Object.entries(roles).filter(([id])=>counts[id]).map(([id,role])=>role.label+(counts[id]>1 ? ` × ${counts[id]}` : ''));
   ui.headcount.textContent=countPeople(total);
   ui.print.disabled=!total || downloadingPdf;
+  ui.mealOptions.hidden = isTech;
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
@@ -1294,6 +1303,7 @@ ui.presets.addEventListener('click',event=>{
   saveLineup();
   draw();
 });
+ui.mealOptions.addEventListener('change',draw);
 for(const input of [ui.playback,ui.karaoke]) input.addEventListener('input',saveLineup);
 for(const input of [ui.venue,ui.provider,ui.playback,ui.karaoke,ui.travel,ui.notes]) input.addEventListener('input',draw);
 
