@@ -947,7 +947,8 @@ function selectedItems(items, standard) {
 function refreshments(total) {
   const energy = total < 4 ? 3 : total < 6 ? 4 : 5;
   const drinks = [selectedItems(t.drinkItems,t.drinks)];
-  const snacks = [selectedItems(t.snackItems,t.snacks)];
+  const snackList = selectedItems(t.snackItems,t.snacks);
+  const snacks = snackList ? [t.snacksReady, snackList] : [];
   if (extras.get('energy').checked) drinks.push(withCount(t.energy,energy));
   if (extras.get('cups').checked) snacks.push(t.cupsNote);
   return [
