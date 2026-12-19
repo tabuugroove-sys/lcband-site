@@ -76,6 +76,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("src/video-share.css");
 	eleventyConfig.addPassthroughCopy("src/download.php");
 	eleventyConfig.addPassthroughCopy("src/embed/card.php");
+	eleventyConfig.addPassthroughCopy("src/costumes/share.php");
 	eleventyConfig.addPassthroughCopy("src/embed/cards.json");
 	eleventyConfig.addPassthroughCopy("src/promo-package.php");
 	eleventyConfig.addPassthroughCopy("src/promo-downloads.css");
