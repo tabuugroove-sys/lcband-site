@@ -1,6 +1,6 @@
 <section class="films yuriy-films" id="video" aria-labelledby="video-title" data-resident-reel>
   <header class="measure">{% if artist.id == 'alisa' %}<h2 id="video-title">Видео</h2>{% else %}<p class="section-label">03 / Видео</p><h2 id="video-title">Живое<br><em>выступление.</em></h2>{% endif %}</header>
-  <div class="yuriy-films__window video-rail" id="{{ artist.id }}-video-track" tabindex="0" aria-label="Выступления {{ 'Алисы' if artist.id == 'alisa' else 'Юрия' }}" data-r-window>
+  <div class="yuriy-films__window video-rail" id="{{ artist.id }}-video-track" tabindex="0" aria-label="Выступления {{ artist.display if artist.liveGallery else ('Алисы' if artist.id == 'alisa' else 'Юрия') }}" data-r-window>
     <ul class="yuriy-films__strip">
       {% for clip in artist.tracks %}
       <li><a class="yuriy-film" href="{{ clip.src | url }}" data-player-src data-title="{{ clip.title }}" aria-label="Смотреть: {{ clip.title }}">

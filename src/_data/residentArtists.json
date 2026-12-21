@@ -531,5 +531,392 @@
       "scale": 1.081,
       "y": -8.14
     }
+  },
+  {
+    "id": "yulia-kurganova",
+    "name": "Юлия Курганова",
+    "en": "Yulia Kurganova",
+    "role": "Вокал · Поп, рок и лаунж",
+    "roleEn": "Vocals",
+    "color": "#723622",
+    "cover": "/assets/vocalists/residents/yulia-kurganova/look-01.webp",
+    "cardCover": "/assets/vocalists/residents/covers-20261204/yulia-kurganova.webp",
+    "frame": {
+      "scale": 1,
+      "y": 0
+    },
+    "about": "Юлия Курганова поёт «Искала» Земфиры и Rolling in the Deep Адель. Для начала вечера у неё есть джазовые версии Umbrella и Don’t Speak, а для танцпола — хиты от ABBA до Дуа Липы.",
+    "fullName": "Юлия Курганова",
+    "photos": [],
+    "costumes": [
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-01.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-01.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 1"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-02.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-02.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 2"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-03.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-03.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 3"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-04.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-04.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 4"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-05.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-05.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 5"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-06.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-06.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 6"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-07.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-07.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 7"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-08.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-08.webp",
+        "width": 1198,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 8"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-09.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-09.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 9"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-10.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-10.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 10"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-11.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-11.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 11"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-12.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-12.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 12"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-13.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-13.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 13"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-14.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-14.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 14"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-15.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-15.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 15"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-16.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-16.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 16"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-17.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-17.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 17"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-18.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-18.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 18"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-19.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-19.webp",
+        "width": 1284,
+        "height": 1486,
+        "alt": "Юлия Курганова · Сценический образ 19"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-20.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-20.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 20"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-21.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-21.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 21"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-22.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-22.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 22"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-23.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-23.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 23"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-24.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-24.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 24"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-25.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-25.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 25"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-26.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-26.webp",
+        "width": 1920,
+        "height": 1093,
+        "alt": "Юлия Курганова · Сценический образ 26"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-27.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-27.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 27"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-28.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-28.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 28"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-29.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-29.webp",
+        "width": 1200,
+        "height": 1800,
+        "alt": "Юлия Курганова · Сценический образ 29"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-30.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-30.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Юлия Курганова · Сценический образ 30"
+      },
+      {
+        "src": "/assets/vocalists/residents/yulia-kurganova/look-31.webp",
+        "preview": "/assets/vocalists/residents/yulia-kurganova/thumb-31.webp",
+        "width": 1920,
+        "height": 1135,
+        "alt": "Юлия Курганова · Сценический образ 31"
+      }
+    ],
+    "liveGallery": true,
+    "tracks": [
+      {
+        "slug": "yulia-kurganova-live",
+        "src": "/assets/video/mp4/yulia-kurganova-live.mp4",
+        "title": "Юлия Курганова · Промо",
+        "poster": "/assets/vocalists/residents/yulia-kurganova/look-02.webp"
+      }
+    ]
+  },
+  {
+    "id": "ustina",
+    "name": "USTINA",
+    "en": "USTINA",
+    "role": "Вокал · Поп, соул и джаз",
+    "roleEn": "Vocals",
+    "color": "#183856",
+    "cover": "/assets/vocalists/residents/ustina/look-01.webp",
+    "cardCover": "/assets/vocalists/residents/covers-20261204/ustina.webp",
+    "frame": {
+      "scale": 1,
+      "y": 0
+    },
+    "about": "Оксана выступает под именем USTINA. В камерном сете звучат Sade и Эми Уайнхаус, в танцевальном — Zivert и The Weeknd. Для зимнего вечера у Оксаны есть отдельная программа от «Пяти минут» до Last Christmas.",
+    "fullName": "Оксана / USTINA",
+    "photos": [],
+    "costumes": [
+      {
+        "src": "/assets/vocalists/residents/ustina/look-01.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-01.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Оксана / USTINA · Кадр выступления 1"
+      },
+      {
+        "src": "/assets/vocalists/residents/ustina/look-02.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-02.webp",
+        "width": 1280,
+        "height": 704,
+        "alt": "Оксана / USTINA · Кадр выступления 2"
+      },
+      {
+        "src": "/assets/vocalists/residents/ustina/look-03.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-03.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Оксана / USTINA · Кадр выступления 3"
+      },
+      {
+        "src": "/assets/vocalists/residents/ustina/look-04.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-04.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Оксана / USTINA · Кадр выступления 4"
+      },
+      {
+        "src": "/assets/vocalists/residents/ustina/look-05.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-05.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Оксана / USTINA · Кадр выступления 5"
+      },
+      {
+        "src": "/assets/vocalists/residents/ustina/look-06.webp",
+        "preview": "/assets/vocalists/residents/ustina/thumb-06.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Оксана / USTINA · Кадр выступления 6"
+      }
+    ],
+    "liveGallery": true,
+    "tracks": [
+      {
+        "slug": "ustina-live-17",
+        "src": "/assets/video/mp4/ustina-live-17.mp4",
+        "title": "Сольный номер · 0:38",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-17.webp"
+      },
+      {
+        "slug": "ustina-live-13",
+        "src": "/assets/video/mp4/ustina-live-13.mp4",
+        "title": "На телесцене · 0:52",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-13.webp"
+      },
+      {
+        "slug": "ustina-live-03",
+        "src": "/assets/video/mp4/ustina-live-03.mp4",
+        "title": "С живой группой · 1:24",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-03.webp"
+      },
+      {
+        "slug": "ustina-live-01",
+        "src": "/assets/video/mp4/ustina-live-01.mp4",
+        "title": "Вокальное трио · 0:27",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-01.webp"
+      },
+      {
+        "slug": "ustina-live-09",
+        "src": "/assets/video/mp4/ustina-live-09.mp4",
+        "title": "Клубный концерт · 0:29",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-09.webp"
+      },
+      {
+        "slug": "ustina-live-19",
+        "src": "/assets/video/mp4/ustina-live-19.mp4",
+        "title": "Дуэт · 0:19",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-19.webp"
+      },
+      {
+        "slug": "ustina-live-12",
+        "src": "/assets/video/mp4/ustina-live-12.mp4",
+        "title": "Вокал крупным планом · 0:32",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-12.webp"
+      },
+      {
+        "slug": "ustina-live-14",
+        "src": "/assets/video/mp4/ustina-live-14.mp4",
+        "title": "Вечерний сет · 0:53",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-14.webp"
+      },
+      {
+        "slug": "ustina-live-10",
+        "src": "/assets/video/mp4/ustina-live-10.mp4",
+        "title": "Среди гостей · 0:16",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-10.webp"
+      },
+      {
+        "slug": "ustina-live-16",
+        "src": "/assets/video/mp4/ustina-live-16.mp4",
+        "title": "В лучах софитов · 0:36",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-16.webp"
+      },
+      {
+        "slug": "ustina-live-11",
+        "src": "/assets/video/mp4/ustina-live-11.mp4",
+        "title": "Вместе с залом · 0:19",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-11.webp"
+      },
+      {
+        "slug": "ustina-live-30",
+        "src": "/assets/video/mp4/ustina-live-30.mp4",
+        "title": "В красном · 0:42",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-30.webp"
+      },
+      {
+        "slug": "ustina-live-33",
+        "src": "/assets/video/mp4/ustina-live-33.mp4",
+        "title": "На танцполе · 0:13",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-33.webp"
+      }
+    ]
   }
 ]
