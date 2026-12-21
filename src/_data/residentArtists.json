@@ -906,16 +906,106 @@
         "poster": "/assets/vocalists/residents/ustina/ustina-live-11.webp"
       },
       {
+        "slug": "ustina-live-02",
+        "src": "/assets/video/mp4/ustina-live-02.mp4",
+        "title": "В клубе с музыкантами · 1:10",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-02.webp"
+      },
+      {
+        "slug": "ustina-live-15",
+        "src": "/assets/video/mp4/ustina-live-15.mp4",
+        "title": "В синем свете · 0:23",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-15.webp"
+      },
+      {
+        "slug": "ustina-live-18",
+        "src": "/assets/video/mp4/ustina-live-18.mp4",
+        "title": "С вокалистом · 1:49",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-18.webp"
+      },
+      {
+        "slug": "ustina-live-20",
+        "src": "/assets/video/mp4/ustina-live-20.mp4",
+        "title": "Клубная сцена · 1:01",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-20.webp"
+      },
+      {
+        "slug": "ustina-live-21",
+        "src": "/assets/video/mp4/ustina-live-21.mp4",
+        "title": "Перед жюри · 1:22",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-21.webp"
+      },
+      {
+        "slug": "ustina-live-22",
+        "src": "/assets/video/mp4/ustina-live-22.mp4",
+        "title": "Сольный сет · 0:53",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-22.webp"
+      },
+      {
+        "slug": "ustina-live-23",
+        "src": "/assets/video/mp4/ustina-live-23.mp4",
+        "title": "В красном свете · 0:41",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-23.webp"
+      },
+      {
+        "slug": "ustina-live-24",
+        "src": "/assets/video/mp4/ustina-live-24.mp4",
+        "title": "С акустической гитарой · 1:03",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-24.webp"
+      },
+      {
         "slug": "ustina-live-30",
         "src": "/assets/video/mp4/ustina-live-30.mp4",
         "title": "В красном · 0:42",
         "poster": "/assets/vocalists/residents/ustina/ustina-live-30.webp"
       },
       {
+        "slug": "ustina-live-31",
+        "src": "/assets/video/mp4/ustina-live-31.mp4",
+        "title": "На сцене в красном · 0:47",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-31.webp"
+      },
+      {
+        "slug": "ustina-live-32",
+        "src": "/assets/video/mp4/ustina-live-32.mp4",
+        "title": "На вечеринке · 0:29",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-32.webp"
+      },
+      {
         "slug": "ustina-live-33",
         "src": "/assets/video/mp4/ustina-live-33.mp4",
         "title": "На танцполе · 0:13",
         "poster": "/assets/vocalists/residents/ustina/ustina-live-33.webp"
+      },
+      {
+        "slug": "ustina-live-34",
+        "src": "/assets/video/mp4/ustina-live-34.mp4",
+        "title": "Телевыступление · 0:25",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-34.webp"
+      },
+      {
+        "slug": "ustina-live-35",
+        "src": "/assets/video/mp4/ustina-live-35.mp4",
+        "title": "Танцевальная программа · 0:25",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-35.webp"
+      },
+      {
+        "slug": "ustina-live-36",
+        "src": "/assets/video/mp4/ustina-live-36.mp4",
+        "title": "Летний сет · 0:54",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-36.webp"
+      },
+      {
+        "slug": "ustina-live-37",
+        "src": "/assets/video/mp4/ustina-live-37.mp4",
+        "title": "С клавишами и гитарой · 0:36",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-37.webp"
+      },
+      {
+        "slug": "ustina-live-38",
+        "src": "/assets/video/mp4/ustina-live-38.mp4",
+        "title": "Женское трио · 0:28",
+        "poster": "/assets/vocalists/residents/ustina/ustina-live-38.webp"
       }
     ]
   }

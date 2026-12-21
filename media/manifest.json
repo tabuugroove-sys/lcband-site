@@ -1638,6 +1638,11 @@
       "sha256": "aefdb6a8c073502c69378e028a4bedfbaa1b3e5d3a4e023af93da7a0b72d7ad3"
     },
     {
+      "path": "assets/video/mp4/ustina-live-02.mp4",
+      "bytes": 22713020,
+      "sha256": "a937864854e7abbe2806ee6ffc66f45735e31544a4a036f981664e5a014f0bcb"
+    },
+    {
       "path": "assets/video/mp4/ustina-live-03.mp4",
       "bytes": 36715867,
       "sha256": "352faafc39ff59994377f9169a3533c6a2db7dd518d35fed2b53bfc24cf2bdfb"
@@ -1673,6 +1678,11 @@
       "sha256": "2be8643d449ae3b3d9385aa8ad4e7c6db7d599b2cbaaac1e5f91d03ef347e989"
     },
     {
+      "path": "assets/video/mp4/ustina-live-15.mp4",
+      "bytes": 9909251,
+      "sha256": "844d13e596aee5c65ff407929e3bdfefd27329f43d7970290834ba46d4044168"
+    },
+    {
       "path": "assets/video/mp4/ustina-live-16.mp4",
       "bytes": 11410085,
       "sha256": "1a6daf657253ac0ce0c619ac61ef4a424b23c2d509133ff6fb8f5b0ff177dc81"
@@ -1683,9 +1693,39 @@
       "sha256": "9ecac5e2d19fe407c7b44ea6211aca758441b6b79fde9d1db07d3b21f3d1dfa5"
     },
     {
+      "path": "assets/video/mp4/ustina-live-18.mp4",
+      "bytes": 50039216,
+      "sha256": "0aae3889aa0dd442d5351aafdf59e95122509ea0771ed3678db2091be9aa1fd7"
+    },
+    {
       "path": "assets/video/mp4/ustina-live-19.mp4",
       "bytes": 8092846,
       "sha256": "957c5f42fe00ef4bb5249cd24aaf7436c53a56889a7b6db18596bdadb25072f4"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-20.mp4",
+      "bytes": 19357096,
+      "sha256": "a8cfdcc174afd010848a61564fa4f06388ececa364b71a41e8bbd52917c113ec"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-21.mp4",
+      "bytes": 17574207,
+      "sha256": "838ee041333a8e4e28d339e84c938c211ae6349f62a2763cd3ac5a08fec6e73e"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-22.mp4",
+      "bytes": 18832531,
+      "sha256": "f8ce2bdde8377c76c57ed6e99f6089f288bec4c695f82f996a13860beeb637c4"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-23.mp4",
+      "bytes": 13987648,
+      "sha256": "8299a32ea5be140f64a30694c4f8224d12a689d6941292daf2321c6eedc9d678"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-24.mp4",
+      "bytes": 19443705,
+      "sha256": "6fef6fe0305faca151f8d56d3e36f700bd6d2ed1fdaef9584e7be35338a17786"
     },
     {
       "path": "assets/video/mp4/ustina-live-30.mp4",
@@ -1693,9 +1733,44 @@
       "sha256": "801e6bc6805adb81cab43730b810e8876d760e7010951034f482f79db84d4272"
     },
     {
+      "path": "assets/video/mp4/ustina-live-31.mp4",
+      "bytes": 16124818,
+      "sha256": "a9ac6ed05fca8c4367853d10661f6eeffc6ac70939be989da651577cf9fa8381"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-32.mp4",
+      "bytes": 12401851,
+      "sha256": "40064166d519de3b854f5d81aa55c901cae2f61f634eb7155884df9f5dd3732a"
+    },
+    {
       "path": "assets/video/mp4/ustina-live-33.mp4",
       "bytes": 5187840,
       "sha256": "a5eb97ee69763b15c58f647c0b2b4b13987e02d91218fcd0813de2af6fc37b3b"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-34.mp4",
+      "bytes": 8897480,
+      "sha256": "b608e98cfa4b6fad417a994dfc392171244556c76eb7f0d559bc59b48fc857f0"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-35.mp4",
+      "bytes": 11993734,
+      "sha256": "fd8b1fda9f0b040f7b9eed3f9200c3945e729640c2754ed6fe324c65a738ab96"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-36.mp4",
+      "bytes": 25858838,
+      "sha256": "fa6db087a9341d43f3730bccd0f8e3398779399f08c1285ab3ecc7938a490ec1"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-37.mp4",
+      "bytes": 17407576,
+      "sha256": "21d96df8e515a0c6b2e05696c9238233227e4db6abe8801ee2dd72c61878d4b9"
+    },
+    {
+      "path": "assets/video/mp4/ustina-live-38.mp4",
+      "bytes": 6486005,
+      "sha256": "46879b23d1c9f12f41fd7a2490f33b0220b6eb78e394bb13397f4d36ffb74119"
     },
     {
       "path": "assets/video/mp4/yulia-kurganova-live.mp4",
