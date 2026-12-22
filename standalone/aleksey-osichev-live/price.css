@@ -3,6 +3,7 @@
 .price h2 { margin: 36px 0 40px -3px; font-size: clamp(38px,6.5vw,88px); font-weight: 800; line-height: .9; letter-spacing: -.04em; }
 .price-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 40px; }
 .price-sum { font-size: clamp(42px,8vw,104px); font-weight: 900; line-height: 1; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-set { margin-top: 14px; font-size: clamp(19px,2vw,25px); font-weight: 700; line-height: 1.2; }
 .price-note { margin-top: 10px; color: #aaa; font-size: 16px; }
 .price-bn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1.5px solid #ffffff80; font-size: 16px; font-weight: 700; }
 .price-bn::before { content: ""; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 50%; }
@@ -11,19 +12,15 @@
 .price-bn[aria-pressed=true]::before { background: #fff; }
 .price-ends { display: flex; justify-content: space-between; gap: 24px; margin-top: 48px; font-size: 16px; font-weight: 600; }
 .price-ends span:last-child { text-align: right; }
-.price-fader { position: relative; height: 104px; }
+.price-fader { position: relative; height: 104px; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.price-fader:active { cursor: grabbing; }
 .price-fader::before { content: ""; position: absolute; inset: 22px 0 auto; height: 60px; clip-path: polygon(0 0,100% 47%,100% 53%,0 100%); background: linear-gradient(90deg,#3a3a3a var(--p,0%),var(--red) var(--p,0%)); }
-.price-fader i { position: absolute; top: 18px; width: 2px; height: 68px; margin-left: -1px; background: #555; }
-.price-fader input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: grab; touch-action: pan-y; }
-.price-fader input:active { cursor: grabbing; }
+.price-fader i { position: absolute; top: 18px; width: 2px; height: 68px; margin-left: -1px; background: #8a8a8a; }
+.price-fader input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; }
 .price-fader input::-webkit-slider-runnable-track { height: 104px; background: none; }
 .price-fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 80px; margin-top: 12px; border: 0; border-radius: 6px; background: linear-gradient(90deg,transparent 20px,#e51b23 20px 24px,transparent 24px),linear-gradient(90deg,#aaa,#fff 28%,#fff 72%,#888); box-shadow: 0 6px 0 #000; }
 .price-fader input::-moz-range-track { background: none; }
 .price-fader input::-moz-range-thumb { width: 44px; height: 80px; border: 0; border-radius: 6px; background: linear-gradient(90deg,#fff 20px,#e51b23 20px 24px,#fff 24px); }
-.price-points { display: flex; justify-content: space-between; }
-.price-points button { width: 44px; height: 44px; color: #aaa; font-size: 16px; font-weight: 700; }
-.price-points button:hover,.price-points button[aria-pressed=true] { color: #fff; }
-.price-points button[aria-pressed=true] { box-shadow: inset 0 -3px var(--red); }
 .price-out { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 28px 60px; min-height: 530px; margin-top: 40px; }
 .price-out h3 { margin-bottom: 14px; font-size: clamp(25px,3vw,38px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
 .price-out p { max-width: 480px; color: #c4c4c4; font-size: 17px; line-height: 1.55; }

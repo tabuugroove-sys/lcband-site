@@ -11,7 +11,7 @@
     { price: 90000, change: 'Тот же состав, но без репетиций и аранжировок.', name: 'Импровизация', text: 'Музыканты знакомятся прямо на сцене и импровизируют. Без репетиций и подготовки.', rehearsals: 'Нет', arrangements: 'Нет, импровизация', playback: 'Нет', cast: trio }
   ];
   const $ = id => document.getElementById(id);
-  const fader = $('price-range'), track = fader.parentElement, dots = $('price-points'), bn = $('price-bn'), stage = $('price-stage');
+  const fader = $('price-range'), track = fader.parentElement, bn = $('price-bn'), stage = $('price-stage');
   const last = points.length - 1;
   const at = i => `calc(22px + (100% - 44px) * ${i / last})`;
   const rub = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0₽';
@@ -21,19 +21,13 @@
     const tick = document.createElement('i');
     tick.style.left = at(i);
     track.prepend(tick);
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.textContent = i + 1;
-    dot.setAttribute('aria-label', point.name);
-    dot.addEventListener('click', () => go(i));
-    dots.append(dot);
   });
 
   function render() {
     const point = points[current];
     const sum = rub(nonCash ? point.price / NON_CASH : point.price);
     $('price-sum').textContent = sum;
-    $('price-note').textContent = nonCash ? 'за троих музыкантов, по безналу' : 'за троих музыкантов';
+    $('price-note').textContent = nonCash ? 'за троих музыкантов, безналичный расчёт' : 'за троих музыкантов';
     $('price-name').textContent = point.name;
     $('price-text').textContent = point.text;
     $('price-rehearsals').textContent = point.rehearsals;
@@ -52,7 +46,6 @@
     });
     fader.setAttribute('aria-valuetext', `${point.name}, ${sum}`);
     bn.setAttribute('aria-pressed', nonCash);
-    [...dots.children].forEach((dot, i) => dot.setAttribute('aria-pressed', i === current));
   }
   function move() {
     track.style.setProperty('--p', at(Number(fader.value)));
@@ -61,11 +54,51 @@
   }
   function go(i) { fader.value = Math.max(0, Math.min(last, i)); move(); }
 
+  // Фейдер ведём сами: тянуть можно за любое место полоски, мышью и пальцем.
+  let grab = null, glide = 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const valueAt = x => {
+    const box = track.getBoundingClientRect();
+    return Math.max(0, Math.min(last, (x - box.left - 22) / (box.width - 44) * last));
+  };
+  function settle() {
+    const from = Number(fader.value), to = Math.round(from), start = performance.now();
+    if (calm.matches) { go(to); return; }
+    const step = now => {
+      const t = Math.min(1, (now - start) / 180);
+      fader.value = from + (to - from) * (1 - (1 - t) ** 3);
+      move();
+      if (t < 1) glide = requestAnimationFrame(step);
+    };
+    glide = requestAnimationFrame(step);
+  }
+  track.addEventListener('pointerdown', event => {
+    if (event.button || grab) return;
+    event.preventDefault();
+    cancelAnimationFrame(glide);
+    const value = valueAt(event.clientX), now = Number(fader.value);
+    const onKnob = Math.abs(value - now) * (track.clientWidth - 44) / last <= 26;
+    grab = { id: event.pointerId, shift: onKnob ? now - value : 0 };
+    track.setPointerCapture(event.pointerId);
+    fader.focus({ preventScroll: true, focusVisible: false });
+    fader.value = value + grab.shift;
+    move();
+  });
+  track.addEventListener('pointermove', event => {
+    if (event.pointerId !== grab?.id) return;
+    fader.value = valueAt(event.clientX) + grab.shift;
+    move();
+  });
+  for (const type of ['pointerup', 'pointercancel']) track.addEventListener(type, event => {
+    if (event.pointerId !== grab?.id) return;
+    grab = null;
+    settle();
+  });
   fader.addEventListener('input', move);
-  fader.addEventListener('change', () => go(Math.round(fader.value)));
+  fader.addEventListener('change', settle);
   fader.addEventListener('keydown', event => {
     const step = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[event.key];
-    if (step) { event.preventDefault(); go(current + step); }
+    if (step) { event.preventDefault(); cancelAnimationFrame(glide); go(current + step); }
   });
   bn.addEventListener('click', () => { nonCash = !nonCash; render(); });
   go(0);
