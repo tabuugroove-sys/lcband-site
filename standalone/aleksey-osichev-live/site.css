@@ -371,7 +371,8 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
 }
 .main-shot img { object-position: 50% 12%; }
 .portraits .shot img { object-position: 50% 17%; }
-.filmstrip .shot:nth-child(3) img,.filmstrip .shot:nth-child(4) img { object-position: 50% 24%; }
+.filmstrip { grid-template-columns:32fr 27fr 32fr; }
+.filmstrip .shot:nth-child(2) img,.filmstrip .shot:nth-child(3) img { object-position: 50% 24%; }
 @media(min-width:641px) and (max-width:960px) { .hero { height:calc(100svh - 74px); } }
 
 .social small { display:block; margin-top:4px; font-size:13px; font-weight:400; text-transform:none; letter-spacing:normal; color:#aaa; }
@@ -454,7 +455,12 @@ body::after { z-index:-1; background:linear-gradient(90deg,#05050557 calc(var(--
 .rep-pdf,.player,.stage-cut { text-shadow:none; }
 footer::before { display:none; }
 .contact-book { color:#ff7278; }
-.repertoire-photo img { object-position:34% 50%; }
+.repertoire-photo img { object-position:50% 0; }
+/* His blue wall goes on to the left behind the text and dies away; the picture itself fades into it, and both fade out below */
+.repertoire-photo { --down:linear-gradient(#000 64%,#0000); isolation:isolate; border:0; padding:0; }
+.repertoire-photo::before { content:""; position:absolute; z-index:-1; inset:0 0 0 -138%; background:linear-gradient(#185a95,#1f64a8 26%,#2a74b6 44%,#0b2447);
+ mask:linear-gradient(270deg,#000 32%,#000000b8 40%,#0006 49%,#0000002e 59%,#00000012 72%,#0000),var(--down); mask-composite:intersect; }
+.repertoire-photo img { mask:linear-gradient(90deg,#0000,#0009 22%,#000 46%),var(--down); mask-composite:intersect; }
 .main-shot img { object-position:50% 14%; }
 @media(min-width:641px) {
  .masthead { padding-inline:var(--gutter); gap:clamp(20px,2.6vw,36px); }
@@ -481,6 +487,11 @@ footer::before { display:none; }
  body::before { background:var(--veil),url("media/photo-07.webp") calc(36vw - 58.6vh) 12vh/auto 96vh no-repeat; }
  body::after { content:none; }
  .main-shot { height:auto; aspect-ratio:1; }
+ .filmstrip { grid-template-columns:1fr 1fr; }
+ .filmstrip .shot:first-child { grid-column:1/-1; height:190px; }
+ .repertoire-photo { --down:linear-gradient(#000 72%,#0000); margin-top:0; padding-top:90px; }
+ .repertoire-photo::before { inset:0; background:linear-gradient(#17589200,#175892 91px); mask:var(--down); }
+ .repertoire-photo img { height:auto; aspect-ratio:4/5; mask:var(--down); }
  .main-shot img { object-position:50% 12%; }
 }
 @media(min-width:641px) and (max-width:960px) { .about-columns,.stats { max-width:400px; } }
