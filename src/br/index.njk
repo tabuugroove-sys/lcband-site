@@ -258,7 +258,7 @@ permalink: /br/
 			{% for slug, label in landing[group] %}
 			<li class="{{ 'voc' if group == 'vocalists' else 'format' }}" id="{{ landingPrefixes[group] + slug }}">
 				{% if group == 'vocalists' %}
-				<div class="voc__photo"><img src="{{ ('/assets/vocalists/' + landingPortraits[slug]) | url }}" alt="{{ label }} — Luxury Cover Band" loading="lazy"></div>
+				{% set f = cardFrames.portrait['assets/vocalists/' + landingPortraits[slug]] %}<div class="voc__photo voc__photo--framed" style="--fw:{{ f.w }}%;--fh:{{ f.h }}%;--fx:{{ f.x }}%;--fy:{{ f.y }}%"><img src="{{ ('/assets/vocalists/' + landingPortraits[slug]) | url }}" alt="{{ label }} — Luxury Cover Band" loading="lazy"></div>
 				{% endif %}
 				<div{% if group != 'vocalists' %} class="format__body"{% endif %}>
 					<h3 class="{{ 'voc__name' if group == 'vocalists' else 'format__title' }}">{{ label }}</h3>

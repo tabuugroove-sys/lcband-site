@@ -2575,6 +2575,10 @@ a.stat--link:hover { opacity: 0.7; }
 .voc[data-slug="laz"] .voc__photo img { object-position: center 18%; }
 .voc--stas .voc__photo img { object-position: center bottom; transform: scale(1.1); }
 
+/* Face level is set per photo in _data/cardFrames.json. */
+.voc__photo--framed { position: relative; }
+.voc .voc__photo--framed img { position: absolute; max-width: none; width: var(--fw); height: var(--fh); left: var(--fx); top: var(--fy); transform: none; }
+
 .voc:hover .voc__photo img { transform: scale(1.04); }
 .voc--stas:hover .voc__photo img { transform: scale(1.14); }
 

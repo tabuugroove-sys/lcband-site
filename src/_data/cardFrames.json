@@ -1,0 +1,144 @@
+{
+ "square": {
+  "/pavel-kirsuber/media/pavel-acoustic.webp": {
+   "w": 198.33,
+   "h": 297.62,
+   "x": -55.71,
+   "y": -92.99
+  },
+  "/assets/vocalists/residents/covers-20261204/raim.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -11.75
+  },
+  "/assets/vocalists/residents/covers-20261204/sergey.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -10.62
+  },
+  "/assets/vocalists/residents/aleksey-copper-final.webp": {
+   "w": 121.97,
+   "h": 152.47,
+   "x": -21.97,
+   "y": -14.99
+  },
+  "/assets/vocalists/residents/photos-live/yuriy.webp": {
+   "w": 147.83,
+   "h": 147.83,
+   "x": -27.76,
+   "y": -17.71
+  },
+  "/assets/vocalists/irina.jpg": {
+   "w": 179.89,
+   "h": 269.84,
+   "x": -48.22,
+   "y": -22.0
+  },
+  "/assets/vocalists/stas-2026-10.jpg": {
+   "w": 188.89,
+   "h": 283.33,
+   "x": -59.74,
+   "y": -61.38
+  },
+  "/assets/vocalists/teddy.jpg": {
+   "w": 100.0,
+   "h": 169.49,
+   "x": 0.0,
+   "y": -18.71
+  },
+  "/assets/vocalists/laz.jpg": {
+   "w": 254.05,
+   "h": 380.95,
+   "x": -59.49,
+   "y": -26.38
+  },
+  "/assets/vocalists/residents/jack-burgundy-live.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -13.38
+  },
+  "/assets/vocalists/residents/covers-20261204/alisa.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -13.5
+  },
+  "/assets/vocalists/residents/covers-20261204/karina.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -11.37
+  },
+  "/assets/vocalists/residents/photos-live/old-money.webp": {
+   "w": 183.27,
+   "h": 183.27,
+   "x": -48.05,
+   "y": -0.0
+  },
+  "/assets/jazz-irina/irina-jazz-sunny-portrait-v4.webp": {
+   "w": 122.05,
+   "h": 216.98,
+   "x": -0.53,
+   "y": -0.0
+  },
+  "/assets/leo-sax/hero/leo-sax-hero-mobile-640.webp": {
+   "w": 152.38,
+   "h": 270.95,
+   "x": -38.38,
+   "y": -5.48
+  },
+  "/assets/vocalists/residents/covers-20261204/gabriel.webp": {
+   "w": 100.0,
+   "h": 125.0,
+   "x": 0.0,
+   "y": -15.12
+  },
+  "/assets/stereo-sax/hero/stereo-sax-hero-mobile-640.webp": {
+   "w": 152.38,
+   "h": 270.95,
+   "x": -12.93,
+   "y": -32.03
+  },
+  "/assets/photos/sax.jpg": {
+   "w": 248.19,
+   "h": 165.05,
+   "x": -39.6,
+   "y": -31.9
+  },
+  "/assets/vocalists/residents/photos-live/anna.webp": {
+   "w": 180.95,
+   "h": 180.95,
+   "x": -30.7,
+   "y": -29.64
+  }
+ },
+ "portrait": {
+  "assets/vocalists/irina.jpg": {
+   "w": 126.98,
+   "h": 152.38,
+   "x": -19.33,
+   "y": -2.4
+  },
+  "assets/vocalists/stas-2026-10.jpg": {
+   "w": 133.33,
+   "h": 160.0,
+   "x": -27.47,
+   "y": -24.64
+  },
+  "assets/vocalists/teddy.jpg": {
+   "w": 100.0,
+   "h": 135.59,
+   "x": 0.0,
+   "y": -12.17
+  },
+  "assets/vocalists/laz.jpg": {
+   "w": 190.54,
+   "h": 228.57,
+   "x": -32.12,
+   "y": -7.43
+  }
+ }
+}

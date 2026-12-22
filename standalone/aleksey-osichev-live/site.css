@@ -439,3 +439,37 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
   .songbook summary { gap:8px; }
   .rep-pdf { font-size:15px; }
 }
+
+/* One centred column for every section; only backgrounds run edge to edge. */
+:root { --line:#4c4b48; --gutter: max(28px, calc((100vw - 1120px) / 2)); }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url("media/osichev-lights-bg.webp") 50% 14%/cover no-repeat; opacity:.17; }
+footer::before { display:none; }
+.contact-book { color:#ff7278; }
+.repertoire-photo img { object-position:34% 50%; }
+.main-shot img { object-position:50% 14%; }
+@media(min-width:641px) {
+ .masthead { padding-inline:var(--gutter); gap:clamp(20px,2.6vw,36px); }
+ .masthead nav { gap:clamp(13px,1.6vw,22px); }
+ .masthead nav a { letter-spacing:.05em; }
+ .hero-content { padding-inline:var(--gutter); }
+ .measure { max-width:none; padding-inline:var(--gutter); }
+ .artist-picks { width:calc(100% - 2*var(--gutter)); }
+ .hero .scroll { left:var(--gutter); }
+ h1 { font-size:clamp(60px,6.4vw,92px); }
+ .about-copy { max-width:none; padding-inline:var(--gutter); }
+ .about h2 { font-size:clamp(34px,3.9vw,58px); }
+ .about-columns,.stats { max-width:620px; }
+ .about-columns { gap:32px; }
+ .equipment { padding-inline:var(--gutter); }
+ .equipment h2 { font-size:clamp(45px,5.5vw,76px); }
+ .collage,.portrait-collection { width:calc(100% - 2*var(--gutter)); max-width:none; padding-inline:0; }
+ .repertoire-photo { margin-right:0; }
+ .contact-inner { max-width:none; padding-inline:var(--gutter); }
+ .colophon { max-width:none; margin-inline:var(--gutter); }
+}
+@media(max-width:960px) { .masthead { justify-content:space-between; } }
+@media(max-width:640px) {
+ .main-shot { height:auto; aspect-ratio:1; }
+ .main-shot img { object-position:50% 12%; }
+}
+@media(min-width:641px) and (max-width:960px) { .about-columns,.stats { max-width:400px; } }
