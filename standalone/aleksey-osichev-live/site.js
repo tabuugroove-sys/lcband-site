@@ -206,7 +206,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connec
   const near = new IntersectionObserver(seen => {
     if (!seen.some(e => e.isIntersecting)) return;
     near.disconnect();
-    import('/aleksey-osichev-live/smoke.js?v=20261222-1').catch(() => {});
+    import('/aleksey-osichev-live/smoke.js?v=20261222-2').catch(() => {});
   }, { rootMargin: '40% 0px' });
   const watch = () => (window.requestIdleCallback || setTimeout)(() => near.observe(document.getElementById('video')));
   document.readyState === 'complete' ? watch() : addEventListener('load', watch, { once: true });
