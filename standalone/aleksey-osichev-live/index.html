@@ -21,6 +21,8 @@
   <script src="/video-lightbox.js?v=20261214" defer></script>
   <script src="/video-share.js?v=8" defer></script>
   <script src="site.js?v=20261214-live" defer></script>
+  <link rel="stylesheet" href="price.css?v=20261222">
+  <script src="price.js?v=20261222" defer></script>
 <link rel="stylesheet" href="/assets/vocalists/residents/channels.css">
 </head>
 <body>
@@ -29,7 +31,7 @@
   <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu"><i></i><i></i><i></i></button>
   <a class="brand brand--home" href="/" aria-label="LuxuryBand.ru: на главную"><img src="/aleksey-osichev-live/luxuryband-globe.svg" width="34" height="34" alt=""><bdi>LuxuryBand.ru</bdi></a>
   <nav id="main-menu" aria-label="Навигация">
-    <a href="#about">Об артисте</a><a href="#video">Видео</a><a href="#television">Телешоу</a><a href="#gallery">Фото</a><a href="#repertoire">Репертуар</a><a href="#materials">Контакты</a>
+    <a href="#about">Об артисте</a><a href="#video">Видео</a><a href="#television">Телешоу</a><a href="#gallery">Фото</a><a href="#repertoire">Репертуар</a><a href="#price">Стоимость</a><a href="#materials">Контакты</a>
     <button class="small-cta mobile-cta" type="button" data-book>Обсудить выступление</button>
   </nav>
   <div class="mast-actions"><button class="small-cta" data-book>Обсудить выступление</button></div>
@@ -222,6 +224,21 @@
       </details>
     </div>
   </section>
+  <section id="price" class="price measure" aria-labelledby="price-title">
+    <p class="section-label"><em>07 /</em> Стоимость</p>
+    <h2 id="price-title">Стоимость<br><em>программы.</em></h2>
+    <div class="price-top">
+      <div aria-live="polite"><p class="price-sum" id="price-sum">200 000 ₽</p><p class="price-note" id="price-note">за троих музыкантов</p></div>
+      <button class="price-bn" id="price-bn" type="button" aria-pressed="false" aria-label="БН, цена по безналичному расчёту">БН</button>
+    </div>
+    <div class="price-ends"><span>Импровизация</span><span>Максимальный перфекционизм</span></div>
+    <div class="price-fader"><input id="price-range" type="range" min="0" max="4" step="0.01" value="2" aria-label="Уровень подготовки программы"></div>
+    <div class="price-points" id="price-points"></div>
+    <div class="price-out">
+      <div><h3 id="price-name">Уверенный живой звук</h3><p id="price-text"></p></div>
+      <dl><dt>Репетиции</dt><dd id="price-rehearsals">2</dd><dt>Аранжировки</dt><dd id="price-arrangements"></dd><dt>Состав</dt><dd id="price-lineup"></dd></dl>
+    </div>
+  </section>
   <link rel="stylesheet" href="/assets/vocalists/residents/suggestions.css?v=20261213">
   <section class="artist-picks artist-picks--dark" aria-labelledby="related-title">
     <h2 id="related-title">Другие <em>вокалисты.</em></h2>
@@ -234,7 +251,7 @@
   </section>
 </main>
 <footer id="materials">
-  <div class="contact-inner"><section><p class="section-label">07 / Контакты</p><h2>Для<br><em>организаторов.</em></h2>
+  <div class="contact-inner"><section><p class="section-label">08 / Контакты</p><h2>Для<br><em>организаторов.</em></h2>
     <p class="contact-text">По вопросам выступлений Алексея Осичева напишите менеджеру LuxuryBand. Укажите дату и площадку, чтобы обсудить программу.</p>
     <button class="contact-book" data-book>Обсудить выступление →</button></section>
     <section class="social"><h3 class="section-label">Менеджер LuxuryBand</h3>
