@@ -1,19 +1,21 @@
-// Стоимость программы: пять точек фейдера. Безнал = сумма / 0,88.
+// Стоимость программы: четыре точки фейдера, от максимальной подготовки к импровизации. Безнал = сумма / 0,88.
 {
   const NON_CASH = 0.88;
+  const singer = ['singer', 'Вокал'], guitar = ['guitar', 'Гитара'];
+  const trio = [singer, ['keys', 'Клавиши'], guitar];
+  const playing = [['singer-keys', 'Вокал и клавиши'], ['drums', 'Барабаны'], guitar];
   const points = [
-    { price: 100000, name: 'Импровизация', text: 'Музыканты знакомятся прямо на сцене и импровизируют. Без репетиций и подготовки.', rehearsals: 'Нет', arrangements: 'Нет, импровизация', lineup: 'Вокал, клавиши, гитара' },
-    { price: 150000, name: 'Одна репетиция', text: 'Тот же состав, но программа пройдена вместе до выступления.', rehearsals: '1', arrangements: 'Нет, играем вживую', lineup: 'Вокал, клавиши, гитара' },
-    { price: 200000, name: 'Уверенный живой звук', text: 'Две репетиции: вступления, переходы и концовки отработаны. Всё звучит чисто вживую.', rehearsals: '2', arrangements: 'Нет, играем вживую', lineup: 'Вокал, клавиши, гитара' },
-    { price: 250000, name: 'Полный звук с плейбеком', text: 'Готовим аранжировки с плейбеком, где добавлены барабаны и бас. Алексей может сам сесть за рояль, тогда третьим берём живого барабанщика.', rehearsals: '2', arrangements: 'С плейбеком: барабаны и бас', lineup: 'Вокал, клавиши, гитара. Или вокал за роялем, гитара, барабаны' },
-    { price: 300000, name: 'Своя программа', text: 'Ориентир — LAB Антона Беляева. Сильнейшие музыканты, аранжировщики и работа многих людей над каждой деталью.', rehearsals: '3', arrangements: 'Свои, под эту программу', lineup: 'Трое музыкантов на сцене, аранжировщики за кадром' }
+    { price: 250000, change: 'Вокалист поёт и играет на клавишах, рядом живые барабаны и гитара.', name: 'Полный звук с плейбеком', text: 'Авторские аранжировки. Живой состав дополняют детально проработанные плейбеки, прописанные специально под эту программу. Ориентир — LAB Антона Беляева.', rehearsals: '2', arrangements: 'Авторские, работает аранжировщик', playback: 'Авторский, под эту программу', cast: playing, studio: true },
+    { price: 170000, change: 'Тот же состав, но без плейбека и аранжировщика.', name: 'Живой звук без плейбека', text: 'Две репетиции и готовые аранжировки. Алексей поёт и сам играет на клавишах, поэтому в составе появляется живой барабанщик.', rehearsals: '2', arrangements: 'Есть', playback: 'Нет, всё вживую', cast: playing },
+    { price: 130000, change: 'Вокалист только поёт, за клавишами отдельный музыкант. Барабанов нет.', name: 'Одна репетиция', text: 'Программа пройдена вместе до выступления. Договорились о вступлениях, концовках и о том, кто где солирует.', rehearsals: '1', arrangements: 'Минимальные', playback: 'Нет', cast: trio },
+    { price: 90000, change: 'Тот же состав, но без репетиций и аранжировок.', name: 'Импровизация', text: 'Музыканты знакомятся прямо на сцене и импровизируют. Без репетиций и подготовки.', rehearsals: 'Нет', arrangements: 'Нет, импровизация', playback: 'Нет', cast: trio }
   ];
   const $ = id => document.getElementById(id);
-  const fader = $('price-range'), track = fader.parentElement, dots = $('price-points'), bn = $('price-bn');
+  const fader = $('price-range'), track = fader.parentElement, dots = $('price-points'), bn = $('price-bn'), stage = $('price-stage');
   const last = points.length - 1;
   const at = i => `calc(22px + (100% - 44px) * ${i / last})`;
   const rub = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0₽';
-  let current = 2, nonCash = false;
+  let current = 0, nonCash = false;
 
   points.forEach((point, i) => {
     const tick = document.createElement('i');
@@ -36,7 +38,18 @@
     $('price-text').textContent = point.text;
     $('price-rehearsals').textContent = point.rehearsals;
     $('price-arrangements').textContent = point.arrangements;
-    $('price-lineup').textContent = point.lineup;
+    $('price-playback').textContent = point.playback;
+    $('price-studio').hidden = !point.studio;
+    $('price-change').textContent = point.change;
+    // Гитара стоит на месте, перерисовываются только сменившиеся инструменты.
+    point.cast.forEach(([id, label], i) => {
+      const old = stage.children[i];
+      if (old?.dataset.id === id) return;
+      const item = document.createElement('li');
+      item.dataset.id = id;
+      item.innerHTML = `<svg viewBox="0 0 200 240" aria-hidden="true"><use href="#p-${id}"/></svg><span>${label}</span>`;
+      if (old) { item.className = 'swap'; old.replaceWith(item); } else stage.append(item);
+    });
     fader.setAttribute('aria-valuetext', `${point.name}, ${sum}`);
     bn.setAttribute('aria-pressed', nonCash);
     [...dots.children].forEach((dot, i) => dot.setAttribute('aria-pressed', i === current));
@@ -55,5 +68,5 @@
     if (step) { event.preventDefault(); go(current + step); }
   });
   bn.addEventListener('click', () => { nonCash = !nonCash; render(); });
-  go(2);
+  go(0);
 }

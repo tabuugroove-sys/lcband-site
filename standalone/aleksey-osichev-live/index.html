@@ -21,8 +21,8 @@
   <script src="/video-lightbox.js?v=20261214" defer></script>
   <script src="/video-share.js?v=8" defer></script>
   <script src="site.js?v=20261214-live" defer></script>
-  <link rel="stylesheet" href="price.css?v=20261222">
-  <script src="price.js?v=20261222" defer></script>
+  <link rel="stylesheet" href="price.css?v=20261222-2">
+  <script src="price.js?v=20261222-2" defer></script>
 <link rel="stylesheet" href="/assets/vocalists/residents/channels.css">
 </head>
 <body>
@@ -228,15 +228,33 @@
     <p class="section-label"><em>07 /</em> Стоимость</p>
     <h2 id="price-title">Стоимость<br><em>программы.</em></h2>
     <div class="price-top">
-      <div aria-live="polite"><p class="price-sum" id="price-sum">200 000 ₽</p><p class="price-note" id="price-note">за троих музыкантов</p></div>
+      <div aria-live="polite"><p class="price-sum" id="price-sum">250 000 ₽</p><p class="price-note" id="price-note">за троих музыкантов</p></div>
       <button class="price-bn" id="price-bn" type="button" aria-pressed="false" aria-label="БН, цена по безналичному расчёту">БН</button>
     </div>
-    <div class="price-ends"><span>Импровизация</span><span>Максимальный перфекционизм</span></div>
-    <div class="price-fader"><input id="price-range" type="range" min="0" max="4" step="0.01" value="2" aria-label="Уровень подготовки программы"></div>
+    <div class="price-ends"><span>Максимальный перфекционизм</span><span>Импровизация</span></div>
+    <div class="price-fader"><input id="price-range" type="range" min="0" max="3" step="0.01" value="0" aria-label="Уровень подготовки программы"></div>
     <div class="price-points" id="price-points"></div>
+    <svg class="price-art" width="0" height="0" aria-hidden="true">
+      <symbol id="p-body" viewBox="0 0 200 240"><circle cx="100" cy="42" r="20"/><path d="M74 88q0-18 18-18h16q18 0 18 18l-6 62H80Z"/><path class="pa-l" d="M90 146l-6 76M110 146l8 76"/></symbol>
+      <symbol id="p-singer" viewBox="0 0 200 240"><use href="#p-body"/><path class="pa-l" d="M80 86l-30 24-18-26M120 86l26 18-16-32"/><path class="pa-r" d="M130 70l-13-14"/><circle class="pa-f" cx="115" cy="53" r="8"/></symbol>
+      <symbol id="p-player" viewBox="0 0 200 240"><circle cx="100" cy="42" r="20"/><path d="M74 88q0-18 18-18h16q18 0 18 18l-5 56H79Z"/><path class="pa-l" d="M81 86l-27 22 10 22M119 86l27 22-10 22"/><path class="pa-s" d="M52 150l96 72M148 150l-96 72"/><rect class="pa-f" x="20" y="130" width="160" height="24" rx="4"/><path class="pa-k" d="M30 142h140"/></symbol>
+      <symbol id="p-keys" viewBox="0 0 200 240"><use href="#p-player"/></symbol>
+      <symbol id="p-singer-keys" viewBox="0 0 200 240"><use href="#p-player"/><path class="pa-s" d="M190 224V62l-62-8M176 224h24"/><circle class="pa-f" cx="124" cy="53" r="8"/></symbol>
+      <symbol id="p-guitar" viewBox="0 0 200 240"><use href="#p-body"/><path class="pa-r" d="M96 132l78-42"/><path class="pa-r" d="M170 92l14-8" style="stroke-width:16"/><path class="pa-f" d="M108 112c12 6 8 14 12 22s-2 20-14 20-14 10-28 10-28-14-24-30 18-18 26-18 16-10 28-4Z"/><circle cx="86" cy="138" r="8" class="pa-h"/><path class="pa-l" d="M80 86l-28 26 32 24M120 86l28 34 4-18"/></symbol>
+      <symbol id="p-drums" viewBox="0 0 200 240"><circle cx="100" cy="42" r="20"/><path d="M74 88q0-18 18-18h16q18 0 18 18l-5 56H79Z"/><path class="pa-s" d="M28 96v128M172 96v128M8 100l40-8M152 92l40 8"/><path class="pa-l" d="M81 86l-25 26 12 8M119 86l25 26-12 8"/><path class="pa-t" d="M68 120l-28-28M132 120l28-28"/><rect class="pa-f" x="44" y="126" width="46" height="30" rx="5"/><rect class="pa-f" x="110" y="126" width="46" height="30" rx="5"/><circle class="pa-f" cx="100" cy="184" r="42"/><circle class="pa-h" cx="100" cy="184" r="31"/></symbol>
+      <symbol id="p-arranger" viewBox="0 0 200 170"><circle cx="70" cy="42" r="20"/><path d="M44 90q0-20 18-20h16q18 0 18 20v54H44Z"/><path class="pa-r" d="M48 42a22 22 0 0 1 44 0" style="stroke-width:6"/><rect class="pa-f" x="42" y="36" width="10" height="20" rx="4"/><rect class="pa-f" x="88" y="36" width="10" height="20" rx="4"/><path class="pa-l" d="M88 88l18 30 20 4"/><rect class="pa-s" x="126" y="58" width="62" height="46" rx="4" fill="none"/><path class="pa-t" d="M136 81h6l5-12 7 24 7-18 5 6h10"/><path class="pa-s" d="M157 104v28M20 134h172M34 134v32M178 134v32"/></symbol>
+    </svg>
     <div class="price-out">
-      <div><h3 id="price-name">Уверенный живой звук</h3><p id="price-text"></p></div>
-      <dl><dt>Репетиции</dt><dd id="price-rehearsals">2</dd><dt>Аранжировки</dt><dd id="price-arrangements"></dd><dt>Состав</dt><dd id="price-lineup"></dd></dl>
+      <div>
+        <ul class="price-stage" id="price-stage" aria-label="Состав на сцене"></ul>
+        <p class="price-change" id="price-change"></p>
+        <div class="price-studio" id="price-studio" hidden>
+          <figure><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#p-arranger"/></svg><figcaption>Аранжировщик за кадром</figcaption></figure>
+          <figure><div class="price-wave" aria-hidden="true"><i style="height:22%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:36%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:54%"></i><i style="height:30%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:96%"></i><i style="height:78%"></i><i style="height:50%"></i><i style="height:28%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:64%"></i><i style="height:38%"></i><i style="height:72%"></i><i style="height:46%"></i><i style="height:24%"></i></div><figcaption>Авторский плейбек</figcaption></figure>
+        </div>
+      </div>
+      <div><h3 id="price-name">Полный звук с плейбеком</h3><p id="price-text"></p>
+      <dl><dt>Репетиции</dt><dd id="price-rehearsals">2</dd><dt>Аранжировки</dt><dd id="price-arrangements"></dd><dt>Плейбек</dt><dd id="price-playback"></dd></dl></div>
     </div>
   </section>
   <link rel="stylesheet" href="/assets/vocalists/residents/suggestions.css?v=20261213">
