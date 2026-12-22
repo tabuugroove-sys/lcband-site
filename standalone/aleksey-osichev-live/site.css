@@ -443,11 +443,14 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
 /* One centred column for every section; only backgrounds run edge to edge. */
 :root { --line:#4c4b48; --gutter: max(28px, calc((100vw - 1120px) / 2)); }
 /* Behind the see-through sections he sits at the left edge of the column, half outside it, and the smoke runs across the screen.
-   The picture is 1758x552 with his face at x=507; --face is where the face comes on the screen. The veil is lighter outside the column. */
-body::before { --face:max(11vh,var(--gutter) - 12vh); content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
- background:linear-gradient(90deg,#05050557 calc(var(--gutter) - 24vh),#0505056b calc(var(--gutter) - 13vh),#05050594 calc(var(--gutter) - 6vh),#050505c7 calc(var(--gutter) + 0vh),#050505d9 calc(var(--gutter) + 4vh),#050505d9 calc(100% - var(--gutter) - 3vh),#050505c4 calc(100% - var(--gutter) + 3vh),#05050599 calc(100% - var(--gutter) + 12vh),#05050575 calc(100% - var(--gutter) + 22vh),#05050566 calc(100% - var(--gutter) + 34vh)),
-  url("media/osichev-smoke-bg.webp") calc(var(--face) - 101vh) 0/auto 110vh no-repeat; }
-.films,.equipment,.repertoire,.price,.artist-picks h2,footer { text-shadow:0 0 3px #050505,0 0 12px #050505; }
+   The picture is 1758x552 with his face at x=507; --face is where the face comes on the screen. The veil over it is lighter outside the column.
+   #smoke is the same smoke in motion, between the picture and the veil: see smoke.js. Without it the still picture stays. */
+body::before,body::after { content:""; position:fixed; inset:0; z-index:-3; pointer-events:none; }
+body::before { --face:max(11vh,var(--gutter) - 12vh); background:#050505 url("media/osichev-smoke-bg.webp") calc(var(--face) - 101vh) 0/auto 110vh no-repeat; }
+body::after { z-index:-1; background:linear-gradient(90deg,#05050557 calc(var(--gutter) - 24vh),#0505056b calc(var(--gutter) - 13vh),#05050594 calc(var(--gutter) - 6vh),#050505c7 calc(var(--gutter) + 0vh),#050505d9 calc(var(--gutter) + 4vh),#050505d9 calc(100% - var(--gutter) - 3vh),#050505c4 calc(100% - var(--gutter) + 3vh),#05050599 calc(100% - var(--gutter) + 12vh),#05050575 calc(100% - var(--gutter) + 22vh),#05050566 calc(100% - var(--gutter) + 34vh)); }
+#smoke { position:fixed; left:0; z-index:-2; pointer-events:none; opacity:0; transition:opacity 1.6s; }
+#smoke.on { opacity:1; }
+.films,.equipment,.gallery-intro button,.repertoire,.price,.artist-picks h2,footer { text-shadow:0 0 3px #050505,0 0 12px #050505; }
 .rep-pdf,.player,.stage-cut { text-shadow:none; }
 footer::before { display:none; }
 .contact-book { color:#ff7278; }
@@ -474,7 +477,9 @@ footer::before { display:none; }
 }
 @media(max-width:960px) { .masthead { justify-content:space-between; } }
 @media(max-width:640px) {
- body::before { background:linear-gradient(#050505c4 55vh,#050505d4 82vh),url("media/photo-07.webp") calc(36vw - 58.6vh) 12vh/auto 96vh no-repeat; }
+ body { --veil:linear-gradient(#050505cc 55vh,#050505d4 82vh); }
+ body::before { background:var(--veil),url("media/photo-07.webp") calc(36vw - 58.6vh) 12vh/auto 96vh no-repeat; }
+ body::after { content:none; }
  .main-shot { height:auto; aspect-ratio:1; }
  .main-shot img { object-position:50% 12%; }
 }

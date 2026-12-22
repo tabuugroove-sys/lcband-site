@@ -200,3 +200,14 @@ document.getElementById('copy-draft').addEventListener('click', async () => {
   }
   feedback.textContent = copied ? 'Текст скопирован.' : 'Текст выделен. Нажмите «Копировать» или используйте сочетание клавиш.';
 });
+
+/* The moving smoke on the backdrop: nothing is requested until the page has loaded and the first see-through section comes near */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const near = new IntersectionObserver(seen => {
+    if (!seen.some(e => e.isIntersecting)) return;
+    near.disconnect();
+    import('/aleksey-osichev-live/smoke.js?v=20261222-1').catch(() => {});
+  }, { rootMargin: '40% 0px' });
+  const watch = () => (window.requestIdleCallback || setTimeout)(() => near.observe(document.getElementById('video')));
+  document.readyState === 'complete' ? watch() : addEventListener('load', watch, { once: true });
+}
