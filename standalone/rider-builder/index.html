@@ -1070,13 +1070,18 @@ function refreshments(total) {
   ].filter(Boolean);
 }
 
-function parkingValue(field, fallback) {
+let parkingHeadcount;
+const parkingFor = total => Math.max(3, Math.ceil(total / 2));
+
+function parkingValue() {
+  const field = ui.parkingSpaces;
   const n = field.valueAsNumber;
-  return Number.isFinite(n) ? Math.min(99,Math.max(Number(field.min),Math.floor(n))) : fallback;
+  if (!Number.isFinite(n)) return parkingFor(parkingHeadcount);
+  return Math.min(Number(field.max), Math.max(Number(field.min), Math.floor(n)));
 }
 
 function parkingSection() {
-  const count = parkingValue(ui.parkingSpaces,3);
+  const count = parkingValue();
   if (!count) return section(t.taxisTitle,paragraph(t.taxisOnly));
   const spaces = count + ' ' + (t.spaceForms[plural.select(count)] || t.spaceForms.other);
   return section(t.parkingOnly,paragraph(t.confirmedParking.replace('{spaces}',spaces)));
@@ -1245,6 +1250,13 @@ function draw() {
   const lineupNames = Object.entries(roles).filter(([id])=>counts[id]).map(([id,role])=>role.label+(counts[id]>1 ? ` × ${counts[id]}` : ''));
   ui.headcount.textContent=countPeople(total);
   ui.mealOptions.hidden = ui.hospitalityOptions.hidden = isTech;
+  // Keep manual edits, including zero, until the number of musicians changes.
+  if (parkingHeadcount !== total) {
+    parkingHeadcount = total;
+    const spaces = String(parkingFor(total));
+    ui.parkingSpaces.placeholder = spaces;
+    ui.parkingSpaces.value = spaces;
+  }
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
@@ -1646,7 +1658,7 @@ ui.presets.addEventListener('click',event=>{
 ui.mealOptions.addEventListener('change',draw);
 ui.hospitalityOptions.addEventListener('input',draw);
 ui.parkingSpaces.addEventListener('change',()=>{
-  ui.parkingSpaces.value = parkingValue(ui.parkingSpaces,3);
+  ui.parkingSpaces.value = parkingValue();
 });
 ui.restoreItems.addEventListener('click',()=>{
   for (const input of extras.values()) input.checked = true;
