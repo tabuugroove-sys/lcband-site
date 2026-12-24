@@ -19,7 +19,7 @@ const categoryNames = {
   retro: 'Retro',
   rock: 'Rock',
   slow: 'Ballads',
-  spanish: 'Spanish-language songs',
+  spanish: 'Spanish- and Portuguese-language songs',
   italian: 'Italian-language songs',
   french: 'French-language songs',
   jazz: 'Jazz & lounge',
