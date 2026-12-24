@@ -22,9 +22,10 @@
 .hospitality-options summary{padding:12px;cursor:pointer;font-weight:650}.hospitality-options summary::marker{color:var(--accent)}.hospitality-options summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hospitality-fields{display:grid;gap:14px;padding:3px 12px 14px}.hospitality-fields .field{min-width:0}.hospitality-fields .field select{min-width:0}
 .hospitality-fields .fields{grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr))}
-.parking-count{display:flex;gap:6px}.parking-count input{min-width:0;flex:1}.parking-count button{white-space:nowrap;padding-inline:9px}.parking-count input{padding-inline:6px}.parking-count button[aria-pressed="true"]{color:#122020;background:var(--mint)}
-.pdf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}.pdf-actions #sharePdf{color:var(--mint);background:var(--surface);border-color:#72958a}.pdf-actions #sharePdf:hover:not(:disabled){background:#263b36}#pdf-status{flex-basis:100%}
+.pdf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}.pdf-actions :is(#copyRider,#sharePdf){color:var(--mint);background:var(--surface);border-color:#72958a}.pdf-actions :is(#copyRider,#sharePdf):hover:not(:disabled){background:#263b36}#pdf-status{flex-basis:100%}
 @media(max-width:540px){.pdf-actions{width:100%}.pdf-actions .print{flex:1;min-height:42px;padding-inline:6px}}
+.copy-manual{flex-basis:100%;min-width:0}.copy-manual textarea{display:block;width:100%;margin-top:6px}
+@media(max-width:410px){.pdf-actions #copyRider{flex-basis:100%}}
 .hospitality-fields fieldset{border:0;padding:0;margin:0;min-width:0}.hospitality-fields legend{font-weight:650;padding:0;margin-bottom:5px}
 .hospitality-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:3px 10px}
 .hospitality-items .check{margin:0;cursor:pointer;padding:5px 0;min-height:34px;line-height:1.25}.hospitality-items .check input{flex-shrink:0}
@@ -294,9 +295,13 @@
         <button type="button" class="tab" role="tab" id="tab-hospitality" aria-controls="paper" aria-selected="false" tabindex="-1" data-tab="hospitality">{{ rider.hospitality }}</button>
       </div>
       <div class="pdf-actions">
+        <button class="print" type="button" id="copyRider" title="{{ rider.copyRiderHint }}" aria-live="polite">{{ rider.copyRider }}</button>
         <button class="print" type="button" id="print">{{ rider.downloadPdf }}</button>
         <button class="print" type="button" id="sharePdf" aria-describedby="pdf-status">{{ rider.sharePdf }}</button>
       </div>
+      <label class="hint copy-manual" id="copyManual" hidden>{{ rider.copyManually }}
+        <textarea id="copyText" rows="5" readonly></textarea>
+      </label>
       <div class="meal-options" id="mealOptions" role="radiogroup" aria-labelledby="meal-label" hidden>
         <span id="meal-label">{{ rider.hotMeals }}</span>
         <label class="check"><input type="radio" name="hotMeals" id="mealOnce" value="1"> {{ rider.mealOnce }}</label>
@@ -314,11 +319,7 @@
             </label>
             <div class="field">
               <label for="parkingSpaces">{{ rider.parkingSpaces }}</label>
-              <div class="parking-count">
-                <input id="parkingSpaces" type="number" min="0" max="99" value="3" placeholder="3" step="1" inputmode="numeric" autocomplete="off" aria-describedby="parkingHelp">
-                <button class="pill" id="autoParking" type="button" aria-pressed="false" aria-expanded="false" aria-controls="parkingRequired">{{ rider.autoParking }}</button>
-                <input id="parkingRequired" type="number" min="1" max="99" step="1" inputmode="numeric" autocomplete="off" aria-label="{{ rider.parkingRequired }}" aria-describedby="parkingHelp" hidden>
-              </div>
+              <input id="parkingSpaces" type="number" min="0" max="99" value="3" placeholder="3" step="1" inputmode="numeric" autocomplete="off" aria-describedby="parkingHelp">
               <span class="hint" id="parkingHelp">{{ rider.parkingHelp }}</span>
             </div>
           </div>
@@ -581,8 +582,8 @@ const presets = [
 ];
 
 const ui = Object.fromEntries(['roles','headcount','presets','venue','provider','playback','karaoke','travel','notes','file','file-row','file-name','file-open','file-clear','file-status','mealOptions','mealOnce',
-  'hospitalityOptions','roomType','parkingSpaces','autoParking','parkingRequired','parkingHelp','drinkChoices','snackChoices','restoreItems','hospitalityNotes',
-  'paper','print','sharePdf'].map(id=>[id,document.getElementById(id)]));
+  'hospitalityOptions','roomType','parkingSpaces','drinkChoices','snackChoices','restoreItems','hospitalityNotes',
+  'paper','copyRider','copyManual','copyText','print','sharePdf'].map(id=>[id,document.getElementById(id)]));
 // Embedded builders use the real viewport height for phone landscape mode.
 const viewport = window.frameElement?.hasAttribute('data-rider-builder') ? window.parent : window;
 const stageReadOnly = viewport.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse) and (max-height:500px)');
@@ -598,7 +599,6 @@ let tab = 'tech';
 let editingStage = false;
 let gearMode = false;
 let downloadingPdf = false;
-let customParkingTotal = null;
 let draggingStage = null;
 let selectedStage = null;
 const stageLayouts = readLocalPresets(stageKey);
@@ -1075,24 +1075,14 @@ function parkingValue(field, fallback) {
   return Number.isFinite(n) ? Math.min(99,Math.max(Number(field.min),Math.floor(n))) : fallback;
 }
 
-function parkingSection(required) {
-  const available = parkingValue(ui.parkingSpaces,3);
-  const quantity = (count,forms) => count + ' ' + (forms[plural.select(count)] || forms.other);
-  const spaces = quantity(available,t.spaceForms);
-  if (ui.parkingRequired.hidden) {
-    return available
-      ? section(t.parking,paragraph(t.parkingNote.replace('{spaces}',spaces)))
-      : section(t.taxisTitle,paragraph(t.taxisOnly));
-  }
-  if (available >= required) {
-    return section(t.parkingOnly,paragraph(t.confirmedParking.replace('{spaces}',spaces)));
-  }
-  const taxis = quantity(required - available,t.taxiForms);
-  const text = available ? withCount(t.partialParking,available).replace('{required}',required) : t.noParking;
-  return section(available ? t.mixedParking : t.taxisTitle,paragraph(text.replace('{taxis}',taxis)));
+function parkingSection() {
+  const count = parkingValue(ui.parkingSpaces,3);
+  if (!count) return section(t.taxisTitle,paragraph(t.taxisOnly));
+  const spaces = count + ' ' + (t.spaceForms[plural.select(count)] || t.spaceForms.other);
+  return section(t.parkingOnly,paragraph(t.confirmedParking.replace('{spaces}',spaces)));
 }
 
-function hospitality(total, cars) {
+function hospitality(total) {
   const meat = total === 5 ? 2 : Math.ceil(total / 2);
   const meals = [
     withCount(ui.mealOnce.checked ? t.oneMealNote : t.mealNote,total),
@@ -1103,7 +1093,7 @@ function hospitality(total, cars) {
     section(t.dressing,paragraph((ui.roomType.value === 'shared' ? t.sharedRoomNote : t.dressingNote).replace('{capacity}',total + 2))),
     section(t.catering,list(refreshments(total))),
     section(t.hotMeals,list(meals)),
-    parkingSection(cars),
+    parkingSection(),
     section(t.access,paragraph(t.accessNote))
   ];
   if (ui.travel.checked) provisions.push(section(t.travel,paragraph(t.travelNote)));
@@ -1198,6 +1188,54 @@ function riderSnapshot() {
   return copy;
 }
 
+function riderPlainText() {
+  const paper = riderSnapshot();
+  const text = node => node.textContent.trim();
+  const join = selector => [...paper.querySelectorAll(selector)].map(text).filter(Boolean).join(' · ');
+  const lines = [
+    join('.paper-brand span'), join('h2'), join('.lineup'), join('.metrics span')
+  ].filter(Boolean);
+  for (const section of paper.querySelectorAll(':scope > section:not(.stage-section)')) {
+    lines.push('');
+    for (const node of section.querySelectorAll('h3, p:not(.gear-note), li, tr')) {
+      if (!text(node)) continue;
+      if (node.tagName === 'TR') lines.push([...node.cells].map(text).join(' | '));
+      else lines.push((node.tagName === 'LI' ? '• ' : '') + text(node));
+    }
+  }
+  lines.push('',join('.contact span, .contact a[href^="tel:"]'));
+  return lines.join('\n').trim();
+}
+
+let copyTimer;
+function resetCopy() {
+  clearTimeout(copyTimer);
+  ui.copyRider.textContent = t.copyRider;
+  ui.copyManual.hidden = true;
+  ui.copyText.value = '';
+}
+
+ui.copyRider.addEventListener('click',async ()=>{
+  const value = riderPlainText();
+  resetCopy();
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    // Some embedded browsers disallow clipboard writes. Keep the text selectable.
+    ui.copyText.value = value;
+    ui.copyManual.hidden = false;
+    ui.copyText.focus({preventScroll:true});
+    ui.copyText.select();
+    try {
+      if (!document.execCommand('copy')) return;
+    } catch { return; }
+    ui.copyRider.focus({preventScroll:true});
+    resetCopy();
+  }
+  ui.copyRider.textContent = t.riderCopied;
+  copyTimer = setTimeout(resetCopy,2000);
+});
+
 function draw() {
   const lineup = getLineup();
   const total = lineup.length;
@@ -1207,15 +1245,10 @@ function draw() {
   const lineupNames = Object.entries(roles).filter(([id])=>counts[id]).map(([id,role])=>role.label+(counts[id]>1 ? ` × ${counts[id]}` : ''));
   ui.headcount.textContent=countPeople(total);
   ui.mealOptions.hidden = ui.hospitalityOptions.hidden = isTech;
-  // The venue offer starts at three. Only the optional requirement follows the lineup.
-  const suggested = Math.ceil(total / 2);
-  const cars = customParkingTotal ?? suggested;
-  ui.parkingRequired.placeholder = String(suggested);
-  if (document.activeElement !== ui.parkingRequired) ui.parkingRequired.value = cars || '';
   ui.paper.setAttribute('aria-labelledby',`tab-${tab}`);
   ui.paper.innerHTML = `<header class="paper-brand"><span class="mark">LUXURY COVER BAND</span><span>${esc(isTech ? t.approval : t.hospitalityAudience)}</span></header><h2>${title}</h2>`+
     (total ? `<p class="lineup">${esc([name, isTech ? countPeople(total) : guestCount(total), isTech && lineupNames.join(', ')].filter(Boolean).join(' · '))}</p>`+
-      (isTech?technical(lineup):hospitality(total,cars))+contactFooter()
+      (isTech?technical(lineup):hospitality(total))+contactFooter()
       :`<p class="empty">${esc(t.chooseMusician)}</p>`);
   enableRiderText(total>0);
   const fits = fitPositionsToStage();
@@ -1615,21 +1648,6 @@ ui.hospitalityOptions.addEventListener('input',draw);
 ui.parkingSpaces.addEventListener('change',()=>{
   ui.parkingSpaces.value = parkingValue(ui.parkingSpaces,3);
 });
-ui.parkingRequired.addEventListener('input',()=>{
-  customParkingTotal = parkingValue(ui.parkingRequired,null);
-});
-ui.parkingRequired.addEventListener('change',()=>{
-  ui.parkingRequired.value = customParkingTotal ?? ui.parkingRequired.placeholder;
-});
-ui.autoParking.addEventListener('click',()=>{
-  const active = ui.parkingRequired.hidden;
-  ui.parkingRequired.hidden = !active;
-  ui.autoParking.setAttribute('aria-pressed',String(active));
-  ui.autoParking.setAttribute('aria-expanded',String(active));
-  ui.parkingHelp.textContent = active ? t.mixedParkingHelp : t.parkingHelp;
-  draw();
-  if (active) ui.parkingRequired.focus({preventScroll:true});
-});
 ui.restoreItems.addEventListener('click',()=>{
   for (const input of extras.values()) input.checked = true;
   draw();
@@ -2023,6 +2041,7 @@ function showPdfStatus(message) {
 function pdfButtons() {
   const empty = !getLineup().length;
   const preparing = supportsPdfShare && !empty && !pdfJob?.file && !pdfJob?.failed;
+  ui.copyRider.disabled = empty;
   ui.print.disabled = empty || downloadingPdf;
   ui.print.textContent = downloadingPdf ? t.makingPdf : t.downloadPdf;
   ui.sharePdf.disabled = empty || sharingPdf || preparing;
@@ -2059,6 +2078,7 @@ function queuePdf() {
 }
 
 function invalidatePdf() {
+  resetCopy();
   pdfJob = null;
   showPdfStatus('');
   pdfButtons();
