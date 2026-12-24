@@ -447,7 +447,40 @@ footer h2 { font-size:clamp(38px,4.25vw,66px); }
    The picture is laid out as 1758x552 (the file is twice that) with his face at x=507; --face is where the face comes on the screen. The veil over it is lighter outside the column.
    #smoke is the same smoke in motion, between the picture and the veil: see smoke.js. Without it the still picture stays. */
 body::before,body::after { content:""; position:fixed; inset:0; z-index:-3; pointer-events:none; }
-body::before { --face:max(12vh,var(--gutter) - 14vh); background:#050505 url("media/osichev-smoke-wide.webp") calc(var(--face) - 121.2vh) -4.4vh/auto 132vh no-repeat; }
+#television .projects .show-logo {
+ display:block;
+ width:min(148px,100%);
+ height:80px;
+ margin:0 0 16px;
+ object-fit:contain;
+ object-position:left center;
+}
+@media (max-width:760px) {
+ #television .projects { grid-template-columns:1fr; }
+ #television .projects article {
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+ }
+ #television .projects .show-logo {
+  flex:none;
+  width:min(29%,112px);
+  height:68px;
+  margin:0;
+  object-position:right center;
+ }
+}
+
+/* The sharp portrait covers x=198..474 of the 828px photograph. The wide
+   backdrop adds 170px on the left. Keep the smoke reference layer last. */
+body::before {
+ --face:max(12vh,var(--gutter) - 14vh);
+ background:
+  url("media/osichev-portrait-hd.webp") calc(var(--face) - 33.2vh) -4.4vh/66vh auto no-repeat,
+  #050505 url("media/osichev-smoke-wide.webp") calc(var(--face) - 121.2vh) -4.4vh/auto 132vh no-repeat;
+}
 body::after { z-index:-1; background:linear-gradient(90deg,#05050557 calc(var(--gutter) - 24vh),#0505056b calc(var(--gutter) - 13vh),#05050594 calc(var(--gutter) - 6vh),#050505c7 calc(var(--gutter) + 0vh),#050505d9 calc(var(--gutter) + 4vh),#050505d9 calc(100% - var(--gutter) - 3vh),#050505c4 calc(100% - var(--gutter) + 3vh),#05050599 calc(100% - var(--gutter) + 12vh),#05050575 calc(100% - var(--gutter) + 22vh),#05050566 calc(100% - var(--gutter) + 34vh)); }
 #smoke { position:fixed; left:0; z-index:-2; pointer-events:none; opacity:0; transition:opacity 1.6s; }
 #smoke.on { opacity:1; }
@@ -484,7 +517,11 @@ footer::before { display:none; }
 @media(max-width:960px) { .masthead { justify-content:space-between; } }
 @media(max-width:640px) {
  body { --veil:linear-gradient(#050505cc 55vh,#050505d4 82vh); }
- body::before { background:var(--veil),url("media/osichev-smoke-phone.webp") calc(40vw - 70.2vh) 7vh/auto 115vh no-repeat; }
+ body::before {
+  background:var(--veil),
+   url("media/osichev-portrait-hd.webp") calc(40vw - 28.95vh) 7vh/57.5vh auto no-repeat,
+   url("media/osichev-smoke-phone.webp") calc(40vw - 70.2vh) 7vh/auto 115vh no-repeat;
+ }
  body::after { content:none; }
  .main-shot { height:auto; aspect-ratio:1; }
  .filmstrip { grid-template-columns:1fr 1fr; }
