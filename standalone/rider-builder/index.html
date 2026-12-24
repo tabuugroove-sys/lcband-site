@@ -1208,7 +1208,7 @@ function draw() {
   ui.headcount.textContent=countPeople(total);
   ui.mealOptions.hidden = ui.hospitalityOptions.hidden = isTech;
   // The venue offer starts at three. Only the optional requirement follows the lineup.
-  const suggested = total === 5 ? 3 : Math.ceil(total * 2 / 3);
+  const suggested = Math.ceil(total / 2);
   const cars = customParkingTotal ?? suggested;
   ui.parkingRequired.placeholder = String(suggested);
   if (document.activeElement !== ui.parkingRequired) ui.parkingRequired.value = cars || '';
