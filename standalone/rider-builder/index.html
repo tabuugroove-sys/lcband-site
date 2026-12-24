@@ -91,6 +91,10 @@
 .stage-position:is([data-stage-role="guitar"],[data-stage-role="bass"]) [data-stage-art="processor"]{grid-area:1/2;height:31px}
 .stage-position:is([data-stage-role="guitar"],[data-stage-role="bass"]) [data-stage-art="di"]{grid-area:2/2;height:31px}
 .stage-position:is([data-stage-role="guitar"],[data-stage-role="bass"]) [data-stage-art="iem"]{grid-area:1/3/3/4}
+.stage-position[data-stage-role="bass"] .stage-movable:not(.has-device-zoom)>.stage-equipment{grid-template-columns:34px 44px 33px;grid-template-rows:32px 39px;column-gap:3px}
+.stage-position[data-stage-role="bass"] [data-stage-art="radio"]{grid-area:1/3;width:33px;height:31px}
+.stage-position[data-stage-role="bass"] [data-stage-art="radio"] img{height:19px}
+.stage-position[data-stage-role="bass"] [data-stage-art="iem"]{grid-area:2/3}
 .stage-position[data-stage-role="multi"] .stage-movable:not(.has-device-zoom)>.stage-equipment{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:62px 39px;column-gap:5px;align-items:center}
 .stage-position[data-stage-role="multi"] [data-stage-art="key"]{grid-area:1/1/2/3;justify-self:center}
 .stage-position[data-stage-role="multi"] [data-stage-art="sax"]{grid-area:1/3/2/4}
@@ -167,6 +171,14 @@
  .stage-core--reference [data-stage-role="multi"]{grid-area:3/18/4/26}
  .stage-core--reference :is([data-stage-role="playback"],[data-stage-role="vocalM"],[data-stage-role="vocalF"]){margin-top:16px}
 }
+/* A stage line is a physical row, not a wrapping list of cards. */
+.stage-viewport{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.stage-plan--ensemble{min-width:var(--plot-width)}
+.stage-row--line{display:grid;align-items:start;gap:5px;justify-content:center}
+.stage-row--line .stage-position{max-width:none;min-width:0}
+.stage-row--line .stage-position .stage-equipment{column-gap:3px}
+.stage-row--line .stage-routing{white-space:nowrap}
+@media print{.stage-viewport{overflow:visible}}
 .stage-hidden{visibility:hidden}.stage-movable img{-webkit-user-drag:none;user-select:none}.stage-movable.is-positioned{z-index:1}
 .stage-plan.is-editing .stage-movable{cursor:grab;user-select:none;outline:1px dashed #80a497;outline-offset:2px;border-radius:4px}
 .stage-plan.is-editing .stage-movable:is(:hover,:focus-within),.stage-movable.is-dragging{z-index:2;background:#ffffffef;outline-color:#286555}
@@ -526,7 +538,7 @@ const roles = {
   keys: { label:t.keys, personal:['bringKeys'], gear:['keysStand', 'keysCables'], inputs:[[2,t.keysLR,t.keysPatch]], di:2 },
   multi: { label:t.multi, parts:['keys','sax'] },
   guitar: { label:t.guitar, personal:['bringGuitar','guitarProcessor'], gear:['guitarStand','guitarCables'], inputs:[[2,t.guitarLR,t.guitarPatch]], di:2 },
-  bass: { label:t.bass, personal:['bringBass'], gear:['bassProcessor', 'bassStand', 'bassAmp'], inputs:[[1,t.bass,t.bassPatch]], di:1 },
+  bass: { label:t.bass, personal:['bringBass'], gear:['bassRadio','bassProcessor', 'bassStand', 'bassAmp'], inputs:[[1,t.bass,t.bassPatch]], di:1 },
   piano: { label:t.piano, acoustic:true, gear:['piano'] },
   upright: { label:t.upright, acoustic:true, personal:['bringUpright'], gear:['uprightAmp'] },
   accordion: { label:t.accordion, personal:['bringAccordion'], gear:['accordionMics'], inputs:[[2,t.accordionLR,t.accordionPatch]] },
@@ -550,6 +562,7 @@ const backline = {
   keysCables:t.keysCables,
   guitarCables:t.guitarCables,
   guitarStand:t.guitarStand,
+  bassRadio:t.bassRadio,
   bassProcessor:t.bassProcessor,
   bassStand:t.bassStand,
   bassAmp:t.bassAmp,
@@ -770,12 +783,76 @@ function stageRouting(owner, inputs, outputs) {
   return [route('IN',inputs.get(owner)),route('AUX',outputs.get(owner))].filter(Boolean).join(' / ');
 }
 
+// Keep neighbouring winds together without merging their patch, monitor or edit IDs.
+function stageLineRoom(karaoke) {
+  const style = getComputedStyle(ui.paper);
+  const paper = ui.paper.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  // A phone scrolls the diagram, rather than changing the band's physical line-up.
+  const width = Math.min(720, Math.max(624, Math.floor(paper)));
+  return karaoke && width>650 ? Math.floor(width*.8) : width;
+}
+
+function ensemblePlot(rear, extra, winds, vocals, player, karaoke, position) {
+  const widths = {vocalM:86,vocalF:86,guitar:121,bass:123,drums:130,keys:135,multi:114,
+    piano:108,upright:112,accordion:101,playback:96,sax:104,horns:104};
+  const room = stageLineRoom(karaoke);
+  // Account for both margins, gaps, and the stagebox next to the drum kit.
+  const span = row => row.length ? 18 + (row.length-1)*5 +
+    row.reduce((sum,m)=>sum+widths[m.id],0) + (row.some(m=>m.id==='drums') ? 59 : 0) : 0;
+  const fallback = [[...rear], [...winds,...extra], [...vocals]];
+  if (player) fallback.findLast(row=>row.length).push(player);
+  const budget = Math.max(room, ...fallback.map(span));
+  const band = [...rear,...extra];
+
+  // Try moving a whole wind section first. Only redistribute other instruments
+  // if needed. Keep one combination per width instead of enumerating permutations.
+  const options = new Map([[0,[]]]);
+  for (const member of band) {
+    if (member.id==='drums') continue;
+    for (const [used, group] of [...options]) {
+      const width = used + widths[member.id] + 5;
+      if (width<=budget && !options.has(width)) options.set(width,[...group,member]);
+    }
+  }
+
+  let rows = fallback, best = Infinity;
+  for (const moved of options.values()) {
+    for (const windsAtBack of winds.length ? [false,true] : [false]) {
+      const back = band.filter(member=>!moved.includes(member));
+      const front = [...moved];
+      (windsAtBack ? back : front).push(...winds);
+      front.push(...vocals);
+      if (player) (front.length ? front : back).push(player);
+      const a = span(back), b = span(front);
+      if (a>budget || b>budget) continue;
+      // Preserve the rhythm section and prefer evenly filled rows.
+      const cost = (moved.length + Number(moved.some(m=>m.id==='bass'))) * budget + Math.abs(a-b);
+      if (cost<best) {
+        best = cost;
+        rows = [back,front];
+      }
+    }
+  }
+
+  function line(slots) {
+    if (!slots.length) return '';
+    const compact = slots.every(m=>m.id==='sax' || m.id==='horns') ||
+      slots.every(m=>m.id==='vocalF' || m.id==='vocalM' || m.id==='playback');
+    const columns = slots.map(m=>compact ? 'minmax(0,120px)' : `minmax(0,${widths[m.id]}fr)`).join(' ');
+    return `<div class="stage-row stage-row--line" style="grid-template-columns:${columns}">${slots.map(position).join('')}</div>`;
+  }
+  let minWidth = Math.max(...rows.map(span));
+  if (karaoke && minWidth>520) minWidth = Math.ceil(minWidth/.8);
+  return {html:rows.map(line).join(''),minWidth,room};
+}
+
 function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
   const layout = savedStageLayout();
   const accessory = {
     drums:[['mixer',t.mixer]], keys:[['di','2 DI']], sax:[['radio',t.radio]],
     multi:[['di','2 DI'],['radio',t.radio]], guitar:[['processor',t.shortProcessor],['di','2 DI']],
-    bass:[['processor',t.shortProcessor],['di','1 DI']], upright:[['amp','Ampeg']], playback:[['di','2 DI']]
+    bass:[['processor',t.shortProcessor],['di','1 DI'],['radio',t.radio]], horns:[['radio',t.radio]],
+    upright:[['amp','Ampeg']], playback:[['di','2 DI']]
   };
   const byRole = (...ids) => ids.flatMap(id=>lineup.filter(member=>member.id===id));
   const vocals = byRole('vocalM','vocalF');
@@ -783,15 +860,21 @@ function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
     [vocals[1],vocals[2]] = [vocals[2],vocals[1]];
   }
   const rhythm = byRole('drums','bass');
-  const instruments = byRole('guitar','keys','multi','sax','piano','upright','accordion','horns');
-  const backSupport = instruments.splice(0,Math.max(0,4-rhythm.length));
-  const leftCount = rhythm.length && backSupport.length ? 1 : 0;
+  const winds = byRole('sax','horns');
+  const ensemble = winds.some(member=>member.id==='horns') || vocals.length>=3 || lineup.length>=7 || lineup.length-vocals.length>4;
+  const instruments = byRole('guitar','keys','multi','sax','piano','upright','accordion')
+    .filter(member=>!ensemble || member.id!=='sax');
+  const sharedCount = lineup.length - vocals.length;
+  const rearCapacity = ensemble ? Math.max(4,Math.ceil(sharedCount/2)) : 4;
+  const backSupport = instruments.splice(0,Math.max(0,rearCapacity-rhythm.length));
+  const leftCount = rhythm.length && backSupport.length ? Math.max(1,Math.floor((rhythm.length+backSupport.length-1)/2)) : 0;
   const rear = [...backSupport.slice(0,leftCount),...rhythm,...backSupport.slice(leftCount)];
   const splitWing = Math.ceil(instruments.length/2);
   const rightWing = instruments.slice(splitWing);
-  if (playback) rightWing.push({id:'playback',stageId:'playback',name:t.ipadPlayback});
+  const player = playback ? {id:'playback',stageId:'playback',name:t.ipadPlayback} : null;
+  if (player) rightWing.push(player);
   const rows = [];
-  for (let start=0;start<rear.length;start+=4) {
+  for (let start=0;!ensemble && start<rear.length;start+=4) {
     const members = rear.slice(start,start+4);
     const hasDrums = members.some(member=>member.id==='drums');
     const bass = hasDrums && members.some(member=>member.id==='bass');
@@ -829,10 +912,11 @@ function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
     const parts = roleArt[id].map(part=>drawDevice(part,id==='drums'?'drums':'main'));
     const details = (accessory[id] || []).map(([part,label])=>drawDevice(part,'small',label));
     if (id!=='drums' && outputs.has(owner)) details.push(drawDevice('iem','small','IEM'));
+    const radioId = {sax:'saxRadio',multi:'saxRadio',horns:'hornMic',bass:'bassRadio'}[id];
     const supplier = id==='guitar' && !layout[`${member.stageId}:device:processor`]?.hidden
       ? (byBand('guitarProcessor') ? t.processorBand : t.processorRental)
-      : (id==='sax' || id==='multi') && !layout[`${member.stageId}:device:radio`]?.hidden
-        ? (byBand('saxRadio') ? t.radioBand : t.radioRental) : '';
+      : radioId && !layout[`${member.stageId}:device:radio`]?.hidden
+        ? (byBand(radioId) ? t.radioBand : t.radioRental) : '';
     const hasDeviceZoom = Object.entries(layout).some(([key,entry])=>key.startsWith(`${member.stageId}:device:`) && !entry.hidden && stageScale(entry)!==1);
     return `<div class="stage-position" data-stage-role="${id}">
       ${movable(member.stageId,name,`<div class="stage-equipment">${parts.concat(details).join('')}</div>
@@ -847,7 +931,8 @@ function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
   const hiddenCount = Object.values(layout).filter(entry=>entry?.hidden===true).length;
   const referenceFront = rows.length===1 && rows[0].reference && vocals.length===2 && !instruments.length
     && vocals[0].id==='vocalM' && vocals[1].id==='vocalF' && playback;
-  const frontRow = referenceFront ? `<div class="stage-row stage-row--reference-front">${vocals.concat(rightWing).map(position).join('')}</div>`
+  const formation = ensemble ? ensemblePlot(rear,instruments,winds,vocals,player,karaoke,position) : null;
+  const frontRow = formation ? formation.html : referenceFront ? `<div class="stage-row stage-row--reference-front">${vocals.concat(rightWing).map(position).join('')}</div>`
     : vocals.length ? `<div class="stage-row stage-row--front">
     <div class="stage-front-wing">${instruments.slice(0,splitWing).map(position).join('')}</div>
     <div class="stage-front-center" data-count="${vocals.length}">${vocals.map(position).join('')}</div>
@@ -860,12 +945,13 @@ function renderStage(lineup, inputs, outputs, {karaoke, playback, byBand}) {
       <div class="stage-zoom-controls" hidden><button type="button" data-stage-scale="-1" aria-label="${esc(t.smaller)}">−</button><output>100%</output><button type="button" data-stage-scale="1" aria-label="${esc(t.bigger)}">+</button></div>
     </div>`}</div>
     <p class="stage-help"${editingStage?'':' hidden'}>${esc(t.editHelp)}${hiddenCount?` ${esc(t.hiddenCount)} ${hiddenCount}.`:''}<span class="stage-zoom-feedback" role="status"></span></p>
-    <figure class="stage-plan${editingStage?' is-editing':''}" aria-labelledby="stage-title">
+    ${formation?'<div class="stage-viewport" tabindex="0" role="region" aria-labelledby="stage-title">':''}
+    <figure class="stage-plan${editingStage?' is-editing':''}${formation?' stage-plan--ensemble':''}"${formation?` data-layout-width="${formation.room}" style="--plot-width:${formation.minWidth}px"`:''} aria-labelledby="stage-title">
       <div class="stage-deck${karaoke?' has-sidefills':''}">
         ${karaoke?sidefill(false):''}<div class="stage-core${referenceFront&&!karaoke?' stage-core--reference':''}"><div class="stage-rear">${esc(t.upstage)}</div>${stagebox}
         ${rows.map(row=>`<div class="stage-row stage-row--${row.variant}${row.bass?' stage-row--bass':''}${row.members.length===4?' stage-row--four':''}${row.reference?' stage-row--reference':''}">${row.members.map(position).join('')}</div>`).join('')}${frontRow}${guests}</div>${karaoke?sidefill(true):''}
       </div>${wedges}<figcaption class="stage-view">${esc(t.audienceView)}</figcaption>
-    </figure>
+    </figure>${formation?'</div>':''}
   </section>`;
 }
 
@@ -1250,6 +1336,8 @@ function fitPositionsToStage(anchorId = savedStageLayout().zoomAnchor) {
   if (draggingStage) return true;
   const plan = ui.paper.querySelector('.stage-plan');
   if (!plan) return true;
+  if (anchorId?.type==='resize' && !editingStage && plan.dataset.layoutWidth &&
+      Number(plan.dataset.layoutWidth)!==stageLineRoom(ui.karaoke.checked)) return draw();
   const core = plan.querySelector('.stage-core');
   const nodes = [...plan.querySelectorAll('.stage-movable:not(.stage-hidden)')];
   const layout = savedStageLayout();
