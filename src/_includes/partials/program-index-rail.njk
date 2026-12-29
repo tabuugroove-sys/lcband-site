@@ -5,7 +5,11 @@
 			<img class="vtile__poster"{% if item.portrait %} style="object-fit:contain;transform:none"{% endif %} src="{{ ('/' + ((item.poster | internationalPoster(item.slug)) if htmlLang == 'en' else item.poster)) | url }}" alt="" loading="lazy" decoding="async">
 			<span class="vtile__play" aria-hidden="true"></span>
 			<span class="vtile__caption"><span class="vtile__eyebrow">{{ item.label }}</span><span class="vtile__title">{{ item.title }}</span></span>
-		</a></li>
+		</a>
+		{% if p.slug == 'karaoke' and item.src and htmlLang != 'en' %}
+			<a class="pk-save pk-save--tile" href="{{ item.src | url }}" download aria-label="Скачать видео: {{ item.title }}, {{ item.label }}">Скачать <span aria-hidden="true">↓</span></a>
+		{% endif %}
+		</li>
 		{% endfor %}
 	</ul>
 </div>

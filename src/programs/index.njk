@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+pageStylesheet: /assets/piano/karaoke.css?v=1
 title: Тематические программы — Luxury Cover Band
 description: "Тематические программы Luxury Cover Band: Italia, France, Latin, ретро, джаз с Ириной, караоке под рояль и «Карнавал» с Габриелем Линаресом."
 keywords: "тематические программы кавер группы, русская программа, итальянская кавер группа, французская программа, джаз вокал, инструментальная программа, ретро"
@@ -50,8 +51,13 @@ permalink: /programs/
 				<h2 class="section__title section__title--compact">{{ p.title }}</h2>
 				<p class="section__lead">{{ previewCopy[p.slug] or p.lead }}</p>
 				<p>
+					{% if p.slug == 'karaoke' %}
+					<a class="cap__more" href="{{ p.detail | url }}">Караоке с RAIM ›</a> ·
+					<a class="cap__more" href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем ›</a> ·
+					<a href="{{ '/piano/raim/' | url }}">Сольный рояль RAIM</a>
+					{% else %}
 					<a class="cap__more" href="{{ p.detail | url if p.detail else ('/programs/' + p.slug + '/') | url }}" aria-label="Смотреть полную программу: {{ p.title }}">Смотреть полную программу <span aria-hidden="true">›</span></a>
-					{% if p.slug == 'karaoke' %} · <a href="{{ '/piano/karaoke-sergey/' | url }}">Караоке с Сергеем</a> · <a href="{{ '/piano/raim/' | url }}">Пианист RAIM</a>{% endif %}
+					{% endif %}
 				</p>
 				{% set items = p.videos %}
 				{% if items | length > 1 %}<div class="program-video-carousel__controls" aria-label="Навигация по видео {{ p.title }}">

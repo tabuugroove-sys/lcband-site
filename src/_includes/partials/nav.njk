@@ -71,6 +71,7 @@
 										<li role="none"><a role="menuitem" href="{% if child.href %}{{ child.href | url }}{% else %}{{ (item.href + child.slug + '/') | url }}{% endif %}">{{ child[labelField] }}</a></li>
 										{% endfor %}
 										{% if item.href == '/en/programs/' %}
+										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/piano/karaoke/' | url }}">Piano karaoke</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/en/events/' | url }}">All events ›</a></li>
 										{% endif %}
@@ -80,6 +81,7 @@
 								<div class="nav__dropdown-col nav__dropdown-col--related">
 									<p class="nav__dropdown-label">Formats</p>
 									<ul class="nav__dropdown-related">
+										<li role="none"><a role="menuitem" href="{{ '/en/piano/karaoke/' | url }}">Piano karaoke</a></li>
 										{% for f in enContent.formats %}{% if not f.hideFromFormats %}<li role="none"><a role="menuitem" href="{{ ('/en/formats/' + f.slug + '/') | url }}">{{ f.title }}</a></li>{% endif %}{% endfor %}
 										<li><a href="{{ '/en/formats/' | url }}">All formats ›</a></li>
 									</ul>
@@ -168,6 +170,7 @@
 										{% endfor %}
 										{% if item.href == '/programs/' %}
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/events/corporate/#interactives' | url }}">Интерактивы</a></li>
+										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/piano/karaoke/' | url }}">Караоке под рояль</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/formats/' | url }}">Все форматы ›</a></li>
 										<li class="nav__mobile-shortcut" role="none"><a role="menuitem" href="{{ '/events/' | url }}">Все события ›</a></li>
 										{% endif %}
@@ -178,6 +181,7 @@
 									<p class="nav__dropdown-label">Форматы</p>
 									<ul class="nav__dropdown-related">
 										<li role="none"><a role="menuitem" href="{{ '/events/corporate/#interactives' | url }}">Интерактивы</a></li>
+										<li role="none"><a role="menuitem" href="{{ '/piano/karaoke/' | url }}">Караоке под рояль</a></li>
 										{% for f in formats %}
 										{% if not f.hideFromRuFormats %}<li role="none"><a role="menuitem" href="{{ (f.targetUrl or ('/formats/' + f.slug + '/')) | url }}">{{ f.title }}</a></li>{% endif %}
 										{% endfor %}

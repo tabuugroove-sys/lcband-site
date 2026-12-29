@@ -37,7 +37,7 @@ eleventyExcludeFromCollections: true
   }
   </script>
   <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/assets/piano/piano.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/piano/piano.css?v=karaoke1' | url }}">
   <script src="{{ '/assets/piano/piano.js?v=2' | url }}" defer></script>
 </head>
 <body class="theme-{{ artist.theme }}">
@@ -80,7 +80,7 @@ eleventyExcludeFromCollections: true
         {% for video in artist.videos %}
         <article class="film">
           <a class="film-image" data-player-src data-title="{{ video.title }}" href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" aria-label="Смотреть видео: {{ video.title }}"><img src="{{ ('/assets/piano/' + video.poster + '.webp') | url }}" alt="{{ video.title }} — кадр выступления" loading="lazy" decoding="async"><span class="film-play" aria-hidden="true">▶</span><span class="film-index" aria-hidden="true">0{{ loop.index }}</span></a>
-          <div class="film-caption"><div><p class="eyebrow">{{ video.label }}</p><h3>{{ video.title }}</h3></div><a href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" target="_blank" rel="noopener" aria-label="Открыть отдельное видео: {{ video.title }}">↗</a></div>
+          <div class="film-caption"><div><p class="eyebrow">{{ video.label }}</p><h3>{{ video.title }}</h3><a class="piano-save" href="{{ ('/assets/video/mp4/' + video.slug + '.mp4') | url }}" download>Скачать видео ↓</a></div><a href="{{ site.url }}/assets/video/mp4/{{ video.slug }}.mp4" target="_blank" rel="noopener" aria-label="Открыть отдельное видео: {{ video.title }}">↗</a></div>
         </article>
         {% endfor %}
       </div>
@@ -89,7 +89,8 @@ eleventyExcludeFromCollections: true
     {% if artist.photos.length %}
     <section class="portraits paper" id="portraits" aria-labelledby="portraits-title">
       <div class="wrap"><div class="section-heading"><div><p class="eyebrow">Свет. Образ. Характер.</p><h2 id="portraits-title">По ту сторону клавиш.</h2></div><span class="section-aside">RAIM / Portraits</span></div>
-      <div class="portrait-grid">{% for photo in artist.photos %}<figure><a href="{{ ('/assets/piano/' + photo.file + '-1200.webp') | url }}" data-photo data-title="{{ photo.title }}" aria-label="Увеличить фото: {{ photo.title }}"><img src="{{ ('/assets/piano/' + photo.file + '-640.webp') | url }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><span>0{{ loop.index }}</span>{{ photo.title }}</figcaption></figure>{% endfor %}</div>
+      <a class="piano-save" href="{{ '/assets/piano/karaoke/raim-photos.zip' | url }}" download>Скачать все фото · ZIP ↓</a>
+      <div class="portrait-grid">{% for photo in artist.photos %}<figure><a href="{{ ('/assets/piano/karaoke/' + photo.file + '.jpg') | url }}" data-photo data-title="{{ photo.title }}" aria-label="Увеличить фото: {{ photo.title }}"><img src="{{ ('/assets/piano/' + photo.file + '-640.webp') | url }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><span>0{{ loop.index }}</span>{{ photo.title }}</figcaption><a class="piano-save" href="{{ ('/assets/piano/karaoke/' + photo.file + '.jpg') | url }}" download aria-label="Скачать фото: {{ photo.title }}">Скачать фото ↓</a></figure>{% endfor %}</div>
       </div>
     </section>
     {% endif %}
@@ -106,7 +107,7 @@ eleventyExcludeFromCollections: true
   </main>
   <footer class="wrap footer"><a class="brand" href="{{ '/' | url }}">Luxury Band</a><span>RAIM · {% if artist.slug == 'karaoke' %}Piano karaoke{% else %}Piano sessions{% endif %}</span><button class="share" type="button" hidden>Поделиться ↗</button><a href="#top">Наверх ↑</a></footer>
   {% include "partials/lightbox.njk" %}
-  <dialog class="media-dialog" aria-labelledby="media-title"><div class="dialog-heading"><h2 id="media-title">Видео</h2><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><img class="dialog-photo" alt="" hidden><a class="media-direct" target="_blank" rel="noopener">Открыть оригинал ↗</a></dialog>
+  <dialog class="media-dialog" aria-labelledby="media-title"><div class="dialog-heading"><h2 id="media-title">Видео</h2><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><img class="dialog-photo" alt="" hidden><a class="media-direct" download>Скачать фото ↓</a></dialog>
   <p class="toast" role="status" hidden></p>
 </body>
 </html>

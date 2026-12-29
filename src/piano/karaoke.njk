@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+pageStylesheet: /assets/piano/karaoke.css?v=1
 pagination:
   data: pianoKaraoke
   size: 1
@@ -24,9 +25,23 @@ eleventyComputed:
 			<a href="{{ ('/en/programs/' if en else '/programs/') | url }}">{{ t('Программы','Programs') }}</a> <span>·</span>
 			<span>{{ t('Караоке под рояль','Piano karaoke') }}</span>
 		</p>
+		<nav class="pk-choose" aria-label="{{ t('Выберите пианиста','Choose a pianist') }}">
+			<span>{{ t('Выберите пианиста','Choose a pianist') }}</span>
+			<a href="{{ (show.path if raim else show.other) | url }}"{% if raim %} aria-current="page"{% endif %}>
+				<img src="{{ '/assets/vocalists/residents/photos-live/raim.webp' | url }}" alt="" width="44" height="44"> RAIM
+			</a>
+			<a href="{{ (show.other if raim else show.path) | url }}"{% if not raim %} aria-current="page"{% endif %}>
+				<img src="{{ '/assets/vocalists/residents/photos-live/sergey.webp' | url }}" alt="" width="44" height="44"> {{ t('Сергей','Sergey') }}
+			</a>
+			<a class="pk-jump" href="#photos">{{ t('Фото','Photos') }} <span aria-hidden="true">↓</span></a>
+		</nav>
 		{% if raim %}
 		<h1 class="section__title pk-title">{{ t('Караоке под рояль с RAIM','Piano karaoke with RAIM') }}</h1>
 		<p class="section__lead pk-lead">{{ t('Гости по очереди выходят к микрофону и поют, а RAIM аккомпанирует им на рояле. Можно начать дуэтом и позвать друзей на припев. Пришлите заранее несколько любимых песен, и мы вместе с пианистом соберём список на вечер.', 'Guests take turns at the microphone and sing while RAIM accompanies them on the piano. Start as a duet and bring your friends in on the chorus. Send us a few favourite songs in advance and we’ll put together the evening’s list with the pianist.') }}</p>
+	</div>
+	<div class="container pk-hero-saves">
+		{% if not en %}<a class="pk-save" href="{{ '/assets/video/mp4/raim-piano-karaoke.mp4' | url }}" download>Скачать видео <span aria-hidden="true">↓</span></a>{% endif %}
+		<a class="pk-save" href="{{ '/assets/piano/karaoke/karaoke-hero.jpg' | url }}" download>{{ t('Скачать фото','Download photo') }} <span aria-hidden="true">↓</span></a>
 	</div>
 	<div class="container pk-stats" data-pk-stats aria-labelledby="pk-stats-title">
 		<h2 class="sr-only" id="pk-stats-title">{{ t('RAIM на YouTube','RAIM on YouTube') }}</h2>
@@ -101,10 +116,45 @@ eleventyComputed:
 					{% if not en %}<span class="page-hero__play pk-film__play" aria-hidden="true"></span>{% endif %}
 				{% if not en %}</a>{% else %}</div>{% endif %}
 				<p class="pk-film__caption"><span>{{ t('Выступление','Live session') }} {{ film.id }}</span>{% if not en %}<time>{{ film.time }}</time>{% endif %}</p>
+				{% if not en %}
+				<a class="pk-save" href="{{ ('/assets/video/mp4/' + stem + '.mp4') | url }}" download aria-label="Скачать видео Сергея {{ film.id }}">Скачать видео <span aria-hidden="true">↓</span></a>
+				{% else %}
+				<a class="pk-save" href="{{ ('/assets/piano/' + stem + '.webp') | url }}" download aria-label="Download still {{ film.id }}">Download photo <span aria-hidden="true">↓</span></a>
+				{% endif %}
 			</li>
 		{% endfor %}</ul>
 	</div>
 </section>
+{% endif %}
+
+<section class="pk-photos" id="photos" aria-labelledby="pk-photos-title" data-resident-reel>
+	<header class="container container--narrow pk-photos__head">
+		<div>
+			<p class="section__eyebrow">{{ show.name }}</p>
+			<h2 class="section__title" id="pk-photos-title">{{ t('Фото','Photos') }}</h2>
+		</div>
+		<a class="pk-save" href="{{ show.album | url }}" download>{{ t('Скачать все фото','Download all photos') }} <span>ZIP ↓</span></a>
+	</header>
+	<div class="pk-photos__window" id="pk-track" data-r-window tabindex="0" role="region" aria-labelledby="pk-photos-title">
+		<ul>
+			{% for photo in show.photos %}
+			<li style="--ratio:{{ (photo.w / photo.h) | round(4) }}">
+				<a class="pk-photo" href="{{ photo.file | url }}" data-lightbox>
+					<img src="{{ photo.preview | url }}" alt="{{ photo.alt }}" width="{{ photo.w }}" height="{{ photo.h }}" loading="lazy" decoding="async">
+				</a>
+				<a class="pk-save pk-save--tile" href="{{ photo.file | url }}" download aria-label="{{ t('Скачать фото','Download photo') }}: {{ photo.alt }}">{{ t('Скачать','Download') }} <span aria-hidden="true">↓</span></a>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+	<div class="container container--narrow res-live__buttons pk-photos__controls" hidden>
+		<button type="button" aria-controls="pk-track" data-r-prev aria-label="{{ t('Предыдущее фото','Previous photo') }}">&#8592;</button>
+		<button type="button" aria-controls="pk-track" data-r-pause data-pause="{{ t('Остановить прокрутку','Pause carousel') }}" data-resume="{{ t('Продолжить прокрутку','Resume carousel') }}"></button>
+		<button type="button" aria-controls="pk-track" data-r-next aria-label="{{ t('Следующее фото','Next photo') }}">&#8594;</button>
+	</div>
+</section>
+{% if not (artistSuggestions[page.url] and artistSuggestions[page.url].rail) %}
+<script defer src="{{ '/assets/vocalists/residents/carousel.js?v=20261208-loop' | url }}"></script>
 {% endif %}
 
 <section class="section section--elev" aria-labelledby="pk-format">
