@@ -4,6 +4,7 @@ description: "Cover band or DJ for a wedding or corporate event: choosing by mus
 keywords: "cover band or DJ, live band vs DJ, wedding music, corporate event music"
 permalink: /en/blog/kaver-gruppa-ili-didzhej/
 date: 2026-07-20
+updated: 2026-10-29
 eyebrow: "Choosing a Format"
 h1: "Cover Band or DJ"
 lead: "How to choose music for the style of your event, combine a band with a DJ, and bring live vocals into the programme."

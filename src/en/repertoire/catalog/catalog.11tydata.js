@@ -19,7 +19,7 @@ const categoryNames = {
   retro: 'Retro',
   rock: 'Rock',
   slow: 'Ballads',
-  spanish: 'Spanish-language songs',
+  spanish: 'Spanish and Portuguese',
   italian: 'Italian-language songs',
   french: 'French-language songs',
   jazz: 'Jazz & lounge',
@@ -89,7 +89,7 @@ function loadCatalogue() {
     const songs = [...list.matchAll(/<li value="(\d+)">[\s\S]*?<span class="song">([\s\S]*?)<\/span><\/li>/g)].map(([, number, html]) => {
       const original = decodeEntities(html);
       const title = displayTitle(original);
-      const alias = romanize(original);
+      const alias = romanize(original) + (number === '311' ? ' Nosa Nosa' : '');
       return { number: Number(number), label: number.padStart(3, '0'), title, search: title === alias ? title : `${title} ${alias}` };
     });
     if (!songs.length) throw new Error(`English repertoire category is empty: ${id}`);

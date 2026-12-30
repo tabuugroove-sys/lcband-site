@@ -11,6 +11,10 @@
 				"withTaxNote": true
 			},
 			{
+				"q": "Сколько музыкантов в группе?",
+				"a": "В зависимости от программы на сцене от 2 до 20 артистов. Для камерного вечера можно пригласить дуэт. Для танцевальной части подойдёт состав из пяти человек: два вокалиста, гитарист, басист и барабанщик."
+			},
+			{
 				"q": "Какова продолжительность программы?",
 				"a": "Стандартная программа длится около 90 минут. По сценарию вечера её делят на отделения — например, два сета по 45 минут или три по 30."
 			},
@@ -23,12 +27,20 @@
 				"a": "Разумеется. Сет-лист составляем индивидуально, ориентируясь на гостей, формат вечера и ваш музыкальный вкус. Песни, которые непременно должны прозвучать, и те, которых быть не должно, согласуем до мероприятия."
 			},
 			{
+				"q": "На каких языках вы поёте?",
+				"a": "В репертуаре песни на 12 языках, в том числе на русском, английском, итальянском, французском, испанском и португальском. Если для гостей важен конкретный язык, укажите его при выборе вокалистов."
+			},
+			{
 				"q": "Что вы можете сыграть на свадьбе?",
 				"a": "Для первого танца — любимую песню вашей пары. Для вашей истории — авторскую, написанную по ней. А после ужина — живой танцевальный сет, и вечер переходит в танцы."
 			},
 			{
 				"q": "Предоставляете ли вы звук, свет и LED-экраны?",
 				"a": "Да, и занимаемся этим профессионально: звук, свет и LED-экраны — отдельное направление Luxury Cover Band. На нашем звуке держится весь вечер: с ним работают и диджей, и ведущий, и другие шоу-программы. Технический специалист приедет на площадку и составит техническое задание, а по нему и вашим пожеланиям мы рассчитаем смету."
+			},
+			{
+				"q": "Вы выступаете за пределами Москвы?",
+				"a": "Да, группа выступала в 40 странах. Пришлите дату и город мероприятия. Для выезда отдельно рассчитаем дорогу и уточним, какое оборудование есть на площадке."
 			},
 			{
 				"q": "Как закрепить за собой дату?",
@@ -70,6 +82,10 @@
 				"a": "In the UAE the band performs for AED 20,000 to AED 30,000. Where your evening lands within that range depends on the lineup, the date and the venue. Tell us about the event and we will send an exact quote."
 			},
 			{
+				"q": "How many performers are in the band?",
+				"a": "Lineups range from 2 to 20 performers. A duo suits an intimate reception. For dancing, a five-piece band pairs two singers with guitar, bass and drums."
+			},
+			{
 				"q": "How long is the program?",
 				"a": "A standard program runs for about 90 minutes. We split it into sets to fit the schedule of the evening — for example, two 45-minute sets or three 30-minute sets."
 			},
@@ -82,12 +98,20 @@
 				"a": "Of course. We build the set list individually around your guests, the format of the evening and your musical taste. The songs you definitely want to hear, and the ones to leave out, are agreed before the event."
 			},
 			{
+				"q": "What languages do you sing in?",
+				"a": "Our repertoire spans 12 languages, including English, Italian, French, Spanish and Portuguese. Tell us which languages matter to your guests so we can recommend the right singers."
+			},
+			{
 				"q": "What can you play at a wedding?",
 				"a": "For the first dance — the couple's favorite song. For their story — an original written from it. And after dinner, a live dance set, as the evening turns to dancing."
 			},
 			{
 				"q": "Do you provide sound, lighting and LED screens?",
 				"a": "Yes, and we take it seriously: sound, lighting and LED screens are a dedicated service of Luxury Cover Band. Our sound carries the whole evening: the DJ, the host and the other show acts all work on it. Our technical specialist visits the venue and prepares a technical brief, and we base the quote on it and on your requests."
+			},
+			{
+				"q": "Do you travel outside the UAE?",
+				"a": "Yes. We have performed in 40 countries. Send us the date and city so we can quote for travel and discuss the equipment available at the venue."
 			},
 			{
 				"q": "How do we secure our date?",

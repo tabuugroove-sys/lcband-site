@@ -15,7 +15,7 @@ layout: layouts/base.njk
 			"description": {{ description | dump | safe }},
 			"inLanguage": "{% if isEn %}en-US{% else %}ru-RU{% endif %}",
 			"datePublished": "{{ page.date | date }}",
-			"dateModified": "{{ page.date | date }}",
+			"dateModified": "{{ (updated or page.date) | date }}",
 			"author": { "@id": "{{ site.url }}/#musicgroup" },
 			"publisher": { "@id": "{{ site.url }}/#musicgroup" },
 			"mainEntityOfPage": "{{ site.url }}{{ page.url }}"
@@ -62,7 +62,7 @@ layout: layouts/base.njk
 			<p class="page-hero__eyebrow">{{ eyebrow or ('Blog' if isEn else 'Блог') }}</p>
 			<h1 class="page-hero__title">{{ h1 or title }}</h1>
 			{% if lead %}<p class="page-hero__lead">{{ lead }}</p>{% endif %}
-			<p class="post__meta">{% if isEn %}Updated{% else %}Обновлено{% endif %} {{ page.date | date }}</p>
+			<p class="post__meta">{% if isEn %}Updated{% else %}Обновлено{% endif %} {{ (updated or page.date) | date }}</p>
 		</div>
 	</header>
 

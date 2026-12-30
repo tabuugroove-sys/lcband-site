@@ -1,3 +1,4 @@
+import watchVideos from './watchVideos.js';
 import { readFileSync } from 'node:fs';
 
 const readData = (filename) => JSON.parse(readFileSync(new URL(filename, import.meta.url), 'utf8'));
@@ -36,9 +37,6 @@ const staticPairs = [
 	['/piano/karaoke-sergey/', '/en/piano/karaoke-sergey/'],
 	['/privacy/', '/en/privacy/'],
 	['/about/', '/en/about/'],
-	['/watch/laz-coco-jambo/', '/en/watch/laz-coco-jambo/'],
-	['/watch/volare-baskov/', '/en/watch/volare-baskov/'],
-	['/watch/perfect/', '/en/watch/perfect/'],
 	['/blog/', '/en/blog/'],
 	['/costumes/', '/en/costumes/'],
 	['/events/', '/en/events/'],
@@ -52,6 +50,12 @@ const staticPairs = [
 	['/blog/skolko-stoit-kaver-gruppa/', '/en/blog/skolko-stoit-kaver-gruppa/'],
 ];
 for (const [ruUrl, enUrl] of staticPairs) addPair(ruUrl, enUrl);
+
+// Only pair published translations of the same recording.
+const watchPaths = new Set(watchVideos.map(({url}) => url));
+for (const {lang, url} of watchVideos) {
+	if (lang === 'ru' && watchPaths.has('/en' + url)) addPair(url, '/en' + url);
+}
 
 // Pair only slugs present in both source arrays used by the paginated templates.
 const enContent = readData('enContent.json');

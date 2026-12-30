@@ -113,7 +113,9 @@ permalink: /en/about/
 	</div>
 	<div class="container reveal">
 		<ul class="formats formats--examples">
-			{% for video in watchVideos %}{% if video.lang == 'en' %}
+			{# The About page features the same three performances as its Russian counterpart. #}
+			{% set featured = ['laz-coco-jambo', 'volare-baskov', 'perfect'] %}
+			{% for video in watchVideos %}{% if video.lang == 'en' and video.slug in featured %}
 			<li class="format">
 				<a class="format__link" href="{{ video.url | url }}" aria-label="Watch video: {{ video.title }}">
 					<div class="format__photo"><img src="{{ ('/' + video.poster) | url }}" alt="{{ video.title }} — performance recording" loading="lazy"></div>

@@ -5,12 +5,14 @@ pagination:
   alias: video
 permalink: "{{ video.url }}"
 layout: layouts/base.njk
+watchOpenGraph: true
 eleventyComputed:
   title: "{{ video.title }} — {{ 'Watch video' if video.lang == 'en' else 'Смотреть видео' }}"
   description: "{{ video.description }}"
   htmlLang: "{{ video.lang }}"
   ogLocale: "{{ 'en_US' if video.lang == 'en' else 'ru_RU' }}"
   ogImage: "{{ video.poster }}"
+  preloadImage: "{{ video.poster }}"
 ---
 {% set isEnglish = video.lang == 'en' %}
 <section class="section section--light" style="padding-top:110px;">
