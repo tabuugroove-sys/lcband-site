@@ -1,0 +1,48 @@
+{% set lineupsEn = htmlLang == 'en' %}
+{% if lineupsEn %}
+  {% set lineupTitle = "Who’s on stage" %}
+  {% set lineupIntro = "Four examples from our technical riders. We agree the performers and sound setup around your room and programme." %}
+  {% set lineupColumns = ["Performers", "On stage", "Where it fits"] %}
+  {% set lineupRows = [
+    ["4", "One vocalist, keys/sax, guitar and drums", "A smaller stage with live drums"],
+    ["5", "Two vocalists, bass, guitar and drums", "A party or reception with a dance floor"],
+    ["6", "Three vocal parts, with the third sung by the bassist; keys/sax, guitar and drums", "A main-stage set with more vocal variety"],
+    ["7", "Three vocalists, bass, keys/sax, guitar and drums", "A larger stage or a headline set in a ballroom"]
+  ] %}
+  {% set lineupRider = "/en/riders/" %}
+  {% set lineupRiderText = "All technical riders" %}
+  {% set lineupSixRiderText = "Six-piece rider with singing bassist (Russian PDF)" %}
+{% else %}
+  {% set lineupTitle = "Кто выходит на сцену" %}
+  {% set lineupIntro = "Четыре примера из наших технических райдеров. Состав и звук подбираем под ваш зал и программу вечера." %}
+  {% set lineupColumns = ["Артистов", "На сцене", "Для какой площадки"] %}
+  {% set lineupRows = [
+    ["4", "Один вокалист, клавиши/саксофон, гитара и барабаны", "Небольшая сцена, где можно поставить живые барабаны"],
+    ["5", "Два вокалиста, бас, гитара и барабаны", "Банкетный зал или вечеринка с танцполом"],
+    ["6", "Три голоса, третий поёт басист; клавиши/саксофон, гитара и барабаны", "Основная сцена, если хочется больше вокала"],
+    ["7", "Три вокалиста, бас, клавиши, гитара и барабаны", "Большая сцена или концертный сет в банкетном зале"]
+  ] %}
+  {% set lineupRider = "/riders/" %}
+  {% set lineupRiderText = "Все технические райдеры" %}
+  {% set lineupSixRiderText = "Райдер шестёрки с поющим басистом (PDF)" %}
+{% endif %}
+<section class="section" id="lineups" aria-labelledby="lineups-heading">
+  <div class="container">
+    <h2 class="section__title" id="lineups-heading">{{ lineupTitle }}</h2>
+    <p class="section__lead">{{ lineupIntro }}</p>
+    <div class="prose">
+      <div class="prose-table-wrap" role="region" aria-labelledby="lineups-heading" tabindex="0">
+        <table>
+          <caption class="sr-only">{{ lineupTitle }}</caption>
+          <thead><tr>{% for label in lineupColumns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for row in lineupRows %}
+              <tr><th scope="row" style="text-align: left; padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--c-border)">{{ row[0] }}</th><td>{{ row[1] }}{% if row[0] == "6" %}<br><a href="{{ '/assets/riders/rider-6pc-main.pdf' | url }}">{{ lineupSixRiderText }}</a>{% endif %}</td><td style="white-space: normal">{{ row[2] }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p><a href="{{ lineupRider | url }}">{{ lineupRiderText }}</a></p>
+    </div>
+  </div>
+</section>
