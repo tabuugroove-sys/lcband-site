@@ -95,6 +95,22 @@ eleventyComputed:
 </section>
 
 {% if event.slug == 'corporate' %}
+<section class="section section--light" aria-labelledby="band-facts-title">
+	<div class="container container--narrow">
+		<h2 class="section__title" id="band-facts-title">Коротко о группе</h2>
+		<ul class="section__lead">
+			<li><strong>Кто играет:</strong> Luxury Cover Band, живая кавер-группа на корпоратив в Москве.</li>
+			<li><strong>Состав:</strong> От 2 до 20 исполнителей, в зависимости от площадки и формата.</li>
+			<li><strong>Основная программа:</strong> 90 минут: два сета по 45 или три по 30 минут.</li>
+			<li><strong>Репертуар:</strong> Поп, рок, джаз, соул, фанк и латино. Песни подбираем под гостей.</li>
+			<li><strong>Дополнительно:</strong> Саксофон или джаз на встрече гостей; выступления сотрудников с группой.</li>
+		</ul>
+	</div>
+</section>
+{% endif %}
+
+
+{% if event.slug == 'corporate' %}
 <!-- =============== ГОСТИ ПОЮТ САМИ (Михаил 20.11: карусель фото вместо цифр) ===============
      Лента та же, что у отзывов на главной (data-reviews-rail в main.js): едет сама,
      останавливается по мыши, касанию, фокусу и кнопке. Новое фото — строка в

@@ -60,6 +60,22 @@ eleventyComputed:
 	</div>
 </section>
 
+{% if event.slug == 'corporate' %}
+<section class="section section--light" aria-labelledby="band-facts-title">
+	<div class="container container--narrow">
+		<h2 class="section__title" id="band-facts-title">The band at a glance</h2>
+		<ul class="section__lead">
+			<li><strong>Who we are:</strong> Luxury Cover Band, a live cover band for corporate events in Dubai and across the UAE.</li>
+			<li><strong>Lineup:</strong> 2 to 20 performers, depending on the venue and event format.</li>
+			<li><strong>Main show:</strong> 90 minutes: two 45-minute sets or three 30-minute sets.</li>
+			<li><strong>Repertoire:</strong> Pop, rock, jazz, soul, funk and Latin music, tailored to your guests.</li>
+			<li><strong>Optional extras:</strong> A welcome set or a chance for employees to sing with the live band.</li>
+		</ul>
+	</div>
+</section>
+{% endif %}
+
+
 <!-- =============== ЦИФРЫ (F1, чёрный) =============== -->
 {%- set countTheme = 'dark' %}
 {%- set countLang = 'en' %}
