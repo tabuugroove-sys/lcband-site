@@ -49,12 +49,32 @@ const performances = [
   },
 ];
 
+performances.push({
+  slug: 'simply-the-best',
+  mediaSlug: 'live-simple-the-best',
+  asset: { family: 'live-simple-the-best', duration: 19.249002, has720: true, width: 406, height: 720 },
+  published: '2026-08-28T21:21:57Z',
+  poster: 'assets/video/posters/live-simple-the-best.jpg',
+  ru: {
+    title: 'Simply the Best — джазовая версия Luxury Cover Band',
+    description: 'Короткий фрагмент живого исполнения Simply the Best в джазовой версии Luxury Cover Band.',
+    context: 'Этот 19-секундный фрагмент показывает, как знакомая песня звучит в джазовом сете группы. На главной странице есть другие видео с выступлений.',
+    relatedUrl: '/#videos', relatedLabel: 'Другие видео Luxury Cover Band',
+  },
+  en: {
+    title: 'Simply the Best — Luxury Cover Band’s jazz version',
+    description: 'A short live clip of Luxury Cover Band’s jazz version of Simply the Best.',
+    context: 'Hear how the song sounds in the band’s jazz set in this 19-second clip. There are more live videos on the home page.',
+    relatedUrl: '/en/#videos', relatedLabel: 'More Luxury Cover Band videos',
+  },
+});
+
 // The media manifest supplies duration, dimensions and stable content URLs.
 // `published` is when the original file was uploaded to the production server
 // (its Last-Modified). The owner chose that as the publication date on 2026-12-06;
 // do not substitute event or build dates.
 export default performances.flatMap(performance => {
-  const asset = media[performance.mediaSlug];
+  const asset = performance.asset ?? media[performance.mediaSlug];
   if (!asset?.family || !asset.duration || !asset.has720) throw new Error(`Missing watch video metadata: ${performance.mediaSlug}`);
   if (!performance.published) throw new Error(`Missing watch video publication date: ${performance.slug}`);
   const seconds = Math.round(asset.duration);
@@ -66,7 +86,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
