@@ -5,6 +5,7 @@ pagination:
   alias: video
 permalink: "{{ video.url }}"
 layout: layouts/base.njk
+watchOpenGraph: true
 eleventyComputed:
   title: "{{ video.title }} — {{ 'Watch video' if video.lang == 'en' else 'Смотреть видео' }}"
   description: "{{ video.description }}"

@@ -12,7 +12,12 @@
 	<meta name="theme-color" content="#000000">
 	<meta name="format-detection" content="telephone=no">
 
-	<meta property="og:type" content="website">
+	<meta property="og:type" content="{{ 'video.other' if watchOpenGraph else 'website' }}">
+	{% if watchOpenGraph %}
+	<meta property="og:video" content="{{ site.url }}/{{ video.contentPath }}">
+	<meta property="video:duration" content="{{ video.durationSeconds }}">
+	<meta property="ya:ovs:upload_date" content="{{ video.uploadDate }}">
+	{% endif %}
 	<meta property="og:locale" content="{{ ogLocale or 'ru_RU' }}">
 	<meta property="og:title" content="{{ title or site.name }}">
 	<meta property="og:description" content="{{ description or (site.tagline if not htmlLang or htmlLang == 'ru' else localeCopy.description) }}">
