@@ -1,7 +1,26 @@
 import { readFileSync } from 'node:fs';
 
+
+const cosaSei = {
+  slug: 'cosa-sei', mediaSlug: 'thematic-italian', published: '2026-11-29T19:08:08Z',
+  poster: 'assets/video/posters/thematic-italian.jpg',
+  ru: {
+    title: 'Cosa sei — итальянская программа Luxury Cover Band',
+    description: 'Cosa sei в исполнении Luxury Cover Band. Фрагмент итальянской программы, 41 секунда.',
+    context: 'В ролике звучит Cosa sei. Другие записи и варианты итальянской программы собраны на отдельной странице.',
+    relatedUrl: '/programs/italian/', relatedLabel: 'Вся итальянская программа',
+  },
+  en: {
+    title: 'Cosa sei — Italian programme by Luxury Cover Band',
+    description: 'Watch Luxury Cover Band perform Cosa sei in this 41-second clip from the Italian programme.',
+    context: 'This clip features Cosa sei. Visit our Italian programme page for more recordings and performance options.',
+    relatedUrl: '/en/programs/italian/', relatedLabel: 'Explore the Italian programme',
+  },
+};
+
 const media = JSON.parse(readFileSync(new URL('../../media/lcband-promo-package.json', import.meta.url), 'utf8')).videos;
 const performances = [
+  cosaSei,
   {
     slug: 'laz-coco-jambo', mediaSlug: 'interact-laz-coco-jambo', published: '2026-08-28T21:21:56Z',
     ru: {
@@ -66,7 +85,7 @@ export default performances.flatMap(performance => {
     uploadDate: performance.published,
     url: `${lang === 'en' ? '/en' : ''}/watch/${performance.slug}/`,
     aboutUrl: `${lang === 'en' ? '/en' : ''}/about/#examples`,
-    poster: `assets/video/posters/watch-${performance.slug}.jpg`,
+    poster: performance.poster ?? `assets/video/posters/watch-${performance.slug}.jpg`,
     contentPath: `assets/video/mp4/${asset.family}-720.mp4`,
     width: asset.width,
     height: asset.height,
