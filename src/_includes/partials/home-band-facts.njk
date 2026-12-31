@@ -1,0 +1,24 @@
+{% set factsEnglish = htmlLang == 'en' %}
+<section class="section section--light" id="band-facts" aria-labelledby="band-facts-heading">
+  <div class="container container--narrow">
+    {% if factsEnglish %}
+    <h2 class="section__title" id="band-facts-heading">The band at a glance</h2>
+    <ul class="section__lead">
+      <li><strong>Where we play:</strong> Luxury Cover Band performs live at weddings, corporate events and private parties in the UAE.</li>
+      <li><strong>Main show:</strong> About 90 minutes, split into two 45-minute sets or three 30-minute sets.</li>
+      <li><strong>Songs:</strong> We build the set list around your guests, from jazz and soul to pop, rock and Latin music. <a href="{{ '/en/repertoire/' | url }}">Browse the repertoire</a>.</li>
+      <li><strong>Welcome music:</strong> Saxophone, piano or an ensemble can play while guests arrive.</li>
+      <li><strong>On stage with us:</strong> Guests can sing with the live band. We agree the songs and running order in advance.</li>
+    </ul>
+    {% else %}
+    <h2 class="section__title" id="band-facts-heading">Коротко о группе</h2>
+    <ul class="section__lead">
+      <li><strong>Где играем:</strong> Luxury Cover Band выступает вживую на свадьбах, корпоративах и частных вечеринках в Москве.</li>
+      <li><strong>Основная программа:</strong> Около 90 минут, два сета по 45 или три по 30 минут.</li>
+      <li><strong>Песни:</strong> Собираем программу под гостей, от джаза и соула до попа, рока и латино. <a href="{{ '/repertoire/' | url }}">Посмотреть репертуар</a>.</li>
+      <li><strong>Встреча гостей:</strong> Пока гости собираются, может играть саксофонист, пианист или ансамбль.</li>
+      <li><strong>Гости на сцене:</strong> Можно спеть с живой группой. Песни и порядок выходов согласуем заранее.</li>
+    </ul>
+    {% endif %}
+  </div>
+</section>
